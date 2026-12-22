@@ -587,14 +587,6 @@ function getNextUpcomingEvent() {
     }
   }
 
-  candidates.sort((a, b) => a.date.getTime() - b.date.getTime());
-  return candidates[0] || null;
-}
-
-  candidates.sort((a, b) => a.date.getTime() - b.date.getTime());
-  return candidates[0] || null;
-}
-
 function exportEventsIcs(events) {
   if (!events.length) return alert("Brak pozycji do eksportu.");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LocalWatch//PL"];
