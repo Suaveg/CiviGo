@@ -1,6 +1,6 @@
 {
-  "ts": 1797970759,
-  "updated_label": "22.12.2026 21:19",
+  "ts": 1797971572,
+  "updated_label": "22.12.2026 21:32",
   "sources": [
     {
       "code": "ES-MNR",
@@ -405,6 +405,30 @@
       "s": "BIP-GNR",
       "d": "",
       "iso": "",
+      "t": "Czytaj więcej Przeczytaj artykuł \"Dane kontaktowe\"",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/urzad-gminy"
+    },
+    {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
+      "t": "Czytaj więcej Przeczytaj artykuł \"Kierownictwo Urzędu\"",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/36-5831-kierownictwo-urzedu"
+    },
+    {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
+      "t": "Czytaj więcej Przeczytaj artykuł \"Konta bankowe\"",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/konta-bankowe"
+    },
+    {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
       "t": "Parking za budynkiem Urzędu Gminy Nowa Ruda wyłączony z użytkowania",
       "u": "https://bip.gmina.nowaruda.pl/artykul/parking-za-budynkiem-urzedu-gminy-nowa-ruda-wylaczony-z-uzytkowania"
     },
@@ -429,6 +453,14 @@
       "s": "BIP-GNR",
       "d": "",
       "iso": "",
+      "t": "Witamy na nowej stronie Biuletynu Informacji Publicznej",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/witamy-na-nowej-stronie-biuletynu-informacji-publicznej"
+    },
+    {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
       "t": "Informacje o planowanych pomiarach pól elektromagnetycznych realizowanych przez Laboratorium Badań Środowiskowych NetWorks",
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacje-o-planowanych-pomiarach-pol-elektromagnetycznych-realizowanych-przez-laboratorium-badan-srodowiskowych-networks"
     },
@@ -439,6 +471,14 @@
       "iso": "",
       "t": "Taryfa dla zbiorowego zaopatrzenia w wodę",
       "u": "https://bip.gmina.nowaruda.pl/artykul/taryfa-dla-zbiorowego-zaopatrzenia-w-wode"
+    },
+    {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
+      "t": "Zobacz wszystkie",
+      "u": "https://bip.gmina.nowaruda.pl/artykuly/tablica-ogloszen"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
@@ -490,15 +530,6 @@
     }
   ],
   "events": [
-    {
-      "id": "6f4d326c4fee1c",
-      "s": "BIP-PKL",
-      "k": "S",
-      "d": "22.12.2026",
-      "iso": "2026-12-22",
-      "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
-      "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
-    },
     {
       "id": "f1d843ee692b4e",
       "s": "BIP-PKL",
