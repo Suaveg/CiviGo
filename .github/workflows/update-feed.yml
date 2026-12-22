@@ -17,7 +17,7 @@ jobs:
 
       - name: Fetch and normalize feed
         run: |
-          echo "TODO: dodaj tutaj skrypt pobierajacy BIP/eSesje do docs/data/feed-full.json"
+          node scripts/build-feed.mjs
 
       - name: Commit updated feed if changed
         run: |
