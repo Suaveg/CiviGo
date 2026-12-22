@@ -16,15 +16,18 @@ const MONTHS_PL = {
 
 const MIN_FRESH_YEAR = 2025;
 
-const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|\(?\+?\d[\d\s()-]{6,}\)?|\d+)\$/i;
 
-const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)$/i;
+const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)\$/i;
 
 function isScheduledMeetingTitle(title) {
   const s = String(title || "").trim();
   if (!s) return false;
   if (/^(uchwa[łl][yaę]|protok[oó][łl]|wykaz(\s+(uchwa[łl]|g[łl]osowa[ńn]))?|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|rejestr)/i.test(s)) {
-  return false;
+    return false;
+  }
+  if (/\b(wykaz|lista|zestawienie|komplet)\b.*\bw\s+dniu\b.*\boku\b/i.test(s)) {
+    return false;
   }
   return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
 }
@@ -195,8 +198,8 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
 
     const mode = String(source.mode || "").toLowerCase();
     if (mode === "biuletyn_net") {
-      if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
-      if (/cid=19&bsc=N$/i.test(url)) continue;
+      if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|\$)/i.test(url)) continue;
+      if (/cid=19&bsc=N\$/i.test(url)) continue;
     } else if (mode === "esesja") {
       if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
         continue;
@@ -298,7 +301,7 @@ async function enrichMissingDates(items, cachedByUrl) {
 
     if (!hasFullYearDate(it.d)) {
       const cnt = perSourceCount.get(it.s) || 0;
-      if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
+      if (it.u && !/\.pdf(\?|\$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
         perSourceCount.set(it.s, cnt + 1);
         toFetch.push(it);
       } else {
