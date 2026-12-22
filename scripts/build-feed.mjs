@@ -133,12 +133,11 @@ function extractMeetingTerminDate(html) {
 function extractMetryczkaDate(html) {
   const plain = stripTags(html);
   const labels = [
-    /Udostępniono\s*:?\s*([^\n]{0,80})/i,
-    /Data udostępnienia\s*:?\s*([^\n]{0,80})/i,
-    /Data publikacji\s*:?\s*([^\n]{0,80})/i,
-    /Opublikowano\s*:?\s*([^\n]{0,80})/i,
-    /Data wprowadzenia\s*:?\s*([^\n]{0,80})/i,
-    /Wytworzono\s*:?\s*([^\n]{0,80})/i
+    /Data\s+ostatniej\s+aktualizacji\s*:?\s*(\d{1,2}[.-]\d{1,2}[.-]20\d{2}(?:\s+\d{1,2}:\d{2})?)/i,
+    /Data\s+opublikowania\s*:?\s*(\d{1,2}[.-]\d{1,2}[.-]20\d{2}(?:\s+\d{1,2}:\d{2})?)/i,
+    /Data\s+wytworzenia\s*:?\s*(\d{1,2}[.-]\d{1,2}[.-]20\d{2}(?:\s+\d{1,2}:\d{2})?)/i,
+    /Udost[eę]pniono\s*:?\s*(\d{1,2}[.-]\d{1,2}[.-]20\d{2}(?:\s+\d{1,2}:\d{2})?)/i,
+    /Opublikowano\s*:?\s*(\d{1,2}[.-]\d{1,2}[.-]20\d{2}(?:\s+\d{1,2}:\d{2})?)/i
   ];
 
   for (const rx of labels) {
