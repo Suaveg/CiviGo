@@ -562,7 +562,34 @@ function getFilteredItems() {
 function getFilteredEvents() {
   const allowed = getEffectiveJst("events");
   if (!allowed.length) return [];
-  return feedData.events.filter((ev) => allowed.includes(mapSourceToJst(ev)));
+
+  const filtered = feedData.events.filter((ev) => allowed.includes(mapSourceToJst(ev)));
+
+  // Deduplikacja po JST + znormalizowanym tytule + dacie
+  const seen = new Set();
+  const deduped = [];
+  for (const ev of filtered) {
+    const jst = mapSourceToJst(ev);
+    const titleKey = String(getItemTitle(ev) || "")
+      .replace(/\s*\.\.\.\s*$/, "")
+      .trim()
+      .toLowerCase();
+    const parsed = parseEventDateObj(ev);
+    const dateKey = parsed ? parsed.date.toISOString().slice(0, 10) : String(getItemDate(ev) || "");
+    const key = `${jst}|${titleKey}|${dateKey}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    deduped.push({ ev, parsed });
+  }
+
+  deduped.sort((a, b) => {
+    const ta = a.parsed ? a.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
+    const tb = b.parsed ? b.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
+    if (ta !== tb) return ta - tb;
+    return String(getItemTitle(a.ev)).localeCompare(String(getItemTitle(b.ev)), "pl");
+  });
+
+  return deduped.map((x) => x.ev);
 }
 
 function getNextUpcomingEvent() {
