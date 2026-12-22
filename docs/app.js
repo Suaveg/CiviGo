@@ -1,7 +1,7 @@
-const APP_VERSION = "1.0.1 beta";
+const APP_VERSION = "1.0.2 beta";
 const STORAGE_KEY = "civigo_prefs_v1";
 const THEME_KEY = "civigo_theme_v1";
-const ASSET_VER = "101";
+const ASSET_VER = "102";
 
 const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
@@ -112,7 +112,7 @@ let currentTab = "entries";
 
 let deferredInstallPrompt = null;
 let feedData = { items: [], events: [], sources: [], updatedAt: null };
-let activeChannel = "ALL";
+let activeJstFilter = "ALL";
 let searchQuery = "";
 
 function escapeHtml(str) {
@@ -400,6 +400,22 @@ function getItemDate(it) {
   return it.d || it.date || it.date_label || it.pubDate || it.published || it.publishedAt || it.created_at || "";
 }
 
+function toIcsDate(ev) {
+  if (ev.iso && /^\d{4}-\d{2}-\d{2}$/.test(ev.iso)) {
+    return ev.iso.replace(/-/g, "");
+  }
+  const d = String(getItemDate(ev) || "");
+  const mDmy = d.match(/(\d{1,2})\.(\d{1,2})\.(20\d{2})/);
+  if (mDmy) {
+    return `${mDmy[3]}${mDmy[2].padStart(2, "0")}${mDmy[1].padStart(2, "0")}`;
+  }
+  const mYmd = d.match(/(20\d{2})-(\d{1,2})-(\d{1,2})/);
+  if (mYmd) {
+    return `${mYmd[1]}${mYmd[2].padStart(2, "0")}${mYmd[3].padStart(2, "0")}`;
+  }
+  return "20261230";
+}
+
 function normalizeFeedCollection(json) {
   const sources = Array.isArray(json.sources) ? json.sources : [];
   const sourceMap = new Map();
@@ -414,28 +430,7 @@ function normalizeFeedCollection(json) {
     (Array.isArray(json.feed) && json.feed) ||
     [];
 
-  const nestedItems = [];
-  const nestedEvents = [];
-  for (const s of sources) {
-    const baseCode = s.code || "";
-    const baseMode = s.mode || "";
-    for (const key of ["items", "entries", "records"]) {
-      if (Array.isArray(s[key])) {
-        for (const it of s[key]) {
-          nestedItems.push({ s: baseCode, mode: baseMode, ...it });
-        }
-      }
-    }
-    for (const key of ["events", "sessions", "meetings"]) {
-      if (Array.isArray(s[key])) {
-        for (const ev of s[key]) {
-          nestedEvents.push({ s: baseCode, mode: baseMode, ...ev });
-        }
-      }
-    }
-  }
-
-  const items = (rawItems.length ? rawItems : nestedItems).map((it) => {
+  const items = rawItems.map((it) => {
     const code = it.s || it.source_code || it.code || "";
     const src = sourceMap.get(code) || {};
     return {
@@ -450,7 +445,7 @@ function normalizeFeedCollection(json) {
     (Array.isArray(json.events) && json.events) ||
     (Array.isArray(json.sessions) && json.sessions) ||
     (Array.isArray(json.meetings) && json.meetings) ||
-    nestedEvents;
+    [];
 
   const events = rawEvents.map((ev) => {
     const code = ev.s || ev.source_code || ev.code || "";
@@ -485,12 +480,17 @@ async function loadFeed() {
 function getFilteredItems() {
   const allowed = getEffectiveJst("entries");
   if (!allowed.length) return [];
+  if (activeJstFilter !== "ALL" && !allowed.includes(activeJstFilter)) {
+    activeJstFilter = "ALL";
+  }
+
   const q = searchQuery.trim().toLowerCase();
   return feedData.items.filter((item) => {
-    const jstOk = allowed.includes(mapSourceToJst(item));
-    const chOk = activeChannel === "ALL" || mapChannel(item) === activeChannel;
-    const text = `${getItemTitle(item)} ${item.summary || ""} ${item.s || ""} ${item.source || ""}`.toLowerCase();
-    return jstOk && chOk && (!q || text.includes(q));
+    const jstId = mapSourceToJst(item);
+    const jstOk = allowed.includes(jstId) && (activeJstFilter === "ALL" || jstId === activeJstFilter);
+    const jstName = getJstMeta(jstId).name || "";
+    const text = `${getItemTitle(item)} ${item.summary || ""} ${jstName}`.toLowerCase();
+    return jstOk && (!q || text.includes(q));
   });
 }
 
@@ -504,7 +504,7 @@ function exportEventsIcs(events) {
   if (!events.length) return alert("Brak pozycji do eksportu.");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Civigo//PL"];
   events.slice(0, 30).forEach((ev, i) => {
-    const dt = String(getItemDate(ev)).replace(/[^0-9]/g, "").slice(0, 8) || "20261223";
+    const dt = toIcsDate(ev);
     const title = String(getItemTitle(ev)).replace(/[,;\r\n]/g, " ");
     lines.push("BEGIN:VEVENT", `UID:civigo-${i}@local`, `DTSTART;VALUE=DATE:${dt}`, `SUMMARY:${title}`, "END:VEVENT");
   });
@@ -546,30 +546,23 @@ function switchTab(tab) {
   });
 }
 
-function renderSourcesFallback(listEl, allowed) {
-  const matching = feedData.sources.filter((s) => !allowed.length || allowed.includes(mapCodeToJst(s.code)));
-  const cards = (matching.length ? matching : feedData.sources).slice(0, 20);
-  if (!cards.length) {
-    listEl.innerHTML = `<div class="notice">Brak wpisów dla aktywnych JST/filtrów.</div>`;
-    return;
+function renderJstChips(allowed) {
+  const wrap = document.getElementById("channelChips");
+  if (!wrap) return;
+
+  if (activeJstFilter !== "ALL" && !allowed.includes(activeJstFilter)) {
+    activeJstFilter = "ALL";
   }
-  listEl.innerHTML =
-    `<div class="notice" style="margin-bottom:10px">Plik <code>feed-full.json</code> zawiera na razie rejestr źródeł (bez wpisów). Poniżej skonfigurowane źródła:</div>` +
-    cards
-      .map((s) => {
-        const safeUrl = sanitizeUrl(s.url);
-        return `
-          <article class="item-card">
-            <div class="item-meta">
-              <span class="badge">${escapeHtml(mapCodeToJst(s.code))}</span>
-              <span class="badge">${escapeHtml(String(s.mode || "source").toUpperCase())}</span>
-            </div>
-            <h3 class="item-title">${escapeHtml(s.name || s.code || "Źródło")}</h3>
-            ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
-          </article>
-        `;
-      })
-      .join("");
+
+  const chips = [
+    `<button type="button" class="chip ${activeJstFilter === "ALL" ? "active" : ""}" data-jst-filter="ALL">Wszystkie</button>`,
+    ...allowed.map((id) => {
+      const label = getJstMeta(id).short || getJstMeta(id).name || id;
+      return `<button type="button" class="chip ${activeJstFilter === id ? "active" : ""}" data-jst-filter="${escapeHtml(id)}">${escapeHtml(label)}</button>`;
+    })
+  ];
+
+  wrap.innerHTML = chips.join("");
 }
 
 function renderEntries() {
@@ -589,14 +582,12 @@ function renderEntries() {
       ? `Tryb: Turysta • Obszar: ${regionText} • Aktywne JST: ${formatJstList(active)}`
       : `Tryb: Mieszkaniec • Aktywne JST: ${formatJstList(active)}`;
   }
+
+  renderJstChips(active);
   if (!listEl) return;
 
-  const items = getFilteredItems().slice(0, 40);
+  const items = getFilteredItems().slice(0, 60);
   if (!items.length) {
-    if (!feedData.items.length && feedData.sources.length) {
-      renderSourcesFallback(listEl, active);
-      return;
-    }
     listEl.innerHTML = `<div class="notice">Brak wpisów dla aktywnych JST/filtrów.</div>`;
     return;
   }
@@ -604,13 +595,13 @@ function renderEntries() {
   listEl.innerHTML = items
     .map((it) => {
       const safeUrl = getItemUrl(it);
-      const srcCode = it.s || mapSourceToJst(it);
+      const jstName = getJstMeta(mapSourceToJst(it)).name;
+      const pubDate = getItemDate(it);
       return `
         <article class="item-card">
           <div class="item-meta">
-            <span class="badge">${escapeHtml(mapSourceToJst(it))}</span>
-            <span class="badge">${escapeHtml(srcCode)}</span>
-            <span>${escapeHtml(getItemDate(it))}</span>
+            <span class="badge">${escapeHtml(jstName)}</span>
+            ${pubDate ? `<span>${escapeHtml(pubDate)}</span>` : ""}
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
           ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
@@ -623,7 +614,7 @@ function renderEntries() {
 function renderEvents() {
   const el = document.getElementById("eventsList");
   if (!el) return;
-  const events = getFilteredEvents().slice(0, 40);
+  const events = getFilteredEvents().slice(0, 60);
   if (!events.length) {
     el.innerHTML = `<div class="notice">Brak wydarzeń/posiedzeń dla aktywnych JST.</div>`;
     return;
@@ -631,11 +622,13 @@ function renderEvents() {
   el.innerHTML = events
     .map((ev) => {
       const safeUrl = getItemUrl(ev);
+      const jstName = getJstMeta(mapSourceToJst(ev)).name;
+      const evDate = getItemDate(ev);
       return `
         <article class="item-card">
           <div class="item-meta">
-            <span class="badge">${escapeHtml(mapSourceToJst(ev))}</span>
-            <span>${escapeHtml(getItemDate(ev))}</span>
+            <span class="badge">${escapeHtml(jstName)}</span>
+            ${evDate ? `<span>${escapeHtml(evDate)}</span>` : ""}
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
           ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
@@ -660,7 +653,7 @@ function renderInfo() {
   listEl.innerHTML = feedData.sources
     .map((s) => {
       const jstId = mapCodeToJst(s.code);
-      const jstName = getJstMeta(jstId).short || jstId;
+      const jstName = getJstMeta(jstId).name || jstId;
       const channel = mapChannel({ mode: s.mode, s: s.code });
       const safeUrl = sanitizeUrl(s.url);
       return `
@@ -668,7 +661,6 @@ function renderInfo() {
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="badge">${escapeHtml(jstName)}</span>
             <span class="badge">${escapeHtml(channel)}</span>
-            <span style="font-size:13.5px">${escapeHtml(s.name || s.code || "")}</span>
           </div>
           ${safeUrl ? `<a class="item-link" style="white-space:nowrap;margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz ↗</a>` : ""}
         </div>
@@ -807,12 +799,11 @@ function bindEvents() {
     renderEntries();
   });
 
-  document.querySelectorAll("#channelChips .chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      activeChannel = chip.dataset.channel || "ALL";
-      document.querySelectorAll("#channelChips .chip").forEach((c) => c.classList.toggle("active", c === chip));
-      renderEntries();
-    });
+  document.getElementById("channelChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-jst-filter]");
+    if (!chip) return;
+    activeJstFilter = chip.dataset.jstFilter || "ALL";
+    renderEntries();
   });
 
   document.getElementById("btnAcceptGps")?.addEventListener("click", () => {
