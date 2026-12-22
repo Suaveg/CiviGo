@@ -1,15 +1,25 @@
 {
-  "name": "Civigo (beta)",
-  "short_name": "Civigo",
-  "description": "Mieszkaniec i turysta: BIP, eSesja, terminarz, drogi i lokalna orientacja.",
+  "name": "LocalWatch — Powiat Kłodzki",
+  "short_name": "LocalWatch",
+  "description": "Aktualności BIP/eSesja, terminarz sesji i komisji oraz informacje lokalne dla Powiatu Kłodzkiego.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0e243d",
   "theme_color": "#0e243d",
+  "lang": "pl",
   "icons": [
-    { "src": "./icon-192.png?v=201", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png?v=201", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-512.png?v=201", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ]
 }
