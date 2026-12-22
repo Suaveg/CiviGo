@@ -1,7 +1,7 @@
-const APP_VERSION = "1.0.2 beta";
+const APP_VERSION = "1.0.3 beta";
 const STORAGE_KEY = "civigo_prefs_v1";
 const THEME_KEY = "civigo_theme_v1";
-const ASSET_VER = "102";
+const ASSET_VER = "103";
 
 const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
@@ -400,6 +400,53 @@ function getItemDate(it) {
   return it.d || it.date || it.date_label || it.pubDate || it.published || it.publishedAt || it.created_at || "";
 }
 
+function parseEventDateObj(ev) {
+  const nowYear = new Date().getFullYear();
+  let y = 0, m = 0, d = 0, hh = 9, mm = 0, hasTime = false;
+
+  const rawDate = String(getItemDate(ev) || "");
+  const timeMatch = rawDate.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
+  if (timeMatch) {
+    hh = Number(timeMatch[1]);
+    mm = Number(timeMatch[2]);
+    hasTime = true;
+  }
+
+  if (ev.iso && /^\d{4}-\d{2}-\d{2}$/.test(ev.iso)) {
+    const parts = ev.iso.split("-").map(Number);
+    [y, m, d] = parts;
+  } else {
+    const mDmy = rawDate.match(/(\d{1,2})\.(\d{1,2})\.(20\d{2})/);
+    const mDm = rawDate.match(/(\d{1,2})\.(\d{1,2})\b/);
+    const mYmd = rawDate.match(/(20\d{2})-(\d{1,2})-(\d{1,2})/);
+    if (mDmy) {
+      d = Number(mDmy[1]); m = Number(mDmy[2]); y = Number(mDmy[3]);
+    } else if (mYmd) {
+      y = Number(mYmd[1]); m = Number(mYmd[2]); d = Number(mYmd[3]);
+    } else if (mDm) {
+      d = Number(mDm[1]); m = Number(mDm[2]); y = nowYear;
+    }
+  }
+
+  if (!y || !m || !d) return null;
+  return { date: new Date(y, m - 1, d, hh, mm, 0, 0), hasTime };
+}
+
+function formatCountdown(targetDate, hasTime) {
+  const now = new Date();
+  const diffMs = targetDate.getTime() - now.getTime();
+  if (diffMs <= 0) return "Dzisiaj";
+
+  const totalMins = Math.floor(diffMs / 60000);
+  const days = Math.floor(totalMins / (60 * 24));
+  const hours = Math.floor((totalMins % (60 * 24)) / 60);
+  const mins = totalMins % 60;
+
+  if (days > 0) return `Za ${days}d ${hours}h`;
+  if (hours > 0) return hasTime ? `Za ${hours}h ${mins}m` : `Za ${hours}h`;
+  return `Za ${Math.max(1, mins)} min`;
+}
+
 function toIcsDate(ev) {
   if (ev.iso && /^\d{4}-\d{2}-\d{2}$/.test(ev.iso)) {
     return ev.iso.replace(/-/g, "");
@@ -477,27 +524,54 @@ async function loadFeed() {
   } catch {}
 }
 
+function getItemsForAllowedJst() {
+  const allowed = getEffectiveJst("entries");
+  if (!allowed.length) return [];
+  const q = searchQuery.trim().toLowerCase();
+  return feedData.items.filter((item) => {
+    const jstId = mapSourceToJst(item);
+    if (!allowed.includes(jstId)) return false;
+    const jstName = getJstMeta(jstId).name || "";
+    const text = `${getItemTitle(item)} ${item.summary || ""} ${jstName}`.toLowerCase();
+    return !q || text.includes(q);
+  });
+}
+
 function getFilteredItems() {
   const allowed = getEffectiveJst("entries");
   if (!allowed.length) return [];
   if (activeJstFilter !== "ALL" && !allowed.includes(activeJstFilter)) {
     activeJstFilter = "ALL";
   }
-
-  const q = searchQuery.trim().toLowerCase();
-  return feedData.items.filter((item) => {
-    const jstId = mapSourceToJst(item);
-    const jstOk = allowed.includes(jstId) && (activeJstFilter === "ALL" || jstId === activeJstFilter);
-    const jstName = getJstMeta(jstId).name || "";
-    const text = `${getItemTitle(item)} ${item.summary || ""} ${jstName}`.toLowerCase();
-    return jstOk && (!q || text.includes(q));
-  });
+  const base = getItemsForAllowedJst();
+  if (activeJstFilter === "ALL") return base;
+  return base.filter((item) => mapSourceToJst(item) === activeJstFilter);
 }
 
 function getFilteredEvents() {
   const allowed = getEffectiveJst("events");
   if (!allowed.length) return [];
   return feedData.events.filter((ev) => allowed.includes(mapSourceToJst(ev)));
+}
+
+function getNextUpcomingEvent() {
+  const events = getFilteredEvents();
+  if (!events.length) return null;
+
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+
+  const candidates = [];
+  for (const ev of events) {
+    const parsed = parseEventDateObj(ev);
+    if (!parsed) continue;
+    if (parsed.date.getTime() >= startOfToday.getTime()) {
+      candidates.push({ ev, ...parsed });
+    }
+  }
+
+  candidates.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return candidates[0] || null;
 }
 
 function exportEventsIcs(events) {
@@ -546,7 +620,56 @@ function switchTab(tab) {
   });
 }
 
-function renderJstChips(allowed) {
+function renderNextMeetingCard() {
+  const tabEl = document.getElementById("tab-entries");
+  if (!tabEl) return;
+
+  let box = document.getElementById("nextMeetingCard");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "nextMeetingCard";
+    tabEl.insertBefore(box, tabEl.firstChild);
+  }
+
+  const next = getNextUpcomingEvent();
+  if (!next) {
+    box.innerHTML = "";
+    box.style.display = "none";
+    return;
+  }
+
+  const { ev, date, hasTime } = next;
+  const title = getItemTitle(ev);
+  const jstName = getJstMeta(mapSourceToJst(ev)).name;
+  const isKomisja = ev.k === "K" || /komisj/i.test(title);
+  const kindLabel = isKomisja ? "NAJBLIŻSZA KOMISJA" : "NAJBLIŻSZA SESJA";
+  const countdown = formatCountdown(date, hasTime);
+  const safeUrl = getItemUrl(ev);
+  const dateText = getItemDate(ev);
+
+  box.style.display = "block";
+  box.innerHTML = `
+    <div class="card" style="margin-bottom:14px;border-left:4px solid #c8102e">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#c8102e;text-transform:uppercase;margin-bottom:4px">
+        ${escapeHtml(kindLabel)} • ${escapeHtml(jstName.toUpperCase())}
+      </div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:4px;line-height:1.35">
+        ${escapeHtml(title)}
+      </div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:10px">
+        ${escapeHtml(dateText)}${dateText ? " • " : ""}${escapeHtml(jstName)}
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <span style="display:inline-block;background:#c8102e;color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px">
+          ${escapeHtml(countdown)}
+        </span>
+        ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+function renderJstChips(allowed, baseItems) {
   const wrap = document.getElementById("channelChips");
   if (!wrap) return;
 
@@ -554,11 +677,18 @@ function renderJstChips(allowed) {
     activeJstFilter = "ALL";
   }
 
+  const counts = {};
+  for (const it of baseItems) {
+    const id = mapSourceToJst(it);
+    counts[id] = (counts[id] || 0) + 1;
+  }
+
   const chips = [
-    `<button type="button" class="chip ${activeJstFilter === "ALL" ? "active" : ""}" data-jst-filter="ALL">Wszystkie</button>`,
+    `<button type="button" class="chip ${activeJstFilter === "ALL" ? "active" : ""}" data-jst-filter="ALL">Wszystkie (${baseItems.length})</button>`,
     ...allowed.map((id) => {
       const label = getJstMeta(id).short || getJstMeta(id).name || id;
-      return `<button type="button" class="chip ${activeJstFilter === id ? "active" : ""}" data-jst-filter="${escapeHtml(id)}">${escapeHtml(label)}</button>`;
+      const cnt = counts[id] || 0;
+      return `<button type="button" class="chip ${activeJstFilter === id ? "active" : ""}" data-jst-filter="${escapeHtml(id)}">${escapeHtml(label)} (${cnt})</button>`;
     })
   ];
 
@@ -566,6 +696,8 @@ function renderJstChips(allowed) {
 }
 
 function renderEntries() {
+  renderNextMeetingCard();
+
   const isTourist = state.activeView === "tourist";
   const heading = document.getElementById("entriesHeading");
   const scope = document.getElementById("entriesScope");
@@ -583,7 +715,8 @@ function renderEntries() {
       : `Tryb: Mieszkaniec • Aktywne JST: ${formatJstList(active)}`;
   }
 
-  renderJstChips(active);
+  const baseItems = getItemsForAllowedJst();
+  renderJstChips(active, baseItems);
   if (!listEl) return;
 
   const items = getFilteredItems().slice(0, 60);
