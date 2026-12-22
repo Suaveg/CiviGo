@@ -15,7 +15,11 @@ const MONTHS_PL = {
 };
 
 const MEETING_REGEX = /(sesj|posiedzeni|komisj|obrad|zawiadomienie o sesji)/i;
-const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
+const MIN_FRESH_YEAR = 2025;
+
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
+
+const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)$/i;
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -103,7 +107,7 @@ function parseDateFromText(text) {
   const label = time ? `${pad(day)}.${pad(month)}.${year} ${time}` : `${pad(day)}.${pad(month)}.${year}`;
   const sortKey = `${iso}T${time || "00:00"}`;
 
-  return { iso, label, sortKey, time };
+  return { iso, label, sortKey, time, year };
 }
 
 function extractMetryczkaDate(html) {
@@ -149,11 +153,20 @@ async function fetchHtml(url, timeoutMs = 12000) {
   return await res.text();
 }
 
-function extractItemsFromHtml(rawHtml, source) {
+function isJunkTitle(title) {
+  const clean = String(title || "").trim();
+  if (!clean || clean.length < 10 || clean.length > 260) return true;
+  if (IGNORE_TITLE_REGEX.test(clean)) return true;
+  return false;
+}
+
+function extractItemsFromHtml(rawHtml, source, options = {}) {
+  const allowHubs = Boolean(options.allowHubs);
   const html = stripChromeSections(rawHtml);
   const results = [];
   const seenUrls = new Set();
-  const baseUrl = source.url;
+  const seenTitles = new Set();
+  const baseUrl = options.baseUrl || source.url;
   const isPowiatKlodzki = /bip\.powiat\.klodzko\.pl/i.test(baseUrl);
 
   const anchorRegex = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
@@ -163,11 +176,14 @@ function extractItemsFromHtml(rawHtml, source) {
     const rawHref = match[1];
     const title = stripTags(match[2]);
 
-    if (!title || title.length < 10 || title.length > 260) continue;
-    if (IGNORE_TITLE_REGEX.test(title)) continue;
+    if (isJunkTitle(title)) continue;
+    if (!allowHubs && SECTION_HUB_REGEX.test(title)) continue;
 
     const url = resolveUrl(rawHref, baseUrl);
     if (!url || seenUrls.has(url)) continue;
+
+    const titleKey = title.toLowerCase();
+    if (!allowHubs && seenTitles.has(titleKey)) continue;
 
     const mode = String(source.mode || "").toLowerCase();
     if (mode === "biuletyn_net") {
@@ -180,7 +196,7 @@ function extractItemsFromHtml(rawHtml, source) {
     } else if (isPowiatKlodzki) {
       if (!/bip\.powiat\.klodzko\.pl\/\d{4,}\//i.test(url)) continue;
     } else {
-      if (/(\/kontakt|\/dane-kontaktowe|\/kierownictwo|\/godziny-pracy|\/polityka|\/deklaracja|\/mapa-strony|\/mapa-serwisu|\/redakcja|\/instrukcja|\/pomoc)/i.test(url)) {
+      if (/(\/kontakt|\/dane-kontaktowe|\/kierownictwo|\/godziny-pracy|\/polityka|\/deklaracja|\/mapa-strony|\/mapa-serwisu|\/mapa-biuletynu|\/redakcja|\/instrukcja|\/pomoc)/i.test(url)) {
         continue;
       }
     }
@@ -192,6 +208,7 @@ function extractItemsFromHtml(rawHtml, source) {
     const parsedDate = parseDateFromText(contextText);
 
     seenUrls.add(url);
+    seenTitles.add(titleKey);
     results.push({
       id: `${source.code}-${Buffer.from(url).toString("base64url").slice(0, 16)}`,
       s: source.code,
@@ -207,6 +224,29 @@ function extractItemsFromHtml(rawHtml, source) {
   return results;
 }
 
+async function fetchPowiatSubsections(rootHtml, source) {
+  const hubs = extractItemsFromHtml(rootHtml, source, { allowHubs: true }).filter((it) =>
+    SECTION_HUB_REGEX.test(it.t)
+  );
+  const collected = [];
+  const seenUrls = new Set();
+
+  for (const hub of hubs.slice(0, 6)) {
+    try {
+      const subHtml = await fetchHtml(hub.u, 12000);
+      if (!subHtml) continue;
+      const subItems = extractItemsFromHtml(subHtml, source, { baseUrl: hub.u });
+      for (const item of subItems) {
+        if (seenUrls.has(item.u)) continue;
+        seenUrls.add(item.u);
+        collected.push(item);
+      }
+    } catch {}
+  }
+
+  return collected;
+}
+
 async function fetchSource(source) {
   if (!source?.url) return null;
   try {
@@ -215,7 +255,18 @@ async function fetchSource(source) {
       console.warn(`[WARN] ${source.code}: brak HTML`);
       return null;
     }
-    const extracted = extractItemsFromHtml(html, source);
+
+    let extracted = extractItemsFromHtml(html, source);
+
+    if (/bip\.powiat\.klodzko\.pl/i.test(source.url)) {
+      const subItems = await fetchPowiatSubsections(html, source);
+      const merged = new Map();
+      for (const it of [...subItems, ...extracted]) {
+        if (!merged.has(it.u)) merged.set(it.u, it);
+      }
+      extracted = Array.from(merged.values());
+    }
+
     console.log(`[OK] ${source.code}: pobrano ${extracted.length} wpisów`);
     return extracted;
   } catch (err) {
@@ -225,7 +276,7 @@ async function fetchSource(source) {
 }
 
 async function enrichMissingDates(items, cachedByUrl) {
-  const MAX_PER_SOURCE = 20;
+  const MAX_PER_SOURCE = 25;
   const perSourceCount = new Map();
   const toFetch = [];
 
@@ -275,13 +326,19 @@ async function enrichMissingDates(items, cachedByUrl) {
   console.log(`[INFO] Sprawdzono metryczki dla ${toFetch.length} podstron`);
 }
 
+function getItemYear(it) {
+  const iso = it.iso || parseDateFromText(it.d)?.iso || "";
+  const m = iso.match(/^(\d{4})-/);
+  return m ? Number(m[1]) : 0;
+}
+
 function buildEvents(items, existingEvents) {
   const seen = new Set();
   const merged = [];
 
   const pushEvent = (ev) => {
     const title = String(ev.t || "").trim();
-    if (!title) return;
+    if (!title || isJunkTitle(title)) return;
     const key = ev.u || ev.id || `${ev.s}|${title}`;
     if (seen.has(key)) return;
     seen.add(key);
@@ -346,7 +403,7 @@ async function main() {
 
   for (const oldIt of prevItems) {
     const key = oldIt.u || oldIt.id;
-    if (seenItemKeys.has(key)) continue;
+    if (seenItemKeys.has(key) || isJunkTitle(oldIt.t)) continue;
     if (!fetchedBySource.has(oldIt.s)) {
       seenItemKeys.add(key);
       combinedItems.push({ ...oldIt });
@@ -355,13 +412,36 @@ async function main() {
 
   await enrichMissingDates(combinedItems, cachedByUrl);
 
-  combinedItems.sort((a, b) => {
-    const da = a.iso || parseDateFromText(a.d)?.iso || "0000-00-00";
-    const db = b.iso || parseDateFromText(b.d)?.iso || "0000-00-00";
-    return db.localeCompare(da);
+  const cleanedItems = combinedItems.filter((it) => {
+    if (isJunkTitle(it.t)) return false;
+    const yr = getItemYear(it);
+    // Zachowaj wpisy z bieżącego okna czasowego lub bez daty (jeśli to komunikat/posiedzenie)
+    if (yr > 0 && yr < MIN_FRESH_YEAR && !MEETING_REGEX.test(it.t)) {
+      return false;
+    }
+    return true;
   });
 
-  const finalItems = combinedItems.slice(0, 250);
+  // Deduplikacja końcowa po znormalizowanym tytule w ramach tego samego JST
+  const deduped = [];
+  const seenSourceTitle = new Set();
+  for (const it of cleanedItems) {
+    const k = `${it.s}|${String(it.t || "").trim().toLowerCase()}`;
+    if (seenSourceTitle.has(k)) continue;
+    seenSourceTitle.add(k);
+    deduped.push(it);
+  }
+
+  deduped.sort((a, b) => {
+    const da = a.iso || parseDateFromText(a.d)?.iso || "";
+    const db = b.iso || parseDateFromText(b.d)?.iso || "";
+    if (da && db) return db.localeCompare(da);
+    if (da) return -1;
+    if (db) return 1;
+    return 0;
+  });
+
+  const finalItems = deduped.slice(0, 250);
   const finalEvents = buildEvents(finalItems, prevEvents);
 
   const now = new Date();
