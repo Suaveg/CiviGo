@@ -465,9 +465,10 @@ async function loadFeed() {
 
 function getFilteredItems() {
   const allowed = getEffectiveJst("entries");
+  if (!allowed.length) return [];
   const q = searchQuery.trim().toLowerCase();
   return feedData.items.filter((item) => {
-    const jstOk = !allowed.length || allowed.includes(mapSourceToJst(item));
+    const jstOk = allowed.includes(mapSourceToJst(item));
     const chOk = activeChannel === "ALL" || mapChannel(item) === activeChannel;
     const text = `${getItemTitle(item)} ${item.summary || ""} ${item.s || ""} ${item.source || ""}`.toLowerCase();
     return jstOk && chOk && (!q || text.includes(q));
