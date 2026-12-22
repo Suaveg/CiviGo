@@ -563,24 +563,49 @@ function getFilteredEvents() {
   const allowed = getEffectiveJst("events");
   if (!allowed.length) return [];
 
-  const filtered = feedData.events.filter((ev) => allowed.includes(mapSourceToJst(ev)));
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
 
-  // Deduplikacja po JST + znormalizowanym tytule + dacie
   const seen = new Set();
   const deduped = [];
-  for (const ev of filtered) {
+
+  for (const ev of feedData.events) {
     const jst = mapSourceToJst(ev);
-    const titleKey = String(getItemTitle(ev) || "")
+    if (!allowed.includes(jst)) continue;
+
+    const title = getItemTitle(ev);
+    if (!isScheduledMeetingTitle(title)) continue;
+
+    const parsed = parseEventDateObj(ev);
+    if (!parsed) continue;
+
+    const isUpcoming = parsed.hasTime
+      ? parsed.date.getTime() >= now.getTime() - 2 * 60 * 60 * 1000
+      : parsed.date.getTime() >= startOfToday;
+
+    if (!isUpcoming) continue;
+
+    const titleKey = String(title || "")
       .replace(/\s*\.\.\.\s*$/, "")
       .trim()
       .toLowerCase();
-    const parsed = parseEventDateObj(ev);
-    const dateKey = parsed ? parsed.date.toISOString().slice(0, 10) : String(getItemDate(ev) || "");
+    const dateKey = parsed.date.toISOString().slice(0, 10);
     const key = `${jst}|${titleKey}|${dateKey}`;
     if (seen.has(key)) continue;
     seen.add(key);
+
     deduped.push({ ev, parsed });
   }
+
+  deduped.sort((a, b) => {
+    const ta = a.parsed.date.getTime();
+    const tb = b.parsed.date.getTime();
+    if (ta !== tb) return ta - tb;
+    return String(getItemTitle(a.ev)).localeCompare(String(getItemTitle(b.ev)), "pl");
+  });
+
+  return deduped.map((x) => x.ev);
+}
 
   deduped.sort((a, b) => {
     const ta = a.parsed ? a.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
