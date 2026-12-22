@@ -14,12 +14,20 @@ const MONTHS_PL = {
   pazdziernika: 10, listopada: 11, grudnia: 12
 };
 
-const MEETING_REGEX = /(sesj|posiedzeni|komisj|obrad|zawiadomienie o sesji)/i;
 const MIN_FRESH_YEAR = 2025;
 
 const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
 
 const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)$/i;
+
+function isScheduledMeetingTitle(title) {
+  const s = String(title || "").trim();
+  if (!s) return false;
+  if (/^(uchwa[łl][yaę]|protok[oó][łl]|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|wykaz\s+uchwa[łl]|rejestr)/i.test(s)) {
+    return false;
+  }
+  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
+}
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -338,7 +346,7 @@ function buildEvents(items, existingEvents) {
 
   const pushEvent = (ev) => {
     const title = String(ev.t || "").trim();
-    if (!title || isJunkTitle(title)) return;
+    if (!title || isJunkTitle(title) || !isScheduledMeetingTitle(title)) return;
     const key = ev.u || ev.id || `${ev.s}|${title}`;
     if (seen.has(key)) return;
     seen.add(key);
@@ -364,7 +372,7 @@ function buildEvents(items, existingEvents) {
   }
 
   for (const it of items) {
-    if (MEETING_REGEX.test(String(it.t || ""))) {
+    if (isScheduledMeetingTitle(String(it.t || ""))) {
       pushEvent(it);
     }
   }
@@ -415,14 +423,12 @@ async function main() {
   const cleanedItems = combinedItems.filter((it) => {
     if (isJunkTitle(it.t)) return false;
     const yr = getItemYear(it);
-    // Zachowaj wpisy z bieżącego okna czasowego lub bez daty (jeśli to komunikat/posiedzenie)
-    if (yr > 0 && yr < MIN_FRESH_YEAR && !MEETING_REGEX.test(it.t)) {
+    if (yr > 0 && yr < MIN_FRESH_YEAR && !isScheduledMeetingTitle(it.t)) {
       return false;
     }
     return true;
   });
 
-  // Deduplikacja końcowa po znormalizowanym tytule w ramach tego samego JST
   const deduped = [];
   const seenSourceTitle = new Set();
   for (const it of cleanedItems) {
