@@ -1,6 +1,6 @@
 {
-  "ts": 1797968749,
-  "updated_label": "22.12.2026 20:45",
+  "ts": 1797969193,
+  "updated_label": "22.12.2026 20:53",
   "sources": [
     {
       "code": "ES-MNR",
@@ -531,6 +531,14 @@
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
+      "d": "26.04.2022 11:37",
+      "iso": "2022-04-26",
+      "t": "Koordynator ds. dostępności",
+      "u": "https://bip.powiat.klodzko.pl/3966/koordynator-ds-dostepnosci.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
       "d": "29.01.2021 08:36",
       "iso": "2021-01-29",
       "t": "Informacje o powiecie",
@@ -569,60 +577,36 @@
       "u": "https://bip.powiat.klodzko.pl/833/zarzad-powiatu-klodzkiego-informacje-ogolne.html"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Przejdź do mapy serwisu",
-      "u": "https://bip.gmina.nowaruda.pl/mapa-serwisu"
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:54",
+      "iso": "2021-01-29",
+      "t": "Komunikaty / informacje ogólne",
+      "u": "https://bip.powiat.klodzko.pl/838/komunikaty.html"
     },
     {
-      "id": "BIP-GNR-dGVsOis0ODc0ODcy",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "(+48) 74 872 0900",
-      "u": "tel:+48748720900"
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:47",
+      "iso": "2021-01-29",
+      "t": "Skład Zarządu Powiatu",
+      "u": "https://bip.powiat.klodzko.pl/834/sklad-zarzadu-powiatu-klodzkiego.html"
     },
     {
-      "id": "BIP-GNR-dGVsOis0ODc0ODcy",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "(+48) 74 872 0901",
-      "u": "tel:+48748720901"
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:57",
+      "iso": "2021-01-29",
+      "t": "Regulamin organizacyjny",
+      "u": "https://bip.powiat.klodzko.pl/840/regulamin-organizacyjny-starostwa-powiatowego-w-klodzku.html"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Czytaj więcej Przeczytaj artykuł \"Dane kontaktowe\"",
-      "u": "https://bip.gmina.nowaruda.pl/artykul/urzad-gminy"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Czytaj więcej Przeczytaj artykuł \"Kierownictwo Urzędu\"",
-      "u": "https://bip.gmina.nowaruda.pl/artykul/36-5831-kierownictwo-urzedu"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Czytaj więcej Przeczytaj artykuł \"Godziny pracy urzędu\"",
-      "u": "https://bip.gmina.nowaruda.pl/artykul/godziny-pracy-urzedu"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Czytaj więcej Przeczytaj artykuł \"Konta bankowe\"",
-      "u": "https://bip.gmina.nowaruda.pl/artykul/konta-bankowe"
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:58",
+      "iso": "2021-01-29",
+      "t": "Klauzula informacyjna dot. przetwarzania danych osobowych",
+      "u": "https://bip.powiat.klodzko.pl/841/klauzula-informacyjna-dot-przetwarzania-danych-osobowych.html"
     },
     {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
@@ -717,24 +701,8 @@
       "s": "BIP-PKL",
       "d": "",
       "iso": "",
-      "t": "Komunikaty / informacje ogólne",
-      "u": "https://bip.powiat.klodzko.pl/838/komunikaty.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
       "t": "Dostępny urząd",
       "u": "https://bip.powiat.klodzko.pl/3976/dostepny-urzad.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Koordynator ds. dostępności",
-      "u": "https://bip.powiat.klodzko.pl/3966/koordynator-ds-dostepnosci.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
@@ -789,14 +757,6 @@
       "s": "BIP-PKL",
       "d": "",
       "iso": "",
-      "t": "Skład Zarządu Powiatu",
-      "u": "https://bip.powiat.klodzko.pl/834/sklad-zarzadu-powiatu-klodzkiego.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
       "t": "Uchwały Zarządu",
       "u": "https://bip.powiat.klodzko.pl/835/uchwaly-zarzadu-powiatu-klodzkiego.html"
     },
@@ -839,22 +799,6 @@
       "iso": "",
       "t": "Karty opisu usług",
       "u": "https://bip.powiat.klodzko.pl/808/karty-opisu-uslug.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Regulamin organizacyjny",
-      "u": "https://bip.powiat.klodzko.pl/840/regulamin-organizacyjny-starostwa-powiatowego-w-klodzku.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Klauzula informacyjna dot. przetwarzania danych osobowych",
-      "u": "https://bip.powiat.klodzko.pl/841/klauzula-informacyjna-dot-przetwarzania-danych-osobowych.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
