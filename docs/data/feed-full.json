@@ -1,6 +1,6 @@
 {
-  "ts": 1797960162,
-  "updated_label": "22.12.2026 18:24",
+  "ts": 1797964209,
+  "updated_label": "22.12.2026 18:30 UTC",
   "sources": [
     {
       "code": "ES-MNR",
@@ -533,6 +533,150 @@
       "t": "Informacja o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 30 grudnia 2026 r. w sa…",
       "u": "https://bip.gmina.nowaruda.pl/attachments/20361/download/informacja",
       "ocr": false
+    },
+    {
+      "id": "e072db20b126a2",
+      "s": "BIP-RAD",
+      "k": "S",
+      "d": "22.12 18:24",
+      "t": "Sesja 30.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
+    },
+    {
+      "id": "edf2b6dd3d4e84",
+      "s": "BIP-RAD",
+      "k": "S",
+      "d": "22.12 18:24",
+      "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
+    },
+    {
+      "id": "a8a2611cfa2c34",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "22.12 18:24",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
+    },
+    {
+      "id": "3005659d8ee267",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "22.12 18:24",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1147&id=5838"
+    },
+    {
+      "id": "e9cec5c4268b41",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "22.12 18:24",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5837"
+    },
+    {
+      "id": "69f38eaadf19f7",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "22.12 18:24",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5836"
+    },
+    {
+      "id": "e631dec8fd1f59",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "22.12 18:24",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5835"
+    },
+    {
+      "id": "805e1ca6999657",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "22.12 18:24",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5834"
+    },
+    {
+      "id": "bfe2e7859b9d98",
+      "s": "BIP-PKL",
+      "k": "S",
+      "d": "22.12 18:24",
+      "t": "Uchwały z XVII sesji Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
+      "u": "https://bip.powiat.klodzko.pl/13700/uchwaly-z-xvii-sesji-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+    },
+    {
+      "id": "6f4d326c4fee1c",
+      "s": "BIP-PKL",
+      "k": "S",
+      "d": "22.12 18:24",
+      "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
+      "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+    },
+    {
+      "id": "174dee97f290f4",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "22.12 12:59",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
+    },
+    {
+      "id": "4e095d1a370f11",
+      "s": "BIP-GNR",
+      "k": "K",
+      "d": "22.12 11:29",
+      "t": "Informacja o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 30 grudnia 2026 r. w sali remizy Ochotniczej Straży Pożarnej w Bożkowie, 57-441 Bożków 89G",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
+    },
+    {
+      "id": "e46791e66903f9",
+      "s": "BIP-GNR",
+      "k": "K",
+      "d": "22.12 11:01",
+      "t": "Informacja o posiedzeniu Komisji Rozwoju Gospodarczego w dniu 30 grudnia 2026 r. w sali remizy Ochotniczej Straży Pożarnej w Bożkowie, 57-441 Bożków 89G",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-rozwoju-gospodarczego-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
+    },
+    {
+      "id": "583368089d8a70",
+      "s": "BIP-GNR",
+      "k": "K",
+      "d": "22.12 11:01",
+      "t": "Informacja o posiedzeniu Komisji Spraw Społecznych, Bezpieczeństwa i Porządku Publicznego w dniu 30 grudnia 2026 r. w sali remizy Ochotniczej Straży Pożarnej w Bożkowie, 57-441 Bożków 89G",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-spraw-spolecznych-bezpieczenstwa-i-porzadku-publicznego-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
+    },
+    {
+      "id": "1c1236ffc149a2",
+      "s": "BIP-GNR",
+      "k": "K",
+      "d": "22.12 11:01",
+      "t": "Informacja o posiedzeniu Komisji Oświaty, Kultury, Sportu i Zdrowia w dniu 30 grudnia 2026 r. w sali remizy Ochotniczej Straży Pożarnej w Bożkowie, 57-441 Bożków 89G",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-oswiaty-kultury-sportu-i-zdrowia-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
+    },
+    {
+      "id": "1c48c4fc073a90",
+      "s": "BIP-GNR",
+      "k": "K",
+      "d": "22.12 11:01",
+      "t": "Informacja o posiedzeniu Komisji Budżetu i Finansów w dniu 30 grudnia 2026 r. w sali remizy Ochotniczej Straży Pożarnej w Bożkowie, 57-441 Bożków 89G",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-budzetu-i-finansow-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
+    },
+    {
+      "id": "f1d843ee692b4e",
+      "s": "BIP-PKL",
+      "k": "S",
+      "d": "22.12 11:01",
+      "t": "XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
+      "u": "https://bip.powiat.klodzko.pl/13655/xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+    },
+    {
+      "id": "791dbdaa1ab78c",
+      "s": "BIP-PKL",
+      "k": "K",
+      "d": "22.12 11:01",
+      "t": "Wnioski Komisji Edukacji - 2027 rok",
+      "u": "https://bip.powiat.klodzko.pl/13692/wnioski-komisji-edukacji-2027-rok.html"
     }
   ]
 }
