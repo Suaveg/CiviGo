@@ -1,9 +1,9 @@
-const APP_VERSION = "1.0.4 beta";
+const APP_VERSION = "1.0.5 beta";
 const STORAGE_KEY = "localwatch_prefs_v1";
 const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
 const THEME_KEY = "localwatch_theme_v1";
 const LEGACY_THEME_KEY = "civigo_theme_v1";
-const ASSET_VER = "104";
+const ASSET_VER = "105";
 
 const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
@@ -407,7 +407,10 @@ function isScheduledMeetingTitle(title) {
   const s = String(title || "").trim();
   if (!s) return false;
   if (/^(uchwa[łl][yaę]|protok[oó][łl]|wykaz(\s+(uchwa[łl]|g[łl]osowa[ńn]))?|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|rejestr)/i.test(s)) {
-  return false;
+    return false;
+  }
+  if (/\b(wykaz|lista|zestawienie|komplet)\b.*\bw\s+dniu\b.*\boku\b/i.test(s)) {
+    return false;
   }
   return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
 }
