@@ -403,6 +403,15 @@ function getItemDate(it) {
   return it.d || it.date || it.date_label || it.pubDate || it.published || it.publishedAt || it.created_at || "";
 }
 
+function isScheduledMeetingTitle(title) {
+  const s = String(title || "").trim();
+  if (!s) return false;
+  if (/^(uchwa[łl][yaę]|protok[oó][łl]|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|wykaz\s+uchwa[łl]|rejestr)/i.test(s)) {
+    return false;
+  }
+  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
+}
+
 function parseEventDateObj(ev) {
   const nowYear = new Date().getFullYear();
   let y = 0, m = 0, d = 0, hh = 9, mm = 0, hasTime = false;
@@ -557,15 +566,6 @@ function getFilteredEvents() {
   return feedData.events.filter((ev) => allowed.includes(mapSourceToJst(ev)));
 }
 
-function isScheduledMeetingTitle(title) {
-  const s = String(title || "").trim();
-  if (!s) return false;
-  if (/^(uchwa[łl][yaę]|protok[oó][łl]|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|wykaz\s+uchwa[łl]|rejestr)/i.test(s)) {
-    return false;
-  }
-  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
-}
-
 function getNextUpcomingEvent() {
   const events = getFilteredEvents();
   if (!events.length) return null;
@@ -586,6 +586,10 @@ function getNextUpcomingEvent() {
       candidates.push({ ev, ...parsed });
     }
   }
+
+  candidates.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return candidates[0] || null;
+}
 
 function exportEventsIcs(events) {
   if (!events.length) return alert("Brak pozycji do eksportu.");
