@@ -109,7 +109,7 @@ function parseDateFromText(text) {
   if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
 
   let time = "";
-  const tm = s.match(/(?:godz\.?\s*|o\s+|,\s*|\s)\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
+  const tm = s.match(/(?:godz\.?\s*|g\.?\s*|o\s+|,\s*|\s)\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
   if (tm) {
     time = `${pad(tm[1])}:${tm[2]}`;
   }
@@ -119,6 +119,15 @@ function parseDateFromText(text) {
   const sortKey = `${iso}T${time || "00:00"}`;
 
   return { iso, label, sortKey, time, year };
+}
+
+function extractMeetingTerminDate(html) {
+  const plain = stripTags(html);
+  const m = plain.match(/Termin\s*:?\s*([^\n.]{0,60})/i);
+  if (m && m[1]) {
+    return parseDateFromText(m[1]);
+  }
+  return null;
 }
 
 function extractMetryczkaDate(html) {
@@ -292,19 +301,21 @@ async function enrichMissingDates(items, cachedByUrl) {
   const toFetch = [];
 
   for (const it of items) {
+    const needsTime = isScheduledMeetingTitle(it.t) && !/\b([01]?\d|2[0-3]):[0-5]\d\b/.test(String(it.d || ""));
     const cached = cachedByUrl.get(it.u);
-    if (!hasFullYearDate(it.d) && cached && hasFullYearDate(cached.d)) {
+
+    if (!needsTime && !hasFullYearDate(it.d) && cached && hasFullYearDate(cached.d)) {
       it.d = cached.d;
       it.iso = cached.iso || parseDateFromText(cached.d)?.iso || "";
       continue;
     }
 
-    if (!hasFullYearDate(it.d)) {
+    if (!hasFullYearDate(it.d) || needsTime) {
       const cnt = perSourceCount.get(it.s) || 0;
       if (it.u && !/\.pdf(\?|\$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
         perSourceCount.set(it.s, cnt + 1);
         toFetch.push(it);
-      } else {
+      } else if (!hasFullYearDate(it.d)) {
         it.d = "";
         it.iso = "";
       }
@@ -318,17 +329,20 @@ async function enrichMissingDates(items, cachedByUrl) {
       batch.map(async (it) => {
         try {
           const html = await fetchHtml(it.u, 8000);
-          const mDate = html ? extractMetryczkaDate(html) : null;
+          const terminDate = html && isScheduledMeetingTitle(it.t) ? extractMeetingTerminDate(html) : null;
+          const mDate = terminDate || (html ? extractMetryczkaDate(html) : null);
           if (mDate) {
             it.d = mDate.label;
             it.iso = mDate.iso;
-          } else {
+          } else if (!hasFullYearDate(it.d)) {
             it.d = "";
             it.iso = "";
           }
         } catch {
-          it.d = "";
-          it.iso = "";
+          if (!hasFullYearDate(it.d)) {
+            it.d = "";
+            it.iso = "";
+          }
         }
       })
     );
