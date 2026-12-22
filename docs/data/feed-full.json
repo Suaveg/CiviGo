@@ -1,6 +1,6 @@
 {
-  "ts": 1797971572,
-  "updated_label": "22.12.2026 21:32",
+  "ts": 1797971972,
+  "updated_label": "22.12.2026 21:39",
   "sources": [
     {
       "code": "ES-MNR",
@@ -95,6 +95,46 @@
       "iso": "2026-12-22",
       "t": "Obwieszczenie o wystąpieniu o wydanie opinii w postępowaniu pod nazwą: „Budowa wiaduktu kolejowego w ciągu linii kolejowej nr 327 na odcinku Ścinawka Średnia – Radków”",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=248&id=5832"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "22.12.2026 15:39",
+      "iso": "2026-12-22",
+      "t": "Sprawozdania pokontrolne- 2026 rok",
+      "u": "https://bip.powiat.klodzko.pl/11738/sprawozdania-pokontrolne-2026-rok.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "22.12.2026 15:39",
+      "iso": "2026-12-22",
+      "t": "Uchwały z XVII sesji Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
+      "u": "https://bip.powiat.klodzko.pl/13700/uchwaly-z-xvii-sesji-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "22.12.2026 15:27",
+      "iso": "2026-12-22",
+      "t": "ZPAiB.6743.19.60.2026.AB5",
+      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "22.12.2026 13:33",
+      "iso": "2026-12-22",
+      "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
+      "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "22.12.2026 13:13",
+      "iso": "2026-12-22",
+      "t": "ZPAiB.6743.19.61.2026.AB5",
+      "u": "https://bip.powiat.klodzko.pl/13677/zpaib674319612026ab5.html"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
@@ -215,6 +255,14 @@
       "iso": "2026-12-17",
       "t": "Ryzyko wystąpienia przekroczenia poziomu informowania (100 µg/m3) dla pyłu zawieszonego PM10 w powietrzu.",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=349&id=11954"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "17.12.2026 08:48",
+      "iso": "2026-12-17",
+      "t": "ZPAIB.6743.21.50.2026.AB5",
+      "u": "https://bip.powiat.klodzko.pl/13675/zpaib674321502026ab5.html"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
@@ -485,48 +533,16 @@
       "s": "BIP-PKL",
       "d": "",
       "iso": "",
-      "t": "Sesje Rady Powiatu Kłodzkiego",
-      "u": "https://bip.powiat.klodzko.pl/830/sesje-rady-powiatu-klodzkiego.html"
+      "t": "ZPAiB.6743.19.63.2026.AB5",
+      "u": "https://bip.powiat.klodzko.pl/13684/zpaib674319632026ab5.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
       "d": "",
       "iso": "",
-      "t": "Komisje Rady Powiatu Kłodzkiego",
-      "u": "https://bip.powiat.klodzko.pl/831/komisje-rady-powiatu-klodzkiego.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Interpelacje oraz zapytania radnych wraz z odpowiedziami",
-      "u": "https://bip.powiat.klodzko.pl/832/interpelacje-oraz-zapytania-radnych-wraz-z-odpowiedziami.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Uchwały Zarządu",
-      "u": "https://bip.powiat.klodzko.pl/835/uchwaly-zarzadu-powiatu-klodzkiego.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Rejestr uchwał Zarządu",
-      "u": "https://bip.powiat.klodzko.pl/836/rejestr-uchwal-zarzadu-powiatu-klodzkiego.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Informacje z posiedzeń",
-      "u": "https://bip.powiat.klodzko.pl/837/informacje-z-posiedzen-zarzadu-powiatu-klodzkiego.html"
+      "t": "ZPAiB.6743.25.30.2026.AB5",
+      "u": "https://bip.powiat.klodzko.pl/13674/zpaib674325302026ab5.html"
     }
   ],
   "events": [
