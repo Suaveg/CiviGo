@@ -4,46 +4,289 @@ import path from "node:path";
 const FEED_PATH = path.resolve("docs/data/feed-full.json");
 const raw = JSON.parse(fs.readFileSync(FEED_PATH, "utf8"));
 
-const items = Array.isArray(raw.items) ? raw.items : [];
-const existingEvents = Array.isArray(raw.events) ? raw.events : [];
+const sources = Array.isArray(raw.sources) ? raw.sources : [];
+const prevItems = Array.isArray(raw.items) ? raw.items : [];
+const prevEvents = Array.isArray(raw.events) ? raw.events : [];
 
-const meetingRegex = /(sesj|posiedzeni|komisj|obrad|zawiadomienie o sesji)/i;
-
-const seen = new Set(
-  existingEvents.map((ev) => ev.id || ev.u || `${ev.s}|${ev.t}|${ev.d}`)
-);
-
-const mergedEvents = [...existingEvents];
-
-for (const it of items) {
-  const title = String(it.t || "");
-  if (!meetingRegex.test(title)) continue;
-
-  const key = it.id || it.u || `${it.s}|${it.t}|${it.d}`;
-  if (seen.has(key)) continue;
-
-  seen.add(key);
-  mergedEvents.push({
-    id: it.id,
-    s: it.s,
-    k: /komisj/i.test(title) ? "K" : "S",
-    d: it.d,
-    t: it.t,
-    u: it.u
-  });
-}
-
-const now = new Date();
-const pad = (n) => String(n).padStart(2, "0");
-const updatedLabel = `${pad(now.getUTCDate())}.${pad(now.getUTCMonth() + 1)}.${now.getUTCFullYear()} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())} UTC`;
-
-const nextFeed = {
-  ...raw,
-  ts: Math.floor(Date.now() / 1000),
-  updated_label: updatedLabel,
-  items,
-  events: mergedEvents
+const MONTHS_PL = {
+  stycznia: 1, lutego: 2, marca: 3, kwietnia: 4, maja: 5, czerwca: 6,
+  lipca: 7, sierpnia: 8, września: 9, wrzesnia: 9, października: 10,
+  pazdziernika: 10, listopada: 11, grudnia: 12
 };
 
-fs.writeFileSync(FEED_PATH, JSON.stringify(nextFeed, null, 2) + "\n", "utf8");
-console.log(`items=${items.length}, events=${mergedEvents.length}`);
+const MEETING_REGEX = /(sesj|posiedzeni|komisj|obrad|zawiadomienie o sesji)/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|czytaj więcej|archiwum|mapa strony|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|\d+)$/i;
+
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+
+function decodeHtml(str) {
+  return String(str || "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripTags(html) {
+  return decodeHtml(String(html || "").replace(/<[^>]+>/g, " "));
+}
+
+function resolveUrl(href, baseUrl) {
+  try {
+    const clean = String(href || "").trim();
+    if (!clean || clean.startsWith("#") || /^javascript:/i.test(clean) || /^mailto:/i.test(clean)) {
+      return "";
+    }
+    return new URL(clean, baseUrl).href;
+  } catch {
+    return "";
+  }
+}
+
+function parseDateFromText(text) {
+  const s = String(text || "");
+  let year = 0, month = 0, day = 0;
+
+  // YYYY-MM-DD lub YYYY.MM.DD
+  let m = s.match(/\b(20\d{2})[-./](\d{1,2})[-./](\d{1,2})\b/);
+  if (m) {
+    year = Number(m[1]);
+    month = Number(m[2]);
+    day = Number(m[3]);
+  } else {
+    // DD.MM.YYYY lub DD-MM-YYYY
+    m = s.match(/\b(\d{1,2})[.-](\d{1,2})[.-](20\d{2})\b/);
+    if (m) {
+      day = Number(m[1]);
+      month = Number(m[2]);
+      year = Number(m[3]);
+    } else {
+      // DD miesiąca YYYY (np. 30 grudnia 2026 r.)
+      m = s.match(/\b(\d{1,2})\s+(stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|wrze[śs]nia|pa[źz]dziernika|listopada|grudnia)\s+(20\d{2})\b/i);
+      if (m) {
+        day = Number(m[1]);
+        month = MONTHS_PL[m[2].toLowerCase()] || 0;
+        year = Number(m[3]);
+      }
+    }
+  }
+
+  if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+  let time = "";
+  const tm = s.match(/(?:godz\.?\s*|o\s+)?\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
+  if (tm) {
+    time = `${pad(tm[1])}:${tm[2]}`;
+  }
+
+  const iso = `${year}-${pad(month)}-${pad(day)}`;
+  const label = time ? `${pad(day)}.${pad(month)}.${year} ${time}` : `${pad(day)}.${pad(month)}.${year}`;
+  const sortKey = `${iso}T${time || "00:00"}`;
+
+  return { iso, label, sortKey, time };
+}
+
+function extractItemsFromHtml(html, source) {
+  const results = [];
+  const seenUrls = new Set();
+  const baseUrl = source.url;
+
+  const anchorRegex = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let match;
+
+  while ((match = anchorRegex.exec(html)) !== null) {
+    const rawHref = match[1];
+    const title = stripTags(match[2]);
+
+    if (!title || title.length < 10 || title.length > 260) continue;
+    if (IGNORE_TITLE_REGEX.test(title)) continue;
+
+    const url = resolveUrl(rawHref, baseUrl);
+    if (!url || seenUrls.has(url)) continue;
+
+    // Filtruj typowe linki nawigacyjne dla biuletyn.net i eSesja
+    const mode = String(source.mode || "").toLowerCase();
+    if (mode === "biuletyn_net") {
+      if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
+      if (/cid=19&bsc=N$/i.test(url)) continue;
+    } else if (mode === "esesja") {
+      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
+        continue;
+      }
+    } else {
+      if (/(\/kontakt|\/polityka|\/deklaracja|\/mapa-strony|\/redakcja|\/instrukcja|\/pomoc)/i.test(url)) {
+        continue;
+      }
+    }
+
+    // Szukaj daty publikacji w otoczeniu linku (ok. 350 znaków przed i po)
+    const startIdx = Math.max(0, match.index - 350);
+    const endIdx = Math.min(html.length, anchorRegex.lastIndex + 350);
+    const contextText = stripTags(html.slice(startIdx, endIdx));
+
+    const parsedDate = parseDateFromText(contextText) || parseDateFromText(title);
+
+    seenUrls.add(url);
+    results.push({
+      id: `${source.code}-${Buffer.from(url).toString("base64url").slice(0, 16)}`,
+      s: source.code,
+      d: parsedDate ? parsedDate.label : "",
+      iso: parsedDate ? parsedDate.iso : "",
+      t: title,
+      u: url
+    });
+
+    if (results.length >= 40) break;
+  }
+
+  return results;
+}
+
+async function fetchSource(source) {
+  if (!source?.url) return null;
+  try {
+    const res = await fetch(source.url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (compatible; CiviGoBot/1.0; +https://suaveg.github.io/CiviGo/)",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "pl-PL,pl;q=0.9"
+      },
+      signal: AbortSignal.timeout(15000)
+    });
+    if (!res.ok) {
+      console.warn(`[WARN] ${source.code}: HTTP ${res.status}`);
+      return null;
+    }
+    const html = await res.text();
+    const extracted = extractItemsFromHtml(html, source);
+    console.log(`[OK] ${source.code}: pobrano ${extracted.length} wpisów`);
+    return extracted;
+  } catch (err) {
+    console.warn(`[WARN] ${source.code}: ${err.message}`);
+    return null;
+  }
+}
+
+function buildEvents(items, existingEvents) {
+  const seen = new Set();
+  const merged = [];
+
+  const pushEvent = (ev) => {
+    const title = String(ev.t || "").trim();
+    if (!title) return;
+    const key = ev.u || ev.id || `${ev.s}|${title}`;
+    if (seen.has(key)) return;
+    seen.add(key);
+
+    // Priorytet: data wyciągnięta z tytułu posiedzenia, potem z pola d
+    const fromTitle = parseDateFromText(title);
+    const fromField = parseDateFromText(ev.d);
+    const best = fromTitle || fromField;
+
+    merged.push({
+      id: ev.id || `${ev.s}-ev-${merged.length}`,
+      s: ev.s,
+      k: /komisj/i.test(title) ? "K" : "S",
+      d: best ? best.label : (ev.d || ""),
+      iso: best ? best.iso : (ev.iso || ""),
+      sortKey: best ? best.sortKey : "9999-12-31T00:00",
+      t: title,
+      u: ev.u || ""
+    });
+  };
+
+  for (const ev of existingEvents) {
+    pushEvent(ev);
+  }
+
+  for (const it of items) {
+    if (MEETING_REGEX.test(String(it.t || ""))) {
+      pushEvent(it);
+    }
+  }
+
+  merged.sort((a, b) => String(a.sortKey).localeCompare(String(b.sortKey)));
+  return merged.map(({ sortKey, ...rest }) => rest);
+}
+
+async function main() {
+  const fetchedBySource = new Map();
+
+  for (const src of sources) {
+    const list = await fetchSource(src);
+    if (Array.isArray(list) && list.length > 0) {
+      fetchedBySource.set(src.code, list);
+    }
+  }
+
+  // Złóż listę wpisów: świeże z pobranych źródeł + zachowane stare dla źródeł, które nie odpowiedziały
+  const combinedItems = [];
+  const seenItemKeys = new Set();
+
+  for (const [, list] of fetchedBySource) {
+    for (const it of list) {
+      const key = it.u || it.id;
+      if (seenItemKeys.has(key)) continue;
+      seenItemKeys.add(key);
+      combinedItems.push(it);
+    }
+  }
+
+  for (const oldIt of prevItems) {
+    const key = oldIt.u || oldIt.id;
+    if (seenItemKeys.has(key)) continue;
+    // Jeśli źródło nie zwróciło świeżych danych, zachowaj stare wpisy
+    if (!fetchedBySource.has(oldIt.s)) {
+      seenItemKeys.add(key);
+      combinedItems.push(oldIt);
+    }
+  }
+
+  // Sortowanie wpisów od najnowszej daty publikacji
+  combinedItems.sort((a, b) => {
+    const da = a.iso || parseDateFromText(a.d)?.iso || "0000-00-00";
+    const db = b.iso || parseDateFromText(b.d)?.iso || "0000-00-00";
+    return db.localeCompare(da);
+  });
+
+  const finalItems = combinedItems.slice(0, 250);
+  const finalEvents = buildEvents(finalItems, prevEvents);
+
+  const now = new Date();
+  const plParts = new Intl.DateTimeFormat("pl-PL", {
+    timeZone: "Europe/Warsaw",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false
+  }).formatToParts(now);
+
+  const part = (type) => plParts.find((p) => p.type === type)?.value || "00";
+  const updatedLabel = `${part("day")}.${part("month")}.${part("year")} ${part("hour")}:${part("minute")}`;
+
+  const nextFeed = {
+    ...raw,
+    ts: Math.floor(Date.now() / 1000),
+    updated_label: updatedLabel,
+    sources,
+    items: finalItems,
+    events: finalEvents
+  };
+
+  fs.writeFileSync(FEED_PATH, JSON.stringify(nextFeed, null, 2) + "\n", "utf8");
+  console.log(`Zapisano feed-full.json: items=${finalItems.length}, events=${finalEvents.length}, updated=${updatedLabel}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
