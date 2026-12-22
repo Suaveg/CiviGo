@@ -607,16 +607,6 @@ function getFilteredEvents() {
   return deduped.map((x) => x.ev);
 }
 
-  deduped.sort((a, b) => {
-    const ta = a.parsed ? a.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
-    const tb = b.parsed ? b.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
-    if (ta !== tb) return ta - tb;
-    return String(getItemTitle(a.ev)).localeCompare(String(getItemTitle(b.ev)), "pl");
-  });
-
-  return deduped.map((x) => x.ev);
-}
-
 function getNextUpcomingEvent() {
   const events = getFilteredEvents();
   if (!events.length) return null;
