@@ -294,7 +294,7 @@ async function detectGps() {
   );
 }
 
-// --- PWA instalacja, udostępnianie, powiadomienia, diagnostyka, aktualizacja ---
+// --- PWA instalacja, udostępnianie, powiadomienia, aktualizacja ---
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
@@ -335,31 +335,6 @@ async function testLocalAlert() {
     reg.showNotification("Civigo (beta)", { body: "Test powiadomienia lokalnego działa.", icon: "./icon-192.png" });
   } else {
     new Notification("Civigo (beta)", { body: "Test powiadomienia lokalnego działa." });
-  }
-}
-
-async function copyDiagnostics() {
-  const diag = [
-    `Civigo ${APP_VERSION} (asset v${ASSET_VER})`,
-    `Dane: ${feedData.updatedAt || "brak"} | wpisy=${feedData.items.length}, terminarz=${feedData.events.length}`,
-    `Tryb: ${state.activeView}`,
-    `Domyślne JST (Mieszkaniec): ${state.resident.defaultJst.join(", ") || "brak"}`,
-    `Aktywne JST — Wpisy: ${getEffectiveJst("entries").join(", ") || "brak"} | Terminarz: ${getEffectiveJst("events").join(", ") || "brak"}`,
-    `Turysta: ${state.tourist.outsideRegion ? "poza regionem" : state.tourist.currentJst}`,
-    `Ekran: ${window.innerWidth}x${window.innerHeight} | UA: ${navigator.userAgent}`
-  ].join("\n");
-
-  try {
-    await navigator.clipboard.writeText(diag);
-    const btn = document.getElementById("btnCopyDiag");
-    if (btn) {
-      const prev = btn.textContent;
-      btn.textContent = "Skopiowano diagnostykę ✓";
-      setTimeout(() => { btn.textContent = prev; }, 2200);
-    }
-    setStatus("Skopiowano dane techniczne do schowka");
-  } catch {
-    prompt("Skopiuj dane techniczne:", diag);
   }
 }
 
@@ -824,7 +799,6 @@ function bindEvents() {
   });
   document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
   document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
-  document.getElementById("btnCopyDiag")?.addEventListener("click", copyDiagnostics);
   document.getElementById("btnForceUpdate")?.addEventListener("click", forceAppUpdate);
   document.getElementById("btnExportIcs")?.addEventListener("click", () => exportEventsIcs(getFilteredEvents()));
 
