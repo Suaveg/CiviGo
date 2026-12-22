@@ -1,6 +1,6 @@
 {
-  "ts": 1797977649,
-  "updated_label": "22.12.2026 23:14",
+  "ts": 1797978380,
+  "updated_label": "22.12.2026 23:26",
   "sources": [
     {
       "code": "ES-MNR",
@@ -435,15 +435,6 @@
       "t": "Sesja 30.12.2026r.",
       "summary": "",
       "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
-    },
-    {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
-      "s": "BIP-RAD",
-      "d": "15.12.2026 13:22",
-      "iso": "2026-12-15",
-      "t": "Wykaz pracowników",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=141&bsc=N"
     },
     {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
