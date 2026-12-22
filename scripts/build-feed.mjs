@@ -15,7 +15,7 @@ const MONTHS_PL = {
 };
 
 const MEETING_REGEX = /(sesj|posiedzeni|komisj|obrad|zawiadomienie o sesji)/i;
-const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|czytaj więcej|archiwum|mapa strony|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|\d+)$/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -49,7 +49,11 @@ function stripChromeSections(html) {
 function resolveUrl(href, baseUrl) {
   try {
     const clean = String(href || "").trim();
-    if (!clean || clean.startsWith("#") || /^javascript:/i.test(clean) || /^mailto:/i.test(clean)) {
+    if (
+      !clean ||
+      clean.startsWith("#") ||
+      /^(javascript|mailto|tel):/i.test(clean)
+    ) {
       return "";
     }
     return new URL(clean, baseUrl).href;
@@ -133,7 +137,7 @@ function extractMetryczkaDate(html) {
 async function fetchHtml(url, timeoutMs = 12000) {
   const res = await fetch(url, {
     headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; LocalWatchBot/1.0; +https://suaveg.github.io/localwatch/)",
+      "User-Agent": "Mozilla/5.0 (compatible; LocalWatchBot/1.0; +https://suaveg.github.io/LocalWatch/)",
       "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
       "Accept-Language": "pl-PL,pl;q=0.9"
     },
@@ -174,10 +178,9 @@ function extractItemsFromHtml(rawHtml, source) {
         continue;
       }
     } else if (isPowiatKlodzki) {
-      // W BIP Powiatu Kłodzkiego właściwe wpisy mają numer ID w ścieżce (np. /13692/tytul.html)
       if (!/bip\.powiat\.klodzko\.pl\/\d{4,}\//i.test(url)) continue;
     } else {
-      if (/(\/kontakt|\/polityka|\/deklaracja|\/mapa-strony|\/redakcja|\/instrukcja|\/pomoc)/i.test(url)) {
+      if (/(\/kontakt|\/dane-kontaktowe|\/kierownictwo|\/godziny-pracy|\/polityka|\/deklaracja|\/mapa-strony|\/mapa-serwisu|\/redakcja|\/instrukcja|\/pomoc)/i.test(url)) {
         continue;
       }
     }
