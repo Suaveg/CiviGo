@@ -1,6 +1,6 @@
 {
-  "ts": 1797977385,
-  "updated_label": "22.12.2026 23:09",
+  "ts": 1797977649,
+  "updated_label": "22.12.2026 23:14",
   "sources": [
     {
       "code": "ES-MNR",
@@ -124,29 +124,11 @@
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12.2026 15:27",
-      "iso": "2026-12-22",
-      "t": "ZPAiB.6743.19.60.2026.AB5",
-      "summary": "",
-      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
       "d": "22.12.2026 13:33",
       "iso": "2026-12-22",
       "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
       "summary": "",
       "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "22.12.2026 13:13",
-      "iso": "2026-12-22",
-      "t": "ZPAiB.6743.19.61.2026.AB5",
-      "summary": "",
-      "u": "https://bip.powiat.klodzko.pl/13677/zpaib674319612026ab5.html"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
@@ -280,7 +262,7 @@
       "d": "18.12.2026",
       "iso": "2026-12-18",
       "t": "ZPAiB.6743.19.63.2026.AB5",
-      "summary": "Marta i Artur Potoccy",
+      "summary": "Przejdź do treści strony • Przejdź do menu",
       "u": "https://bip.powiat.klodzko.pl/13684/zpaib674319632026ab5.html"
     },
     {
@@ -345,6 +327,15 @@
       "t": "822/26",
       "summary": "sprzedaży w drodze I ustnego przetargu nieograniczonego nieruchomości stanowiącej własność Gminy Nowa Ruda",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-822-26"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "17.12.2026",
+      "iso": "2026-12-17",
+      "t": "ZPAiB.6743.19.61.2026.AB5",
+      "summary": "Przejdź do treści strony • Przejdź do menu",
+      "u": "https://bip.powiat.klodzko.pl/13677/zpaib674319612026ab5.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
@@ -453,6 +444,15 @@
       "t": "Przetarg nieograniczony na sprzedaż samochodu marki DACIA DUSTER",
       "summary": "",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=213&id=5831"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "16.12.2026",
+      "iso": "2026-12-16",
+      "t": "ZPAiB.6743.19.60.2026.AB5",
+      "summary": "Przejdź do treści strony • Przejdź do menu",
+      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
