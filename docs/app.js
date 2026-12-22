@@ -406,8 +406,8 @@ function getItemDate(it) {
 function isScheduledMeetingTitle(title) {
   const s = String(title || "").trim();
   if (!s) return false;
-  if (/^(uchwa[łl][yaę]|protok[oó][łl]|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|wykaz\s+uchwa[łl]|rejestr)/i.test(s)) {
-    return false;
+  if (/^(uchwa[łl][yaę]|protok[oó][łl]|wykaz(\s+(uchwa[łl]|g[łl]osowa[ńn]))?|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|rejestr)/i.test(s)) {
+  return false;
   }
   return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
 }
