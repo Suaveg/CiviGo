@@ -1,6 +1,6 @@
 {
-  "ts": 1797966840,
-  "updated_label": "22.12.2026 20:14",
+  "ts": 1797967104,
+  "updated_label": "22.12.2026 20:18",
   "sources": [
     {
       "code": "ES-MNR",
@@ -59,7 +59,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "22.12.2026 09:17",
+      "d": "22.12.2026 09:16",
       "iso": "2026-12-22",
       "t": "Zarządzenie nr 228/2026",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11971"
@@ -67,7 +67,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "22.12.2026 09:16",
+      "d": "22.12.2026 09:15",
       "iso": "2026-12-22",
       "t": "Opinia RIO Uchwała Nr SO.0010.X103.2026",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11968"
@@ -147,7 +147,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "21.12.2026 09:15",
+      "d": "21.12.2026 15:35",
       "iso": "2026-12-21",
       "t": "Opinia RIO Uchwała Nr SO.0010.X.104.2026",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11969"
@@ -251,7 +251,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "17.12.2026 10:42",
+      "d": "17.12.2026 10:37",
       "iso": "2026-12-17",
       "t": "Ogłoszenie otwartego konkursu ofert na zadanie pn. Wyjazd integracyjny dla osób niepełnosprawnych",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11956"
@@ -263,6 +263,14 @@
       "iso": "2026-12-17",
       "t": "Ryzyko wystąpienia przekroczenia poziomu informowania (100 µg/m3) dla pyłu zawieszonego PM10 w powietrzu.",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=349&id=11954"
+    },
+    {
+      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "s": "BIP-MNR",
+      "d": "16.12.2026 14:14",
+      "iso": "2026-12-16",
+      "t": "Wydział Spraw Obywatelskich (SO)",
+      "u": "https://nowaruda.biuletyn.net/?bip=1&cid=105&bsc=N"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
@@ -331,7 +339,7 @@
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
       "s": "BIP-RAD",
-      "d": "16.12.2026 14:47",
+      "d": "16.12.2026 10:04",
       "iso": "2026-12-16",
       "t": "Projekt budżetu na 2027 r.",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1320&id=5795"
@@ -347,7 +355,7 @@
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
       "s": "BIP-RAD",
-      "d": "16.12.2026 10:04",
+      "d": "16.12.2026 10:01",
       "iso": "2026-12-16",
       "t": "Przetarg nieograniczony na sprzedaż samochodu marki DACIA DUSTER",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=213&id=5831"
@@ -359,14 +367,6 @@
       "iso": "2026-12-15",
       "t": "Referat Zarządzania Kryzysowego i Ochrony Ludności (RZKiOL)",
       "u": "https://nowaruda.biuletyn.net/?bip=1&cid=602&bsc=N"
-    },
-    {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
-      "s": "BIP-MNR",
-      "d": "15.12.2026 14:14",
-      "iso": "2026-12-15",
-      "t": "Wydział Spraw Obywatelskich (SO)",
-      "u": "https://nowaruda.biuletyn.net/?bip=1&cid=105&bsc=N"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -449,164 +449,60 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-163-xxiv-25"
     },
     {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "04.03.2024 16:24",
+      "iso": "2024-03-04",
+      "t": "Uchwały Powiatowej Komisji Wyborczej",
+      "u": "https://bip.powiat.klodzko.pl/7633/uchwaly-powiatowej-komisji-wyborczej.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "17.11.2023 10:28",
+      "iso": "2023-11-17",
+      "t": "Okręgi wyborcze i liczba mandatów",
+      "u": "https://bip.powiat.klodzko.pl/7125/okregi-wyborcze-i-liczba-mandatow.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:36",
+      "iso": "2021-01-29",
+      "t": "Informacje o powiecie",
+      "u": "https://bip.powiat.klodzko.pl/826/informacje-o-powiecie.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:37",
+      "iso": "2021-01-29",
+      "t": "Statut Powiatu",
+      "u": "https://bip.powiat.klodzko.pl/827/statut-powiatu.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:38",
+      "iso": "2021-01-29",
+      "t": "Raport o stanie powiatu",
+      "u": "https://bip.powiat.klodzko.pl/828/raport-o-stanie-powiatu.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:40",
+      "iso": "2021-01-29",
+      "t": "Informacje ogólne",
+      "u": "https://bip.powiat.klodzko.pl/829/rada-powiatu-klodzkiego-informacje-ogolne.html"
+    },
+    {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
       "s": "BIP-GNR",
       "d": "",
       "iso": "",
       "t": "Przejdź do mapy serwisu",
       "u": "https://bip.gmina.nowaruda.pl/mapa-serwisu"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Słownik skrótów",
-      "u": "https://bip.gmina.nowaruda.pl/artykul/slownik-skrotow"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Wersja kontrastowa",
-      "u": "https://bip.gmina.nowaruda.pl/kontrast"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Wersja tekstowa",
-      "u": "https://bip.gmina.nowaruda.pl/wersja-tekstowa"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Urząd Gminy Nowa Ruda",
-      "u": "https://bip.gmina.nowaruda.pl/artykul/urzad-gminy"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Wójt Gminy",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/wojt-gminy"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Rada Gminy",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/rada-gminy-1"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Gmina Nowa Ruda",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/gmina-nowa-ruda"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Jednostki organizacyjne i pomocnicze Gminy",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/jednostki-organizacyjne-i-pomocnicze-gminy"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Jak załatwić sprawę",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/poradnik-interesanta"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Odpady komunalne",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/gospodarka-odpadami-komunalnymi"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Kontakt do pracowników",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/pracownicy-urzedu"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Podatki i opłaty",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/podatki-i-oplaty"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Planowanie i zagospodarowanie przestrzenne",
-      "u": "https://bip.gmina.nowaruda.pl/artykuly/plany-zagospodarowania-przestrzennego"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9lcHVh",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Elektroniczna Platforma Usług Administracji Publicznej. Otwiera się w nowej karcie",
-      "u": "https://epuap.gov.pl/wps/portal"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly93d3cu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "e-Doręczenia. Otwiera się w nowej karcie",
-      "u": "https://www.gov.pl/web/e-doreczenia"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9lZHpp",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Dziennik Urzędowy Woj. Dolnośląskiego Dziennik Urzędowy Woj. Dolnośląskiego. Otwiera się w nowej karcie Otwiera się w nowej karcie",
-      "u": "https://edzienniki.duw.pl/actbymonths"
-    },
-    {
-      "id": "BIP-GNR-aHR0cDovL2R6aWVu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Dziennik Ustaw Dziennik Ustaw. Otwiera się w nowej karcie Otwiera się w nowej karcie",
-      "u": "http://dziennikustaw.gov.pl/"
-    },
-    {
-      "id": "BIP-GNR-aHR0cDovL21vbml0",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Monitor Polski Monitor Polski. Otwiera się w nowej karcie Otwiera się w nowej karcie",
-      "u": "http://monitorpolski.gov.pl/"
-    },
-    {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Strona Główna systemu BIP w Polsce. Otwiera się w nowej karcie",
-      "u": "https://bip.gov.pl/"
     },
     {
       "id": "BIP-GNR-dGVsOis0ODc0ODcy",
@@ -623,6 +519,14 @@
       "iso": "",
       "t": "(+48) 74 872 0901",
       "u": "tel:+48748720901"
+    },
+    {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
+      "t": "Czytaj więcej Przeczytaj artykuł \"Dane kontaktowe\"",
+      "u": "https://bip.gmina.nowaruda.pl/artykul/urzad-gminy"
     },
     {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
@@ -705,6 +609,22 @@
       "u": "https://bip.gmina.nowaruda.pl/artykuly/tablica-ogloszen"
     },
     {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
+      "t": "Zobacz wszystkie",
+      "u": "https://bip.gmina.nowaruda.pl/artykuly/uchwaly-z-sesji-oraz-imienne-wykazy-glosowan"
+    },
+    {
+      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-GNR",
+      "d": "",
+      "iso": "",
+      "t": "Zobacz wszystkie",
+      "u": "https://bip.gmina.nowaruda.pl/artykuly/zarzadzenia-wojta"
+    },
+    {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
       "d": "",
@@ -781,30 +701,6 @@
       "s": "BIP-PKL",
       "d": "",
       "iso": "",
-      "t": "Informacje o powiecie",
-      "u": "https://bip.powiat.klodzko.pl/826/informacje-o-powiecie.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Statut Powiatu",
-      "u": "https://bip.powiat.klodzko.pl/827/statut-powiatu.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Raport o stanie powiatu",
-      "u": "https://bip.powiat.klodzko.pl/828/raport-o-stanie-powiatu.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
       "t": "Odznaki Honorowe Powiatu Kłodzkiego",
       "u": "https://bip.powiat.klodzko.pl/6659/odznaki-honorowe-powiatu-klodzkiego.html"
     },
@@ -815,14 +711,6 @@
       "iso": "",
       "t": "Doroczna Nagroda Starosty RÓŻA KŁODZKA",
       "u": "https://bip.powiat.klodzko.pl/7796/doroczna-nagroda-starosty-roza-klodzka.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Informacje ogólne",
-      "u": "https://bip.powiat.klodzko.pl/829/rada-powiatu-klodzkiego-informacje-ogolne.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
@@ -847,22 +735,6 @@
       "iso": "",
       "t": "Interpelacje oraz zapytania radnych wraz z odpowiedziami",
       "u": "https://bip.powiat.klodzko.pl/832/interpelacje-oraz-zapytania-radnych-wraz-z-odpowiedziami.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Uchwały Powiatowej Komisji Wyborczej",
-      "u": "https://bip.powiat.klodzko.pl/7633/uchwaly-powiatowej-komisji-wyborczej.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Okręgi wyborcze i liczba mandatów",
-      "u": "https://bip.powiat.klodzko.pl/7125/okregi-wyborcze-i-liczba-mandatow.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
