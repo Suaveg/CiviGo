@@ -16,9 +16,9 @@ const MONTHS_PL = {
 
 const MIN_FRESH_YEAR = 2025;
 
-const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|\(?\+?\d[\d\s()-]{6,}\)?|\d+)\$/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
 
-const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)\$/i;
+const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)$/i;
 
 function isScheduledMeetingTitle(title) {
   const s = String(title || "").trim();
@@ -79,6 +79,10 @@ function resolveUrl(href, baseUrl) {
 
 function hasFullYearDate(str) {
   return /\b20\d{2}\b/.test(String(str || ""));
+}
+
+function hasTimePart(str) {
+  return /\b([01]?\d|2[0-3]):[0-5]\d\b/.test(String(str || ""));
 }
 
 function parseDateFromText(text) {
@@ -206,8 +210,8 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
 
     const mode = String(source.mode || "").toLowerCase();
     if (mode === "biuletyn_net") {
-      if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|\$)/i.test(url)) continue;
-      if (/cid=19&bsc=N\$/i.test(url)) continue;
+      if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
+      if (/cid=19&bsc=N$/i.test(url)) continue;
     } else if (mode === "esesja") {
       if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
         continue;
@@ -295,23 +299,27 @@ async function fetchSource(source) {
 }
 
 async function enrichMissingDates(items, cachedByUrl) {
-  const MAX_PER_SOURCE = 25;
+  const MAX_PER_SOURCE = 40;
   const perSourceCount = new Map();
   const toFetch = [];
 
   for (const it of items) {
-    const needsTime = isScheduledMeetingTitle(it.t) && !/\b([01]?\d|2[0-3]):[0-5]\d\b/.test(String(it.d || ""));
+    const needsTime = isScheduledMeetingTitle(it.t) && !hasTimePart(it.d);
     const cached = cachedByUrl.get(it.u);
 
-    if (!needsTime && !hasFullYearDate(it.d) && cached && hasFullYearDate(cached.d)) {
-      it.d = cached.d;
-      it.iso = cached.iso || parseDateFromText(cached.d)?.iso || "";
-      continue;
+    if (cached && hasFullYearDate(cached.d)) {
+      if (!hasFullYearDate(it.d)) {
+        it.d = cached.d;
+        it.iso = cached.iso || parseDateFromText(cached.d)?.iso || "";
+      } else if (!hasTimePart(it.d) && hasTimePart(cached.d)) {
+        it.d = cached.d;
+        it.iso = cached.iso || parseDateFromText(cached.d)?.iso || it.iso;
+      }
     }
 
     if (!hasFullYearDate(it.d) || needsTime) {
       const cnt = perSourceCount.get(it.s) || 0;
-      if (it.u && !/\.pdf(\?|\$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
+      if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
         perSourceCount.set(it.s, cnt + 1);
         toFetch.push(it);
       } else if (!hasFullYearDate(it.d)) {
