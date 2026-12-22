@@ -1,0 +1,25 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "jst": "MNR",
+        "name": "Miasto Nowa Ruda",
+        "kind": "gmina"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [16.465, 50.562],
+            [16.545, 50.562],
+            [16.545, 50.612],
+            [16.465, 50.612],
+            [16.465, 50.562]
+          ]
+        ]
+      }
+    }
+  ]
+}
