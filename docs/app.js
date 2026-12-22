@@ -1,9 +1,9 @@
-const APP_VERSION = "1.0.5 beta";
+const APP_VERSION = "1.0.6 beta";
 const STORAGE_KEY = "localwatch_prefs_v1";
 const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
 const THEME_KEY = "localwatch_theme_v1";
 const LEGACY_THEME_KEY = "civigo_theme_v1";
-const ASSET_VER = "105";
+const ASSET_VER = "106";
 
 const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
@@ -417,7 +417,7 @@ function isScheduledMeetingTitle(title) {
 
 function parseEventDateObj(ev) {
   const nowYear = new Date().getFullYear();
-  let y = 0, m = 0, d = 0, hh = 9, mm = 0, hasTime = false;
+  let y = 0, m = 0, d = 0, hh = 23, mm = 59, hasTime = false;
 
   const rawDate = String(getItemDate(ev) || "");
   const timeMatch = rawDate.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
@@ -450,7 +450,7 @@ function parseEventDateObj(ev) {
 function formatCountdown(targetDate, hasTime) {
   const now = new Date();
   const diffMs = targetDate.getTime() - now.getTime();
-  if (diffMs <= 0) return "Dzisiaj";
+  if (diffMs <= 0) return "W trakcie / dzisiaj";
 
   const totalMins = Math.floor(diffMs / 60000);
   const days = Math.floor(totalMins / (60 * 24));
@@ -574,8 +574,6 @@ function getNextUpcomingEvent() {
   if (!events.length) return null;
 
   const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-
   const candidates = [];
   for (const ev of events) {
     const title = getItemTitle(ev);
@@ -584,7 +582,11 @@ function getNextUpcomingEvent() {
     const parsed = parseEventDateObj(ev);
     if (!parsed) continue;
 
-    const cutoff = parsed.hasTime ? now.getTime() - 30 * 60 * 1000 : startOfToday.getTime();
+    // Dla wydarzeń z godziną dajemy 2h marginesu (np. trwa sesja), dla dat bez godziny wymagamy pełnego dnia >= dziś
+    const cutoff = parsed.hasTime
+      ? now.getTime() - 2 * 60 * 60 * 1000
+      : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+
     if (parsed.date.getTime() >= cutoff) {
       candidates.push({ ev, ...parsed });
     }
