@@ -182,7 +182,38 @@ function cleanSummaryText(text) {
     .slice(0, 190);
 }
 
-function extractSummaryFromHtml(html) {
+function extractPowiatZpaibSummary(html, title = "") {
+  const mainMatch = String(html || "").match(
+    /<main\b[^>]*>([\s\S]*?)<\/main>|<div\b[^>]*id=["'][^"']*content[^"']*["'][^>]*>([\s\S]*?)<\/div>/i
+  );
+  const blockHtml = mainMatch ? (mainMatch[1] || mainMatch[2] || "") : stripChromeSections(html);
+
+  const withBreaks = blockHtml
+    .replace(/<\/(p|div|li|tr|h[1-6]|dt|dd)|br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " ");
+
+  const lines = withBreaks
+    .split(/\r?\n/)
+    .map((l) => decodeHtml(l))
+    .filter((l) => l.length >= 4 && l.length <= 220)
+    .filter((l) => !/^(menu|bip\.gov\.pl|wyszukiwarka|wpisz fraz[eę]|metryczka|xml|drukuj|obowi[aą]zuje|wytworzono|wprowadzono|udost[eę]pniono|przez:|do\s+\d{2}[-.]\d{2}[-.]20\d{2})/i.test(l))
+    .filter((l) => title ? l.toLowerCase() !== String(title).trim().toLowerCase() : true);
+
+  if (!lines.length) return "";
+
+  const looksLikePersonOnly = (s) =>
+    /^[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+(?:\s+(?:i|oraz)\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+|\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+){1,3}$/.test(s) &&
+    !/\b(budowa|monta[żz]|rozbudowa|przebudowa|instalacj|sieci|ul\.|dz\.|przy[jję]to)\b/i.test(s);
+
+  const filtered = lines.filter((l, idx) => !(idx === 0 && looksLikePersonOnly(l) && lines.length > 1));
+  const picked = (filtered.length ? filtered : lines)
+    .filter((l) => !/^przy[jję]to\s+bez\s+sprzeciwu/i.test(l))
+    .slice(0, 2);
+
+  return cleanSummaryText(picked.join(" • "));
+}
+
+function extractSummaryFromHtml(html, title = "") {
   const cleanHtml = stripChromeSections(html);
   const plain = stripTags(cleanHtml);
 
@@ -203,6 +234,9 @@ function extractSummaryFromHtml(html) {
     const cleaned = cleanSummaryText(m[1]);
     if (cleaned.length >= 10) return cleaned;
   }
+
+  const zpaib = extractPowiatZpaibSummary(html, title);
+  if (zpaib) return zpaib;
 
   const meta = String(html || "").match(
     /<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']{20,200})["']/i
@@ -382,7 +416,6 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
     }
   }
 
-  // Najpierw wpisy z "gołym" numerem/tytułem bez opisu, żeby nie wyczerpać limitu na samych datach
   candidates.sort((a, b) => a.priority - b.priority);
 
   const toFetch = [];
@@ -423,7 +456,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
           }
 
           if (isBareIdentifierTitle(it.t) && !it.summary) {
-            const summary = extractSummaryFromHtml(html);
+            const summary = extractSummaryFromHtml(html, it.t);
             if (summary) it.summary = summary;
           }
         } catch {
