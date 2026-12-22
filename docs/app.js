@@ -1,7 +1,9 @@
-const APP_VERSION = "1.0.3 beta";
-const STORAGE_KEY = "civigo_prefs_v1";
-const THEME_KEY = "civigo_theme_v1";
-const ASSET_VER = "103";
+const APP_VERSION = "1.0.4 beta";
+const STORAGE_KEY = "localwatch_prefs_v1";
+const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
+const THEME_KEY = "localwatch_theme_v1";
+const LEGACY_THEME_KEY = "civigo_theme_v1";
+const ASSET_VER = "104";
 
 const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
@@ -89,7 +91,8 @@ function mergeState(raw) {
 
 function loadState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    const rawStr = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    const saved = JSON.parse(rawStr || "null");
     return mergeState(saved);
   } catch {
     return createDefaultState();
@@ -279,12 +282,12 @@ async function detectGps() {
         return;
       }
 
-      suggestedMatch = { id: "POZA_REGIONEM", name: "Poza obsługiwanym regionem", outside: true };
+      suggestedMatch = { id: "POZA_POWIATEM", name: "Poza Powiatem Kłodzkim", outside: true };
       showGpsBanner(
-        "Poza obsługiwanym regionem",
-        `Współrzędne ${lat.toFixed(4)}, ${lon.toFixed(4)}. Włączyć uniwersalny pakiet turystyczny?`
+        "Poza Powiatem Kłodzkim",
+        `Współrzędne ${lat.toFixed(4)}, ${lon.toFixed(4)}. Aplikacja obejmuje wyłącznie gminy Powiatu Kłodzkiego.`
       );
-      setStatus("GPS: poza regionem");
+      setStatus("GPS: poza Powiatem Kłodzkim");
     },
     (err) => {
       if (btn) btn.disabled = false;
@@ -320,7 +323,7 @@ async function triggerInstall() {
 async function shareApp() {
   const url = window.location.href;
   if (navigator.share) {
-    try { await navigator.share({ title: "Civigo (beta)", url }); return; } catch {}
+    try { await navigator.share({ title: "LocalWatch (beta)", url }); return; } catch {}
   }
   await navigator.clipboard?.writeText(url).catch(() => {});
   setStatus("Skopiowano link do schowka");
@@ -332,9 +335,9 @@ async function testLocalAlert() {
   if (perm !== "granted") return alert("Brak zgody na powiadomienia.");
   const reg = await navigator.serviceWorker?.ready;
   if (reg?.showNotification) {
-    reg.showNotification("Civigo (beta)", { body: "Test powiadomienia lokalnego działa.", icon: "./icon-192.png" });
+    reg.showNotification("LocalWatch (beta)", { body: "Test powiadomienia lokalnego działa.", icon: "./icon-192.png" });
   } else {
-    new Notification("Civigo (beta)", { body: "Test powiadomienia lokalnego działa." });
+    new Notification("LocalWatch (beta)", { body: "Test powiadomienia lokalnego działa." });
   }
 }
 
@@ -576,17 +579,17 @@ function getNextUpcomingEvent() {
 
 function exportEventsIcs(events) {
   if (!events.length) return alert("Brak pozycji do eksportu.");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Civigo//PL"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LocalWatch//PL"];
   events.slice(0, 30).forEach((ev, i) => {
     const dt = toIcsDate(ev);
     const title = String(getItemTitle(ev)).replace(/[,;\r\n]/g, " ");
-    lines.push("BEGIN:VEVENT", `UID:civigo-${i}@local`, `DTSTART;VALUE=DATE:${dt}`, `SUMMARY:${title}`, "END:VEVENT");
+    lines.push("BEGIN:VEVENT", `UID:localwatch-${i}@local`, `DTSTART;VALUE=DATE:${dt}`, `SUMMARY:${title}`, "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "civigo-terminarz.ics";
+  a.download = "localwatch-terminarz.ics";
   a.click();
 }
 
@@ -706,7 +709,7 @@ function renderEntries() {
   if (heading) heading.textContent = isTourist ? "Komunikaty dla turysty" : "Wpisy i komunikaty";
   const active = getEffectiveJst("entries");
   const regionText = state.tourist.outsideRegion
-    ? "Poza obsługiwanym regionem (tryb awaryjny)"
+    ? "Poza Powiatem Kłodzkim"
     : getJstMeta(state.tourist.currentJst).name;
 
   if (scope) {
@@ -827,7 +830,7 @@ function renderConfig() {
       <div class="notice" style="margin-bottom:12px">
         Aktywny obszar turysty: <strong>${escapeHtml(
           state.tourist.outsideRegion
-            ? "Poza regionem (tryb awaryjny)"
+            ? "Poza Powiatem Kłodzkim"
             : getJstMeta(state.tourist.currentJst).name
         )}</strong>.
       </div>`;
@@ -943,7 +946,7 @@ function bindEvents() {
     if (suggestedMatch) {
       if (suggestedMatch.outside) {
         state.tourist.outsideRegion = true;
-        state.tourist.regionLabel = "Poza obsługiwanym regionem";
+        state.tourist.regionLabel = "Poza Powiatem Kłodzkim";
       } else {
         state.tourist.outsideRegion = false;
         state.tourist.currentJst = suggestedMatch.id;
@@ -991,7 +994,7 @@ function registerServiceWorker() {
 
 (async function init() {
   let savedTheme = "light";
-  try { savedTheme = localStorage.getItem(THEME_KEY) || "light"; } catch {}
+  try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || "light"; } catch {}
   applyTheme(savedTheme);
   syncViewButtons();
   bindEvents();
