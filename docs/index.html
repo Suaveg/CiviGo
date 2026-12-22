@@ -121,28 +121,88 @@
     </section>
 
     <section id="tab-info" class="tab-panel">
-      <div class="card">
-        <div class="section-head">
-          <h2 class="section-title">O aplikacji</h2>
-          <span class="badge">v1.0.1 beta</span>
-        </div>
-        <div class="author-box">
-          <img src="./author.jpg?v=201" alt="Sławomir T. Nowak" class="author-photo" />
-          <div class="author-meta">
-            <span class="author-role">Twórca aplikacji</span>
-            <strong class="author-name">Sławomir T. Nowak</strong>
-          </div>
-        </div>
-        <div class="btn-row">
-          <button type="button" id="btnInstallInfo" class="btn">Zainstaluj aplikację</button>
-          <button type="button" id="btnShareInfo" class="btn secondary">Udostępnij aplikację</button>
-          <button type="button" id="btnTestAlert" class="btn secondary">Test powiadomienia</button>
-        </div>
-        <div class="notice" style="margin-top:12px">
-          Projekt ma charakter obywatelski i nieoficjalny. Terminy odczytywane automatycznie warto przed spotkaniem potwierdzić w oryginalnym dokumencie urzędowym.
-        </div>
+  <div class="card" style="margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+      <h2 style="margin:0">O aplikacji</h2>
+      <span class="badge">v1.0.1 beta</span>
+    </div>
+
+    <div class="card" style="display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:12px;border-left:4px solid #c8102e">
+      <img src="./author.jpg" alt="Sławomir T. Nowak" style="width:56px;height:56px;border-radius:10px;object-fit:cover" />
+      <div>
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#c8102e;text-transform:uppercase">Twórca aplikacji</div>
+        <div style="font-size:17px;font-weight:700">Sławomir T. Nowak</div>
       </div>
-    </section>
+    </div>
+
+    <p style="margin:0 0 12px;font-size:14px;line-height:1.5">
+      <strong>Civigo</strong> zbiera w jednym miejscu aktualności z lokalnych BIP-ów i platformy eSesja, terminarz sesji i komisji oraz informacje lokalne z podziałem na tryb <strong>Mieszkaniec</strong> i <strong>Turysta</strong>.
+    </p>
+
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin-bottom:12px;font-size:13.5px">
+      <span>Ostatnia aktualizacja danych:</span>
+      <strong id="infoLastUpdated">—</strong>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+      <button id="btnInstallInfo" class="btn primary" type="button">Zainstaluj aplikację</button>
+      <button id="btnShareInfo" class="btn" type="button">Udostępnij aplikację</button>
+      <button id="btnTestAlert" class="btn" type="button">Test powiadomienia</button>
+    </div>
+
+    <div class="notice">
+      Projekt ma charakter obywatelski i nieoficjalny. Terminy odczytywane automatycznie warto przed spotkaniem potwierdzić w oryginalnym dokumencie urzędowym.
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h3 style="margin:0 0 8px">Testy i zgłaszanie uwag</h3>
+    <p style="margin:0 0 10px;font-size:14px;color:var(--muted)">
+      To wersja robocza (beta). Kliknięcie poniższego przycisku skopiuje do schowka pakiet danych technicznych (wersja, aktywny tryb, wybrane JST), który możesz wkleić w wiadomości ze zgłoszeniem.
+    </p>
+    <button id="btnCopyDiag" class="btn primary" type="button" style="margin-bottom:12px">Zgłoś błąd lub pomysł (kopiuj diagnostykę)</button>
+    <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6">
+      <li><strong>Co już działa:</strong> podgląd wpisów BIP/eSesja, filtry JST, wyszukiwarka, Terminarz z eksportem .ics, tryb Mieszkaniec / Turysta, lokalne wykrywanie GPS oraz motyw jasny/ciemny.</li>
+      <li><strong>W budowie:</strong> mapa dróg i standardów ZUD, pełniejsze odczytywanie godzin posiedzeń z treści ogłoszeń oraz powiadomienia Push w tle.</li>
+    </ul>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h3 style="margin:0 0 10px">Źródła danych</h3>
+    <div id="infoSourcesList" style="display:flex;flex-direction:column;gap:8px">
+      <div class="notice">Ładowanie listy źródeł…</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px">
+    <h3 style="margin:0 0 10px">Instrukcje i pomoc</h3>
+    <details style="margin-bottom:8px">
+      <summary style="cursor:pointer;font-weight:600;font-size:14px">Jak zainstalować na Androidzie i iPhonie</summary>
+      <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
+        <p style="margin:0 0 6px"><strong>Android (Chrome):</strong> kliknij przycisk <em>Zainstaluj aplikację</em> powyżej albo otwórz menu przeglądarki (⋮) → <em>Zainstaluj aplikację</em> / <em>Dodaj do ekranu głównego</em>.</p>
+        <p style="margin:0"><strong>iPhone / iPad (Safari):</strong> kliknij ikonę <em>Udostępnij</em> (kwadrat ze strzałką w górę) → wybierz <em>Do ekranu początkowego</em>.</p>
+      </div>
+    </details>
+    <details>
+      <summary style="cursor:pointer;font-weight:600;font-size:14px">Tryb Mieszkaniec vs Turysta</summary>
+      <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
+        <p style="margin:0 0 6px"><strong>Mieszkaniec:</strong> zapamiętuje Twoje stałe gminy i pozwala dziedziczyć je w modułach (Wpisy, Terminarz, Drogi, Alerty).</p>
+        <p style="margin:0"><strong>Turysta:</strong> pozwala przełączyć się na gminę wykrytą przez GPS (lub tryb awaryjny poza regionem) bez zmieniania Twoich domowych ustawień.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px">Prywatność i pamięć aplikacji</h3>
+    <p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)">
+      Aplikacja nie wymaga konta i nie zbiera danych osobowych. Wybrane JST i motyw zapisują się wyłącznie lokalnie w pamięci przeglądarki. Lokalizacja GPS jest sprawdzana wyłącznie lokalnie na podstawie granic gmin (<code>boundaries.geojson</code>) — współrzędne nigdzie nie są wysyłane.
+    </p>
+    <button id="btnForceUpdate" class="btn" type="button">Wymuś aktualizację aplikacji</button>
+    <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">
+      Czyści pamięć podręczną plików (bez usuwania wybranych filtrów JST) i pobiera najnowszą wersję.
+    </p>
+  </div>
+</section>
   </main>
 
   <nav class="bottom-nav" aria-label="Nawigacja główna">
