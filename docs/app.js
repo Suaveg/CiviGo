@@ -666,7 +666,7 @@ function renderNextMeetingCard() {
   const jstName = getJstMeta(mapSourceToJst(ev)).name;
   const isKomisja = ev.k === "K" || /komisj/i.test(title);
   const kindLabel = isKomisja ? "NAJBLIŻSZA KOMISJA" : "NAJBLIŻSZA SESJA";
-  const countdown = formatCountdown(date, hasTime);
+  const countdown = formatCountdown(date);
   const safeUrl = getItemUrl(ev);
   const dateText = getItemDate(ev);
 
