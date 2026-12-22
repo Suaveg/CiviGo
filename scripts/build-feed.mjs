@@ -45,6 +45,15 @@ function isBareIdentifierTitle(title) {
   );
 }
 
+function looksLikePersonOnly(s) {
+  const clean = String(s || "").trim();
+  if (!clean) return false;
+  if (/\b(budowa|monta[żz]|rozbudowa|przebudowa|instalacj|sieci|ul\.|dz\.|przy[jję]to|nowa\s+ruda|radk[oó]w|k[łl]odzko)\b/i.test(clean)) {
+    return false;
+  }
+  return /^[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+(?:\s+(?:i|oraz)\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+|\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+){1,3}$/.test(clean);
+}
+
 function pad(n) {
   return String(n).padStart(2, "0");
 }
@@ -183,30 +192,28 @@ function cleanSummaryText(text) {
 }
 
 function extractPowiatZpaibSummary(html, title = "") {
-  const mainMatch = String(html || "").match(
-    /<main\b[^>]*>([\s\S]*?)<\/main>|<div\b[^>]*id=["'][^"']*content[^"']*["'][^>]*>([\s\S]*?)<\/div>/i
-  );
-  const blockHtml = mainMatch ? (mainMatch[1] || mainMatch[2] || "") : stripChromeSections(html);
+  const blockHtml = stripChromeSections(html);
 
   const withBreaks = blockHtml
-    .replace(/<\/(p|div|li|tr|h[1-6]|dt|dd)|br\s*\/?>/gi, "\n")
+    .replace(/<\/(p|div|li|tr|h[1-6]|dt|dd|td|th|section|article)|br\s*\/?>/gi, "\n")
     .replace(/<[^>]+>/g, " ");
 
   const lines = withBreaks
     .split(/\r?\n/)
     .map((l) => decodeHtml(l))
     .filter((l) => l.length >= 4 && l.length <= 220)
-    .filter((l) => !/^(menu|bip\.gov\.pl|wyszukiwarka|wpisz fraz[eę]|metryczka|xml|drukuj|obowi[aą]zuje|wytworzono|wprowadzono|udost[eę]pniono|przez:|do\s+\d{2}[-.]\d{2}[-.]20\d{2})/i.test(l))
-    .filter((l) => title ? l.toLowerCase() !== String(title).trim().toLowerCase() : true);
+    .filter((l) => !/^(menu|bip\.gov\.pl|internetowy\s+serwis\s+powiatu\s+k[łl]odzkiego|menu\s+redakcyjne|starostwo\s+powiatowe\s+w\s+k[łl]odzku|wyszukiwarka|wpisz\s+fraz[eę]|metryczka|xml|drukuj|obowi[aą]zuje|wytworzono|wprowadzono|udost[eę]pniono|przez:|od\s+\d{2}[-.]\d{2}[-.]20\d{2}|do\s+\d{2}[-.]\d{2}[-.]20\d{2})/i.test(l))
+    .filter((l) => {
+      const t = String(title || "").trim().toLowerCase();
+      if (!t) return true;
+      const low = l.toLowerCase();
+      return low !== t && !low.startsWith(t + " ");
+    });
 
   if (!lines.length) return "";
 
-  const looksLikePersonOnly = (s) =>
-    /^[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+(?:\s+(?:i|oraz)\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+|\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+){1,3}$/.test(s) &&
-    !/\b(budowa|monta[żz]|rozbudowa|przebudowa|instalacj|sieci|ul\.|dz\.|przy[jję]to)\b/i.test(s);
-
-  const filtered = lines.filter((l, idx) => !(idx === 0 && looksLikePersonOnly(l) && lines.length > 1));
-  const picked = (filtered.length ? filtered : lines)
+  const withoutPersons = lines.filter((l) => !looksLikePersonOnly(l));
+  const picked = (withoutPersons.length ? withoutPersons : lines)
     .filter((l) => !/^przy[jję]to\s+bez\s+sprzeciwu/i.test(l))
     .slice(0, 2);
 
@@ -235,8 +242,10 @@ function extractSummaryFromHtml(html, title = "") {
     if (cleaned.length >= 10) return cleaned;
   }
 
-  const zpaib = extractPowiatZpaibSummary(html, title);
-  if (zpaib) return zpaib;
+  if (/zpaib/i.test(title) || /bip\.powiat\.klodzko\.pl/i.test(html)) {
+    const zpaib = extractPowiatZpaibSummary(html, title);
+    if (zpaib) return zpaib;
+  }
 
   const meta = String(html || "").match(
     /<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']{20,200})["']/i
@@ -388,7 +397,7 @@ async function fetchSource(source) {
 }
 
 async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
-  const MAX_PER_SOURCE = 40;
+  const DEFAULT_MAX_PER_SOURCE = 40;
   const perSourceCount = new Map();
   const candidates = [];
 
@@ -402,13 +411,13 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
         it.d = cached.d;
         it.iso = cached.iso || parseDateFromText(cached.d)?.iso || it.iso;
       }
-      if (!it.summary && cached.summary) {
+      if (!it.summary && cached.summary && !looksLikePersonOnly(cached.summary)) {
         it.summary = cleanSummaryText(cached.summary);
       }
     }
 
     const needsTime = isScheduledMeetingTitle(it.t) && !hasTimePart(it.d);
-    const needsSummary = isBareIdentifierTitle(it.t) && !it.summary;
+    const needsSummary = isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary));
     const needsDate = !hasFullYearDate(it.d);
 
     if (needsDate || needsTime || needsSummary) {
@@ -420,8 +429,9 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
 
   const toFetch = [];
   for (const { it } of candidates) {
+    const maxForSource = String(it.s || "").toUpperCase() === "PKL" ? 70 : DEFAULT_MAX_PER_SOURCE;
     const cnt = perSourceCount.get(it.s) || 0;
-    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
+    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < maxForSource) {
       perSourceCount.set(it.s, cnt + 1);
       toFetch.push(it);
     } else if (!hasFullYearDate(it.d)) {
@@ -455,7 +465,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
             it.iso = "";
           }
 
-          if (isBareIdentifierTitle(it.t) && !it.summary) {
+          if (isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary))) {
             const summary = extractSummaryFromHtml(html, it.t);
             if (summary) it.summary = summary;
           }
