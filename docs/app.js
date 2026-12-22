@@ -294,7 +294,7 @@ async function detectGps() {
   );
 }
 
-// --- PWA instalacja, udostępnianie, powiadomienia ---
+// --- PWA instalacja, udostępnianie, powiadomienia, diagnostyka, aktualizacja ---
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   deferredInstallPrompt = e;
@@ -338,7 +338,51 @@ async function testLocalAlert() {
   }
 }
 
-// --- Dane (wyłącznie lokalne ./data/feed-full.json, zero zależności od radar-nr) ---
+async function copyDiagnostics() {
+  const diag = [
+    `Civigo ${APP_VERSION} (asset v${ASSET_VER})`,
+    `Dane: ${feedData.updatedAt || "brak"} | wpisy=${feedData.items.length}, terminarz=${feedData.events.length}`,
+    `Tryb: ${state.activeView}`,
+    `Domyślne JST (Mieszkaniec): ${state.resident.defaultJst.join(", ") || "brak"}`,
+    `Aktywne JST — Wpisy: ${getEffectiveJst("entries").join(", ") || "brak"} | Terminarz: ${getEffectiveJst("events").join(", ") || "brak"}`,
+    `Turysta: ${state.tourist.outsideRegion ? "poza regionem" : state.tourist.currentJst}`,
+    `Ekran: ${window.innerWidth}x${window.innerHeight} | UA: ${navigator.userAgent}`
+  ].join("\n");
+
+  try {
+    await navigator.clipboard.writeText(diag);
+    const btn = document.getElementById("btnCopyDiag");
+    if (btn) {
+      const prev = btn.textContent;
+      btn.textContent = "Skopiowano diagnostykę ✓";
+      setTimeout(() => { btn.textContent = prev; }, 2200);
+    }
+    setStatus("Skopiowano dane techniczne do schowka");
+  } catch {
+    prompt("Skopiuj dane techniczne:", diag);
+  }
+}
+
+async function forceAppUpdate() {
+  const btn = document.getElementById("btnForceUpdate");
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Czyszczenie pamięci podręcznej…";
+  }
+  try {
+    if ("caches" in window) {
+      const keys = await caches.keys();
+      await Promise.all(keys.map((k) => caches.delete(k)));
+    }
+    if ("serviceWorker" in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map((r) => r.unregister()));
+    }
+  } catch {}
+  window.location.reload();
+}
+
+// --- Dane (wyłącznie lokalne ./data/feed-full.json) ---
 function mapCodeToJst(code) {
   const s = String(code || "").toUpperCase();
   if (s.includes("MNR") || s.includes("MIASTO")) return "MNR";
@@ -477,7 +521,8 @@ function getFilteredItems() {
 
 function getFilteredEvents() {
   const allowed = getEffectiveJst("events");
-  return feedData.events.filter((ev) => !allowed.length || allowed.includes(mapSourceToJst(ev)));
+  if (!allowed.length) return [];
+  return feedData.events.filter((ev) => allowed.includes(mapSourceToJst(ev)));
 }
 
 function exportEventsIcs(events) {
@@ -609,15 +654,51 @@ function renderEvents() {
     return;
   }
   el.innerHTML = events
-    .map((ev) => `
-      <article class="item-card">
-        <div class="item-meta">
-          <span class="badge">${escapeHtml(mapSourceToJst(ev))}</span>
-          <span>${escapeHtml(getItemDate(ev))}</span>
+    .map((ev) => {
+      const safeUrl = getItemUrl(ev);
+      return `
+        <article class="item-card">
+          <div class="item-meta">
+            <span class="badge">${escapeHtml(mapSourceToJst(ev))}</span>
+            <span>${escapeHtml(getItemDate(ev))}</span>
+          </div>
+          <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
+          ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function renderInfo() {
+  const updEl = document.getElementById("infoLastUpdated");
+  if (updEl) updEl.textContent = feedData.updatedAt || "brak danych";
+
+  const listEl = document.getElementById("infoSourcesList");
+  if (!listEl) return;
+
+  if (!feedData.sources.length) {
+    listEl.innerHTML = `<div class="notice">Brak skonfigurowanych źródeł w pliku danych.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = feedData.sources
+    .map((s) => {
+      const jstId = mapCodeToJst(s.code);
+      const jstName = getJstMeta(jstId).short || jstId;
+      const channel = mapChannel({ mode: s.mode, s: s.code });
+      const safeUrl = sanitizeUrl(s.url);
+      return `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="badge">${escapeHtml(jstName)}</span>
+            <span class="badge">${escapeHtml(channel)}</span>
+            <span style="font-size:13.5px">${escapeHtml(s.name || s.code || "")}</span>
+          </div>
+          ${safeUrl ? `<a class="item-link" style="white-space:nowrap;margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz ↗</a>` : ""}
         </div>
-        <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
-      </article>
-    `)
+      `;
+    })
     .join("");
 }
 
@@ -728,6 +809,7 @@ function render() {
   renderEntries();
   renderEvents();
   renderConfig();
+  renderInfo();
 }
 
 function bindEvents() {
@@ -742,6 +824,8 @@ function bindEvents() {
   });
   document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
   document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
+  document.getElementById("btnCopyDiag")?.addEventListener("click", copyDiagnostics);
+  document.getElementById("btnForceUpdate")?.addEventListener("click", forceAppUpdate);
   document.getElementById("btnExportIcs")?.addEventListener("click", () => exportEventsIcs(getFilteredEvents()));
 
   document.getElementById("searchInput")?.addEventListener("input", (e) => {
