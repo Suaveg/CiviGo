@@ -350,6 +350,7 @@ function mapCodeToJst(code) {
 
 function mapSourceToJst(item) {
   const raw =
+    item.s ||
     item.jst ||
     item.source_code ||
     item.sourceCode ||
@@ -363,21 +364,21 @@ function mapSourceToJst(item) {
 
 function mapChannel(item) {
   const raw = String(
-    item.mode || item.channel || item.type || item.source_code || item.source || ""
+    item.mode || item.channel || item.type || item.s || item.source_code || item.source || ""
   ).toUpperCase();
   return raw.includes("ESESJA") || raw.includes("SESJ") || raw.startsWith("ES-") ? "ESESJA" : "BIP";
 }
 
 function getItemTitle(it) {
-  return it.title || it.subject || it.name || it.heading || it.text || "Bez tytułu";
+  return it.t || it.title || it.subject || it.name || it.heading || it.text || "Bez tytułu";
 }
 
 function getItemUrl(it) {
-  return sanitizeUrl(it.url || it.link || it.href || it.sourceUrl || "");
+  return sanitizeUrl(it.u || it.url || it.link || it.href || it.sourceUrl || "");
 }
 
 function getItemDate(it) {
-  return it.date || it.date_label || it.pubDate || it.published || it.publishedAt || it.created_at || "";
+  return it.d || it.date || it.date_label || it.pubDate || it.published || it.publishedAt || it.created_at || "";
 }
 
 function normalizeFeedCollection(json) {
@@ -402,26 +403,27 @@ function normalizeFeedCollection(json) {
     for (const key of ["items", "entries", "records"]) {
       if (Array.isArray(s[key])) {
         for (const it of s[key]) {
-          nestedItems.push({ source_code: baseCode, mode: baseMode, ...it });
+          nestedItems.push({ s: baseCode, mode: baseMode, ...it });
         }
       }
     }
     for (const key of ["events", "sessions", "meetings"]) {
       if (Array.isArray(s[key])) {
         for (const ev of s[key]) {
-          nestedEvents.push({ source_code: baseCode, mode: baseMode, ...ev });
+          nestedEvents.push({ s: baseCode, mode: baseMode, ...ev });
         }
       }
     }
   }
 
   const items = (rawItems.length ? rawItems : nestedItems).map((it) => {
-    const src = sourceMap.get(it.source_code || it.code) || {};
+    const code = it.s || it.source_code || it.code || "";
+    const src = sourceMap.get(code) || {};
     return {
       ...it,
-      source_code: it.source_code || src.code || "",
+      s: code || src.code || "",
       mode: it.mode || src.mode || "",
-      url: it.url || it.link || src.url || ""
+      u: it.u || it.url || it.link || src.url || ""
     };
   });
 
@@ -432,10 +434,11 @@ function normalizeFeedCollection(json) {
     nestedEvents;
 
   const events = rawEvents.map((ev) => {
-    const src = sourceMap.get(ev.source_code || ev.code) || {};
+    const code = ev.s || ev.source_code || ev.code || "";
+    const src = sourceMap.get(code) || {};
     return {
       ...ev,
-      source_code: ev.source_code || src.code || "",
+      s: code || src.code || "",
       mode: ev.mode || src.mode || ""
     };
   });
@@ -461,12 +464,12 @@ async function loadFeed() {
 }
 
 function getFilteredItems() {
-  const allowed = getEffectiveJst(state.activeView === "tourist" ? "events" : "entries");
+  const allowed = getEffectiveJst("entries");
   const q = searchQuery.trim().toLowerCase();
   return feedData.items.filter((item) => {
     const jstOk = !allowed.length || allowed.includes(mapSourceToJst(item));
     const chOk = activeChannel === "ALL" || mapChannel(item) === activeChannel;
-    const text = `${getItemTitle(item)} ${item.summary || ""} ${item.source || ""} ${item.source_code || ""}`.toLowerCase();
+    const text = `${getItemTitle(item)} ${item.summary || ""} ${item.s || ""} ${item.source || ""}`.toLowerCase();
     return jstOk && chOk && (!q || text.includes(q));
   });
 }
@@ -555,7 +558,7 @@ function renderEntries() {
   const listEl = document.getElementById("entriesList");
 
   if (heading) heading.textContent = isTourist ? "Komunikaty dla turysty" : "Wpisy i komunikaty";
-  const active = getEffectiveJst(isTourist ? "events" : "entries");
+  const active = getEffectiveJst("entries");
   const regionText = state.tourist.outsideRegion
     ? "Poza obsługiwanym regionem (tryb awaryjny)"
     : getJstMeta(state.tourist.currentJst).name;
@@ -580,11 +583,12 @@ function renderEntries() {
   listEl.innerHTML = items
     .map((it) => {
       const safeUrl = getItemUrl(it);
+      const srcCode = it.s || mapSourceToJst(it);
       return `
         <article class="item-card">
           <div class="item-meta">
             <span class="badge">${escapeHtml(mapSourceToJst(it))}</span>
-            <span class="badge">${escapeHtml(mapChannel(it))}</span>
+            <span class="badge">${escapeHtml(srcCode)}</span>
             <span>${escapeHtml(getItemDate(it))}</span>
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
