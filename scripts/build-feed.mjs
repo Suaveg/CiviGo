@@ -15,7 +15,7 @@ const MONTHS_PL = {
 };
 
 const MEETING_REGEX = /(sesj|posiedzeni|komisj|obrad|zawiadomienie o sesji)/i;
-const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|czytaj więcej|archiwum|mapa strony|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|\d+)$/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|czytaj więcej|archiwum|mapa strony|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|\d+)$/i;
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -36,6 +36,14 @@ function decodeHtml(str) {
 
 function stripTags(html) {
   return decodeHtml(String(html || "").replace(/<[^>]+>/g, " "));
+}
+
+function stripChromeSections(html) {
+  return String(html || "")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, " ")
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, " ");
 }
 
 function resolveUrl(href, baseUrl) {
@@ -97,12 +105,12 @@ function parseDateFromText(text) {
 function extractMetryczkaDate(html) {
   const plain = stripTags(html);
   const labels = [
-    /Udostępniono\s*:?\s*([^\n]{0,40})/i,
-    /Data udostępnienia\s*:?\s*([^\n]{0,40})/i,
-    /Data publikacji\s*:?\s*([^\n]{0,40})/i,
-    /Opublikowano\s*:?\s*([^\n]{0,40})/i,
-    /Data wprowadzenia\s*:?\s*([^\n]{0,40})/i,
-    /Wytworzono\s*:?\s*([^\n]{0,40})/i
+    /Udostępniono\s*:?\s*([^\n]{0,80})/i,
+    /Data udostępnienia\s*:?\s*([^\n]{0,80})/i,
+    /Data publikacji\s*:?\s*([^\n]{0,80})/i,
+    /Opublikowano\s*:?\s*([^\n]{0,80})/i,
+    /Data wprowadzenia\s*:?\s*([^\n]{0,80})/i,
+    /Wytworzono\s*:?\s*([^\n]{0,80})/i
   ];
 
   for (const rx of labels) {
@@ -112,6 +120,13 @@ function extractMetryczkaDate(html) {
       if (parsed) return parsed;
     }
   }
+
+  const timeTag = String(html || "").match(/<time\b[^>]*datetime=["']([^"']+)["'][^>]*>/i);
+  if (timeTag && timeTag[1]) {
+    const parsed = parseDateFromText(timeTag[1]);
+    if (parsed) return parsed;
+  }
+
   return null;
 }
 
@@ -130,10 +145,12 @@ async function fetchHtml(url, timeoutMs = 12000) {
   return await res.text();
 }
 
-function extractItemsFromHtml(html, source) {
+function extractItemsFromHtml(rawHtml, source) {
+  const html = stripChromeSections(rawHtml);
   const results = [];
   const seenUrls = new Set();
   const baseUrl = source.url;
+  const isPowiatKlodzki = /bip\.powiat\.klodzko\.pl/i.test(baseUrl);
 
   const anchorRegex = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let match;
@@ -156,17 +173,19 @@ function extractItemsFromHtml(html, source) {
       if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
         continue;
       }
+    } else if (isPowiatKlodzki) {
+      // W BIP Powiatu Kłodzkiego właściwe wpisy mają numer ID w ścieżce (np. /13692/tytul.html)
+      if (!/bip\.powiat\.klodzko\.pl\/\d{4,}\//i.test(url)) continue;
     } else {
       if (/(\/kontakt|\/polityka|\/deklaracja|\/mapa-strony|\/redakcja|\/instrukcja|\/pomoc)/i.test(url)) {
         continue;
       }
     }
 
-    const startIdx = Math.max(0, match.index - 250);
-    const endIdx = Math.min(html.length, anchorRegex.lastIndex + 250);
+    const startIdx = Math.max(0, match.index - 220);
+    const endIdx = Math.min(html.length, anchorRegex.lastIndex + 220);
     const contextText = stripTags(html.slice(startIdx, endIdx));
 
-    // Data publikacji tylko z otoczenia linku (nie z samego tytułu typu "2027 rok")
     const parsedDate = parseDateFromText(contextText);
 
     seenUrls.add(url);
@@ -203,11 +222,11 @@ async function fetchSource(source) {
 }
 
 async function enrichMissingDates(items, cachedByUrl) {
-  const MAX_DETAIL_FETCHES = 35;
-  let fetchedCount = 0;
+  const MAX_PER_SOURCE = 20;
+  const perSourceCount = new Map();
+  const toFetch = [];
 
   for (const it of items) {
-    // 1. Jeśli mamy już w cache prawdziwą datę (z rokiem) dla tego URL — użyj jej
     const cached = cachedByUrl.get(it.u);
     if (!hasFullYearDate(it.d) && cached && hasFullYearDate(cached.d)) {
       it.d = cached.d;
@@ -215,13 +234,26 @@ async function enrichMissingDates(items, cachedByUrl) {
       continue;
     }
 
-    // 2. Jeśli nadal brak pełnej daty (albo była stara data bez roku), spróbuj odczytać Metryczkę ze strony wpisu
-    if (!hasFullYearDate(it.d) && it.u && !/\.pdf(\?|$)/i.test(it.u) && fetchedCount < MAX_DETAIL_FETCHES) {
-      fetchedCount++;
-      try {
-        const html = await fetchHtml(it.u, 8000);
-        if (html) {
-          const mDate = extractMetryczkaDate(html);
+    if (!hasFullYearDate(it.d)) {
+      const cnt = perSourceCount.get(it.s) || 0;
+      if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
+        perSourceCount.set(it.s, cnt + 1);
+        toFetch.push(it);
+      } else {
+        it.d = "";
+        it.iso = "";
+      }
+    }
+  }
+
+  const CONCURRENCY = 5;
+  for (let i = 0; i < toFetch.length; i += CONCURRENCY) {
+    const batch = toFetch.slice(i, i + CONCURRENCY);
+    await Promise.all(
+      batch.map(async (it) => {
+        try {
+          const html = await fetchHtml(it.u, 8000);
+          const mDate = html ? extractMetryczkaDate(html) : null;
           if (mDate) {
             it.d = mDate.label;
             it.iso = mDate.iso;
@@ -229,21 +261,15 @@ async function enrichMissingDates(items, cachedByUrl) {
             it.d = "";
             it.iso = "";
           }
-        }
-      } catch {
-        // Zostaw puste zamiast fałszywej daty pobrania
-        if (!hasFullYearDate(it.d)) {
+        } catch {
           it.d = "";
           it.iso = "";
         }
-      }
-    } else if (!hasFullYearDate(it.d)) {
-      it.d = "";
-      it.iso = "";
-    }
+      })
+    );
   }
 
-  console.log(`[INFO] Sprawdzono metryczki dla ${fetchedCount} podstron`);
+  console.log(`[INFO] Sprawdzono metryczki dla ${toFetch.length} podstron`);
 }
 
 function buildEvents(items, existingEvents) {
@@ -257,7 +283,6 @@ function buildEvents(items, existingEvents) {
     if (seen.has(key)) return;
     seen.add(key);
 
-    // W Terminarzu priorytetem jest data posiedzenia z tytułu
     const fromTitle = parseDateFromText(title);
     const fromField = parseDateFromText(ev.d);
     const best = fromTitle || fromField;
