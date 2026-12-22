@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0-beta",
+  "jst": [
+    {
+      "id": "MNR",
+      "name": "Miasto Nowa Ruda",
+      "short": "M. Nowa Ruda",
+      "modules": { "entries": true, "events": true, "roads": true, "tourist": true, "alerts": true }
+    },
+    {
+      "id": "GNR",
+      "name": "Gmina Nowa Ruda",
+      "short": "Gm. Nowa Ruda",
+      "modules": { "entries": true, "events": true, "roads": "planned", "tourist": "planned", "alerts": true }
+    },
+    {
+      "id": "RAD",
+      "name": "Radków",
+      "short": "Radków",
+      "modules": { "entries": true, "events": true, "roads": "planned", "tourist": "planned", "alerts": true }
+    },
+    {
+      "id": "PKL",
+      "name": "Powiat Kłodzki",
+      "short": "Pow. Kłodzki",
+      "modules": { "entries": true, "events": true, "roads": "planned", "tourist": "planned", "alerts": true }
+    }
+  ]
+}
