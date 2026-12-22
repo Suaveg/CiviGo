@@ -417,7 +417,7 @@ function isScheduledMeetingTitle(title) {
 
 function parseEventDateObj(ev) {
   const nowYear = new Date().getFullYear();
-  let y = 0, m = 0, d = 0, hh = 23, mm = 59, hasTime = false;
+  let y = 0, m = 0, d = 0, hh = 0, mm = 0, hasTime = false;
 
   const rawDate = String(getItemDate(ev) || "");
   const timeMatch = rawDate.match(/\b([01]?\d|2[0-3]):([0-5]\d)\b/);
