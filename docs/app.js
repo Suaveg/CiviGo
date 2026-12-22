@@ -574,7 +574,9 @@ function getNextUpcomingEvent() {
   if (!events.length) return null;
 
   const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
   const candidates = [];
+
   for (const ev of events) {
     const title = getItemTitle(ev);
     if (!isScheduledMeetingTitle(title)) continue;
@@ -582,13 +584,16 @@ function getNextUpcomingEvent() {
     const parsed = parseEventDateObj(ev);
     if (!parsed) continue;
 
-    // Dla wydarzeń z godziną dajemy 2h marginesu (np. trwa sesja), dla dat bez godziny wymagamy pełnego dnia >= dziś
-    const cutoff = parsed.hasTime
-      ? now.getTime() - 2 * 60 * 60 * 1000
-      : new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
-
-    if (parsed.date.getTime() >= cutoff) {
-      candidates.push({ ev, ...parsed });
+    if (parsed.hasTime) {
+      // Wydarzenie z godziną: pokazuj do 2h po starcie (np. trwa sesja)
+      if (parsed.date.getTime() >= now.getTime() - 2 * 60 * 60 * 1000) {
+        candidates.push({ ev, ...parsed });
+      }
+    } else {
+      // Wydarzenie bez godziny: tylko ściśle przyszłe dni (od jutra)
+      if (parsed.date.getTime() > startOfToday.getTime()) {
+        candidates.push({ ev, ...parsed });
+      }
     }
   }
 
