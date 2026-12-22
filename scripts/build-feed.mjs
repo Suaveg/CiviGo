@@ -50,25 +50,26 @@ function resolveUrl(href, baseUrl) {
   }
 }
 
+function hasFullYearDate(str) {
+  return /\b20\d{2}\b/.test(String(str || ""));
+}
+
 function parseDateFromText(text) {
   const s = String(text || "");
   let year = 0, month = 0, day = 0;
 
-  // YYYY-MM-DD lub YYYY.MM.DD
   let m = s.match(/\b(20\d{2})[-./](\d{1,2})[-./](\d{1,2})\b/);
   if (m) {
     year = Number(m[1]);
     month = Number(m[2]);
     day = Number(m[3]);
   } else {
-    // DD.MM.YYYY lub DD-MM-YYYY
     m = s.match(/\b(\d{1,2})[.-](\d{1,2})[.-](20\d{2})\b/);
     if (m) {
       day = Number(m[1]);
       month = Number(m[2]);
       year = Number(m[3]);
     } else {
-      // DD miesiąca YYYY (np. 30 grudnia 2026 r.)
       m = s.match(/\b(\d{1,2})\s+(stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|wrze[śs]nia|pa[źz]dziernika|listopada|grudnia)\s+(20\d{2})\b/i);
       if (m) {
         day = Number(m[1]);
@@ -81,7 +82,7 @@ function parseDateFromText(text) {
   if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
 
   let time = "";
-  const tm = s.match(/(?:godz\.?\s*|o\s+)?\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
+  const tm = s.match(/(?:godz\.?\s*|o\s+|,\s*|\s)\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
   if (tm) {
     time = `${pad(tm[1])}:${tm[2]}`;
   }
@@ -91,6 +92,42 @@ function parseDateFromText(text) {
   const sortKey = `${iso}T${time || "00:00"}`;
 
   return { iso, label, sortKey, time };
+}
+
+function extractMetryczkaDate(html) {
+  const plain = stripTags(html);
+  const labels = [
+    /Udostępniono\s*:?\s*([^\n]{0,40})/i,
+    /Data udostępnienia\s*:?\s*([^\n]{0,40})/i,
+    /Data publikacji\s*:?\s*([^\n]{0,40})/i,
+    /Opublikowano\s*:?\s*([^\n]{0,40})/i,
+    /Data wprowadzenia\s*:?\s*([^\n]{0,40})/i,
+    /Wytworzono\s*:?\s*([^\n]{0,40})/i
+  ];
+
+  for (const rx of labels) {
+    const m = plain.match(rx);
+    if (m && m[1]) {
+      const parsed = parseDateFromText(m[1]);
+      if (parsed) return parsed;
+    }
+  }
+  return null;
+}
+
+async function fetchHtml(url, timeoutMs = 12000) {
+  const res = await fetch(url, {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (compatible; CiviGoBot/1.0; +https://suaveg.github.io/CiviGo/)",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+      "Accept-Language": "pl-PL,pl;q=0.9"
+    },
+    signal: AbortSignal.timeout(timeoutMs)
+  });
+  if (!res.ok) return null;
+  const ct = String(res.headers.get("content-type") || "").toLowerCase();
+  if (ct && !ct.includes("html") && !ct.includes("xml") && !ct.includes("text")) return null;
+  return await res.text();
 }
 
 function extractItemsFromHtml(html, source) {
@@ -111,7 +148,6 @@ function extractItemsFromHtml(html, source) {
     const url = resolveUrl(rawHref, baseUrl);
     if (!url || seenUrls.has(url)) continue;
 
-    // Filtruj typowe linki nawigacyjne dla biuletyn.net i eSesja
     const mode = String(source.mode || "").toLowerCase();
     if (mode === "biuletyn_net") {
       if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
@@ -126,12 +162,12 @@ function extractItemsFromHtml(html, source) {
       }
     }
 
-    // Szukaj daty publikacji w otoczeniu linku (ok. 350 znaków przed i po)
-    const startIdx = Math.max(0, match.index - 350);
-    const endIdx = Math.min(html.length, anchorRegex.lastIndex + 350);
+    const startIdx = Math.max(0, match.index - 250);
+    const endIdx = Math.min(html.length, anchorRegex.lastIndex + 250);
     const contextText = stripTags(html.slice(startIdx, endIdx));
 
-    const parsedDate = parseDateFromText(contextText) || parseDateFromText(title);
+    // Data publikacji tylko z otoczenia linku (nie z samego tytułu typu "2027 rok")
+    const parsedDate = parseDateFromText(contextText);
 
     seenUrls.add(url);
     results.push({
@@ -152,19 +188,11 @@ function extractItemsFromHtml(html, source) {
 async function fetchSource(source) {
   if (!source?.url) return null;
   try {
-    const res = await fetch(source.url, {
-      headers: {
-        "User-Agent": "Mozilla/5.0 (compatible; CiviGoBot/1.0; +https://suaveg.github.io/CiviGo/)",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "pl-PL,pl;q=0.9"
-      },
-      signal: AbortSignal.timeout(15000)
-    });
-    if (!res.ok) {
-      console.warn(`[WARN] ${source.code}: HTTP ${res.status}`);
+    const html = await fetchHtml(source.url, 15000);
+    if (!html) {
+      console.warn(`[WARN] ${source.code}: brak HTML`);
       return null;
     }
-    const html = await res.text();
     const extracted = extractItemsFromHtml(html, source);
     console.log(`[OK] ${source.code}: pobrano ${extracted.length} wpisów`);
     return extracted;
@@ -172,6 +200,50 @@ async function fetchSource(source) {
     console.warn(`[WARN] ${source.code}: ${err.message}`);
     return null;
   }
+}
+
+async function enrichMissingDates(items, cachedByUrl) {
+  const MAX_DETAIL_FETCHES = 35;
+  let fetchedCount = 0;
+
+  for (const it of items) {
+    // 1. Jeśli mamy już w cache prawdziwą datę (z rokiem) dla tego URL — użyj jej
+    const cached = cachedByUrl.get(it.u);
+    if (!hasFullYearDate(it.d) && cached && hasFullYearDate(cached.d)) {
+      it.d = cached.d;
+      it.iso = cached.iso || parseDateFromText(cached.d)?.iso || "";
+      continue;
+    }
+
+    // 2. Jeśli nadal brak pełnej daty (albo była stara data bez roku), spróbuj odczytać Metryczkę ze strony wpisu
+    if (!hasFullYearDate(it.d) && it.u && !/\.pdf(\?|$)/i.test(it.u) && fetchedCount < MAX_DETAIL_FETCHES) {
+      fetchedCount++;
+      try {
+        const html = await fetchHtml(it.u, 8000);
+        if (html) {
+          const mDate = extractMetryczkaDate(html);
+          if (mDate) {
+            it.d = mDate.label;
+            it.iso = mDate.iso;
+          } else {
+            it.d = "";
+            it.iso = "";
+          }
+        }
+      } catch {
+        // Zostaw puste zamiast fałszywej daty pobrania
+        if (!hasFullYearDate(it.d)) {
+          it.d = "";
+          it.iso = "";
+        }
+      }
+    } else if (!hasFullYearDate(it.d)) {
+      it.d = "";
+      it.iso = "";
+    }
+  }
+
+  console.log(`[INFO] Sprawdzono metryczki dla ${fetchedCount} podstron`);
 }
 
 function buildEvents(items, existingEvents) {
@@ -185,7 +257,7 @@ function buildEvents(items, existingEvents) {
     if (seen.has(key)) return;
     seen.add(key);
 
-    // Priorytet: data wyciągnięta z tytułu posiedzenia, potem z pola d
+    // W Terminarzu priorytetem jest data posiedzenia z tytułu
     const fromTitle = parseDateFromText(title);
     const fromField = parseDateFromText(ev.d);
     const best = fromTitle || fromField;
@@ -217,8 +289,14 @@ function buildEvents(items, existingEvents) {
 }
 
 async function main() {
-  const fetchedBySource = new Map();
+  const cachedByUrl = new Map();
+  for (const oldIt of prevItems) {
+    if (oldIt?.u && hasFullYearDate(oldIt.d)) {
+      cachedByUrl.set(oldIt.u, oldIt);
+    }
+  }
 
+  const fetchedBySource = new Map();
   for (const src of sources) {
     const list = await fetchSource(src);
     if (Array.isArray(list) && list.length > 0) {
@@ -226,7 +304,6 @@ async function main() {
     }
   }
 
-  // Złóż listę wpisów: świeże z pobranych źródeł + zachowane stare dla źródeł, które nie odpowiedziały
   const combinedItems = [];
   const seenItemKeys = new Set();
 
@@ -242,14 +319,14 @@ async function main() {
   for (const oldIt of prevItems) {
     const key = oldIt.u || oldIt.id;
     if (seenItemKeys.has(key)) continue;
-    // Jeśli źródło nie zwróciło świeżych danych, zachowaj stare wpisy
     if (!fetchedBySource.has(oldIt.s)) {
       seenItemKeys.add(key);
-      combinedItems.push(oldIt);
+      combinedItems.push({ ...oldIt });
     }
   }
 
-  // Sortowanie wpisów od najnowszej daty publikacji
+  await enrichMissingDates(combinedItems, cachedByUrl);
+
   combinedItems.sort((a, b) => {
     const da = a.iso || parseDateFromText(a.d)?.iso || "0000-00-00";
     const db = b.iso || parseDateFromText(b.d)?.iso || "0000-00-00";
