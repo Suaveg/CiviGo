@@ -795,6 +795,7 @@ function renderEntries() {
       const safeUrl = getItemUrl(it);
       const jstName = getJstMeta(mapSourceToJst(it)).name;
       const pubDate = getItemDate(it);
+      const summary = String(it.summary || "").trim();
       return `
         <article class="item-card">
           <div class="item-meta">
@@ -802,6 +803,7 @@ function renderEntries() {
             ${pubDate ? `<span>${escapeHtml(pubDate)}</span>` : ""}
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
+          ${it.summary ? `<p class="item-summary" style="margin:4px 0 6px;color:var(--muted);font-size:13.5px">${escapeHtml(it.summary)}</p>` : ""}
           ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
         </article>
       `;
