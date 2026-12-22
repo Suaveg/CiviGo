@@ -111,7 +111,7 @@ let lastMainTab = "entries";
 let currentTab = "entries";
 
 let deferredInstallPrompt = null;
-let feedData = { items: [], events: [], updatedAt: null };
+let feedData = { items: [], events: [], sources: [], updatedAt: null };
 let activeChannel = "ALL";
 let searchQuery = "";
 
@@ -121,6 +121,13 @@ function escapeHtml(str) {
     .replace(/</g, "&lt;")
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
+}
+
+function sanitizeUrl(url) {
+  const s = String(url || "").trim();
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s) || s.startsWith("./") || s.startsWith("/")) return s;
+  return "";
 }
 
 function getJstMeta(id) {
@@ -332,18 +339,113 @@ async function testLocalAlert() {
 }
 
 // --- Dane (wyłącznie lokalne ./data/feed-full.json, zero zależności od radar-nr) ---
-function mapSourceToJst(item) {
-  const raw = String(item.jst || item.source || item.org || item.unit || "").toUpperCase();
-  if (raw.includes("MNR") || raw.includes("MIASTO")) return "MNR";
-  if (raw.includes("GNR") || raw.includes("GMINA")) return "GNR";
-  if (raw.includes("RAD")) return "RAD";
-  if (raw.includes("PKL") || raw.includes("POW")) return "PKL";
+function mapCodeToJst(code) {
+  const s = String(code || "").toUpperCase();
+  if (s.includes("MNR") || s.includes("MIASTO")) return "MNR";
+  if (s.includes("GNR") || s.includes("GMINA")) return "GNR";
+  if (s.includes("RAD")) return "RAD";
+  if (s.includes("PKL") || s.includes("POW")) return "PKL";
   return "MNR";
 }
 
+function mapSourceToJst(item) {
+  const raw =
+    item.jst ||
+    item.source_code ||
+    item.sourceCode ||
+    item.code ||
+    item.source ||
+    item.org ||
+    item.unit ||
+    "";
+  return mapCodeToJst(raw);
+}
+
 function mapChannel(item) {
-  const raw = String(item.channel || item.type || item.source || "").toUpperCase();
-  return raw.includes("ESESJA") || raw.includes("SESJ") ? "ESESJA" : "BIP";
+  const raw = String(
+    item.mode || item.channel || item.type || item.source_code || item.source || ""
+  ).toUpperCase();
+  return raw.includes("ESESJA") || raw.includes("SESJ") || raw.startsWith("ES-") ? "ESESJA" : "BIP";
+}
+
+function getItemTitle(it) {
+  return it.title || it.subject || it.name || it.heading || it.text || "Bez tytułu";
+}
+
+function getItemUrl(it) {
+  return sanitizeUrl(it.url || it.link || it.href || it.sourceUrl || "");
+}
+
+function getItemDate(it) {
+  return it.date || it.date_label || it.pubDate || it.published || it.publishedAt || it.created_at || "";
+}
+
+function normalizeFeedCollection(json) {
+  const sources = Array.isArray(json.sources) ? json.sources : [];
+  const sourceMap = new Map();
+  for (const s of sources) {
+    if (s && s.code) sourceMap.set(s.code, s);
+  }
+
+  const rawItems =
+    (Array.isArray(json.items) && json.items) ||
+    (Array.isArray(json.entries) && json.entries) ||
+    (Array.isArray(json.records) && json.records) ||
+    (Array.isArray(json.feed) && json.feed) ||
+    [];
+
+  const nestedItems = [];
+  const nestedEvents = [];
+  for (const s of sources) {
+    const baseCode = s.code || "";
+    const baseMode = s.mode || "";
+    for (const key of ["items", "entries", "records"]) {
+      if (Array.isArray(s[key])) {
+        for (const it of s[key]) {
+          nestedItems.push({ source_code: baseCode, mode: baseMode, ...it });
+        }
+      }
+    }
+    for (const key of ["events", "sessions", "meetings"]) {
+      if (Array.isArray(s[key])) {
+        for (const ev of s[key]) {
+          nestedEvents.push({ source_code: baseCode, mode: baseMode, ...ev });
+        }
+      }
+    }
+  }
+
+  const items = (rawItems.length ? rawItems : nestedItems).map((it) => {
+    const src = sourceMap.get(it.source_code || it.code) || {};
+    return {
+      ...it,
+      source_code: it.source_code || src.code || "",
+      mode: it.mode || src.mode || "",
+      url: it.url || it.link || src.url || ""
+    };
+  });
+
+  const rawEvents =
+    (Array.isArray(json.events) && json.events) ||
+    (Array.isArray(json.sessions) && json.sessions) ||
+    (Array.isArray(json.meetings) && json.meetings) ||
+    nestedEvents;
+
+  const events = rawEvents.map((ev) => {
+    const src = sourceMap.get(ev.source_code || ev.code) || {};
+    return {
+      ...ev,
+      source_code: ev.source_code || src.code || "",
+      mode: ev.mode || src.mode || ""
+    };
+  });
+
+  return {
+    items,
+    events,
+    sources,
+    updatedAt: json.updated_label || json.updatedAt || json.generatedAt || null
+  };
 }
 
 async function loadFeed() {
@@ -351,12 +453,10 @@ async function loadFeed() {
     const res = await fetch(`./data/feed-full.json?v=${ASSET_VER}`, { cache: "no-store" });
     if (!res.ok) return;
     const json = await res.json();
-    feedData = {
-      items: Array.isArray(json.items) ? json.items : (Array.isArray(json.entries) ? json.entries : []),
-      events: Array.isArray(json.events) ? json.events : [],
-      updatedAt: json.updatedAt || json.generatedAt || null
-    };
-    if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
+    feedData = normalizeFeedCollection(json);
+    if (feedData.updatedAt) {
+      setStatus(`Aktualizacja: ${feedData.updatedAt}`);
+    }
   } catch {}
 }
 
@@ -366,7 +466,7 @@ function getFilteredItems() {
   return feedData.items.filter((item) => {
     const jstOk = !allowed.length || allowed.includes(mapSourceToJst(item));
     const chOk = activeChannel === "ALL" || mapChannel(item) === activeChannel;
-    const text = `${item.title || ""} ${item.summary || ""} ${item.source || ""}`.toLowerCase();
+    const text = `${getItemTitle(item)} ${item.summary || ""} ${item.source || ""} ${item.source_code || ""}`.toLowerCase();
     return jstOk && chOk && (!q || text.includes(q));
   });
 }
@@ -380,8 +480,8 @@ function exportEventsIcs(events) {
   if (!events.length) return alert("Brak pozycji do eksportu.");
   const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Civigo//PL"];
   events.slice(0, 30).forEach((ev, i) => {
-    const dt = String(ev.date || ev.start || "").replace(/[^0-9]/g, "").slice(0, 8) || "20261223";
-    const title = String(ev.title || ev.name || "Posiedzenie").replace(/[,;\r\n]/g, " ");
+    const dt = String(getItemDate(ev)).replace(/[^0-9]/g, "").slice(0, 8) || "20261223";
+    const title = String(getItemTitle(ev)).replace(/[,;\r\n]/g, " ");
     lines.push("BEGIN:VEVENT", `UID:civigo-${i}@local`, `DTSTART;VALUE=DATE:${dt}`, `SUMMARY:${title}`, "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
@@ -422,6 +522,32 @@ function switchTab(tab) {
   });
 }
 
+function renderSourcesFallback(listEl, allowed) {
+  const matching = feedData.sources.filter((s) => !allowed.length || allowed.includes(mapCodeToJst(s.code)));
+  const cards = (matching.length ? matching : feedData.sources).slice(0, 20);
+  if (!cards.length) {
+    listEl.innerHTML = `<div class="notice">Brak wpisów dla aktywnych JST/filtrów.</div>`;
+    return;
+  }
+  listEl.innerHTML =
+    `<div class="notice" style="margin-bottom:10px">Plik <code>feed-full.json</code> zawiera na razie rejestr źródeł (bez wpisów). Poniżej skonfigurowane źródła:</div>` +
+    cards
+      .map((s) => {
+        const safeUrl = sanitizeUrl(s.url);
+        return `
+          <article class="item-card">
+            <div class="item-meta">
+              <span class="badge">${escapeHtml(mapCodeToJst(s.code))}</span>
+              <span class="badge">${escapeHtml(String(s.mode || "source").toUpperCase())}</span>
+            </div>
+            <h3 class="item-title">${escapeHtml(s.name || s.code || "Źródło")}</h3>
+            ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+          </article>
+        `;
+      })
+      .join("");
+}
+
 function renderEntries() {
   const isTourist = state.activeView === "tourist";
   const heading = document.getElementById("entriesHeading");
@@ -443,21 +569,30 @@ function renderEntries() {
 
   const items = getFilteredItems().slice(0, 40);
   if (!items.length) {
+    if (!feedData.items.length && feedData.sources.length) {
+      renderSourcesFallback(listEl, active);
+      return;
+    }
     listEl.innerHTML = `<div class="notice">Brak wpisów dla aktywnych JST/filtrów.</div>`;
     return;
   }
 
-  listEl.innerHTML = items.map((it) => `
-    <article class="item-card">
-      <div class="item-meta">
-        <span class="badge">${escapeHtml(mapSourceToJst(it))}</span>
-        <span class="badge">${escapeHtml(mapChannel(it))}</span>
-        <span>${escapeHtml(it.date || it.pubDate || "")}</span>
-      </div>
-      <h3 class="item-title">${escapeHtml(it.title || "Bez tytułu")}</h3>
-      ${it.url ? `<a class="item-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
-    </article>
-  `).join("");
+  listEl.innerHTML = items
+    .map((it) => {
+      const safeUrl = getItemUrl(it);
+      return `
+        <article class="item-card">
+          <div class="item-meta">
+            <span class="badge">${escapeHtml(mapSourceToJst(it))}</span>
+            <span class="badge">${escapeHtml(mapChannel(it))}</span>
+            <span>${escapeHtml(getItemDate(it))}</span>
+          </div>
+          <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
+          ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+        </article>
+      `;
+    })
+    .join("");
 }
 
 function renderEvents() {
@@ -468,15 +603,17 @@ function renderEvents() {
     el.innerHTML = `<div class="notice">Brak wydarzeń/posiedzeń dla aktywnych JST.</div>`;
     return;
   }
-  el.innerHTML = events.map((ev) => `
-    <article class="item-card">
-      <div class="item-meta">
-        <span class="badge">${escapeHtml(mapSourceToJst(ev))}</span>
-        <span>${escapeHtml(ev.date || ev.start || "")}</span>
-      </div>
-      <h3 class="item-title">${escapeHtml(ev.title || ev.name || "Posiedzenie")}</h3>
-    </article>
-  `).join("");
+  el.innerHTML = events
+    .map((ev) => `
+      <article class="item-card">
+        <div class="item-meta">
+          <span class="badge">${escapeHtml(mapSourceToJst(ev))}</span>
+          <span>${escapeHtml(getItemDate(ev))}</span>
+        </div>
+        <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
+      </article>
+    `)
+    .join("");
 }
 
 function renderConfig() {
