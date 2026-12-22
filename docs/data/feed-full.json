@@ -1,6 +1,6 @@
 {
-  "ts": 1797967104,
-  "updated_label": "22.12.2026 20:18",
+  "ts": 1797968749,
+  "updated_label": "22.12.2026 20:45",
   "sources": [
     {
       "code": "ES-MNR",
@@ -451,6 +451,14 @@
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
+      "d": "09.04.2024 13:02",
+      "iso": "2024-04-09",
+      "t": "Wyniki wyborów",
+      "u": "https://bip.powiat.klodzko.pl/7804/wyniki-wyborow.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
       "d": "04.03.2024 16:24",
       "iso": "2024-03-04",
       "t": "Uchwały Powiatowej Komisji Wyborczej",
@@ -463,6 +471,62 @@
       "iso": "2023-11-17",
       "t": "Okręgi wyborcze i liczba mandatów",
       "u": "https://bip.powiat.klodzko.pl/7125/okregi-wyborcze-i-liczba-mandatow.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "17.11.2023 10:30",
+      "iso": "2023-11-17",
+      "t": "Powiatowa komisja wyborcza",
+      "u": "https://bip.powiat.klodzko.pl/7127/powiatowa-komisja-wyborcza.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "17.11.2023 10:31",
+      "iso": "2023-11-17",
+      "t": "Listy kandydatów w wyborach do Rady Powiatu Kłodzkiego",
+      "u": "https://bip.powiat.klodzko.pl/7128/listy-kandydatow-w-wyborach-do-rady-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "17.11.2023 10:32",
+      "iso": "2023-11-17",
+      "t": "Komunikaty i informacje",
+      "u": "https://bip.powiat.klodzko.pl/7129/komunikaty-i-informacje.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "17.11.2023 10:33",
+      "iso": "2023-11-17",
+      "t": "Wygaśnięcia mandatów",
+      "u": "https://bip.powiat.klodzko.pl/7130/wygasniecia-mandatow.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "26.04.2022 11:36",
+      "iso": "2022-04-26",
+      "t": "Tłumacz języka migowego",
+      "u": "https://bip.powiat.klodzko.pl/3968/tlumacz-jezyka-migowego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "26.04.2022 11:37",
+      "iso": "2022-04-26",
+      "t": "Wniosek o zapewnienie dostępności",
+      "u": "https://bip.powiat.klodzko.pl/3969/wniosek-o-zapewnienie-dostepnosci.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "26.04.2022 11:37",
+      "iso": "2022-04-26",
+      "t": "Raport o stanie zapewnienia dostępności osobom ze szczególnymi potrzebami",
+      "u": "https://bip.powiat.klodzko.pl/3967/raport-o-stanie-zapewnienia-dostepnosci-osobom-ze-szczegolnymi-potrzebami.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
@@ -495,6 +559,14 @@
       "iso": "2021-01-29",
       "t": "Informacje ogólne",
       "u": "https://bip.powiat.klodzko.pl/829/rada-powiatu-klodzkiego-informacje-ogolne.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "29.01.2021 08:45",
+      "iso": "2021-01-29",
+      "t": "Informacje ogólne",
+      "u": "https://bip.powiat.klodzko.pl/833/zarzad-powiatu-klodzkiego-informacje-ogolne.html"
     },
     {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
@@ -669,32 +741,8 @@
       "s": "BIP-PKL",
       "d": "",
       "iso": "",
-      "t": "Tłumacz języka migowego",
-      "u": "https://bip.powiat.klodzko.pl/3968/tlumacz-jezyka-migowego.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Wniosek o zapewnienie dostępności",
-      "u": "https://bip.powiat.klodzko.pl/3969/wniosek-o-zapewnienie-dostepnosci.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
       "t": "Plany działań na rzecz poprawy zapewnienia dostępności",
       "u": "https://bip.powiat.klodzko.pl/5436/plany-dzialan-na-rzecz-poprawy-zapewnienia-dostepnosci-osobom-ze-szczegolnymi-potrzebami-w-starostwie-powiatowym-w-klodzku.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Raport o stanie zapewnienia dostępności osobom ze szczególnymi potrzebami",
-      "u": "https://bip.powiat.klodzko.pl/3967/raport-o-stanie-zapewnienia-dostepnosci-osobom-ze-szczegolnymi-potrzebami.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
@@ -735,54 +783,6 @@
       "iso": "",
       "t": "Interpelacje oraz zapytania radnych wraz z odpowiedziami",
       "u": "https://bip.powiat.klodzko.pl/832/interpelacje-oraz-zapytania-radnych-wraz-z-odpowiedziami.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Powiatowa komisja wyborcza",
-      "u": "https://bip.powiat.klodzko.pl/7127/powiatowa-komisja-wyborcza.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Listy kandydatów w wyborach do Rady Powiatu Kłodzkiego",
-      "u": "https://bip.powiat.klodzko.pl/7128/listy-kandydatow-w-wyborach-do-rady-powiatu-klodzkiego.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Komunikaty i informacje",
-      "u": "https://bip.powiat.klodzko.pl/7129/komunikaty-i-informacje.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Wyniki wyborów",
-      "u": "https://bip.powiat.klodzko.pl/7804/wyniki-wyborow.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Wygaśnięcia mandatów",
-      "u": "https://bip.powiat.klodzko.pl/7130/wygasniecia-mandatow.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "",
-      "iso": "",
-      "t": "Informacje ogólne",
-      "u": "https://bip.powiat.klodzko.pl/833/zarzad-powiatu-klodzkiego-informacje-ogolne.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
