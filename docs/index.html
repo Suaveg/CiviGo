@@ -6,19 +6,19 @@
   <meta name="theme-color" content="#0e243d" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=101" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=101" />
-  <link rel="shortcut icon" href="./icon-192.png?v=101" />
-  <link rel="manifest" href="./manifest.webmanifest?v=101" />
-  <link rel="apple-touch-icon" href="./icon-192.png?v=101" />
-  <link rel="stylesheet" href="./styles.css?v=101" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=106" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=106" />
+  <link rel="shortcut icon" href="./icon-192.png?v=106" />
+  <link rel="manifest" href="./manifest.webmanifest?v=106" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=106" />
+  <link rel="stylesheet" href="./styles.css?v=106" />
   <title>LocalWatch (beta) — Powiat Kłodzki</title>
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-wrap">
-        <img src="./icon-192.png?v=201" alt="Civigo" class="brand-logo" />
+        <img src="./icon-192.png?v=106" alt="LocalWatch" class="brand-logo" />
         <div class="brand-text">
           <div class="brand-title-row">
             <h1>LocalWatch</h1>
@@ -121,76 +121,76 @@
     </section>
 
     <section id="tab-info" class="tab-panel">
-  <div class="card" style="margin-bottom:14px">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
-      <h2 style="margin:0">O aplikacji</h2>
-      <span class="badge">v1.0.4 beta</span>
-    </div>
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+          <h2 style="margin:0">O aplikacji</h2>
+          <span class="badge">v1.0.6 beta</span>
+        </div>
 
-    <div class="card" style="display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:12px;border-left:4px solid #c8102e">
-      <img src="./author.jpg" alt="Sławomir T. Nowak" style="width:56px;height:56px;border-radius:10px;object-fit:cover" />
-      <div>
-        <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#c8102e;text-transform:uppercase">Twórca aplikacji</div>
-        <div style="font-size:17px;font-weight:700">Sławomir T. Nowak</div>
+        <div class="card" style="display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:12px;border-left:4px solid #c8102e">
+          <img src="./author.jpg" alt="Sławomir T. Nowak" style="width:56px;height:56px;border-radius:10px;object-fit:cover" />
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#c8102e;text-transform:uppercase">Twórca aplikacji</div>
+            <div style="font-size:17px;font-weight:700">Sławomir T. Nowak</div>
+          </div>
+        </div>
+
+        <p style="margin:0 0 12px;font-size:14px;line-height:1.5">
+          <strong>LocalWatch</strong> zbiera w jednym miejscu aktualności z lokalnych BIP-ów i platformy eSesja, terminarz sesji i komisji oraz informacje lokalne dla <strong>Powiatu Kłodzkiego</strong> z podziałem na tryb <strong>Mieszkaniec</strong> i <strong>Turysta</strong>.
+        </p>
+
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin-bottom:12px;font-size:13.5px">
+          <span>Ostatnia aktualizacja danych:</span>
+          <strong id="infoLastUpdated">—</strong>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <button id="btnInstallInfo" class="btn primary" type="button">Zainstaluj aplikację</button>
+          <button id="btnShareInfo" class="btn" type="button">Udostępnij aplikację</button>
+          <button id="btnTestAlert" class="btn" type="button">Test powiadomienia</button>
+        </div>
+
+        <div class="notice">
+          Projekt ma charakter obywatelski i nieoficjalny. Terminy odczytywane automatycznie warto przed spotkaniem potwierdzić w oryginalnym dokumencie urzędowym.
+        </div>
       </div>
-    </div>
 
-    <p style="margin:0 0 12px;font-size:14px;line-height:1.5">
-      <strong>LocalWatch</strong> zbiera w jednym miejscu aktualności z lokalnych BIP-ów i platformy eSesja, terminarz sesji i komisji oraz informacje lokalne dla <strong>Powiatu Kłodzkiego</strong> z podziałem na tryb <strong>Mieszkaniec</strong> i <strong>Turysta</strong>.
-    </p>
-
-    <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin-bottom:12px;font-size:13.5px">
-      <span>Ostatnia aktualizacja danych:</span>
-      <strong id="infoLastUpdated">—</strong>
-    </div>
-
-    <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
-      <button id="btnInstallInfo" class="btn primary" type="button">Zainstaluj aplikację</button>
-      <button id="btnShareInfo" class="btn" type="button">Udostępnij aplikację</button>
-      <button id="btnTestAlert" class="btn" type="button">Test powiadomienia</button>
-    </div>
-
-    <div class="notice">
-      Projekt ma charakter obywatelski i nieoficjalny. Terminy odczytywane automatycznie warto przed spotkaniem potwierdzić w oryginalnym dokumencie urzędowym.
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:14px">
-    <h3 style="margin:0 0 10px">Źródła danych</h3>
-    <div id="infoSourcesList" style="display:flex;flex-direction:column;gap:8px">
-      <div class="notice">Ładowanie listy źródeł…</div>
-    </div>
-  </div>
-
-  <div class="card" style="margin-bottom:14px">
-    <h3 style="margin:0 0 10px">Instrukcje i pomoc</h3>
-    <details style="margin-bottom:8px">
-      <summary style="cursor:pointer;font-weight:600;font-size:14px">Jak zainstalować na Androidzie i iPhonie</summary>
-      <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
-        <p style="margin:0 0 6px"><strong>Android (Chrome):</strong> kliknij przycisk <em>Zainstaluj aplikację</em> powyżej albo otwórz menu przeglądarki (⋮) → <em>Zainstaluj aplikację</em> / <em>Dodaj do ekranu głównego</em>.</p>
-        <p style="margin:0"><strong>iPhone / iPad (Safari):</strong> kliknij ikonę <em>Udostępnij</em> (kwadrat ze strzałką w górę) → wybierz <em>Do ekranu początkowego</em>.</p>
+      <div class="card" style="margin-bottom:14px">
+        <h3 style="margin:0 0 10px">Źródła danych</h3>
+        <div id="infoSourcesList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="notice">Ładowanie listy źródeł…</div>
+        </div>
       </div>
-    </details>
-    <details>
-      <summary style="cursor:pointer;font-weight:600;font-size:14px">Tryb Mieszkaniec vs Turysta</summary>
-      <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
-        <p style="margin:0 0 6px"><strong>Mieszkaniec:</strong> zapamiętuje Twoje stałe gminy i pozwala dziedziczyć je w modułach (Wpisy, Terminarz, Drogi, Alerty).</p>
-        <p style="margin:0"><strong>Turysta:</strong> pozwala przełączyć się na gminę wykrytą przez GPS (lub tryb awaryjny poza regionem) bez zmieniania Twoich domowych ustawień.</p>
-      </div>
-    </details>
-  </div>
 
-  <div class="card">
-    <h3 style="margin:0 0 8px">Prywatność i pamięć aplikacji</h3>
-    <p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)">
-      Aplikacja nie wymaga konta i nie zbiera danych osobowych. Wybrane JST i motyw zapisują się wyłącznie lokalnie w pamięci przeglądarki. Lokalizacja GPS jest sprawdzana wyłącznie lokalnie na podstawie granic gmin (<code>boundaries.geojson</code>) — współrzędne nigdzie nie są wysyłane.
-    </p>
-    <button id="btnForceUpdate" class="btn" type="button">Wymuś aktualizację aplikacji</button>
-    <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">
-      Czyści pamięć podręczną plików (bez usuwania wybranych filtrów JST) i pobiera najnowszą wersję.
-    </p>
-  </div>
-</section>
+      <div class="card" style="margin-bottom:14px">
+        <h3 style="margin:0 0 10px">Instrukcje i pomoc</h3>
+        <details style="margin-bottom:8px">
+          <summary style="cursor:pointer;font-weight:600;font-size:14px">Jak zainstalować na Androidzie i iPhonie</summary>
+          <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
+            <p style="margin:0 0 6px"><strong>Android (Chrome):</strong> kliknij przycisk <em>Zainstaluj aplikację</em> powyżej albo otwórz menu przeglądarki (⋮) → <em>Zainstaluj aplikację</em> / <em>Dodaj do ekranu głównego</em>.</p>
+            <p style="margin:0"><strong>iPhone / iPad (Safari):</strong> kliknij ikonę <em>Udostępnij</em> (kwadrat ze strzałką w górę) → wybierz <em>Do ekranu początkowego</em>.</p>
+          </div>
+        </details>
+        <details>
+          <summary style="cursor:pointer;font-weight:600;font-size:14px">Tryb Mieszkaniec vs Turysta</summary>
+          <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
+            <p style="margin:0 0 6px"><strong>Mieszkaniec:</strong> zapamiętuje Twoje stałe gminy i pozwala dziedziczyć je w modułach (Wpisy, Terminarz, Drogi, Alerty).</p>
+            <p style="margin:0"><strong>Turysta:</strong> pozwala przełączyć się na gminę wykrytą przez GPS (lub tryb awaryjny poza regionem) bez zmieniania Twoich domowych ustawień.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px">Prywatność i pamięć aplikacji</h3>
+        <p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)">
+          Aplikacja nie wymaga konta i nie zbiera danych osobowych. Wybrane JST i motyw zapisują się wyłącznie lokalnie w pamięci przeglądarki. Lokalizacja GPS jest sprawdzana wyłącznie lokalnie na podstawie granic gmin (<code>boundaries.geojson</code>) — współrzędne nigdzie nie są wysyłane.
+        </p>
+        <button id="btnForceUpdate" class="btn" type="button">Wymuś aktualizację aplikacji</button>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">
+          Czyści pamięć podręczną plików (bez usuwania wybranych filtrów JST) i pobiera najnowszą wersję.
+        </p>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Nawigacja główna">
@@ -202,6 +202,6 @@
     </div>
   </nav>
 
-  <script src="./app.js?v=101"></script>
+  <script src="./app.js?v=106"></script>
 </body>
 </html>
