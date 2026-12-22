@@ -447,19 +447,15 @@ function parseEventDateObj(ev) {
   return { date: new Date(y, m - 1, d, hh, mm, 0, 0), hasTime };
 }
 
-function formatCountdown(targetDate, hasTime) {
+function formatCountdown(targetDate) {
   const now = new Date();
-  const diffMs = targetDate.getTime() - now.getTime();
-  if (diffMs <= 0) return "W trakcie / dzisiaj";
+  const startToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const startTarget = new Date(targetDate.getFullYear(), targetDate.getMonth(), targetDate.getDate()).getTime();
+  const diffDays = Math.round((startTarget - startToday) / (24 * 60 * 60 * 1000));
 
-  const totalMins = Math.floor(diffMs / 60000);
-  const days = Math.floor(totalMins / (60 * 24));
-  const hours = Math.floor((totalMins % (60 * 24)) / 60);
-  const mins = totalMins % 60;
-
-  if (days > 0) return `Za ${days}d ${hours}h`;
-  if (hours > 0) return hasTime ? `Za ${hours}h ${mins}m` : `Za ${hours}h`;
-  return `Za ${Math.max(1, mins)} min`;
+  if (diffDays <= 0) return "Dzisiaj";
+  if (diffDays === 1) return "Jutro";
+  return `Za ${diffDays} dni`;
 }
 
 function toIcsDate(ev) {
