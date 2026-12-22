@@ -16,9 +16,16 @@ const MONTHS_PL = {
 
 const MIN_FRESH_YEAR = 2025;
 
-const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|wykaz telefonów|pracownicy wydziału|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|wykaz telefonów|wykaz pracowników|pracownicy wydziału|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
 
 const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)$/i;
+
+function isZpaibRecord(itemOrTitle) {
+  const rawVal = typeof itemOrTitle === "string"
+    ? itemOrTitle
+    : `${itemOrTitle?.t || ""} ${itemOrTitle?.u || ""}`;
+  return /\bzpaib[.\-_]?\d|\bzpaib\b/i.test(rawVal);
+}
 
 function isScheduledMeetingTitle(title) {
   const s = String(title || "").trim();
@@ -43,15 +50,6 @@ function isBareIdentifierTitle(title) {
     /^opinia\s+rio\b/i.test(s) ||
     /^(wa[żz]na\s+informacja|wykaz\s+telefon[oó]w|pracownicy\s+wydzia[łl]u)$/i.test(s)
   );
-}
-
-function looksLikePersonOnly(s) {
-  const clean = String(s || "").trim();
-  if (!clean) return false;
-  if (/\b(budowa|monta[żz]|rozbudowa|przebudowa|instalacj|sieci|ul\.|dz\.|przy[jję]to|nowa\s+ruda|radk[oó]w|k[łl]odzko)\b/i.test(clean)) {
-    return false;
-  }
-  return /^[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+(?:\s+(?:i|oraz)\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+|\s+[A-ZŁŚŻŹĆŃ][a-złśżźća-ząęóśłżźćń]+){1,3}$/.test(clean);
 }
 
 function pad(n) {
@@ -191,36 +189,7 @@ function cleanSummaryText(text) {
     .slice(0, 190);
 }
 
-function extractPowiatZpaibSummary(html, title = "") {
-  const blockHtml = stripChromeSections(html);
-
-  const withBreaks = blockHtml
-    .replace(/<\/(p|div|li|tr|h[1-6]|dt|dd|td|th|section|article)|br\s*\/?>/gi, "\n")
-    .replace(/<[^>]+>/g, " ");
-
-  const lines = withBreaks
-    .split(/\r?\n/)
-    .map((l) => decodeHtml(l))
-    .filter((l) => l.length >= 4 && l.length <= 220)
-    .filter((l) => !/^(menu|bip\.gov\.pl|internetowy\s+serwis\s+powiatu\s+k[łl]odzkiego|menu\s+redakcyjne|starostwo\s+powiatowe\s+w\s+k[łl]odzku|wyszukiwarka|wpisz\s+fraz[eę]|metryczka|xml|drukuj|obowi[aą]zuje|wytworzono|wprowadzono|udost[eę]pniono|przez:|od\s+\d{2}[-.]\d{2}[-.]20\d{2}|do\s+\d{2}[-.]\d{2}[-.]20\d{2})/i.test(l))
-    .filter((l) => {
-      const t = String(title || "").trim().toLowerCase();
-      if (!t) return true;
-      const low = l.toLowerCase();
-      return low !== t && !low.startsWith(t + " ");
-    });
-
-  if (!lines.length) return "";
-
-  const withoutPersons = lines.filter((l) => !looksLikePersonOnly(l));
-  const picked = (withoutPersons.length ? withoutPersons : lines)
-    .filter((l) => !/^przy[jję]to\s+bez\s+sprzeciwu/i.test(l))
-    .slice(0, 2);
-
-  return cleanSummaryText(picked.join(" • "));
-}
-
-function extractSummaryFromHtml(html, title = "") {
+function extractSummaryFromHtml(html) {
   const cleanHtml = stripChromeSections(html);
   const plain = stripTags(cleanHtml);
 
@@ -240,11 +209,6 @@ function extractSummaryFromHtml(html, title = "") {
   if (m && m[1]) {
     const cleaned = cleanSummaryText(m[1]);
     if (cleaned.length >= 10) return cleaned;
-  }
-
-  if (/zpaib/i.test(title) || /bip\.powiat\.klodzko\.pl/i.test(html)) {
-    const zpaib = extractPowiatZpaibSummary(html, title);
-    if (zpaib) return zpaib;
   }
 
   const meta = String(html || "").match(
@@ -296,11 +260,11 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
     const rawHref = match[1];
     const title = stripTags(match[2]);
 
-    if (isJunkTitle(title)) continue;
+    if (isJunkTitle(title) || isZpaibRecord(title)) continue;
     if (!allowHubs && SECTION_HUB_REGEX.test(title)) continue;
 
     const url = resolveUrl(rawHref, baseUrl);
-    if (!url || seenUrls.has(url)) continue;
+    if (!url || seenUrls.has(url) || isZpaibRecord(url)) continue;
 
     const titleKey = title.toLowerCase();
     if (!allowHubs && seenTitles.has(titleKey)) continue;
@@ -358,7 +322,7 @@ async function fetchPowiatSubsections(rootHtml, source) {
       if (!subHtml) continue;
       const subItems = extractItemsFromHtml(subHtml, source, { baseUrl: hub.u });
       for (const item of subItems) {
-        if (seenUrls.has(item.u)) continue;
+        if (seenUrls.has(item.u) || isZpaibRecord(item)) continue;
         seenUrls.add(item.u);
         collected.push(item);
       }
@@ -383,7 +347,7 @@ async function fetchSource(source) {
       const subItems = await fetchPowiatSubsections(html, source);
       const merged = new Map();
       for (const it of [...subItems, ...extracted]) {
-        if (!merged.has(it.u)) merged.set(it.u, it);
+        if (!merged.has(it.u) && !isZpaibRecord(it)) merged.set(it.u, it);
       }
       extracted = Array.from(merged.values());
     }
@@ -397,11 +361,13 @@ async function fetchSource(source) {
 }
 
 async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
-  const DEFAULT_MAX_PER_SOURCE = 40;
+  const MAX_PER_SOURCE = 40;
   const perSourceCount = new Map();
   const candidates = [];
 
   for (const it of items) {
+    if (isZpaibRecord(it)) continue;
+
     const cached = cachedByUrl.get(it.u);
     if (cached) {
       if (!hasFullYearDate(it.d) && hasFullYearDate(cached.d)) {
@@ -411,13 +377,13 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
         it.d = cached.d;
         it.iso = cached.iso || parseDateFromText(cached.d)?.iso || it.iso;
       }
-      if (!it.summary && cached.summary && !looksLikePersonOnly(cached.summary)) {
+      if (!it.summary && cached.summary) {
         it.summary = cleanSummaryText(cached.summary);
       }
     }
 
     const needsTime = isScheduledMeetingTitle(it.t) && !hasTimePart(it.d);
-    const needsSummary = isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary));
+    const needsSummary = isBareIdentifierTitle(it.t) && !it.summary;
     const needsDate = !hasFullYearDate(it.d);
 
     if (needsDate || needsTime || needsSummary) {
@@ -429,9 +395,8 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
 
   const toFetch = [];
   for (const { it } of candidates) {
-    const maxForSource = String(it.s || "").toUpperCase() === "PKL" ? 70 : DEFAULT_MAX_PER_SOURCE;
     const cnt = perSourceCount.get(it.s) || 0;
-    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < maxForSource) {
+    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
       perSourceCount.set(it.s, cnt + 1);
       toFetch.push(it);
     } else if (!hasFullYearDate(it.d)) {
@@ -465,8 +430,8 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
             it.iso = "";
           }
 
-          if (isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary))) {
-            const summary = extractSummaryFromHtml(html, it.t);
+          if (isBareIdentifierTitle(it.t) && !it.summary) {
+            const summary = extractSummaryFromHtml(html);
             if (summary) it.summary = summary;
           }
         } catch {
@@ -532,7 +497,7 @@ function buildEvents(items, existingEvents) {
 async function main() {
   const cachedByUrl = new Map();
   for (const oldIt of prevItems) {
-    if (oldIt?.u && (hasFullYearDate(oldIt.d) || oldIt.summary)) {
+    if (oldIt?.u && !isZpaibRecord(oldIt) && (hasFullYearDate(oldIt.d) || oldIt.summary)) {
       cachedByUrl.set(oldIt.u, oldIt);
     }
   }
@@ -550,6 +515,7 @@ async function main() {
 
   for (const [, list] of fetchedBySource) {
     for (const it of list) {
+      if (isZpaibRecord(it)) continue;
       const key = it.u || it.id;
       if (seenItemKeys.has(key)) continue;
       seenItemKeys.add(key);
@@ -558,6 +524,7 @@ async function main() {
   }
 
   for (const oldIt of prevItems) {
+    if (isZpaibRecord(oldIt)) continue;
     const key = oldIt.u || oldIt.id;
     if (seenItemKeys.has(key) || isJunkTitle(oldIt.t)) continue;
     if (!fetchedBySource.has(oldIt.s)) {
@@ -569,7 +536,7 @@ async function main() {
   await enrichMissingDatesAndSummaries(combinedItems, cachedByUrl);
 
   const cleanedItems = combinedItems.filter((it) => {
-    if (isJunkTitle(it.t)) return false;
+    if (isJunkTitle(it.t) || isZpaibRecord(it)) return false;
     const yr = getItemYear(it);
     if (yr > 0 && yr < MIN_FRESH_YEAR && !isScheduledMeetingTitle(it.t)) {
       return false;
