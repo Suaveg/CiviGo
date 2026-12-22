@@ -176,7 +176,7 @@ function extractMetryczkaDate(html) {
 
 function cleanSummaryText(text) {
   return String(text || "")
-    .replace(/\b(status|za[łl][aą]czniki?|metryczka|data\s+(opublikowania|wytworzenia|aktualizacji)|wytworzy[łl]|opublikowa[łl]\s+w\s+bip|odpowiedzialny\s+za\s+tre[śs][ćc]|liczba\s+wy[śs]wietle[ńn])\s*:[\s\S]*$/i, "")
+    .replace(/\b(status|z\s+dnia|wydane\s+przez|za[łl][aą]czniki?|metryczka|data\s+(opublikowania|wytworzenia|aktualizacji)|wytworzy[łl]|opublikowa[łl]\s+w\s+bip|odpowiedzialny\s+za\s+tre[śs][ćc]|liczba\s+wy[śs]wietle[ńn]|liczba\s+pobra[ńn])\s*:[\s\S]*$/i, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, 190);
@@ -186,16 +186,22 @@ function extractSummaryFromHtml(html) {
   const cleanHtml = stripChromeSections(html);
   const plain = stripTags(cleanHtml);
 
-  const labeled = plain.match(/\b(?:przedmiot|temat|opis)\s*:\s*([^.\n]{12,190})/i);
-  if (labeled && labeled[1]) {
-    const cleaned = cleanSummaryText(labeled[1]);
-    if (cleaned.length >= 12) return cleaned;
+  const wSprawie = plain.match(/\bW\s+sprawie\s*:\s*([^\n]{8,190})/i);
+  if (wSprawie && wSprawie[1]) {
+    const cleaned = cleanSummaryText(wSprawie[1]);
+    if (cleaned.length >= 8) return cleaned;
   }
 
-  const m = plain.match(/\b(w\s+sprawie\s+[^.\n]{12,190}|dotyczy\s+[^.\n]{12,190})/i);
+  const labeled = plain.match(/\b(?:przedmiot|temat|opis)\s*:\s*([^.\n]{10,190})/i);
+  if (labeled && labeled[1]) {
+    const cleaned = cleanSummaryText(labeled[1]);
+    if (cleaned.length >= 10) return cleaned;
+  }
+
+  const m = plain.match(/\b(w\s+sprawie\s+[^.\n]{10,190}|dotyczy\s+[^.\n]{10,190})/i);
   if (m && m[1]) {
     const cleaned = cleanSummaryText(m[1]);
-    if (cleaned.length >= 12) return cleaned;
+    if (cleaned.length >= 10) return cleaned;
   }
 
   const meta = String(html || "").match(
@@ -350,7 +356,7 @@ async function fetchSource(source) {
 async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
   const MAX_PER_SOURCE = 40;
   const perSourceCount = new Map();
-  const toFetch = [];
+  const candidates = [];
 
   for (const it of items) {
     const cached = cachedByUrl.get(it.u);
@@ -369,16 +375,25 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
 
     const needsTime = isScheduledMeetingTitle(it.t) && !hasTimePart(it.d);
     const needsSummary = isBareIdentifierTitle(it.t) && !it.summary;
+    const needsDate = !hasFullYearDate(it.d);
 
-    if (!hasFullYearDate(it.d) || needsTime || needsSummary) {
-      const cnt = perSourceCount.get(it.s) || 0;
-      if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
-        perSourceCount.set(it.s, cnt + 1);
-        toFetch.push(it);
-      } else if (!hasFullYearDate(it.d)) {
-        it.d = "";
-        it.iso = "";
-      }
+    if (needsDate || needsTime || needsSummary) {
+      candidates.push({ it, priority: needsSummary ? 0 : 1 });
+    }
+  }
+
+  // Najpierw wpisy z "gołym" numerem/tytułem bez opisu, żeby nie wyczerpać limitu na samych datach
+  candidates.sort((a, b) => a.priority - b.priority);
+
+  const toFetch = [];
+  for (const { it } of candidates) {
+    const cnt = perSourceCount.get(it.s) || 0;
+    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < MAX_PER_SOURCE) {
+      perSourceCount.set(it.s, cnt + 1);
+      toFetch.push(it);
+    } else if (!hasFullYearDate(it.d)) {
+      it.d = "";
+      it.iso = "";
     }
   }
 
