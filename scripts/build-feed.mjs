@@ -36,6 +36,7 @@ function isBareIdentifierTitle(title) {
   const s = String(title || "").trim();
   if (!s) return true;
   return (
+    /^\d+\s*\/\s*\d{2,4}$/i.test(s) ||
     /^\d+\s*\/\s*[IVXLCDM]+\s*\/\s*\d{2,4}$/i.test(s) ||
     /^(zarz[aą]dzenie(\s+nr)?|uchwa[łl]a(\s+nr)?)\s+[a-z0-9./-]+$/i.test(s) ||
     /^[A-ZŁŚŻŹĆŃ]{2,}\.[0-9A-Z./-]+$/i.test(s) ||
@@ -173,21 +174,36 @@ function extractMetryczkaDate(html) {
   return null;
 }
 
+function cleanSummaryText(text) {
+  return String(text || "")
+    .replace(/\b(status|za[łl][aą]czniki?|metryczka|data\s+(opublikowania|wytworzenia|aktualizacji)|wytworzy[łl]|opublikowa[łl]\s+w\s+bip|odpowiedzialny\s+za\s+tre[śs][ćc]|liczba\s+wy[śs]wietle[ńn])\s*:[\s\S]*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 190);
+}
+
 function extractSummaryFromHtml(html) {
   const cleanHtml = stripChromeSections(html);
   const plain = stripTags(cleanHtml);
 
-  const m = plain.match(/\b(w\s+sprawie\s+[^.]{15,180}|dotyczy\s+[^.]{15,180})/i);
+  const labeled = plain.match(/\b(?:przedmiot|temat|opis)\s*:\s*([^.\n]{12,190})/i);
+  if (labeled && labeled[1]) {
+    const cleaned = cleanSummaryText(labeled[1]);
+    if (cleaned.length >= 12) return cleaned;
+  }
+
+  const m = plain.match(/\b(w\s+sprawie\s+[^.\n]{12,190}|dotyczy\s+[^.\n]{12,190})/i);
   if (m && m[1]) {
-    return m[1].replace(/\s+/g, " ").trim();
+    const cleaned = cleanSummaryText(m[1]);
+    if (cleaned.length >= 12) return cleaned;
   }
 
   const meta = String(html || "").match(
     /<meta\b[^>]*name=["']description["'][^>]*content=["']([^"']{20,200})["']/i
   );
   if (meta && meta[1]) {
-    const decoded = decodeHtml(meta[1]);
-    if (!/biuletyn informacji publicznej/i.test(decoded)) return decoded;
+    const decoded = cleanSummaryText(decodeHtml(meta[1]));
+    if (decoded && !/biuletyn informacji publicznej/i.test(decoded)) return decoded;
   }
 
   return "";
@@ -347,7 +363,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl) {
         it.iso = cached.iso || parseDateFromText(cached.d)?.iso || it.iso;
       }
       if (!it.summary && cached.summary) {
-        it.summary = cached.summary;
+        it.summary = cleanSummaryText(cached.summary);
       }
     }
 
