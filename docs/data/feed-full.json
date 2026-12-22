@@ -1,6 +1,6 @@
 {
-  "ts": 1797976226,
-  "updated_label": "22.12.2026 22:50",
+  "ts": 1797976740,
+  "updated_label": "22.12.2026 22:59",
   "sources": [
     {
       "code": "ES-MNR",
@@ -124,6 +124,15 @@
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
+      "d": "22.12.2026 15:27",
+      "iso": "2026-12-22",
+      "t": "ZPAiB.6743.19.60.2026.AB5",
+      "summary": "",
+      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
       "d": "22.12.2026 13:33",
       "iso": "2026-12-22",
       "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
@@ -199,7 +208,7 @@
       "d": "21.12.2026 15:03",
       "iso": "2026-12-21",
       "t": "823/26",
-      "summary": "",
+      "summary": "przyjęcia Strategii Informatyzacji Urzędu Gminy Nowa Ruda na lata 2027–2030",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-823-26"
     },
     {
@@ -208,7 +217,7 @@
       "d": "21.12.2026 10:43",
       "iso": "2026-12-21",
       "t": "825/26",
-      "summary": "",
+      "summary": "sprzedaży w drodze I ustnego przetargu nieograniczonego nieruchomości stanowiących własność Gminy Nowa Ruda",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-825-26"
     },
     {
@@ -217,7 +226,7 @@
       "d": "21.12.2026 10:16",
       "iso": "2026-12-21",
       "t": "826/26",
-      "summary": "",
+      "summary": "zmieniające zarządzenie o ogłoszeniu konkursu na realizację zadania publicznego z zakresu działalności na rzecz osób niepełnosprawnych w 2027 roku, oraz powołania komisji konkursowej do prze",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-826-26"
     },
     {
@@ -253,7 +262,7 @@
       "d": "18.12.2026 10:34",
       "iso": "2026-12-18",
       "t": "824/26",
-      "summary": "",
+      "summary": "przeznaczenia do wydzierżawienia oraz ogłoszenia wykazu nieruchomości stanowiących własność Gminy Nowa Ruda i ustalenia wysokości stawki czynszu dzierżawnego",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-824-26"
     },
     {
@@ -262,7 +271,7 @@
       "d": "18.12.2026 09:20",
       "iso": "2026-12-18",
       "t": "806/26",
-      "summary": "",
+      "summary": "zmian w budżecie Gminy Nowa Ruda na rok 2026",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-806-26"
     },
     {
@@ -334,7 +343,7 @@
       "d": "17.12.2026 15:07",
       "iso": "2026-12-17",
       "t": "822/26",
-      "summary": "",
+      "summary": "sprzedaży w drodze I ustnego przetargu nieograniczonego nieruchomości stanowiącej własność Gminy Nowa Ruda",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-822-26"
     },
     {
@@ -446,15 +455,6 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=213&id=5831"
     },
     {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "16.12.2026",
-      "iso": "2026-12-16",
-      "t": "ZPAiB.6743.19.60.2026.AB5",
-      "summary": "",
-      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
-    },
-    {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
       "d": "15.12.2026 14:14",
@@ -469,7 +469,7 @@
       "d": "15.12.2026 08:47",
       "iso": "2026-12-15",
       "t": "276/XXXVIII/26",
-      "summary": "",
+      "summary": "przyjęcia Rocznego Programu Współpracy Gminy Nowa Ruda z organizacjami pozarządowymi oraz podmiotami prowadzącymi działalność pożytku publicznego na rok 2027",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-276-xxxviii-26"
     },
     {
@@ -496,7 +496,7 @@
       "d": "27.11.2026 10:19",
       "iso": "2026-11-27",
       "t": "278/XXXVIII/26",
-      "summary": "",
+      "summary": "przekazania wniosku według właściwości",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-278-xxxviii-26"
     },
     {
@@ -505,7 +505,7 @@
       "d": "27.11.2026 10:15",
       "iso": "2026-11-27",
       "t": "277/XXXVIII/26",
-      "summary": "",
+      "summary": "zatwierdzenia planu pracy Komisji Rewizyjnej, Komisji Skarg, Wniosków i Petycji oraz planów pracy stałych Komisji Rady Gminy Nowa Ruda na rok 2027",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-277-xxxviii-26"
     },
     {
@@ -532,7 +532,7 @@
       "d": "27.11.2026 09:55",
       "iso": "2026-11-27",
       "t": "273/XXXVIII/26",
-      "summary": "",
+      "summary": "pokrycia części kosztów gospodarowania odpadami komunalnymi z dochodów własnych niepochodzących z pobranej opłaty za gospodarowanie odpadami komunalnymi w 2027 roku",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-273-xxxviii-26"
     },
     {
@@ -559,7 +559,7 @@
       "d": "24.03.2026 08:50",
       "iso": "2026-03-24",
       "t": "164/XXIV/25",
-      "summary": "",
+      "summary": "budżetu Gminy Nowa Ruda na rok 2026 Zmieniana przez: 176/XXV/26 , 183/XXVI/26 , 189/XXVII/26 , 205/XXVIII/26 , 210/XXIX/26 , 242/XXXII/26 , 240/XXXI/26 , 258/XXXVI/26 , 265/XXXVII/26 , 275/X",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-164-xxiv-25"
     },
     {
@@ -577,7 +577,7 @@
       "d": "30.12.2025 14:50",
       "iso": "2025-12-30",
       "t": "163/XXIV/25",
-      "summary": "",
+      "summary": "Wieloletniej Prognozy Finansowej Gminy Nowa Ruda Zmieniana przez: 175/XXV/26 , 182/XXVI/26 , 188/XXVII/26 , 204/XXVIII/26 , 209/XXIX/26 , 216/XXX/26 , 239/XXXI/26 , 241/XXXII/26 , 257/XXXVI/",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-163-xxiv-25"
     },
     {
