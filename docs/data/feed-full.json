@@ -1,6 +1,6 @@
 {
-  "ts": 1797975101,
-  "updated_label": "22.12.2026 22:31",
+  "ts": 1797976226,
+  "updated_label": "22.12.2026 22:50",
   "sources": [
     {
       "code": "ES-MNR",
@@ -109,6 +109,7 @@
       "d": "22.12.2026 15:39",
       "iso": "2026-12-22",
       "t": "Sprawozdania pokontrolne- 2026 rok",
+      "summary": "",
       "u": "https://bip.powiat.klodzko.pl/11738/sprawozdania-pokontrolne-2026-rok.html"
     },
     {
@@ -117,15 +118,8 @@
       "d": "22.12.2026 15:39",
       "iso": "2026-12-22",
       "t": "Uchwały z XVII sesji Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
+      "summary": "",
       "u": "https://bip.powiat.klodzko.pl/13700/uchwaly-z-xvii-sesji-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "22.12.2026 15:27",
-      "iso": "2026-12-22",
-      "t": "ZPAiB.6743.19.60.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
@@ -133,6 +127,7 @@
       "d": "22.12.2026 13:33",
       "iso": "2026-12-22",
       "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
+      "summary": "",
       "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
     },
     {
@@ -141,6 +136,7 @@
       "d": "22.12.2026 13:13",
       "iso": "2026-12-22",
       "t": "ZPAiB.6743.19.61.2026.AB5",
+      "summary": "",
       "u": "https://bip.powiat.klodzko.pl/13677/zpaib674319612026ab5.html"
     },
     {
@@ -275,8 +271,8 @@
       "d": "18.12.2026",
       "iso": "2026-12-18",
       "t": "ZPAiB.6743.19.63.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13684/zpaib674319632026ab5.html",
-      "summary": "Marta i Artur Potoccy"
+      "summary": "Marta i Artur Potoccy",
+      "u": "https://bip.powiat.klodzko.pl/13684/zpaib674319632026ab5.html"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
@@ -347,6 +343,7 @@
       "d": "17.12.2026 08:48",
       "iso": "2026-12-17",
       "t": "ZPAIB.6743.21.50.2026.AB5",
+      "summary": "",
       "u": "https://bip.powiat.klodzko.pl/13675/zpaib674321502026ab5.html"
     },
     {
@@ -355,6 +352,7 @@
       "d": "17.12.2026",
       "iso": "2026-12-17",
       "t": "ZPAiB.6743.25.30.2026.AB5",
+      "summary": "",
       "u": "https://bip.powiat.klodzko.pl/13674/zpaib674325302026ab5.html"
     },
     {
@@ -448,6 +446,15 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=213&id=5831"
     },
     {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "16.12.2026",
+      "iso": "2026-12-16",
+      "t": "ZPAiB.6743.19.60.2026.AB5",
+      "summary": "",
+      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
+    },
+    {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
       "d": "15.12.2026 14:14",
@@ -507,7 +514,7 @@
       "d": "27.11.2026 10:10",
       "iso": "2026-11-27",
       "t": "275/XXXVIII/26",
-      "summary": "w sprawie budżetu Gminy Nowa Ruda na rok 2026 W sprawie zmiany uchwały nr: 164/XXIV/25 Status: Obowiązująca Załączniki: uchwała nr 275/XXXVIII/26",
+      "summary": "w sprawie budżetu Gminy Nowa Ruda na rok 2026 W sprawie zmiany uchwały nr: 164/XXIV/25",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-275-xxxviii-26"
     },
     {
@@ -516,7 +523,7 @@
       "d": "27.11.2026 10:04",
       "iso": "2026-11-27",
       "t": "274/XXXVIII/26",
-      "summary": "w sprawie Wieloletniej Prognozy Finansowej Gminy Nowa Ruda W sprawie zmiany uchwały nr: 163/XXIV/25 Status: Obowiązująca Załączniki: uchwała nr 274/XXXVIII/26",
+      "summary": "w sprawie Wieloletniej Prognozy Finansowej Gminy Nowa Ruda W sprawie zmiany uchwały nr: 163/XXIV/25",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-274-xxxviii-26"
     },
     {
