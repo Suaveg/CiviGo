@@ -1,4 +1,4 @@
-const CACHE_NAME = "civigo-v200-beta";
+const CACHE_NAME = "civigo-v101-beta";
 const ASSETS = ["./", "./index.html", "./styles.css?v=200", "./app.js?v=200", "./icon.svg?v=200", "./icon-192.png?v=200"];
 
 self.addEventListener("install", (e) => {
