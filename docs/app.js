@@ -557,21 +557,39 @@ function getFilteredEvents() {
   return feedData.events.filter((ev) => allowed.includes(mapSourceToJst(ev)));
 }
 
+function isScheduledMeetingTitle(title) {
+  const s = String(title || "").trim();
+  if (!s) return false;
+  if (/^(uchwa[łl][yaę]|protok[oó][łl]|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|wykaz\s+uchwa[łl]|rejestr)/i.test(s)) {
+    return false;
+  }
+  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
+}
+
 function getNextUpcomingEvent() {
   const events = getFilteredEvents();
   if (!events.length) return null;
 
-  const startOfToday = new Date();
-  startOfToday.setHours(0, 0, 0, 0);
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
 
   const candidates = [];
   for (const ev of events) {
+    const title = getItemTitle(ev);
+    if (!isScheduledMeetingTitle(title)) continue;
+
     const parsed = parseEventDateObj(ev);
     if (!parsed) continue;
-    if (parsed.date.getTime() >= startOfToday.getTime()) {
+
+    const cutoff = parsed.hasTime ? now.getTime() - 30 * 60 * 1000 : startOfToday.getTime();
+    if (parsed.date.getTime() >= cutoff) {
       candidates.push({ ev, ...parsed });
     }
   }
+
+  candidates.sort((a, b) => a.date.getTime() - b.date.getTime());
+  return candidates[0] || null;
+}
 
   candidates.sort((a, b) => a.date.getTime() - b.date.getTime());
   return candidates[0] || null;
