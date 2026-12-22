@@ -1,6 +1,6 @@
 {
-  "ts": 1797966189,
-  "updated_label": "22.12.2026 20:03",
+  "ts": 1797966840,
+  "updated_label": "22.12.2026 20:14",
   "sources": [
     {
       "code": "ES-MNR",
@@ -45,6 +45,14 @@
       "s": "BIP-MNR",
       "d": "22.12.2026 09:26",
       "iso": "2026-12-22",
+      "t": "Zarządzenie nr 230/2026",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11973"
+    },
+    {
+      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "s": "BIP-MNR",
+      "d": "22.12.2026 09:17",
+      "iso": "2026-12-22",
       "t": "Zarządzenie nr 229/2026",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11972"
     },
@@ -59,26 +67,18 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "22.12.2026 09:17",
+      "d": "22.12.2026 09:16",
       "iso": "2026-12-22",
       "t": "Opinia RIO Uchwała Nr SO.0010.X103.2026",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11968"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
-      "s": "BIP-MNR",
-      "d": "22.12.2026 09:16",
-      "iso": "2026-12-22",
-      "t": "Opinia RIO Uchwała Nr SO.0010.X.104.2026",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11969"
-    },
-    {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
       "s": "BIP-RAD",
-      "d": "22.12.2026 08:37",
+      "d": "22.12.2026 13:22",
       "iso": "2026-12-22",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
+      "t": "Karta kąpieliska - BOTANICA ACTIVE PARK",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=815&bsc=N"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -86,7 +86,7 @@
       "d": "22.12.2026 13:08",
       "iso": "2026-12-22",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1147&id=5838"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -94,7 +94,7 @@
       "d": "22.12.2026 13:05",
       "iso": "2026-12-22",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5837"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1147&id=5838"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -102,7 +102,7 @@
       "d": "22.12.2026 13:04",
       "iso": "2026-12-22",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5836"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5837"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -110,7 +110,7 @@
       "d": "22.12.2026 13:03",
       "iso": "2026-12-22",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5835"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5836"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -118,7 +118,7 @@
       "d": "22.12.2026 13:01",
       "iso": "2026-12-22",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5834"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5835"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -126,15 +126,31 @@
       "d": "22.12.2026 13:00",
       "iso": "2026-12-22",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5834"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
       "s": "BIP-RAD",
       "d": "22.12.2026 12:59",
       "iso": "2026-12-22",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
+    },
+    {
+      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "s": "BIP-RAD",
+      "d": "22.12.2026 12:58",
+      "iso": "2026-12-22",
       "t": "Obwieszczenie o wystąpieniu o wydanie opinii w postępowaniu pod nazwą: „Budowa wiaduktu kolejowego w ciągu linii kolejowej nr 327 na odcinku Ścinawka Średnia – Radków”",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=248&id=5832"
+    },
+    {
+      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "s": "BIP-MNR",
+      "d": "21.12.2026 09:15",
+      "iso": "2026-12-21",
+      "t": "Opinia RIO Uchwała Nr SO.0010.X.104.2026",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11969"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
@@ -155,7 +171,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "21.12.2026 12:51",
+      "d": "21.12.2026 11:31",
       "iso": "2026-12-21",
       "t": "OBWIESZCZENIE",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=37&id=11966"
@@ -171,23 +187,15 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "21.12.2026 11:31",
+      "d": "21.12.2026 10:11",
       "iso": "2026-12-21",
       "t": "Harmonogramy odbioru odpadów komunalnych na rok 2027",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=276&id=11964"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
-      "s": "BIP-MNR",
-      "d": "21.12.2026 10:11",
-      "iso": "2026-12-21",
-      "t": "Informacja o wyniku przetargu - os. Wojska POlskiego (działka budowlana)",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11962"
-    },
-    {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
       "s": "BIP-RAD",
-      "d": "21.12.2026 12:36",
+      "d": "21.12.2026 08:37",
       "iso": "2026-12-21",
       "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
@@ -197,29 +205,29 @@
       "s": "BIP-MNR",
       "d": "18.12.2026 11:56",
       "iso": "2026-12-18",
-      "t": "Zarządzenie nr 212/2026",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=191&id=11961"
+      "t": "Informacja o wyniku przetargu - os. Wojska POlskiego (działka budowlana)",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11962"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
       "d": "18.12.2026 08:11",
       "iso": "2026-12-18",
-      "t": "19 grudnia - trening syren alarmowych na Dolnym Śląsku",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=348&id=11960"
-    },
-    {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
-      "s": "BIP-RAD",
-      "d": "18.12.2026 12:51",
-      "iso": "2026-12-18",
-      "t": "Rejestr działalności regulowanej w zakresie odbierania odpadów komunalnych od właścicieli nieruchomości z terenu miasta i gminy Radków",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=571&id=828"
+      "t": "Zarządzenie nr 212/2026",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=191&id=11961"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
       "d": "17.12.2026 13:47",
+      "iso": "2026-12-17",
+      "t": "19 grudnia - trening syren alarmowych na Dolnym Śląsku",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=348&id=11960"
+    },
+    {
+      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "s": "BIP-MNR",
+      "d": "17.12.2026 13:11",
       "iso": "2026-12-17",
       "t": "Ogłoszenie otwartego konkursu ofert na zadanie pn. Oratorium dziecięco - młodzieżowe",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11959"
@@ -227,7 +235,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "17.12.2026 13:11",
+      "d": "17.12.2026 10:48",
       "iso": "2026-12-17",
       "t": "Ogłoszenie otwartego konkursu ofert na zadanie pn. Organizacja zajęć profilaktycznych i wypoczynku dla dzieci i młodzieży z Nowej Rudy w czasie ferii zimowych",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11958"
@@ -235,7 +243,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "17.12.2026 10:45",
+      "d": "17.12.2026 10:42",
       "iso": "2026-12-17",
       "t": "Ogłoszenie otwartego konkursu ofert na zadanie pn. Prowadzenie środowiskowej świetlicy opiekuńczo - wychowawczej w dzielnicy Słupiec",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11957"
@@ -259,7 +267,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "16.12.2026 14:14",
+      "d": "16.12.2026 14:10",
       "iso": "2026-12-16",
       "t": "Wykaz telefonów",
       "u": "https://nowaruda.biuletyn.net/?bip=1&cid=76&bsc=N"
@@ -275,18 +283,10 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "16.12.2026 14:05",
+      "d": "16.12.2026 13:46",
       "iso": "2026-12-16",
       "t": "Informacja o wyniku przetargu - ul. Akacjowa nr 9/I/13 (lokal mieszkalny)",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11974"
-    },
-    {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
-      "s": "BIP-MNR",
-      "d": "16.12.2026 13:46",
-      "iso": "2026-12-16",
-      "t": "Zarządzenie nr 230/2026",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11973"
     },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
@@ -299,7 +299,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "16.12.2026 11:53",
+      "d": "16.12.2026 09:13",
       "iso": "2026-12-16",
       "t": "I przetarg - ul. Radkowska nr 18/2u (lokal niemieszkalny)",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11952"
@@ -307,7 +307,7 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "16.12.2026 09:13",
+      "d": "16.12.2026 09:11",
       "iso": "2026-12-16",
       "t": "I przetarg - ul. Góra Anny (działka niezabudowana)",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11951"
@@ -315,10 +315,18 @@
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
-      "d": "16.12.2026 09:11",
+      "d": "16.12.2026 08:01",
       "iso": "2026-12-16",
       "t": "Zarządzenie nr 209/2026",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=191&id=11950"
+    },
+    {
+      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "s": "BIP-RAD",
+      "d": "16.12.2026 14:47",
+      "iso": "2026-12-16",
+      "t": "Rejestr działalności regulowanej w zakresie odbierania odpadów komunalnych od właścicieli nieruchomości z terenu miasta i gminy Radków",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=571&id=828"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -331,7 +339,7 @@
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
       "s": "BIP-RAD",
-      "d": "16.12.2026 14:47",
+      "d": "16.12.2026 10:04",
       "iso": "2026-12-16",
       "t": "Projekt WPF na 2027 r.",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1320&id=5796"
@@ -375,14 +383,6 @@
       "iso": "2026-12-15",
       "t": "Wykaz pracowników",
       "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=141&bsc=N"
-    },
-    {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
-      "s": "BIP-RAD",
-      "d": "15.12.2026 13:22",
-      "iso": "2026-12-15",
-      "t": "Karta kąpieliska - BOTANICA ACTIVE PARK",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=815&bsc=N"
     },
     {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
@@ -705,137 +705,324 @@
       "u": "https://bip.gmina.nowaruda.pl/artykuly/tablica-ogloszen"
     },
     {
-      "id": "abab0a66013835",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "Sprawozdania pokontrolne- 2026 rok",
-      "u": "https://bip.powiat.klodzko.pl/11738/sprawozdania-pokontrolne-2026-rok.html"
+      "d": "",
+      "iso": "",
+      "t": "Przejdź do mapy biuletynu",
+      "u": "https://bip.powiat.klodzko.pl/644/mapa-biuletynu.html"
     },
     {
-      "id": "bfe2e7859b9d98",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "Uchwały z XVII sesji Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
-      "u": "https://bip.powiat.klodzko.pl/13700/uchwaly-z-xvii-sesji-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+      "d": "",
+      "iso": "",
+      "t": "Biuletyn Informacji Publicznej Starostwo Powiatowe w Kłodzku",
+      "u": "https://bip.powiat.klodzko.pl/"
     },
     {
-      "id": "2b370d6c82c157",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "ZPAiB.6743.19.60.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13671/zpaib674319602026ab5.html"
+      "d": "",
+      "iso": "",
+      "t": "Komunikaty / informacje ogólne",
+      "u": "https://bip.powiat.klodzko.pl/838/komunikaty.html"
     },
     {
-      "id": "e1e77daf32755a",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "ZPAIB.6743.21.50.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13675/zpaib674321502026ab5.html"
+      "d": "",
+      "iso": "",
+      "t": "Dostępny urząd",
+      "u": "https://bip.powiat.klodzko.pl/3976/dostepny-urzad.html"
     },
     {
-      "id": "c880681abfbd1f",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "ZPAiB.6743.19.63.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13684/zpaib674319632026ab5.html"
+      "d": "",
+      "iso": "",
+      "t": "Koordynator ds. dostępności",
+      "u": "https://bip.powiat.klodzko.pl/3966/koordynator-ds-dostepnosci.html"
     },
     {
-      "id": "289630af27d7e9",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "Opinie Regionalnej Izby Obrachunkowej",
-      "u": "https://bip.powiat.klodzko.pl/1075/opinie-regionalnej-izby-obrachunkowej.html"
+      "d": "",
+      "iso": "",
+      "t": "Tłumacz języka migowego",
+      "u": "https://bip.powiat.klodzko.pl/3968/tlumacz-jezyka-migowego.html"
     },
     {
-      "id": "6f4d326c4fee1c",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
-      "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+      "d": "",
+      "iso": "",
+      "t": "Wniosek o zapewnienie dostępności",
+      "u": "https://bip.powiat.klodzko.pl/3969/wniosek-o-zapewnienie-dostepnosci.html"
     },
     {
-      "id": "a55afa44e97983",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 18:24",
-      "t": "Uchwały Rady Powiatu Kłodzkiego",
-      "u": "https://bip.powiat.klodzko.pl/951/uchwaly-rady-powiatu-klodzkiego.html"
+      "d": "",
+      "iso": "",
+      "t": "Plany działań na rzecz poprawy zapewnienia dostępności",
+      "u": "https://bip.powiat.klodzko.pl/5436/plany-dzialan-na-rzecz-poprawy-zapewnienia-dostepnosci-osobom-ze-szczegolnymi-potrzebami-w-starostwie-powiatowym-w-klodzku.html"
     },
     {
-      "id": "f04aede1d63c4e",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:21",
-      "t": "ZPAiB.6743.19.61.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13677/zpaib674319612026ab5.html"
+      "d": "",
+      "iso": "",
+      "t": "Raport o stanie zapewnienia dostępności osobom ze szczególnymi potrzebami",
+      "u": "https://bip.powiat.klodzko.pl/3967/raport-o-stanie-zapewnienia-dostepnosci-osobom-ze-szczegolnymi-potrzebami.html"
     },
     {
-      "id": "aa3679b4f7b1f2",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "ZPAiB.6743.25.30.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13674/zpaib674325302026ab5.html"
+      "d": "",
+      "iso": "",
+      "t": "Informacje o powiecie",
+      "u": "https://bip.powiat.klodzko.pl/826/informacje-o-powiecie.html"
     },
     {
-      "id": "a5a71340befbd2",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "Zarządzenia Starosty Kłodzkiego - 2026 rok",
-      "u": "https://bip.powiat.klodzko.pl/11789/zarzadzenia-starosty-klodzkiego-2026-rok.html"
+      "d": "",
+      "iso": "",
+      "t": "Statut Powiatu",
+      "u": "https://bip.powiat.klodzko.pl/827/statut-powiatu.html"
     },
     {
-      "id": "91740f378a8cb6",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "ZPAIB.6743.18.37.2026.AB9",
-      "u": "https://bip.powiat.klodzko.pl/13502/zpaib674318372026ab9.html"
+      "d": "",
+      "iso": "",
+      "t": "Raport o stanie powiatu",
+      "u": "https://bip.powiat.klodzko.pl/828/raport-o-stanie-powiatu.html"
     },
     {
-      "id": "4c6f393e52e81c",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "Informacja o czynnościach związanych z ustaleniem przebiegu granic działek ewidencyjnych nr 172/7 m.in. z działkami sąsiednimi nr 180/3, 139/2, obręb Bieganów, gmina Nowa Ruda",
-      "u": "https://bip.powiat.klodzko.pl/13697/informacja-o-czynnosciach-zwiazanych-z-ustaleniem-przebiegu-granic-dzialek-ewidencyjnych-nr-1727-min-z-dzialkami-sasiednimi-nr-1803-1392-obreb-bieganow-gmina-nowa-ruda.html"
+      "d": "",
+      "iso": "",
+      "t": "Odznaki Honorowe Powiatu Kłodzkiego",
+      "u": "https://bip.powiat.klodzko.pl/6659/odznaki-honorowe-powiatu-klodzkiego.html"
     },
     {
-      "id": "b32f1f7249bbe8",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "Uchwały Zarządu Powiatu Kłodzkiego VII kadencji z dnia 15 grudnia 2026 roku",
-      "u": "https://bip.powiat.klodzko.pl/13696/uchwaly-zarzadu-powiatu-klodzkiego-vii-kadencji-z-dnia-15-grudnia-2026-roku.html"
+      "d": "",
+      "iso": "",
+      "t": "Doroczna Nagroda Starosty RÓŻA KŁODZKA",
+      "u": "https://bip.powiat.klodzko.pl/7796/doroczna-nagroda-starosty-roza-klodzka.html"
     },
     {
-      "id": "7ed8b78943e4ee",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "Uchwały Zarządu Powiatu Kłodzkiego VII kadencji z dnia 09 grudnia 2026 roku",
-      "u": "https://bip.powiat.klodzko.pl/13681/uchwaly-zarzadu-powiatu-klodzkiego-vii-kadencji-z-dnia-09-grudnia-2026-roku.html"
+      "d": "",
+      "iso": "",
+      "t": "Informacje ogólne",
+      "u": "https://bip.powiat.klodzko.pl/829/rada-powiatu-klodzkiego-informacje-ogolne.html"
     },
     {
-      "id": "7c8f4c671b6190",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "Robert Karbownik",
-      "u": "https://bip.powiat.klodzko.pl/13695/robert-karbownik.html"
+      "d": "",
+      "iso": "",
+      "t": "Sesje Rady Powiatu Kłodzkiego",
+      "u": "https://bip.powiat.klodzko.pl/830/sesje-rady-powiatu-klodzkiego.html"
     },
     {
-      "id": "f1d843ee692b4e",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
-      "u": "https://bip.powiat.klodzko.pl/13655/xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
+      "d": "",
+      "iso": "",
+      "t": "Komisje Rady Powiatu Kłodzkiego",
+      "u": "https://bip.powiat.klodzko.pl/831/komisje-rady-powiatu-klodzkiego.html"
     },
     {
-      "id": "c04fc3a41621c2",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "ZPAiB.6743.22.16.2026.AB5",
-      "u": "https://bip.powiat.klodzko.pl/13629/zpaib674322162026ab5.html"
+      "d": "",
+      "iso": "",
+      "t": "Interpelacje oraz zapytania radnych wraz z odpowiedziami",
+      "u": "https://bip.powiat.klodzko.pl/832/interpelacje-oraz-zapytania-radnych-wraz-z-odpowiedziami.html"
     },
     {
-      "id": "791dbdaa1ab78c",
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
-      "d": "22.12 11:01",
-      "t": "Wnioski Komisji Edukacji - 2027 rok",
-      "u": "https://bip.powiat.klodzko.pl/13692/wnioski-komisji-edukacji-2027-rok.html"
+      "d": "",
+      "iso": "",
+      "t": "Uchwały Powiatowej Komisji Wyborczej",
+      "u": "https://bip.powiat.klodzko.pl/7633/uchwaly-powiatowej-komisji-wyborczej.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Okręgi wyborcze i liczba mandatów",
+      "u": "https://bip.powiat.klodzko.pl/7125/okregi-wyborcze-i-liczba-mandatow.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Powiatowa komisja wyborcza",
+      "u": "https://bip.powiat.klodzko.pl/7127/powiatowa-komisja-wyborcza.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Listy kandydatów w wyborach do Rady Powiatu Kłodzkiego",
+      "u": "https://bip.powiat.klodzko.pl/7128/listy-kandydatow-w-wyborach-do-rady-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Komunikaty i informacje",
+      "u": "https://bip.powiat.klodzko.pl/7129/komunikaty-i-informacje.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Wyniki wyborów",
+      "u": "https://bip.powiat.klodzko.pl/7804/wyniki-wyborow.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Wygaśnięcia mandatów",
+      "u": "https://bip.powiat.klodzko.pl/7130/wygasniecia-mandatow.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Informacje ogólne",
+      "u": "https://bip.powiat.klodzko.pl/833/zarzad-powiatu-klodzkiego-informacje-ogolne.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Skład Zarządu Powiatu",
+      "u": "https://bip.powiat.klodzko.pl/834/sklad-zarzadu-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Uchwały Zarządu",
+      "u": "https://bip.powiat.klodzko.pl/835/uchwaly-zarzadu-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Rejestr uchwał Zarządu",
+      "u": "https://bip.powiat.klodzko.pl/836/rejestr-uchwal-zarzadu-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Informacje z posiedzeń",
+      "u": "https://bip.powiat.klodzko.pl/837/informacje-z-posiedzen-zarzadu-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Wydziały Starostwa",
+      "u": "https://bip.powiat.klodzko.pl/897/wydzialy-starostwa-powiatowego-w-klodzku.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Ogłoszenia wydziałów Starostwa",
+      "u": "https://bip.powiat.klodzko.pl/839/ogloszenia-wydzialow-starostwa.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Karty opisu usług",
+      "u": "https://bip.powiat.klodzko.pl/808/karty-opisu-uslug.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Regulamin organizacyjny",
+      "u": "https://bip.powiat.klodzko.pl/840/regulamin-organizacyjny-starostwa-powiatowego-w-klodzku.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Klauzula informacyjna dot. przetwarzania danych osobowych",
+      "u": "https://bip.powiat.klodzko.pl/841/klauzula-informacyjna-dot-przetwarzania-danych-osobowych.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Zarządzenia Starosty",
+      "u": "https://bip.powiat.klodzko.pl/823/zarzadzenia-starosty.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Zintegrowany System Zarządzania",
+      "u": "https://bip.powiat.klodzko.pl/992/zintegrowany-system-zarzadzania.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Rejestry, ewidencje i archiwa",
+      "u": "https://bip.powiat.klodzko.pl/843/rejestry-ewidencje-archiwa.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Badanie satysfakcji klientów",
+      "u": "https://bip.powiat.klodzko.pl/2956/badanie-satysfakcji-klientow-starostwa-powiatowego-w-klodzku.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "",
+      "iso": "",
+      "t": "Statut MRPK",
+      "u": "https://bip.powiat.klodzko.pl/6810/statut-mlodziezowej-rady-powiatu.html"
     }
   ],
   "events": [
@@ -1027,6 +1214,42 @@
       "iso": "",
       "t": "Wnioski Komisji Edukacji - 2027 rok",
       "u": "https://bip.powiat.klodzko.pl/13692/wnioski-komisji-edukacji-2027-rok.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "k": "S",
+      "d": "",
+      "iso": "",
+      "t": "Sesje Rady Powiatu Kłodzkiego",
+      "u": "https://bip.powiat.klodzko.pl/830/sesje-rady-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "k": "K",
+      "d": "",
+      "iso": "",
+      "t": "Komisje Rady Powiatu Kłodzkiego",
+      "u": "https://bip.powiat.klodzko.pl/831/komisje-rady-powiatu-klodzkiego.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "k": "K",
+      "d": "",
+      "iso": "",
+      "t": "Uchwały Powiatowej Komisji Wyborczej",
+      "u": "https://bip.powiat.klodzko.pl/7633/uchwaly-powiatowej-komisji-wyborczej.html"
+    },
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "k": "K",
+      "d": "",
+      "iso": "",
+      "t": "Powiatowa komisja wyborcza",
+      "u": "https://bip.powiat.klodzko.pl/7127/powiatowa-komisja-wyborcza.html"
     }
   ]
 }
