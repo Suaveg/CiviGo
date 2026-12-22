@@ -703,7 +703,7 @@ function renderNextMeetingCard() {
     return;
   }
 
-  const { ev, date, hasTime } = next;
+  const { ev, date } = next;
   const title = getItemTitle(ev);
   const jstName = getJstMeta(mapSourceToJst(ev)).name;
   const isKomisja = ev.k === "K" || /komisj/i.test(title);
@@ -803,7 +803,7 @@ function renderEntries() {
             ${pubDate ? `<span>${escapeHtml(pubDate)}</span>` : ""}
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
-          ${it.summary ? `<p class="item-summary" style="margin:4px 0 6px;color:var(--muted);font-size:13.5px">${escapeHtml(it.summary)}</p>` : ""}
+          ${summary ? `<p class="item-summary" style="margin:4px 0 6px;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(summary)}</p>` : ""}
           ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
         </article>
       `;
