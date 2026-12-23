@@ -1,1 +1,197 @@
-
+{
+  "updatedAt": "2026-12-23",
+  "managers": [
+    {
+      "id": "gddkia",
+      "category": "national",
+      "jst": ["ALL"],
+      "name": "GDDKiA — Drogi krajowe (PID)",
+      "roads": "DK8, DK33, DK46",
+      "desc": "Całodobowa Informacja Drogowa (utrudnienia, śliskość, zimowe utrzymanie dróg krajowych).",
+      "phone": "19 111",
+      "url": "https://drogi.gddkia.gov.pl/"
+    },
+    {
+      "id": "dsdik",
+      "category": "regional",
+      "jst": ["ALL"],
+      "name": "DSDiK Wrocław — Drogi wojewódzkie",
+      "roads": "DW381, DW385, DW386, DW387, DW388, DW389, DW390, DW392",
+      "desc": "Dolnośląska Służba Dróg i Kolei — zarządca i zimowe utrzymanie dróg wojewódzkich.",
+      "phone": "",
+      "url": "https://dsdik.wroc.pl/"
+    },
+    {
+      "id": "zdp-klodzko",
+      "category": "county",
+      "jst": ["ALL"],
+      "name": "ZDP w Kłodzku — Drogi powiatowe",
+      "roads": "Drogi powiatowe (m.in. 33xxD)",
+      "desc": "Zarząd Dróg Powiatowych w Kłodzku — utrzymanie i ZUD dróg powiatowych w Powiecie Kłodzkim.",
+      "phone": "",
+      "url": "https://zdp.klodzko.pl/"
+    },
+    {
+      "id": "um-nowa-ruda",
+      "category": "municipal",
+      "jst": ["MNR"],
+      "name": "Urząd Miejski w Nowej Rudzie — Drogi gminne",
+      "roads": "Ulice gminne Miasta Nowej Rudy",
+      "desc": "Utrzymanie, remonty i zimowe utrzymanie dróg gminnych na terenie Miasta Nowej Rudy.",
+      "phone": "",
+      "url": "https://um.nowaruda.pl/"
+    }
+  ],
+  "parkings": [
+    {
+      "id": "pkg-mnr-rynek",
+      "jst": "MNR",
+      "type": "spp",
+      "name": "Strefa Płatnego Parkowania — Centrum / Rynek",
+      "desc": "Główne miejsca postojowe w śródmieściu Nowej Rudy.",
+      "lat": 50.5800,
+      "lng": 16.5015,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.5800,16.5015"
+    },
+    {
+      "id": "pkg-mnr-kopalnia",
+      "jst": "MNR",
+      "type": "tourist",
+      "name": "Parking — Dawna Kopalnia Nowa Ruda",
+      "desc": "Parking przy ul. Obozowej 4 dla odwiedzających podziemną trasę.",
+      "lat": 50.5762,
+      "lng": 16.5125,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.5762,16.5125"
+    },
+    {
+      "id": "pkg-gnr-jugowska",
+      "jst": "GNR",
+      "type": "tourist",
+      "name": "Parking — Przełęcz Jugowska",
+      "desc": "Punkt startowy na Kalenicę, Wielką Sowę i do Schroniska Zygmuntówka.",
+      "lat": 50.6517,
+      "lng": 16.5578,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.6517,16.5578"
+    },
+    {
+      "id": "pkg-gnr-sokola",
+      "jst": "GNR",
+      "type": "tourist",
+      "name": "Parking — Przełęcz Sokola (Sokolec)",
+      "desc": "Parking górski przy trasach pieszych, rowerowych i narciarskich w Górach Sowich.",
+      "lat": 50.6645,
+      "lng": 16.4730,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.6645,16.4730"
+    },
+    {
+      "id": "pkg-rad-karlow",
+      "jst": "RAD",
+      "type": "tourist",
+      "name": "Parking — Karłów (Szczeliniec Wielki)",
+      "desc": "Główne zaplecze parkingowe pod wejściem na Szczeliniec Wielki.",
+      "lat": 50.4765,
+      "lng": 16.3422,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.4765,16.3422"
+    },
+    {
+      "id": "pkg-rad-zalew",
+      "jst": "RAD",
+      "type": "tourist",
+      "name": "Parking — Zalew Radkowski",
+      "desc": "Parking przy zbiorniku rekreacyjnym u podnóża Gór Stołowych.",
+      "lat": 50.4978,
+      "lng": 16.3865,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.4978,16.3865"
+    },
+    {
+      "id": "pkg-mkl-centrum",
+      "jst": "MKL",
+      "type": "spp",
+      "name": "Strefa Płatnego Parkowania — Kłodzko Centrum",
+      "desc": "Miejsca postojowe w rejonie starówki i wyspy Piasek.",
+      "lat": 50.4375,
+      "lng": 16.6525,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.4375,16.6525"
+    },
+    {
+      "id": "pkg-mkl-twierdza",
+      "jst": "MKL",
+      "type": "tourist",
+      "name": "Parking — Twierdza Kłodzko",
+      "desc": "Parking przy wejściu do Twierdzy Kłodzko (ul. Grodzisko).",
+      "lat": 50.4408,
+      "lng": 16.6538,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.4408,16.6538"
+    },
+    {
+      "id": "pkg-kud-bledne",
+      "jst": "KUD",
+      "type": "tourist",
+      "name": "Parking dolny — Błędne Skały (YMCA)",
+      "desc": "Punkt startowy na Błędne Skały przy Drodze Stu Zakrętów.",
+      "lat": 50.4752,
+      "lng": 16.2912,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.4752,16.2912"
+    },
+    {
+      "id": "pkg-dus-zieleniec",
+      "jst": "DUS",
+      "type": "tourist",
+      "name": "Parking — Zieleniec Sport Arena",
+      "desc": "Strefa parkingowa przy stokach narciarskich i szlakach w Górach Orlickich.",
+      "lat": 50.3338,
+      "lng": 16.3862,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.3338,16.3862"
+    },
+    {
+      "id": "pkg-pol-park",
+      "jst": "POL",
+      "type": "spp",
+      "name": "Parking — Park Zdrojowy Polanica-Zdrój",
+      "desc": "Parking w sąsiedztwie Parku Zdrojowego i deptaka.",
+      "lat": 50.4055,
+      "lng": 16.5142,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.4055,16.5142"
+    },
+    {
+      "id": "pkg-bys-miedzygorze",
+      "jst": "BYS",
+      "type": "tourist",
+      "name": "Parking — Międzygórze (Wodospad Wilczki)",
+      "desc": "Parking w centrum Międzygórza przy wejściu do rezerwatu i na szlaki na Śnieżnik.",
+      "lat": 50.2282,
+      "lng": 16.7625,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.2282,16.7625"
+    },
+    {
+      "id": "pkg-lad-zdroj",
+      "jst": "LAD",
+      "type": "tourist",
+      "name": "Parking — Część zdrojowa Lądka-Zdroju",
+      "desc": "Parking w pobliżu Zakładu Przyrodoleczniczego „Wojciech” i Parku Zdrojowego.",
+      "lat": 50.3435,
+      "lng": 16.8852,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.3435,16.8852"
+    },
+    {
+      "id": "pkg-str-kletno",
+      "jst": "STR",
+      "type": "tourist",
+      "name": "Parking — Kletno (Jaskinia Niedźwiedzia)",
+      "desc": "Główny parking przed dojściem do Jaskini Niedźwiedziej i na Śnieżnik.",
+      "lat": 50.2448,
+      "lng": 16.8428,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.2448,16.8428"
+    },
+    {
+      "id": "pkg-str-czarna-gora",
+      "jst": "STR",
+      "type": "tourist",
+      "name": "Parking — Czarna Góra Resort (Sienna)",
+      "desc": "Parking przy dolnej stacji kolei linowej Luxtorpeda.",
+      "lat": 50.2562,
+      "lng": 16.8142,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.2562,16.8142"
+    }
+  ]
+}
