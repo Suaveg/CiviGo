@@ -1181,7 +1181,7 @@ function renderTouristAlerts() {
             </div>
             <a class="item-link" style="margin:0;font-size:12px" href="https://powietrze.gios.gov.pl/" target="_blank" rel="noopener">Mapa GIOŚ ↗</a>
           </div>
-          ${matched.map((e) => renderAirRowHtml(e, e.isNearest ? "najbliższa stacja" : "wybrany obszar")).join("")}
+          ${matched.map((e) => renderAirRowHtml(e, e.isNearest ? "najbliższa stacja" : "")).join("")}
           ${otherStations.map((e) => renderAirRowHtml(e)).join("")}
         </div>
       `);
