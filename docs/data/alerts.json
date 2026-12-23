@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T17:08:42.837Z",
+  "updatedAt": "2026-12-23T17:14:00.460Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 12,
-        "pm25": 11,
+        "pm10": 14,
+        "pm25": 12,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-23 17:00:00",
+        "measuredAt": "2026-12-23 18:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 28,
-        "pm25": 24,
+        "pm10": 27,
+        "pm25": 21,
         "index": "Dobry",
-        "measuredAt": "2026-12-23 17:00:00",
+        "measuredAt": "2026-12-23 18:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 18,
+        "pm10": 19,
         "pm25": 15,
         "index": "Dobry",
-        "measuredAt": "2026-12-23 17:00:00",
+        "measuredAt": "2026-12-23 18:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -149,8 +149,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-23T17:08:36.576Z",
-      "expiresAt": "2026-12-24T17:08:36.576Z"
+      "publishedAt": "2026-12-23T17:13:49.246Z",
+      "expiresAt": "2026-12-24T17:13:49.246Z"
     },
     {
       "id": "kd-d90-pociag-nr-66651-relacji-wroc-aw-g-godz-04",
@@ -167,8 +167,8 @@
       "summary": "Pociąg nr 66651 relacji Wrocław Gł. (godz. 04:20) – Ziębice (godz. 05:08) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D90",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T17:08:36.990Z",
-      "expiresAt": "2026-12-23T21:08:36.990Z"
+      "publishedAt": "2026-12-23T17:13:49.817Z",
+      "expiresAt": "2026-12-23T21:13:49.817Z"
     },
     {
       "id": "kd-d92-pociag-nr-66935-relacji-g-uszyca-godz-13-41",
@@ -185,8 +185,8 @@
       "summary": "Pociąg nr 66935 relacji głuszyca (godz. 13:41) – Legnica (godz. 15:26) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T17:08:36.990Z",
-      "expiresAt": "2026-12-23T21:08:36.990Z"
+      "publishedAt": "2026-12-23T17:13:49.817Z",
+      "expiresAt": "2026-12-23T21:13:49.817Z"
     },
     {
       "id": "gopr-sudety-2026-12-23",
@@ -200,11 +200,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -2,9 °C • Czarna Góra: 2 °C • Międzygórze: 1,5 °C • Zieleniec: -1 °C • Karłów: 0 °C • Sokolec: 0 °C",
+      "summary": "Śnieżnik: -2,9 °C • Czarna Góra: 2 °C • Międzygórze: 2 °C • Zieleniec: -1 °C • Karłów: 0,1 °C • Sokolec: 0 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-23T17:08:34.522Z",
-      "expiresAt": "2026-12-23T23:08:34.522Z"
+      "publishedAt": "2026-12-23T17:13:46.420Z",
+      "expiresAt": "2026-12-23T23:13:46.420Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -221,8 +221,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-23T17:08:35.418Z",
-      "expiresAt": "2026-12-24T17:08:35.418Z"
+      "publishedAt": "2026-12-23T17:13:46.670Z",
+      "expiresAt": "2026-12-24T17:13:46.670Z"
     }
   ],
   "quickLinks": [
