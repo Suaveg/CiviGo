@@ -1,6 +1,6 @@
 {
-  "ts": 1798027032,
-  "updated_label": "23.12.2026 12:57",
+  "ts": 1798029788,
+  "updated_label": "23.12.2026 13:43",
   "sources": [
     {
       "code": "ES-MNR",
@@ -257,9 +257,18 @@
       "u": "https://bip.powiat.klodzko.pl/11738/sprawozdania-pokontrolne-2026-rok.html"
     },
     {
+      "id": "BIP-BYS-a911cc0e4f66",
+      "s": "BIP-BYS",
+      "d": "23.12.2026 13:33",
+      "iso": "2026-12-23",
+      "t": "Zbiorcze stanowisko Burmistrza Bystrzycy Kłodzkiej w sprawie uwag i wniosków dotyczących zamiaru przekształcenia Przedszkola nr 2 w Bystrzycy Kłodzkiej",
+      "summary": "",
+      "u": "https://bip.bystrzycaklodzka.pl/1286/zbiorcze-stanowisko-burmistrza-bystrzycy-klodzkiej-w-sprawie-uwag-i-wnioskow-dotyczacych-zamiaru-przeksztalcenia-przedszkola-nr-2-w-bystrzycy-klodzkiej.html"
+    },
+    {
       "id": "BIP-BYS-7162af759cfa",
       "s": "BIP-BYS",
-      "d": "23.12.2026 12:54",
+      "d": "23.12.2026 13:33",
       "iso": "2026-12-23",
       "t": "Publiczny transport zbiorowy",
       "summary": "",
@@ -705,15 +714,6 @@
       "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
       "summary": "",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
-    },
-    {
-      "id": "BIP-BYS-5ab6c57b2538",
-      "s": "BIP-BYS",
-      "d": "21.12.2026 14:20",
-      "iso": "2026-12-21",
-      "t": "Ogłoszenie o naborze kandydatek/kandydatów na stanowisko Strażnika/Strażniczki w Straży Miejskiej Gminy Bystrzyca Kłodzka - listopad 2026",
-      "summary": "",
-      "u": "https://bip.bystrzycaklodzka.pl/1265/ogloszenie-o-naborze-kandydatekkandydatow-na-stanowisko-straznikastrazniczki-w-strazy-miejskiej-gminy-bystrzyca-klodzka-listopad-2026.html"
     },
     {
       "id": "BIP-KUD-c61848b9dbb6",
@@ -1490,186 +1490,6 @@
       "u": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/ogloszenia-o-zwolaniu-sesji/"
     },
     {
-      "id": "BIP-DUS-48fefa0f566a",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Władze Miasta",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/4a-przyjmowanie-petent%C3%B3w"
-    },
-    {
-      "id": "BIP-DUS-691cae174c89",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Burmistrz Miasta",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/9708a-p.o.-Burmistrza-Miasta"
-    },
-    {
-      "id": "BIP-DUS-83523804a5b2",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2026",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2026-152a"
-    },
-    {
-      "id": "BIP-DUS-a61ee0ef400f",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2025",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2025-149a"
-    },
-    {
-      "id": "BIP-DUS-b2e996178d74",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2024",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2024-142a"
-    },
-    {
-      "id": "BIP-DUS-eae925e5e98a",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2023",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2023-139a"
-    },
-    {
-      "id": "BIP-DUS-4294d2078e86",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2022",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2022-137a"
-    },
-    {
-      "id": "BIP-DUS-b628feacbbd3",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2021",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2021-133a"
-    },
-    {
-      "id": "BIP-DUS-cd6822997332",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2020",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2020-130a"
-    },
-    {
-      "id": "BIP-DUS-23421b37d0a3",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2019",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2019-118a"
-    },
-    {
-      "id": "BIP-DUS-89dbad3732fc",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2018",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2018-115a"
-    },
-    {
-      "id": "BIP-DUS-a618bc7d036a",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2017",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2017-113a"
-    },
-    {
-      "id": "BIP-DUS-46129a04ee7c",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2016",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2016-100a"
-    },
-    {
-      "id": "BIP-DUS-0af5da3b5a25",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2015",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2015-95a"
-    },
-    {
-      "id": "BIP-DUS-0bee945ee889",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2014",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2014-86a"
-    },
-    {
-      "id": "BIP-DUS-65808668462c",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2013",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2013-78a"
-    },
-    {
-      "id": "BIP-DUS-e5700cb4c97f",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2012",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2012-70a"
-    },
-    {
-      "id": "BIP-DUS-328e822ce47a",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2011",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2011-63a"
-    },
-    {
-      "id": "BIP-DUS-d61db471a3a7",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2010",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2010-56a"
-    },
-    {
-      "id": "BIP-DUS-5955a8649db2",
-      "s": "BIP-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Zarządzenia 2009",
-      "summary": "",
-      "u": "https://bip.duszniki.pl/wladze-miasta-6a/burmistrz-miasta--7a/zarzadzenia-81a/zarzadzenia-2009-10a"
-    },
-    {
       "id": "BIP-GKL-cbfab09e48a5",
       "s": "BIP-GKL",
       "d": "",
@@ -1929,186 +1749,6 @@
       "t": "Kontrole 2023",
       "summary": "",
       "u": "https://bip.ladek.pl/kontrole-zew-2023/"
-    },
-    {
-      "id": "BIP-LEW-fdda9f95ceb1",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Link do informacji dla osób niesłyszących",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/strona/informacja-dla-osob-nieslyszacych"
-    },
-    {
-      "id": "BIP-LEW-ebc20fcbf937",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Referaty Urzędu",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/referaty-urzedu"
-    },
-    {
-      "id": "BIP-LEW-15c8c5630912",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Struktura organizacyjna",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/struktura-organizacyjna"
-    },
-    {
-      "id": "BIP-LEW-8959776414f1",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Statut",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/statut"
-    },
-    {
-      "id": "BIP-LEW-a8398f413a42",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Wójt",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/wojt"
-    },
-    {
-      "id": "BIP-LEW-b6df77fe23e3",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Rada Gminy",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/rada-gminy"
-    },
-    {
-      "id": "BIP-LEW-2957c82caa32",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Projekty uchwał",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/rada/projekty"
-    },
-    {
-      "id": "BIP-LEW-2355001451d7",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Uchwały",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/rada/uchwaly"
-    },
-    {
-      "id": "BIP-LEW-205792332a48",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Protokoły",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/rada/protokoly"
-    },
-    {
-      "id": "BIP-LEW-69ebef3ee8d0",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Sprawozdania",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/sprawozdania-2026"
-    },
-    {
-      "id": "BIP-LEW-e7df04995535",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Interpelacje",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/rada/interpelacje"
-    },
-    {
-      "id": "BIP-LEW-fde581c18721",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Uchwały Rady Gminy do 2018 roku",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/rejestr-uchwal-rady-gminy"
-    },
-    {
-      "id": "BIP-LEW-69c1d62cf0a8",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Rejestr Zarządzeń Wójta",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/rejestr-zarzadzen-wojta"
-    },
-    {
-      "id": "BIP-LEW-ea6041d08123",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Rejestr planów miejscowych",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/rejestr-planow-miejscowych"
-    },
-    {
-      "id": "BIP-LEW-b56837ab41a3",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Studium uwarunkowań",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/studium-uwarunkowan"
-    },
-    {
-      "id": "BIP-LEW-0aeefcfc45dc",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Analiza potencjałów Lewina Kłodzkiego",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/analiza-potencjalow-lewina-klodzkiego"
-    },
-    {
-      "id": "BIP-LEW-9ab92d4c78da",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Gminna Ewidencja Zabytków",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/gminna-ewidencja-zabytkow"
-    },
-    {
-      "id": "BIP-LEW-3ab66a6f7563",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Rejestr instytucji kultury",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/rejestr-instytucji-kultury"
-    },
-    {
-      "id": "BIP-LEW-d1d2124a1982",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Rejestr umów",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/rejestry-i-ewidencje"
-    },
-    {
-      "id": "BIP-LEW-916679f92aff",
-      "s": "BIP-LEW",
-      "d": "",
-      "iso": "",
-      "t": "Budownictwo/Planowanie Przestrzenne",
-      "summary": "",
-      "u": "https://bip.lewin-klodzki.pl/artykul/budownictwo-planowanie-przestrzenne"
     },
     {
       "id": "BIP-POL-df8647b28f78",
