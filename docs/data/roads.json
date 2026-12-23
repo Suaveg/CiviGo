@@ -61,7 +61,7 @@
       "desc": "Parking przy ul. Obozowej 4 dla odwiedzających podziemną trasę.",
       "lat": 50.591023, 
       "lng": 16.514587,
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.5762,16.5125"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.5762,16.514587"
     },
     {
       "id": "pkg-gnr-jugowska",
@@ -71,7 +71,7 @@
       "desc": "Punkt startowy na Kalenicę, Wielką Sowę i do Schroniska Zygmuntówka.",
       "lat": 50.6517,
       "lng": 16.5578,
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.6517,16.5578"
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.591023,16.5578"
     },
     {
       "id": "pkg-gnr-sokola",
