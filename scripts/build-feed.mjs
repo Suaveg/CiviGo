@@ -557,6 +557,15 @@ async function fetchSource(source) {
     extracted = Array.from(merged.values());
   }
 
+  if (Array.isArray(source.subUrls) && source.subUrls.length > 0) {
+    const subItems = await fetchSubUrls(source, page.finalUrl);
+    const merged = new Map();
+    for (const it of [...subItems, ...extracted]) {
+      if (!merged.has(it.u)) merged.set(it.u, it);
+    }
+    extracted = Array.from(merged.values()).slice(0, 50);
+  }
+
   if (extracted.length === 0) {
     const bodyHtml = stripChromeSections(page.html);
     const bodyText = stripTags(bodyHtml).slice(0, 260);
