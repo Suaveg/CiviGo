@@ -252,7 +252,35 @@ function parseJsonLdEvents(html, baseUrl, source, refYear, todayIso, maxIso) {
 }
 
 async function fetchWpApiEvents(originUrl, source, refYear, todayIso, maxIso) {
-  const endpoint = `${originUrl.replace(/\/+$/, "")}/wp-json/wp/v2/posts?per_page=15&_fields=title,link,excerpt,content`;
+  const base = originUrl.replace(/\/+$/, "");
+  const results = [];
+
+  // 1) The Events Calendar API (częste na stronach ośrodków kultury)
+  const tribeRes = await fetchText(`${base}/wp-json/tribe/events/v1/events?per_page=15`, "application/json", 8000);
+  if (tribeRes.ok && tribeRes.text.trim().startsWith("{")) {
+    try {
+      const data = JSON.parse(tribeRes.text);
+      for (const ev of data.events || []) {
+        const title = cleanTitle(ev.title || "");
+        if (!isValidTitle(title)) continue;
+        const dateInfo = pickUpcomingDate(String(ev.start_date || ""), refYear, todayIso, maxIso);
+        if (!dateInfo) continue;
+        results.push({
+          jst: source.jst,
+          iso: dateInfo.iso,
+          date: formatDateLabel(dateInfo.iso, dateInfo.timeStr),
+          title,
+          place: stripTags(ev.venue?.venue || "") || source.place,
+          category: source.category,
+          url: toAbsoluteUrl(ev.url || "", originUrl) || originUrl
+        });
+      }
+    } catch {}
+  }
+  if (results.length) return results;
+
+  // 2) Standardowe wpisy WordPress
+  const endpoint = `${base}/wp-json/wp/v2/posts?per_page=15&_fields=title,link,excerpt,content`;
   const res = await fetchText(endpoint, "application/json", 8000);
   if (!res.ok || !res.text.trim().startsWith("[")) return [];
 
@@ -264,7 +292,6 @@ async function fetchWpApiEvents(originUrl, source, refYear, todayIso, maxIso) {
   }
   if (!Array.isArray(posts)) return [];
 
-  const results = [];
   for (const p of posts) {
     const title = cleanTitle(p.title?.rendered || "");
     if (!isValidTitle(title)) continue;
@@ -326,16 +353,17 @@ function parseHtmlArticleEvents(html, baseUrl, source, refYear, todayIso, maxIso
     .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
     .replace(/<footer[\s\S]*?<\/footer>/gi, " ");
 
-  const blocks = Array.from(
-    cleaned.matchAll(/<(article|li|div)\b[^>]*>([\s\S]{35,2400}?)<\/\1>/gi)
-  ).filter((b) => {
-    const tag = b[1].toLowerCase();
-    if (tag === "article") return true;
-    return /(event|wydarzen|imprez|koncert|spektakl|post|news|aktualn|tribe|mec|kalendarz|item)/i.test(b[0].slice(0, 180));
-  });
+  const articleBlocks = Array.from(
+    cleaned.matchAll(/<article\b[^>]*>([\s\S]{35,2400}?)<\/article>/gi)
+  ).map((m) => m[1]);
 
-  for (const b of blocks) {
-    const snippet = b[2];
+  const classedBlocks = Array.from(
+    cleaned.matchAll(
+      /<(li|div)\b[^>]*(?:event|wydarzen|imprez|koncert|spektakl|post|news|aktualn|tribe|mec|kalendarz)[^>]*>([\s\S]{35,2400}?)<\/\1>/gi
+    )
+  ).map((m) => m[2]);
+
+  for (const snippet of [...articleBlocks, ...classedBlocks]) {
     const timeAttr = snippet.match(/<time\b[^>]*datetime=["']([^"']+)["']/i)?.[1] || "";
     const text = stripTags(snippet);
     const dateInfo =
