@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zainstaluj LocalWatch</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <script>
+    // Bezpiecznik: jeśli apka została już uruchomiona z ikony (standalone), przerzuć od razu do aplikacji
+    (function () {
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      if (isStandalone) {
+        window.location.replace('./');
+      }
+    })();
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-text: #0f172a;
+      --border: rgba(148, 163, 184, 0.2);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5f9;
+        --card: #ffffff;
+        --text: #0f172a;
+        --muted: #475569;
+        --accent: #0284c7;
+        --accent-text: #ffffff;
+        --border: rgba(15, 23, 42, 0.1);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    }
+    .logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      object-fit: cover;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.5rem;
+    }
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .btn {
+      width: 100%;
+      padding: 14px 20px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .box {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      text-align: left;
+      color: var(--muted);
+    }
+    .box strong { color: var(--text); }
+    .hidden { display: none; }
+    .web-link {
+      display: inline-block;
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="logo" src="./icon-192.png" alt="LocalWatch" onerror="this.style.display='none'" />
+    <h1>LocalWatch</h1>
+    <p class="lead">
+      Lokalne alerty, aktualności z gmin, kalendarz i kontakty ratunkowe dla Ziemi Kłodzkiej — zawsze pod ręką na ekranie głównym.
+    </p>
+
+    <!-- Przycisk dla Android / Chrome / Edge -->
+    <button id="installBtn" class="btn hidden" type="button">
+      Zainstaluj aplikację
+    </button>
+
+    <!-- Instrukcja dla iOS (Safari) -->
+    <div id="iosBox" class="box hidden">
+      <strong>Instalacja na iPhone / iPad (Safari):</strong><br />
+      1. Kliknij ikonę <strong>Udostępnij</strong> (kwadrat ze strzałką w górę) na dolnym pasku.<br />
+      2. Wybierz <strong>Do ekranu początkowego</strong>.<br />
+      3. Zatwierdź przyciskiem <strong>Dodaj</strong>.
+    </div>
+
+    <!-- Fallback, gdy przeglądarka nie zgłosiła beforeinstallprompt -->
+    <div id="fallbackBox" class="box hidden">
+      <strong>Jak zainstalować:</strong><br />
+      Otwórz menu przeglądarki (⋮) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.
+    </div>
+
+    <!-- Komunikat po udanej instalacji -->
+    <div id="doneBox" class="box hidden">
+      <strong>Gotowe!</strong> Aplikacja LocalWatch została dodana do ekranu głównego. Możesz zamknąć tę kartę i uruchomić ją z ikony.
+    </div>
+
+    <a class="web-link" href="./?web=1">Otwórz podgląd w przeglądarce</a>
+  </main>
+
+  <script>
+    // Rejestracja wspólnego Service Workera (wymagane przez część przeglądarek do PWA)
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    const installBtn = document.getElementById('installBtn');
+    const iosBox = document.getElementById('iosBox');
+    const fallbackBox = document.getElementById('fallbackBox');
+    const doneBox = document.getElementById('doneBox');
+
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    let deferredPrompt = null;
+
+    if (isIos) {
+      iosBox.classList.remove('hidden');
+    } else {
+      // Jeśli przeglądarka nie wywoła beforeinstallprompt w 1.5s, pokaż instrukcję ręczną
+      setTimeout(() => {
+        if (!deferredPrompt && doneBox.classList.contains('hidden')) {
+          fallbackBox.classList.remove('hidden');
+        }
+      }, 1500);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      fallbackBox.classList.add('hidden');
+      installBtn.classList.remove('hidden');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      installBtn.disabled = true;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+
+      if (outcome === 'accepted') {
+        installBtn.classList.add('hidden');
+        doneBox.classList.remove('hidden');
+      } else {
+        installBtn.disabled = false;
+      }
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.classList.add('hidden');
+      fallbackBox.classList.add('hidden');
+      doneBox.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
