@@ -27,6 +27,8 @@ const MIN_FRESH_YEAR = 2025;
 const MAX_ITEMS_PER_SOURCE = 20;
 const MAX_TOTAL_ITEMS = 600;
 
+const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)$/i;
+
 const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|rejestracja|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|wykaz telefonów|pracownicy wydziału|wykaz pracowników|do góry|wersja do wydruku|drukuj|włącz wersję kontrastową.*|na skróty|prawo lokalne|szczegóły|pokaż więcej.*|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
 function makeItemId(sourceCode, keyText) {
   const hash = crypto
