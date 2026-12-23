@@ -1426,6 +1426,95 @@ function buildRoadPopupHtml(props) {
   `;
 }
 
+function distanceMeters(lat1, lng1, lat2, lng2) {
+  const R = 6371000;
+  const toRad = (deg) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatDistanceLabel(meters) {
+  if (!Number.isFinite(meters)) return "";
+  if (meters < 1000) return `${Math.round(meters)} m`;
+  return `${(meters / 1000).toFixed(1).replace(".", ",")} km`;
+}
+
+function syncLocateButtonUi() {
+  const btn = document.getElementById("btnLocateMe");
+  if (btn) btn.classList.toggle("active", Boolean(userLocationActive));
+}
+
+function toggleUserLocationOnMap() {
+  if (!roadsMap) return;
+
+  if (userLocationActive) {
+    if (userLocationLayer && roadsMap.hasLayer(userLocationLayer)) {
+      roadsMap.removeLayer(userLocationLayer);
+    }
+    userLocationActive = false;
+    userCoords = null;
+    syncLocateButtonUi();
+    renderRoadsMap();
+    setStatus("Ukryto pozycję na mapie.");
+    return;
+  }
+
+  if (!navigator.geolocation) {
+    setStatus("Przeglądarka nie obsługuje geolokalizacji.");
+    return;
+  }
+
+  setStatus("Pobieranie pozycji…");
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      const { latitude, longitude, accuracy } = pos.coords;
+      userCoords = { lat: latitude, lng: longitude, accuracy: accuracy || 0 };
+
+      if (userLocationLayer && roadsMap.hasLayer(userLocationLayer)) {
+        roadsMap.removeLayer(userLocationLayer);
+      }
+
+      const dot = L.circleMarker([latitude, longitude], {
+        radius: 8,
+        color: "#ffffff",
+        weight: 2.5,
+        fillColor: "#2563eb",
+        fillOpacity: 1
+      }).bindPopup(`Twoja pozycja (±${Math.round(accuracy || 0)} m)`);
+
+      const ring = L.circle([latitude, longitude], {
+        radius: Math.min(Math.max(accuracy || 25, 15), 1500),
+        color: "#2563eb",
+        weight: 1,
+        fillColor: "#3b82f6",
+        fillOpacity: 0.14
+      });
+
+      userLocationLayer = L.layerGroup([ring, dot]).addTo(roadsMap);
+      userLocationActive = true;
+      syncLocateButtonUi();
+      roadsMap.setView([latitude, longitude], Math.max(roadsMap.getZoom(), 14));
+      renderRoadsMap();
+      setStatus("Wyznaczono pozycję na mapie.");
+    },
+    (err) => {
+      userLocationActive = false;
+      userCoords = null;
+      syncLocateButtonUi();
+      const msg =
+        err.code === 1
+          ? "Brak zgody na lokalizację."
+          : "Nie udało się ustalić pozycji.";
+      setStatus(msg);
+    },
+    { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+  );
+}
+
 function renderRoadsMap() {
   const mapEl = document.getElementById("roadsMap");
   if (!mapEl || typeof window.L === "undefined") return;
