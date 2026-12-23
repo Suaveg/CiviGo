@@ -39,7 +39,7 @@ async function fetchJson(url, timeoutMs = 15000, retries = 1) {
         signal: ctrl.signal,
         headers: {
           "User-Agent": "LocalWatch/1.0 (+https://github.com/Suaveg/LocalWatch)",
-          "Accept": "application/json"
+          "Accept": "application/ld+json, application/json;q=0.9, */*;q=0.8"
         }
       });
       if (!res.ok) {
