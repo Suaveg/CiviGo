@@ -660,8 +660,13 @@ function syncHeaderButtons() {
 }
 
 function syncViewButtons() {
-  document.getElementById("viewResident")?.classList.toggle("active", state.activeView === "resident");
-  document.getElementById("viewTourist")?.classList.toggle("active", state.activeView === "tourist");
+  const isRes = state.activeView === "resident";
+  const btnRes = document.getElementById("viewResident");
+  const btnTur = document.getElementById("viewTourist");
+  btnRes?.classList.toggle("active", isRes);
+  btnRes?.setAttribute("aria-pressed", String(isRes));
+  btnTur?.classList.toggle("active", !isRes);
+  btnTur?.setAttribute("aria-pressed", String(!isRes));
   const quickLabel = document.getElementById("quickJstLabel");
   if (quickLabel) {
     quickLabel.textContent = `Gminy: ${formatJstList(getActiveJst())}`;
