@@ -320,16 +320,78 @@ async function fetchPageOnce(url, timeoutMs) {
   return { ok: true, html, finalUrl: res.url || url, status: res.status, ct, error: "" };
 }
 
+const TLS_ERROR_CODES = new Set([
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "CERT_HAS_EXPIRED",
+  "DEPTH_ZERO_SELF_SIGNED_CERT",
+  "SELF_SIGNED_CERT_IN_CHAIN",
+  "ERR_TLS_CERT_ALTNAME_INVALID"
+]);
+
+function fetchHttpsInsecure(url, timeoutMs, redirectsLeft = 5) {
+  return new Promise((resolve) => {
+    const req = https.get(
+      url,
+      { headers: BROWSER_HEADERS, rejectUnauthorized: false, timeout: timeoutMs },
+      (res) => {
+        const status = res.statusCode || 0;
+        if ([301, 302, 303, 307, 308].includes(status) && res.headers.location && redirectsLeft > 0) {
+          res.resume();
+          const nextUrl = resolveUrl(res.headers.location, url);
+          if (nextUrl && /^https:\/\//i.test(nextUrl)) {
+            resolve(fetchHttpsInsecure(nextUrl, timeoutMs, redirectsLeft - 1));
+            return;
+          }
+        }
+        const ct = String(res.headers["content-type"] || "").toLowerCase();
+        if (status < 200 || status >= 300) {
+          res.resume();
+          resolve({ ok: false, html: null, finalUrl: url, status, ct, error: `HTTP ${status}` });
+          return;
+        }
+        if (ct && !ct.includes("html") && !ct.includes("xml") && !ct.includes("text")) {
+          res.resume();
+          resolve({ ok: false, html: null, finalUrl: url, status, ct, error: `typ ${ct}` });
+          return;
+        }
+        const chunks = [];
+        res.on("data", (c) => chunks.push(c));
+        res.on("end", () => {
+          const html = Buffer.concat(chunks).toString("utf8");
+          resolve({ ok: true, html, finalUrl: url, status, ct, error: "" });
+        });
+      }
+    );
+    req.on("timeout", () => {
+      req.destroy();
+      resolve({ ok: false, html: null, finalUrl: url, status: 0, ct: "", error: "timeout" });
+    });
+    req.on("error", (err) => {
+      resolve({ ok: false, html: null, finalUrl: url, status: 0, ct: "", error: err.code || err.message });
+    });
+  });
+}
+
 async function fetchPage(url, timeoutMs = 12000) {
   try {
     return await fetchPageOnce(url, timeoutMs);
   } catch (err) {
-    const reason = err?.cause?.code || err?.cause?.message || err?.message || "fetch error";
+    const code = err?.cause?.code || err?.code || "";
+    const reason = code || err?.cause?.message || err?.message || "fetch error";
+
+    if (/^https:\/\//i.test(url) && TLS_ERROR_CODES.has(code)) {
+      return await fetchHttpsInsecure(url, timeoutMs);
+    }
+
     if (/^https:\/\//i.test(url)) {
       try {
         return await fetchPageOnce(url.replace(/^https:\/\//i, "http://"), timeoutMs);
       } catch (err2) {
-        const reason2 = err2?.cause?.code || err2?.cause?.message || err2?.message || reason;
+        const code2 = err2?.cause?.code || err2?.code || "";
+        if (TLS_ERROR_CODES.has(code2)) {
+          return await fetchHttpsInsecure(url, timeoutMs);
+        }
+        const reason2 = code2 || err2?.cause?.message || err2?.message || reason;
         return { ok: false, html: null, finalUrl: url, status: 0, ct: "", error: `${reason} / http: ${reason2}` };
       }
     }
