@@ -364,7 +364,7 @@ async function main() {
   await fs.mkdir(path.dirname(OUT_FILE), { recursive: true });
   await fs.writeFile(OUT_FILE, JSON.stringify(payload, null, 2) + "\n", "utf8");
   console.log(
-    `[ALERTS][OK] Zapisano alerts.json: alerts=${activeAlerts.length}, hydro=${hydroStations.length}, air=${gios.air ? gios.air.station : "brak"}`
+    `[ALERTS][OK] Zapisano alerts.json: alerts=${activeAlerts.length}, hydro=${hydroStations.length}, air=${gios.air.length}`
   );
 }
 
