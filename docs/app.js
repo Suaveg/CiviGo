@@ -860,6 +860,12 @@ function switchTab(tab) {
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     panel.classList.toggle("active", panel.id === `tab-${tab}`);
   });
+  if (tab === "roads") {
+    ensureRoadsGeoLoaded().then(() => {
+      renderRoadsMap();
+      setTimeout(() => roadsMap?.invalidateSize(), 80);
+    });
+  }
 }
 
 function setView(view) {
