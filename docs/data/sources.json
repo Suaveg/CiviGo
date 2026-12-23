@@ -1,0 +1,164 @@
+[
+  {
+    "code": "ES-MNR",
+    "name": "eSesja — Miasto Nowa Ruda",
+    "url": "https://nowaruda.esesja.pl/",
+    "mode": "esesja"
+  },
+  {
+    "code": "ES-GNR",
+    "name": "eSesja — Gmina Nowa Ruda",
+    "url": "https://gminanowaruda.esesja.pl/",
+    "mode": "esesja"
+  },
+  {
+    "code": "BIP-MNR",
+    "name": "BIP — Miasto Nowa Ruda",
+    "url": "https://nowaruda.biuletyn.net/?bip=1&cid=19&bsc=N",
+    "mode": "biuletyn_net"
+  },
+  {
+    "code": "BIP-GNR",
+    "name": "BIP — Gmina Nowa Ruda",
+    "url": "https://bip.gmina.nowaruda.pl/",
+    "mode": "auto"
+  },
+  {
+    "code": "BIP-RAD",
+    "name": "BIP — Miasto i Gmina Radków",
+    "url": "https://radkowklodzki.biuletyn.net/?bip=1&cid=19&bsc=N",
+    "mode": "biuletyn_net"
+  },
+  {
+    "code": "BIP-PKL",
+    "name": "BIP — Powiat Kłodzki",
+    "url": "https://bip.powiat.klodzko.pl/642/rejestr-zmian-stron.html",
+    "mode": "bip_rejestr"
+  },
+  {
+    "code": "BIP-BYS",
+    "name": "BIP — Bystrzyca Kłodzka",
+    "url": "https://bip.bystrzycaklodzka.pl/8/rejestr-zmian-stron.html",
+    "mode": "bip_rejestr"
+  },
+  {
+    "code": "ES-BYS",
+    "name": "eSesja — Bystrzyca Kłodzka",
+    "url": "https://bystrzycaklodzka.esesja.pl/",
+    "mode": "esesja"
+  },
+  {
+    "code": "BIP-DUS",
+    "name": "BIP — Duszniki-Zdrój",
+    "url": "https://bip.duszniki.pl/",
+    "mode": "auto"
+  },
+  {
+    "code": "ES-DUS",
+    "name": "eSesja — Duszniki-Zdrój",
+    "url": "https://dusznikizdroj.esesja.pl/posiedzenia",
+    "mode": "esesja"
+  },
+  {
+    "code": "BIP-GKL",
+    "name": "BIP / Obwieszczenia — Gmina Kłodzko",
+    "url": "https://www.gmina.klodzko.pl/strona-4602-obwieszczenia_i_ogloszenia.html",
+    "mode": "auto"
+  },
+  {
+    "code": "POS-GKL",
+    "name": "Posiedzenia — Gmina Kłodzko",
+    "url": "https://klodzko.posiedzenia.pl/",
+    "mode": "posiedzenia"
+  },
+  {
+    "code": "BIP-MKL",
+    "name": "BIP (Sesje) — Miasto Kłodzko",
+    "url": "https://um.bip.klodzko.pl/index.php?n=i&menu=327",
+    "mode": "auto"
+  },
+  {
+    "code": "KOM-MKL",
+    "name": "BIP (Komisje) — Miasto Kłodzko",
+    "url": "https://um.bip.klodzko.pl/index.php?n=i&menu=324",
+    "mode": "auto"
+  },
+  {
+    "code": "INT-MKL",
+    "name": "BIP (Interpelacje) — Miasto Kłodzko",
+    "url": "https://um.bip.klodzko.pl/index.php?n=i&menu=737&arch=1&tryb_widoku=normal",
+    "mode": "auto"
+  },
+  {
+    "code": "BIP-KUD",
+    "name": "BIP — Kudowa-Zdrój",
+    "url": "https://bip.kudowa.pl/rejestr-zmian.html",
+    "mode": "auto"
+  },
+  {
+    "code": "SES-KUD",
+    "name": "BIP (Sesje i komisje) — Kudowa-Zdrój",
+    "url": "https://bip.kudowa.pl/rej-ogloszenia-o-sesjach-rady-miejskiej.html",
+    "mode": "auto"
+  },
+  {
+    "code": "BIP-LAD",
+    "name": "BIP — Lądek-Zdrój",
+    "url": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/uchwaly/",
+    "mode": "auto"
+  },
+  {
+    "code": "POS-LAD",
+    "name": "Posiedzenia — Lądek-Zdrój",
+    "url": "https://ladekzdroj.posiedzenia.pl/",
+    "mode": "posiedzenia"
+  },
+  {
+    "code": "BIP-LEW",
+    "name": "BIP — Lewin Kłodzki",
+    "url": "https://bip.lewin-klodzki.pl/rejestr-zmian",
+    "mode": "auto"
+  },
+  {
+    "code": "BIP-MIE",
+    "name": "BIP — Międzylesie",
+    "url": "https://bip.miedzylesie.pl/4087/rejestr-zmian-stron.html",
+    "mode": "bip_rejestr"
+  },
+  {
+    "code": "BIP-POL",
+    "name": "BIP — Polanica-Zdrój",
+    "url": "https://bip.polanica.pl/",
+    "mode": "auto"
+  },
+  {
+    "code": "ES-POL",
+    "name": "eSesja — Polanica-Zdrój",
+    "url": "https://polanica-zdroj.esesja.pl/",
+    "mode": "esesja"
+  },
+  {
+    "code": "BIP-STR",
+    "name": "BIP — Stronie Śląskie",
+    "url": "https://bip.stronie.pl/8/90/rejestr-zmian-stron.html",
+    "mode": "bip_rejestr"
+  },
+  {
+    "code": "ES-STR",
+    "name": "eSesja — Stronie Śląskie",
+    "url": "https://stronieslaskie.esesja.pl/",
+    "mode": "esesja"
+  },
+  {
+    "code": "BIP-SZC",
+    "name": "BIP — Szczytna",
+    "url": "https://bip.szczytna.pl/rejestr-zmian.html",
+    "mode": "auto"
+  },
+  {
+    "code": "SES-SZC",
+    "name": "BIP (Sesje i komisje) — Szczytna",
+    "url": "https://bip.szczytna.pl/transmisje-obrad-sesji-rady-miejskiej-w-szczytnej.html",
+    "mode": "auto"
+  }
+]
