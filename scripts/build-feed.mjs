@@ -392,7 +392,7 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
       if (/rejestr-zmian-stron|jak-przegladac-bip/i.test(url)) continue;
     } else {
       if (!sameHostname(url, baseUrl) && !/\.pdf(\?|$)/i.test(url)) continue;
-      if (/(\/kontakt|\/dane-kontaktowe|\/kierownictwo|\/godziny-pracy|\/polityka|\/deklaracja|\/mapa-strony|\/mapa-serwisu|\/mapa-biuletynu|\/redakcja|\/instrukcja|\/pomoc|rejestr-zmian|logowanie|rejestracja|\/szukaj|\?page=)/i.test(url)) {
+      if (/(\/kontakt|\/dane-kontaktowe|\/kierownictwo|\/godziny-pracy|\/polityka|\/deklaracja|\/mapa-strony|\/mapa-serwisu|\/mapa-biuletynu|\/redakcja|\/instrukcja|\/pomoc|rejestr-zmian(?:\.html)?\/?$|logowanie|rejestracja|\/szukaj|\?page=)/i.test(url)) {
         continue;
       }
     }
