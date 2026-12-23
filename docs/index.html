@@ -167,14 +167,20 @@
           <button type="button" class="chip" id="btnLocateMe" data-road-locate="1">Moja pozycja</button>
         </div>
 
-        <div id="roadsMap" style="height:360px;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin:8px 0 10px;z-index:1"></div>
+        <p class="section-sub" style="margin:8px 0 6px;line-height:1.45">
+          Mapa pozwala sprawdzić, kto odpowiada za utrzymanie drogi (remonty, odśnieżanie, ZUD) — kliknij odcinek lub pinezkę, aby zobaczyć zarządcę i kontakt.
+        </p>
 
-        <div style="display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-bottom:4px">
-          <span><span style="display:inline-block;width:12px;height:8px;background:#dc2626;vertical-align:middle;margin-right:4px"></span>Krajowe (GDDKiA)</span>
-          <span><span style="display:inline-block;width:12px;height:8px;background:#f59e0b;vertical-align:middle;margin-right:4px"></span>Wojewódzkie (DSDiK)</span>
-          <span><span style="display:inline-block;width:12px;height:8px;background:#2563eb;vertical-align:middle;margin-right:4px"></span>Powiatowe (ZDP)</span>
-          <span><span style="display:inline-block;width:12px;height:8px;background:#9333ea;vertical-align:middle;margin-right:4px"></span>Gminne (MNR)</span>
+        <div style="display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px;color:var(--muted);margin-bottom:8px">
+          <span><span style="display:inline-block;width:12px;height:4px;background:#dc2626;vertical-align:middle;margin-right:4px"></span>Krajowe (GDDKiA)</span>
+          <span><span style="display:inline-block;width:12px;height:4px;background:#f59e0b;vertical-align:middle;margin-right:4px"></span>Wojewódzkie (DSDiK)</span>
+          <span><span style="display:inline-block;width:12px;height:4px;background:#2563eb;vertical-align:middle;margin-right:4px"></span>Powiatowe (ZDP)</span>
+          <span><span style="display:inline-block;width:12px;height:4px;background:#9333ea;vertical-align:middle;margin-right:4px"></span>Gminne (MNR)</span>
+          <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#0284c7;vertical-align:middle;margin-right:4px"></span>SPP</span>
+          <span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#7c3aed;vertical-align:middle;margin-right:4px"></span>Parking</span>
         </div>
+
+        <div id="roadsMap" style="height:360px;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--border);margin:0 0 4px;z-index:1"></div>
       </div>
 
       <div class="card">
