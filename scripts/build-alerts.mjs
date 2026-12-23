@@ -674,7 +674,14 @@ async function fetchTauronOutages() {
 
   // Próba 1: publiczne API items z filtrem czasowym
   const url = `https://www.tauron-dystrybucja.pl/waapi/outages/items?fromDate=${encodeURIComponent(fromIso)}&toDate=${encodeURIComponent(toIso)}`;
-  const res = await fetchRaw(url, { accept: "application/json, */*;q=0.8" });
+  const res = await fetchRaw(url, {
+    accept: "application/json, text/plain, */*",
+    headers: {
+      "Referer": "https://www.tauron-dystrybucja.pl/wylaczenia",
+      "Origin": "https://www.tauron-dystrybucja.pl",
+      "X-Requested-With": "XMLHttpRequest"
+    }
+  });
 
   if (!res.ok) {
     console.warn(`[ALERTS][DIAG] Tauron (${res.status || "net"}): ${res.error}`);
