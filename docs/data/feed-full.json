@@ -1,6 +1,6 @@
 {
-  "ts": 1798025757,
-  "updated_label": "23.12.2026 12:35",
+  "ts": 1798026413,
+  "updated_label": "23.12.2026 12:46",
   "sources": [
     {
       "code": "ES-MNR",
@@ -390,6 +390,15 @@
       "t": "Interpelacja/Zapytanie nr 1",
       "summary": "",
       "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=17287&amp;akcja=info&amp;menu=737#tresc_main"
+    },
+    {
+      "id": "BIP-KUD-2222670ced76",
+      "s": "BIP-KUD",
+      "d": "23.12.2026 09:04",
+      "iso": "2026-12-23",
+      "t": "LISTA KANDYDATÓW SPEŁNIAJĄCYCH WYMAGANIA FORMALNE na stanowisko ds. księgowości budżetowej i wspólnej obsługi finansowej gminnych instytucji kultury",
+      "summary": "",
+      "u": "https://bip.kudowa.pl/lista-kandydatow-spelniajacych-wymagania-formalne-na-stanowisko-ds-ksiegowosci-budzetowej-i-wspolnej-obslugi-finansowej-gminnych-instytucji-kultury.html"
     },
     {
       "id": "BIP-STR-c9f30ac57563",
@@ -1580,15 +1589,6 @@
       "u": "https://bip.kudowa.pl/rios/"
     },
     {
-      "id": "BIP-KUD-2222670ced76",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "LISTA KANDYDATÓW SPEŁNIAJĄCYCH WYMAGANIA FORMALNE na stanowisko ds. księgowości budżetowej i wspólnej obsługi finansowej gminnych instytucji kultury",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/lista-kandydatow-spelniajacych-wymagania-formalne-na-stanowisko-ds-ksiegowosci-budzetowej-i-wspolnej-obslugi-finansowej-gminnych-instytucji-kultury.html"
-    },
-    {
       "id": "BIP-KUD-4a7ab9143895",
       "s": "BIP-KUD",
       "d": "",
@@ -1749,6 +1749,186 @@
       "t": "Kontrole 2023",
       "summary": "",
       "u": "https://bip.ladek.pl/kontrole-zew-2023/"
+    },
+    {
+      "id": "BIP-POL-df8647b28f78",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Podatki i opłaty lokalne w 2026 roku",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1418"
+    },
+    {
+      "id": "BIP-POL-0444b74cc85f",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Podatki i opłaty lokalne w 2025 roku",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1363"
+    },
+    {
+      "id": "BIP-POL-bec01f11ed7d",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Podatki i opłaty lokalne w 2024 roku",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1295"
+    },
+    {
+      "id": "BIP-POL-98ac6dd2eaaa",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Podatki i opłaty lokalne w 2023 roku",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1234"
+    },
+    {
+      "id": "BIP-POL-e9f92d44fd61",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Podatki i opłaty lokalne w 2022 roku",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1190"
+    },
+    {
+      "id": "BIP-POL-61f569756fdf",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Podatki i opłaty lokalne w 2020 roku",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1088"
+    },
+    {
+      "id": "BIP-POL-beb5c067b849",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Rada Miejska",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/483"
+    },
+    {
+      "id": "BIP-POL-7dd4a923f95f",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Przewodniczący Rady",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/486"
+    },
+    {
+      "id": "BIP-POL-7c8ae1a589b7",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Komisje Rady Miejskiej",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/484"
+    },
+    {
+      "id": "BIP-POL-6326369c1edd",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Burmistrz Miasta",
+      "summary": "",
+      "u": "https://bip.polanica.pl/modules.php?name=Content&amp;pa=showpage&amp;pid=1011"
+    },
+    {
+      "id": "BIP-POL-bd9547002196",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Jednostki organizacyjne",
+      "summary": "",
+      "u": "https://bip.polanica.pl/modules.php?name=Content&amp;pa=showpage&amp;pid=1054"
+    },
+    {
+      "id": "BIP-POL-24ad14580ab3",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Oświadczenia majątkowe",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/251"
+    },
+    {
+      "id": "BIP-POL-b513eb330b4f",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Sprawozdania - Burmistrz",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/69"
+    },
+    {
+      "id": "BIP-POL-e0b3287c59d6",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Spr.Burmistrza dot.NGO",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/806"
+    },
+    {
+      "id": "BIP-POL-782023008ae5",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Sprawozdania - Rada Miasta",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/171"
+    },
+    {
+      "id": "BIP-POL-01db0aeba895",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Sprawozdania z konsultacji społecznych",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/819"
+    },
+    {
+      "id": "BIP-POL-27c25a187d03",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Przyjmowanie Interesantów",
+      "summary": "",
+      "u": "https://bip.polanica.pl/modules.php?name=Content&amp;pa=showpage&amp;pid=1032"
+    },
+    {
+      "id": "BIP-POL-38a878db998a",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Interpelacje i odpowiedzi",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1027"
+    },
+    {
+      "id": "BIP-POL-d0e0bba471d0",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "ORGANIZACJA URZĘDU MIEJSKIEGO",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/1182"
+    },
+    {
+      "id": "BIP-POL-53f44d56df4b",
+      "s": "BIP-POL",
+      "d": "",
+      "iso": "",
+      "t": "Plan zamówień publicznych",
+      "summary": "",
+      "u": "https://bip.polanica.pl/pages/czytaj/931"
     },
     {
       "id": "BIP-SZC-5ee3335623c4",
