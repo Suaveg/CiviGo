@@ -6,11 +6,10 @@
   <title>Zainstaluj LocalWatch</title>
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
 
   <script>
-    // Bezpiecznik: jeśli apka została już uruchomiona z ikony (standalone), przerzuć od razu do aplikacji
     (function () {
       const isStandalone =
         window.matchMedia('(display-mode: standalone)').matches ||
@@ -108,29 +107,20 @@
     }
     .box strong { color: var(--text); }
     .hidden { display: none; }
-    .web-link {
-      display: inline-block;
-      margin-top: 20px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-decoration: underline;
-    }
   </style>
 </head>
 <body>
   <main class="card">
-    <img class="logo" src="./icon-192.png" alt="LocalWatch" onerror="this.style.display='none'" />
+    <img class="logo" src="./icons/icon-192.png" alt="LocalWatch" onerror="this.style.display='none'" />
     <h1>LocalWatch</h1>
     <p class="lead">
       Lokalne alerty, aktualności z gmin, kalendarz i kontakty ratunkowe dla Ziemi Kłodzkiej — zawsze pod ręką na ekranie głównym.
     </p>
 
-    <!-- Przycisk dla Android / Chrome / Edge -->
     <button id="installBtn" class="btn hidden" type="button">
       Zainstaluj aplikację
     </button>
 
-    <!-- Instrukcja dla iOS (Safari) -->
     <div id="iosBox" class="box hidden">
       <strong>Instalacja na iPhone / iPad (Safari):</strong><br />
       1. Kliknij ikonę <strong>Udostępnij</strong> (kwadrat ze strzałką w górę) na dolnym pasku.<br />
@@ -138,22 +128,18 @@
       3. Zatwierdź przyciskiem <strong>Dodaj</strong>.
     </div>
 
-    <!-- Fallback, gdy przeglądarka nie zgłosiła beforeinstallprompt -->
     <div id="fallbackBox" class="box hidden">
-      <strong>Jak zainstalować:</strong><br />
-      Otwórz menu przeglądarki (⋮) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.
-    </div>
+  <strong>Jak zainstalować lub otworzyć:</strong><br />
+  Jeśli aplikacja nie jest jeszcze zainstalowana, użyj ikony instalacji w pasku adresu albo otwórz menu przeglądarki (⋮ / ⋯) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.<br />
+  Jeśli jest już zainstalowana, uruchom ją z ikony (albo kliknij <strong>Otwórz w aplikacji</strong> w pasku adresu na komputerze).
+</div>
 
-    <!-- Komunikat po udanej instalacji -->
     <div id="doneBox" class="box hidden">
       <strong>Gotowe!</strong> Aplikacja LocalWatch została dodana do ekranu głównego. Możesz zamknąć tę kartę i uruchomić ją z ikony.
     </div>
-
-    <a class="web-link" href="./?web=1">Otwórz podgląd w przeglądarce</a>
   </main>
 
   <script>
-    // Rejestracja wspólnego Service Workera (wymagane przez część przeglądarek do PWA)
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
@@ -169,7 +155,6 @@
     if (isIos) {
       iosBox.classList.remove('hidden');
     } else {
-      // Jeśli przeglądarka nie wywoła beforeinstallprompt w 1.5s, pokaż instrukcję ręczną
       setTimeout(() => {
         if (!deferredPrompt && doneBox.classList.contains('hidden')) {
           fallbackBox.classList.remove('hidden');
