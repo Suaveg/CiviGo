@@ -1,15 +1,6 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <script src="./app-meta.js?v=1.1.0-beta"></script>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Zainstaluj LocalWatch</title>
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icons/icon-192.png" />
-  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-
   <script>
     (function () {
       const isStandalone =
@@ -20,27 +11,36 @@
       }
     })();
   </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Zainstaluj LocalWatch</title>
+  <meta name="theme-color" content="#0e243d" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=1.1.0-beta" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=1.1.0-beta" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=1.1.0-beta" />
+  <link rel="manifest" href="./manifest.webmanifest?v=1.1.0-beta" />
+  <script src="./app-meta.js?v=1.1.0-beta"></script>
 
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-text: #0f172a;
-      --border: rgba(148, 163, 184, 0.2);
+      --bg: #09131f;
+      --card: #13253b;
+      --text: #f3f6fa;
+      --muted: #a9b8cc;
+      --accent: #d91635;
+      --accent-text: #ffffff;
+      --border: #26405e;
     }
     @media (prefers-color-scheme: light) {
       :root {
-        --bg: #f1f5f9;
+        --bg: #eef1f5;
         --card: #ffffff;
-        --text: #0f172a;
-        --muted: #475569;
-        --accent: #0284c7;
+        --text: #0f1c2e;
+        --muted: #4b5b70;
+        --accent: #c8102e;
         --accent-text: #ffffff;
-        --border: rgba(15, 23, 42, 0.1);
+        --border: #cfd6e0;
       }
     }
     * { box-sizing: border-box; }
@@ -59,7 +59,8 @@
       max-width: 420px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-top: 4px solid var(--accent);
+      border-radius: 16px;
       padding: 28px 24px;
       text-align: center;
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
@@ -67,13 +68,29 @@
     .logo {
       width: 72px;
       height: 72px;
-      border-radius: 18px;
-      margin-bottom: 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
       object-fit: cover;
     }
-    h1 {
+    .title-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
       margin: 0 0 8px;
+    }
+    h1 {
+      margin: 0;
       font-size: 1.5rem;
+    }
+    .beta-pill {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
     }
     .lead {
       margin: 0 0 24px;
@@ -85,7 +102,7 @@
       width: 100%;
       padding: 14px 20px;
       border: 0;
-      border-radius: 12px;
+      border-radius: 10px;
       background: var(--accent);
       color: var(--accent-text);
       font-size: 1rem;
@@ -99,7 +116,7 @@
     .box {
       margin-top: 16px;
       padding: 14px;
-      border-radius: 12px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       font-size: 0.9rem;
       line-height: 1.5;
@@ -107,13 +124,16 @@
       color: var(--muted);
     }
     .box strong { color: var(--text); }
-    .hidden { display: none; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
   <main class="card">
-    <img class="logo" src="./icons/icon-192.png" alt="LocalWatch" onerror="this.style.display='none'" />
-    <h1 data-app="name">LocalWatch</h1>
+    <img id="appLogo" class="logo" src="./icon-192.png?v=1.1.0-beta" alt="LocalWatch" onerror="this.style.display='none'" />
+    <div class="title-row">
+      <h1 data-app="name">LocalWatch</h1>
+      <span class="beta-pill" data-app="stage">BETA</span>
+    </div>
     <p class="lead">
       Lokalne alerty, aktualności z gmin, kalendarz i kontakty ratunkowe dla Ziemi Kłodzkiej — zawsze pod ręką na ekranie głównym.
     </p>
@@ -130,17 +150,31 @@
     </div>
 
     <div id="fallbackBox" class="box hidden">
-  <strong>Jak zainstalować lub otworzyć:</strong><br />
-  Jeśli aplikacja nie jest jeszcze zainstalowana, użyj ikony instalacji w pasku adresu albo otwórz menu przeglądarki (⋮ / ⋯) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.<br />
-  Jeśli jest już zainstalowana, uruchom ją z ikony (albo kliknij <strong>Otwórz w aplikacji</strong> w pasku adresu na komputerze).
-</div>
+      <strong>Jak zainstalować lub otworzyć:</strong><br />
+      Jeśli aplikacja nie jest jeszcze zainstalowana, użyj ikony instalacji w pasku adresu albo otwórz menu przeglądarki (⋮ / ⋯) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.<br />
+      Jeśli jest już zainstalowana, uruchom ją z ikony (albo kliknij <strong>Otwórz w aplikacji</strong> w pasku adresu na komputerze).
+    </div>
 
     <div id="doneBox" class="box hidden">
-      <strong>Gotowe!</strong> Aplikacja LocalWatch została dodana do ekranu głównego. Możesz zamknąć tę kartę i uruchomić ją z ikony.
+      <strong>Gotowe!</strong> Aplikacja <span data-app="name">LocalWatch</span> została dodana do ekranu głównego. Możesz zamknąć tę kartę i uruchomić ją z ikony.
     </div>
   </main>
 
   <script>
+    if (window.APP_META) {
+      const meta = window.APP_META;
+      document.title = `Zainstaluj ${meta.name}`;
+      const logo = document.getElementById('appLogo');
+      if (logo) logo.alt = meta.name;
+      document.querySelectorAll('[data-app="name"]').forEach((el) => {
+        el.textContent = meta.name;
+      });
+      document.querySelectorAll('[data-app="stage"]').forEach((el) => {
+        el.textContent = (meta.stage || '').toUpperCase();
+        el.classList.toggle('hidden', !meta.stage);
+      });
+    }
+
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
