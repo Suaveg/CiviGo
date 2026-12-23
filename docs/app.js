@@ -711,7 +711,7 @@ function setView(view) {
 function renderNoJstNotice() {
   return `
     <div class="notice">
-      Nie wybrano żadnej gminy dla trybu <strong>${state.activeView === "tourist" ? "Turysta" : "Mieszkaniec"}</strong>.
+      Nie wybrano żadnej gminy dla trybu <strong>${state.activeView === "tourist" ? "Dla Turysty" : "Dla Mieszkańca"}</strong>.
       <div class="btn-row">
         <button type="button" class="btn sm" data-open-config="1">Wybierz gminy (⚙️)</button>
       </div>
