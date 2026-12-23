@@ -1371,11 +1371,13 @@ function renderRoads() {
 
 function renderPhoneRow(item) {
   const tel = sanitizeTel(item.phone);
+  const safeUrl = sanitizeUrl(item.url || "");
   return `
     <div class="help-row ${item.urgent ? "urgent" : ""}">
-      <div>
+      <div style="flex:1;min-width:0">
         <div class="help-title">${escapeHtml(item.name || "Kontakt")}</div>
         ${item.desc ? `<div class="help-sub">${escapeHtml(item.desc)}</div>` : ""}
+        ${safeUrl ? `<a class="item-link" style="margin-top:4px;display:inline-block" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Strona / szczegóły ↗</a>` : ""}
       </div>
       ${tel ? `<a class="phone-btn" href="tel:${escapeHtml(tel)}">${escapeHtml(item.phone)}</a>` : ""}
     </div>
