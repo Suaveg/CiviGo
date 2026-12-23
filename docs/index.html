@@ -1,209 +1,207 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Zainstaluj LocalWatch</title>
-  <meta name="theme-color" content="#0f172a" />
-  <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon-192.png" />
-  <link rel="apple-touch-icon" href="./icon-192.png" />
-
-  <script>
-    // Bezpiecznik: jeśli apka została już uruchomiona z ikony (standalone), przerzuć od razu do aplikacji
-    (function () {
-      const isStandalone =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
-      if (isStandalone) {
-        window.location.replace('./');
-      }
-    })();
-  </script>
-
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-text: #0f172a;
-      --border: rgba(148, 163, 184, 0.2);
-    }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg: #f1f5f9;
-        --card: #ffffff;
-        --text: #0f172a;
-        --muted: #475569;
-        --accent: #0284c7;
-        --accent-text: #ffffff;
-        --border: rgba(15, 23, 42, 0.1);
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 24px;
-      text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
-    }
-    .logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      margin-bottom: 16px;
-      object-fit: cover;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 1.5rem;
-    }
-    .lead {
-      margin: 0 0 24px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-    }
-    .btn {
-      width: 100%;
-      padding: 14px 20px;
-      border: 0;
-      border-radius: 12px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-    .box {
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      text-align: left;
-      color: var(--muted);
-    }
-    .box strong { color: var(--text); }
-    .hidden { display: none; }
-    .web-link {
-      display: inline-block;
-      margin-top: 20px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-decoration: underline;
-    }
-  </style>
+  <meta name="theme-color" content="#0e243d" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg?v=106" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=106" />
+  <link rel="shortcut icon" href="./icon-192.png?v=106" />
+  <link rel="manifest" href="./manifest.webmanifest?v=106" />
+  <link rel="apple-touch-icon" href="./icon-192.png?v=106" />
+  <link rel="stylesheet" href="./styles.css?v=106" />
+  <title>LocalWatch (beta) — Powiat Kłodzki</title>
 </head>
 <body>
-  <main class="card">
-    <img class="logo" src="./icon-192.png" alt="LocalWatch" onerror="this.style.display='none'" />
-    <h1>LocalWatch</h1>
-    <p class="lead">
-      Lokalne alerty, aktualności z gmin, kalendarz i kontakty ratunkowe dla Ziemi Kłodzkiej — zawsze pod ręką na ekranie głównym.
-    </p>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <img src="./icon-192.png?v=106" alt="LocalWatch" class="brand-logo" />
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>LocalWatch</h1>
+            <span class="beta-pill">BETA</span>
+          </div>
+          <div class="brand-sub">
+            <span class="live-dot" id="liveDot"></span>
+            <span id="lastUpdated">Ładowanie danych...</span>
+          </div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btnInfo" class="circle-btn" title="O aplikacji" aria-label="O aplikacji" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+        </button>
+        <button type="button" class="circle-btn" id="btnTheme" title="Motyw" aria-label="Zmień motyw">
+          <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button type="button" class="circle-btn" id="btnRefresh" title="Odśwież" aria-label="Odśwież dane">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-    <!-- Przycisk dla Android / Chrome / Edge -->
-    <button id="installBtn" class="btn hidden" type="button">
-      Zainstaluj aplikację
-    </button>
+  <div class="mode-bar">
+    <div class="mode-bar-inner">
+      <div class="segmented" role="group" aria-label="Tryb aplikacji">
+        <button type="button" id="viewResident" class="active">Mieszkaniec</button>
+        <button type="button" id="viewTourist">Turysta</button>
+      </div>
+      <button type="button" id="btnGpsDetect" class="gps-btn" title="Wykryj gminę po GPS">GPS</button>
+    </div>
+  </div>
 
-    <!-- Instrukcja dla iOS (Safari) -->
-    <div id="iosBox" class="box hidden">
-      <strong>Instalacja na iPhone / iPad (Safari):</strong><br />
-      1. Kliknij ikonę <strong>Udostępnij</strong> (kwadrat ze strzałką w górę) na dolnym pasku.<br />
-      2. Wybierz <strong>Do ekranu początkowego</strong>.<br />
-      3. Zatwierdź przyciskiem <strong>Dodaj</strong>.
+  <main>
+    <div id="installBanner" class="install-banner hidden">
+      <div class="install-row">
+        <div class="install-copy">
+          <strong>Zainstaluj LocalWatch (beta)</strong>
+          <small style="display:block;color:#d6e0ec">Szybki dostęp z ekranu głównego i tryb offline.</small>
+        </div>
+        <div class="install-actions">
+          <button type="button" id="btnInstallBanner" class="btn sm">Zainstaluj</button>
+          <button type="button" id="btnDismissInstall" class="install-close" aria-label="Zamknij">×</button>
+        </div>
+      </div>
     </div>
 
-    <!-- Fallback, gdy przeglądarka nie zgłosiła beforeinstallprompt -->
-    <div id="fallbackBox" class="box hidden">
-      <strong>Jak zainstalować:</strong><br />
-      Otwórz menu przeglądarki (⋮) i wybierz <strong>Zainstaluj aplikację</strong> lub <strong>Dodaj do ekranu głównego</strong>.
+    <div id="gpsSuggestBanner" class="install-banner hidden">
+      <div class="install-row">
+        <div class="install-copy">
+          <strong id="gpsSuggestTitle">Wykryto lokalizację</strong>
+          <small id="gpsSuggestSub">Przełączyć na widok Turysty dla tej gminy?</small>
+        </div>
+        <div class="install-actions">
+          <button type="button" id="btnAcceptGps" class="btn sm">Przełącz</button>
+          <button type="button" id="btnDismissGps" class="install-close" aria-label="Zamknij">×</button>
+        </div>
+      </div>
     </div>
 
-    <!-- Komunikat po udanej instalacji -->
-    <div id="doneBox" class="box hidden">
-      <strong>Gotowe!</strong> Aplikacja LocalWatch została dodana do ekranu głównego. Możesz zamknąć tę kartę i uruchomić ją z ikony.
-    </div>
+    <section id="tab-entries" class="tab-panel active">
+      <div class="card">
+        <h2 class="section-title" id="entriesHeading">Wpisy i komunikaty</h2>
+        <p class="section-sub" id="entriesScope">Aktywne JST: ładowanie…</p>
+        <input type="search" id="searchInput" class="search-input" placeholder="Szukaj w wpisach (np. uchwała, sesja, przetarg)..." />
+        <div class="chip-row" id="channelChips">
+          <button type="button" class="chip active" data-channel="ALL">Wszystkie</button>
+          <button type="button" class="chip" data-channel="BIP">BIP</button>
+          <button type="button" class="chip" data-channel="ESESJA">eSesja</button>
+        </div>
+        <div id="entriesList"></div>
+      </div>
+    </section>
 
-    <a class="web-link" href="./?web=1">Otwórz podgląd w przeglądarce</a>
+    <section id="tab-events" class="tab-panel">
+      <div class="card">
+        <div class="section-head">
+          <h2 class="section-title">Terminarz</h2>
+          <button type="button" id="btnExportIcs" class="btn sm secondary">Eksport .ics</button>
+        </div>
+        <div id="eventsList"></div>
+      </div>
+    </section>
+
+    <section id="tab-roads" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Drogi i utrzymanie (start: Miasto Nowa Ruda)</h2>
+        <p class="section-sub">Tu podepniemy mapę Leaflet + GeoJSON zarządców i standardów ZUD, kontakty oraz zasady odśnieżania chodników.</p>
+      </div>
+    </section>
+
+    <section id="tab-config" class="tab-panel">
+      <div class="card">
+        <h2 class="section-title">Konfiguracja JST per funkcja</h2>
+        <p class="section-sub">Osobne ustawienia dla trybu Mieszkaniec i Turysta.</p>
+        <div id="configModules"></div>
+      </div>
+    </section>
+
+    <section id="tab-info" class="tab-panel">
+      <div class="card" style="margin-bottom:14px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px">
+          <h2 style="margin:0">O aplikacji</h2>
+          <span class="badge">v1.0.6 beta</span>
+        </div>
+
+        <div class="card" style="display:flex;align-items:center;gap:14px;padding:12px;margin-bottom:12px;border-left:4px solid #c8102e">
+          <img src="./author.jpg" alt="Sławomir T. Nowak" style="width:56px;height:56px;border-radius:10px;object-fit:cover" />
+          <div>
+            <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#c8102e;text-transform:uppercase">Twórca aplikacji</div>
+            <div style="font-size:17px;font-weight:700">Sławomir T. Nowak</div>
+          </div>
+        </div>
+
+        <p style="margin:0 0 12px;font-size:14px;line-height:1.5">
+          <strong>LocalWatch</strong> zbiera w jednym miejscu aktualności z lokalnych BIP-ów i platformy eSesja, terminarz sesji i komisji oraz informacje lokalne dla <strong>Powiatu Kłodzkiego</strong> z podziałem na tryb <strong>Mieszkaniec</strong> i <strong>Turysta</strong>.
+        </p>
+
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;margin-bottom:12px;font-size:13.5px">
+          <span>Ostatnia aktualizacja danych:</span>
+          <strong id="infoLastUpdated">—</strong>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px">
+          <button id="btnInstallInfo" class="btn primary" type="button">Zainstaluj aplikację</button>
+          <button id="btnShareInfo" class="btn" type="button">Udostępnij aplikację</button>
+          <button id="btnTestAlert" class="btn" type="button">Test powiadomienia</button>
+        </div>
+
+        <div class="notice">
+          Projekt ma charakter obywatelski i nieoficjalny. Terminy odczytywane automatycznie warto przed spotkaniem potwierdzić w oryginalnym dokumencie urzędowym.
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3 style="margin:0 0 10px">Źródła danych</h3>
+        <div id="infoSourcesList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="notice">Ładowanie listy źródeł…</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:14px">
+        <h3 style="margin:0 0 10px">Instrukcje i pomoc</h3>
+        <details style="margin-bottom:8px">
+          <summary style="cursor:pointer;font-weight:600;font-size:14px">Jak zainstalować na Androidzie i iPhonie</summary>
+          <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
+            <p style="margin:0 0 6px"><strong>Android (Chrome):</strong> kliknij przycisk <em>Zainstaluj aplikację</em> powyżej albo otwórz menu przeglądarki (⋮) → <em>Zainstaluj aplikację</em> / <em>Dodaj do ekranu głównego</em>.</p>
+            <p style="margin:0"><strong>iPhone / iPad (Safari):</strong> kliknij ikonę <em>Udostępnij</em> (kwadrat ze strzałką w górę) → wybierz <em>Do ekranu początkowego</em>.</p>
+          </div>
+        </details>
+        <details>
+          <summary style="cursor:pointer;font-weight:600;font-size:14px">Tryb Mieszkaniec vs Turysta</summary>
+          <div style="padding:8px 0 4px 12px;font-size:13.5px;line-height:1.5;color:var(--muted)">
+            <p style="margin:0 0 6px"><strong>Mieszkaniec:</strong> zapamiętuje Twoje stałe gminy i pozwala dziedziczyć je w modułach (Wpisy, Terminarz, Drogi, Alerty).</p>
+            <p style="margin:0"><strong>Turysta:</strong> pozwala przełączyć się na gminę wykrytą przez GPS (lub tryb awaryjny poza regionem) bez zmieniania Twoich domowych ustawień.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px">Prywatność i pamięć aplikacji</h3>
+        <p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)">
+          Aplikacja nie wymaga konta i nie zbiera danych osobowych. Wybrane JST i motyw zapisują się wyłącznie lokalnie w pamięci przeglądarki. Lokalizacja GPS jest sprawdzana wyłącznie lokalnie na podstawie granic gmin (<code>boundaries.geojson</code>) — współrzędne nigdzie nie są wysyłane.
+        </p>
+        <button id="btnForceUpdate" class="btn" type="button">Wymuś aktualizację aplikacji</button>
+        <p style="margin:8px 0 0;font-size:12.5px;color:var(--muted)">
+          Czyści pamięć podręczną plików (bez usuwania wybranych filtrów JST) i pobiera najnowszą wersję.
+        </p>
+      </div>
+    </section>
   </main>
 
-  <script>
-    // Rejestracja wspólnego Service Workera (wymagane przez część przeglądarek do PWA)
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
+  <nav class="bottom-nav" aria-label="Nawigacja główna">
+    <div class="nav-inner">
+      <button type="button" class="active" data-tab="entries"><span>Wpisy</span></button>
+      <button type="button" data-tab="events"><span>Terminarz</span></button>
+      <button type="button" data-tab="roads"><span>Drogi</span></button>
+      <button type="button" data-tab="config"><span>JST</span></button>
+    </div>
+  </nav>
 
-    const installBtn = document.getElementById('installBtn');
-    const iosBox = document.getElementById('iosBox');
-    const fallbackBox = document.getElementById('fallbackBox');
-    const doneBox = document.getElementById('doneBox');
-
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    let deferredPrompt = null;
-
-    if (isIos) {
-      iosBox.classList.remove('hidden');
-    } else {
-      // Jeśli przeglądarka nie wywoła beforeinstallprompt w 1.5s, pokaż instrukcję ręczną
-      setTimeout(() => {
-        if (!deferredPrompt && doneBox.classList.contains('hidden')) {
-          fallbackBox.classList.remove('hidden');
-        }
-      }, 1500);
-    }
-
-    window.addEventListener('beforeinstallprompt', (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      fallbackBox.classList.add('hidden');
-      installBtn.classList.remove('hidden');
-    });
-
-    installBtn.addEventListener('click', async () => {
-      if (!deferredPrompt) return;
-      installBtn.disabled = true;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      deferredPrompt = null;
-
-      if (outcome === 'accepted') {
-        installBtn.classList.add('hidden');
-        doneBox.classList.remove('hidden');
-      } else {
-        installBtn.disabled = false;
-      }
-    });
-
-    window.addEventListener('appinstalled', () => {
-      installBtn.classList.add('hidden');
-      fallbackBox.classList.add('hidden');
-      doneBox.classList.remove('hidden');
-    });
-  </script>
+  <script src="./app.js?v=106"></script>
 </body>
 </html>
