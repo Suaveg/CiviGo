@@ -502,15 +502,17 @@ async function loadFeed() {
 }
 
 async function loadOptionalDatasets() {
-  const [alertsJson, servicesJson, placesJson, eventsJson] = await Promise.all([
+  const [alertsJson, servicesJson, placesJson, eventsJson, roadsJson] = await Promise.all([
     fetchJsonOptional("./data/alerts.json"),
     fetchJsonOptional("./data/services.json"),
     fetchJsonOptional("./data/places.json"),
-    fetchJsonOptional("./data/events.json")
+    fetchJsonOptional("./data/events.json"),
+    fetchJsonOptional("./data/roads.json")
   ]);
 
   alertsBundle = normalizeAlertsPayload(alertsJson);
   servicesData = servicesJson && typeof servicesJson === "object" ? servicesJson : null;
+  roadsData = roadsJson && typeof roadsJson === "object" ? roadsJson : null;
 
   placesData = Array.isArray(placesJson?.places)
     ? placesJson.places
