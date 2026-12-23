@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
+  <script>
+    (function () {
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.navigator.standalone === true;
+      const isMobile = /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+      const params = new URLSearchParams(window.location.search);
+
+      if (params.get('web') === '1') {
+        sessionStorage.setItem('lw_allow_web', '1');
+      }
+
+      if (isMobile && !isStandalone && sessionStorage.getItem('lw_allow_web') !== '1') {
+        window.location.replace('./install.html');
+      }
+    })();
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0e243d" id="metaThemeColor" />
