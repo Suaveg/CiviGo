@@ -1382,22 +1382,183 @@ function renderTouristPlaces() {
   }
 }
 
+async function ensureRoadsGeoLoaded() {
+  if (roadsGeoLoaded) return;
+  roadsGeoLoaded = true;
+  const [dkdw, mnr] = await Promise.all([
+    fetchJsonOptional("./data/roads-dk-dw.geojson"),
+    fetchJsonOptional("./data/roads-mnr.geojson")
+  ]);
+  roadsDkDwGeo = dkdw;
+  roadsMnrGeo = mnr;
+}
+
+function getRoadManagerById(id) {
+  return (roadsData?.managers || []).find((m) => m.id === id) || null;
+}
+
+function buildRoadPopupHtml(props) {
+  const catLabels = {
+    national: "Droga krajowa",
+    regional: "Droga wojewódzka",
+    county: "Droga powiatowa",
+    municipal: "Droga gminna"
+  };
+  const mgr = getRoadManagerById(props.m);
+  const title = [props.r, props.n].filter(Boolean).join(" — ") || catLabels[props.c] || "Droga";
+  const tel = mgr?.phone ? sanitizeTel(mgr.phone) : "";
+  const url = mgr?.url ? sanitizeUrl(mgr.url) : "";
+
+  return `
+    <div style="font-size:13px;line-height:1.4;min-width:180px">
+      <strong>${escapeHtml(title)}</strong><br/>
+      <span style="color:#475569">${escapeHtml(catLabels[props.c] || "")}</span>
+      ${props.z ? `<br/><span>Standard ZUD: <strong>${escapeHtml(props.z)}</strong></span>` : ""}
+      ${mgr ? `<div style="margin-top:4px">${escapeHtml(mgr.name)}</div>` : ""}
+      <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
+        ${tel ? `<a href="tel:${escapeHtml(tel)}" style="font-weight:700">📞 ${escapeHtml(mgr.phone)}</a>` : ""}
+        ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Strona ↗</a>` : ""}
+      </div>
+    </div>
+  `;
+}
+
+function renderRoadsMap() {
+  const mapEl = document.getElementById("roadsMap");
+  if (!mapEl || typeof window.L === "undefined") return;
+
+  if (!roadsMap) {
+    roadsMap = L.map(mapEl, { zoomControl: true }).setView([50.47, 16.56], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(roadsMap);
+  }
+
+  // Wyczyść poprzednie warstwy
+  Object.values(roadsLayers).forEach((layer) => {
+    if (layer && roadsMap.hasLayer(layer)) roadsMap.removeLayer(layer);
+  });
+
+  const styleByCat = {
+    national: { color: "#dc2626", weight: 4, opacity: 0.9 },
+    regional: { color: "#f59e0b", weight: 3.5, opacity: 0.9 },
+    county: { color: "#2563eb", weight: 3, opacity: 0.85 },
+    municipal: { color: "#16a34a", weight: 2.2, opacity: 0.8 }
+  };
+
+  if (activeRoadLayers.dkdw && roadsDkDwGeo) {
+    roadsLayers.dkdw = L.geoJSON(roadsDkDwGeo, {
+      style: (f) => styleByCat[f.properties?.c] || styleByCat.regional,
+      onEachFeature: (f, layer) => layer.bindPopup(buildRoadPopupHtml(f.properties || {}))
+    }).addTo(roadsMap);
+  }
+
+  const allowed = getActiveJst();
+  if (activeRoadLayers.mnr && roadsMnrGeo && allowed.includes("MNR")) {
+    roadsLayers.mnr = L.geoJSON(roadsMnrGeo, {
+      style: (f) => styleByCat[f.properties?.c] || styleByCat.municipal,
+      onEachFeature: (f, layer) => layer.bindPopup(buildRoadPopupHtml(f.properties || {}))
+    }).addTo(roadsMap);
+  }
+
+  if (activeRoadLayers.parkings && roadsData?.parkings) {
+    const group = L.layerGroup();
+    const filteredPkg = roadsData.parkings.filter((p) => matchesSelectedJst(p.jst, allowed));
+    for (const p of filteredPkg) {
+      if (typeof p.lat !== "number" || typeof p.lng !== "number") continue;
+      const safeMap = sanitizeUrl(p.mapUrl || "");
+      const badge = p.type === "spp" ? "SPP" : "Parking";
+      const marker = L.circleMarker([p.lat, p.lng], {
+        radius: 7,
+        color: "#0e243d",
+        weight: 2,
+        fillColor: p.type === "spp" ? "#0284c7" : "#7c3aed",
+        fillOpacity: 0.9
+      });
+      marker.bindPopup(`
+        <div style="font-size:13px;line-height:1.4">
+          <strong>${escapeHtml(p.name)}</strong> (${badge})<br/>
+          ${p.desc ? `<span style="color:#475569">${escapeHtml(p.desc)}</span><br/>` : ""}
+          ${safeMap ? `<a href="${escapeHtml(safeMap)}" target="_blank" rel="noopener">Nawiguj w Google Maps ↗</a>` : ""}
+        </div>
+      `);
+      group.addLayer(marker);
+    }
+    roadsLayers.parkings = group.addTo(roadsMap);
+  }
+}
+
 function renderRoads() {
   const allowed = getActiveJst();
   const heading = document.getElementById("roadsHeading");
   const scope = document.getElementById("roadsScope");
   const alertsEl = document.getElementById("roadsAlertsList");
+  const managersEl = document.getElementById("roadsManagersList");
+  const parkingsEl = document.getElementById("roadsParkingsList");
 
   if (heading) {
     heading.textContent = state.activeView === "tourist" ? "Drogi, utrudnienia i parkingi" : "Drogi i utrzymanie (ZUD)";
   }
   if (scope) scope.textContent = `Wybrane gminy: ${formatJstList(allowed)}`;
 
-  if (!alertsEl) return;
-  const roadAlerts = getActiveAlerts("road");
-  alertsEl.innerHTML = roadAlerts.length ? roadAlerts.map(renderAlertCard).join("") : "";
-}
+  document.querySelectorAll("#roadsLayerChips [data-road-layer]").forEach((btn) => {
+    const key = btn.dataset.roadLayer;
+    btn.classList.toggle("active", Boolean(activeRoadLayers[key]));
+  });
 
+  if (alertsEl) {
+    const roadAlerts = getActiveAlerts("road");
+    alertsEl.innerHTML = roadAlerts.length ? roadAlerts.map(renderAlertCard).join("") : "";
+  }
+
+  if (managersEl) {
+    const managers = (roadsData?.managers || []).filter((m) => matchesSelectedJst(m.jst, allowed));
+    managersEl.innerHTML = managers.length
+      ? managers
+          .map((m) =>
+            renderPhoneRow({
+              name: m.name,
+              desc: [m.roads, m.desc].filter(Boolean).join(" • "),
+              phone: m.phone || "",
+              url: m.url || "",
+              urgent: false
+            })
+          )
+          .join("")
+      : `<div class="notice">Brak danych o zarządcach dróg dla wybranych gmin.</div>`;
+  }
+
+  if (parkingsEl) {
+    const parkings = (roadsData?.parkings || []).filter((p) => matchesSelectedJst(p.jst, allowed));
+    parkingsEl.innerHTML = parkings.length
+      ? parkings
+          .map((p) => {
+            const safeMap = sanitizeUrl(p.mapUrl || "");
+            const jstName = getJstMeta(mapCodeToJst(p.jst)).short;
+            return `
+              <article class="item-card">
+                <div class="item-meta">
+                  <span class="badge">${escapeHtml(jstName)}</span>
+                  <span class="badge">${p.type === "spp" ? "SPP" : "Parking turystyczny"}</span>
+                </div>
+                <h4 class="item-title">${escapeHtml(p.name)}</h4>
+                ${p.desc ? `<p class="item-summary">${escapeHtml(p.desc)}</p>` : ""}
+                ${safeMap ? `<a class="item-link" href="${escapeHtml(safeMap)}" target="_blank" rel="noopener">Google Maps ↗</a>` : ""}
+              </article>
+            `;
+          })
+          .join("")
+      : `<div class="notice">Brak zapisanych parkingów dla wybranych gmin.</div>`;
+  }
+
+  if (currentTab === "roads") {
+    ensureRoadsGeoLoaded().then(() => {
+      renderRoadsMap();
+      setTimeout(() => roadsMap?.invalidateSize(), 80);
+    });
+  }
+}
 function renderPhoneRow(item) {
   const tel = sanitizeTel(item.phone);
   const safeUrl = sanitizeUrl(item.url || "");
