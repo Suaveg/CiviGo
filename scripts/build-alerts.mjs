@@ -475,7 +475,7 @@ async function fetchGiosAir() {
   return { air: airStations, alerts };
 }
 
-// --- 3. Grupa Sudecka GOPR (warunki w górach) ---
+// --- 3. Grupa Sudecka GOPR (temperatury w górach Powiatu Kłodzkiego) ---
 
 async function fetchGoprSudety() {
   const url = "https://sudety.gopr.pl/";
@@ -486,69 +486,60 @@ async function fetchGoprSudety() {
   }
 
   const text = cleanText(res.text);
-  const stations = ["Karłów", "Sokolec", "Zieleniec"];
+  const stationDefs = [
+    { name: "Schronisko PTTK Na Śnieżniku", label: "Śnieżnik" },
+    { name: "Czarna Góra", label: "Czarna Góra" },
+    { name: "Międzygórze", label: "Międzygórze" },
+    { name: "Zieleniec", label: "Zieleniec" },
+    { name: "Karłów", label: "Karłów" },
+    { name: "Sokolec", label: "Sokolec" }
+  ];
+
   const found = [];
-
-  for (const name of stations) {
-    const re = new RegExp(
-      `${name}\\s*(\\d{2}\\.\\d{2}\\.20\\d{2},\\s*\\d{2}:\\d{2})?[\\s\\S]{0,420}`,
-      "i"
-    );
-    const m = text.match(re);
-    if (!m) continue;
-    const chunk = m[0];
-    const temp = chunk.match(/Temperatura:\s*(-?\d+(?:[.,]\d+)?\s*°C)/i)?.[1] || null;
-    const vis = chunk.match(/Widzialność\s*\*?:\s*([^\n.]{2,28}?)(?=\s+(?:Prędkość|Kierunek|Zachmurzenie|Opady|Zjawiska|Warunki|$))/i)?.[1]?.trim() || null;
-    const trail = chunk.match(/Warunki turystyczne\s*\*?:\s*([^\n.]{3,45}?)(?=\s+(?:Uwagi|Warunki|Zieleniec|Karłów|Sokolec|Zagrożenie|$))/i)?.[1]?.trim() || null;
-    const phen = chunk.match(/Zjawiska\s*\*?:\s*([^\n.]{2,30}?)(?=\s+(?:Warunki|Uwagi|Zieleniec|Karłów|Sokolec|$))/i)?.[1]?.trim() || null;
-    const snow = chunk.match(/Pokrywa na stoku:\s*(\d+\s*cm)/i)?.[1] || null;
-    const dateStr = m[1] || null;
-
-    if (temp || trail || vis) {
-      found.push({ name, dateStr, temp, vis, trail, phen, snow });
+  for (const st of stationDefs) {
+    const escaped = st.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const m = text.match(new RegExp(`${escaped}\\s+(-?\\d+(?:[.,]\\d+)?)\\s*°\\s*C`, "i"));
+    if (m) {
+      const tempNum = Number(m[1].replace(",", "."));
+      found.push({
+        label: st.label,
+        tempNum,
+        tempText: `${m[1].replace(".", ",")} °C`
+      });
     }
   }
 
-  console.log(
-    `[ALERTS][INFO] GOPR: stacje=${found.length} (${found.map((s) => `${s.name}:${s.temp || "?"}`).join(", ") || "brak"})`
-  );
-
-  if (!found.length) {
-    const links = Array.from(
-      res.text.matchAll(/(?:href|src)=["']([^"']*(?:warunk|pogod|komunikat|meteo|stacj|lawin)[^"']*)["']/gi)
-    ).map((m) => m[1]).slice(0, 6);
-    const sample = text.match(/.{0,40}(?:warunki|karłów|zieleniec|sokolec|pogoda).{0,140}/i)?.[0] || text.slice(0, 180);
-    console.log(`[ALERTS][DIAG] GOPR: len=${res.text.length}, links=[${links.join(", ")}], sample="${sample}"`);
-    return [];
+  const condLinkMatch = res.text.match(/<a\b[^>]*href=["']([^"']+)["'][^>]*>[^<]*Warunki\s+pogodowe[^<]*<\/a>/i);
+  let targetUrl = url;
+  if (condLinkMatch?.[1]) {
+    try { targetUrl = new URL(condLinkMatch[1], url).href; } catch {}
   }
 
-  const summaryParts = found.map((s) => {
-    const bits = [s.temp, s.phen, s.trail, s.snow ? `śnieg ${s.snow}` : null].filter(Boolean);
-    return `${s.name}: ${bits.join(", ")}`;
-  });
-
-  const combined = summaryParts.join(" | ");
-  const isWarning = /(śliski|oblodz|trudn|mgł|burz|zła|bardzo słaba|zawieja|gołoledź|silny wiatr)/i.test(
-    `${combined} ${found.map((s) => s.vis || "").join(" ")}`
+  console.log(
+    `[ALERTS][INFO] GOPR: stacje=${found.length} (${found.map((s) => `${s.label}:${s.tempText}`).join(", ") || "brak"})`
   );
 
-  const measuredDate = parsePlDate(found.find((s) => s.dateStr)?.dateStr || "");
+  if (!found.length) return [];
+
+  const minTemp = Math.min(...found.map((s) => s.tempNum));
+  const summary = found.map((s) => `${s.label}: ${s.tempText}`).join(" • ");
+  const hasFrost = minTemp <= 0;
 
   return [
     {
       id: slugId("gopr-sudety", new Date().toISOString().slice(0, 10)),
       category: "mountain",
-      severity: isWarning ? "warn" : "info",
+      severity: minTemp <= -8 ? "warn" : "info",
       scope: ["ALL"],
       audience: ["resident", "tourist"],
-      title: isWarning
-        ? "GOPR Sudety: utrudnione warunki na szlakach"
-        : "GOPR Sudety: aktualne warunki w górach",
-      summary: combined.slice(0, 260),
+      title: hasFrost
+        ? "GOPR Sudety: temperatury w górach (mróz na szczytach)"
+        : "GOPR Sudety: aktualne temperatury w górach",
+      summary: summary.slice(0, 260),
       source: "Grupa Sudecka GOPR",
-      url,
-      publishedAt: toIsoSafe(measuredDate, 0),
-      expiresAt: toIsoSafe(null, 12)
+      url: targetUrl,
+      publishedAt: toIsoSafe(null, 0),
+      expiresAt: toIsoSafe(null, 6)
     }
   ];
 }
@@ -614,42 +605,39 @@ async function fetchGddkiaRoads() {
     return [];
   }
 
-  const isSmallWaf =
-    res.text.length < 25000 &&
-    /incapsula|_Incapsula_Resource|Request unsuccessful|Access Denied|Attention Required/i.test(res.text);
-  if (isSmallWaf) {
-    console.warn(`[ALERTS][DIAG] GDDKiA: blokada WAF na runnerze (len=${res.text.length}) — zostaje szybki link`);
-    return [];
-  }
-
-  const text = cleanText(res.text);
-  const blocks = text.split(/(?=(?:Zderzenie|Wjechanie|Wypadnięcie|Prace|Roboty|Inne|Awaria|Zablokowanie|Utrudnienie|Pożar)\b)/i);
   const alerts = [];
+  const rows = Array.from(res.text.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi));
 
-  for (const rawBlock of blocks) {
-    if (!/Województwo:\s*dolnośląskie/i.test(rawBlock)) continue;
-    const roadMatch = rawBlock.match(/Droga:\s*([A-Z]{1,3}\d+[a-z]?)/i);
-    const road = roadMatch ? roadMatch[1].toUpperCase() : "";
-    const isCountyRoad = /^(DK8|DK33|DK46|8|33|46)$/i.test(road);
-    if (!isCountyRoad && !KLODZKO_PLACES_RE.test(rawBlock)) continue;
+  for (const r of rows) {
+    const cells = Array.from(r[1].matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)).map((c) => cleanText(c[1]));
+    if (cells.length < 3) continue;
+    const rowText = cells.join(" | ");
+    if (!/dolnośląskie/i.test(rowText)) continue;
 
-    const startStr = rawBlock.match(/Data rozpoczęcia:\s*([^.]+?)(?=\s+Data wygaśnięcia:|$)/i)?.[1] || "";
-    const endStr = rawBlock.match(/Data wygaśnięcia:\s*([^.]+?)(?=\s+Województwo:|$)/i)?.[1] || "";
-    const desc = rawBlock.split(/Data rozpoczęcia:/i)[0].trim().slice(0, 240);
+    const roadCell = cells.find((c) => /^(?:DK|S|A)?\d+[a-z]?$/i.test(c.trim())) || "";
+    const roadNorm = roadCell.toUpperCase().replace(/^(\d)/, "DK$1");
+    const isCountyRoad = /^(DK8|DK33|DK46)$/i.test(roadNorm);
+    if (!isCountyRoad && !KLODZKO_PLACES_RE.test(rowText)) continue;
+
+    const desc = cells
+      .filter((c) => c && c !== roadCell && !/^dolnośląskie$/i.test(c))
+      .join(" • ")
+      .slice(0, 250);
     if (!desc) continue;
 
-    const isDanger = /(zablokowana|wypadek|pożar|nieprzejezdna)/i.test(desc);
-    const startDate = parsePlDate(startStr);
-    const endDate = parsePlDate(endStr);
+    const dates = rowText.match(/\d{4}-\d{2}-\d{2}(?:\s+\d{2}:\d{2})?|\d{2}\.\d{2}\.20\d{2}(?:\s+\d{2}:\d{2})?/g) || [];
+    const startDate = dates[0] ? parsePlDate(dates[0]) : null;
+    const endDate = dates[1] ? parsePlDate(dates[1]) : null;
+    const isDanger = /(zablokowan|wypadek|pożar|nieprzejezdn)/i.test(rowText);
 
     alerts.push({
-      id: slugId("gddkia", `${road}-${desc.slice(0, 30)}-${startStr}`),
+      id: slugId("gddkia", `${roadNorm}-${desc.slice(0, 35)}`),
       category: "roads",
       severity: isDanger ? "danger" : "warn",
-      scope: mapKlodzkoScope(desc, ["ALL"]),
+      scope: mapKlodzkoScope(rowText, ["ALL"]),
       audience: ["resident", "tourist"],
-      title: `GDDKiA ${road || "DK"}: ${desc.slice(0, 95)}`,
-      summary: `${desc}${endStr ? ` (prognozowany koniec: ${endStr.trim()})` : ""}`.slice(0, 260),
+      title: `GDDKiA ${roadNorm || "DK"}: utrudnienie na drodze krajowej`,
+      summary: desc,
       source: "GDDKiA",
       url,
       publishedAt: toIsoSafe(startDate, 0),
@@ -658,9 +646,10 @@ async function fetchGddkiaRoads() {
   }
 
   if (!alerts.length) {
-    const hasDoln = /dolnośląskie/i.test(text);
-    const sample = text.match(/.{0,60}(?:dolnośląskie|DK8|DK33|DK46|Województwo).{0,140}/i)?.[0] || text.slice(0, 180);
-    console.log(`[ALERTS][DIAG] GDDKiA: len=${res.text.length}, hasDoln=${hasDoln}, sample="${sample}"`);
+    const kMatches = res.text.match(/.{0,60}(?:DK\s*(?:8|33|46)|Kłodzk|Bardo|Kudow|Międzyles|Bystrzyc).{0,100}/i);
+    console.log(
+      `[ALERTS][DIAG] GDDKiA: tr=${rows.length}, klodzkoHit=${Boolean(kMatches)}, sample="${kMatches ? cleanText(kMatches[0]).slice(0, 160) : "brak"}"`
+    );
   } else {
     console.log(`[ALERTS][INFO] GDDKiA: utrudnienia=${alerts.length}`);
   }
@@ -668,94 +657,7 @@ async function fetchGddkiaRoads() {
   return alerts.slice(0, 8);
 }
 
-// --- 6. Tauron Dystrybucja (awarie i planowane wyłączenia) ---
-
-async function fetchTauronOutages() {
-  const now = new Date();
-  const to = new Date(now.getTime() + 5 * 24 * 3600 * 1000);
-  const fromIso = now.toISOString();
-  const toIso = to.toISOString();
-
-  const url = `https://www.tauron-dystrybucja.pl/waapi/outages/items?fromDate=${encodeURIComponent(fromIso)}&toDate=${encodeURIComponent(toIso)}`;
-  const res = await fetchRaw(url, {
-    accept: "application/json, text/plain, */*",
-    headers: {
-      "Referer": "https://www.tauron-dystrybucja.pl/wylaczenia",
-      "Origin": "https://www.tauron-dystrybucja.pl",
-      "X-Requested-With": "XMLHttpRequest"
-    }
-  });
-
-  if (!res.ok) {
-    console.warn(`[ALERTS][DIAG] Tauron (${res.status || "net"}): ${res.error}`);
-    return [];
-  }
-
-  let data = null;
-  try {
-    data = JSON.parse(res.text);
-  } catch {
-    console.warn(`[ALERTS][DIAG] Tauron: odpowiedź nie-JSON (len=${res.text.length})`);
-    return [];
-  }
-
-  const list = Array.isArray(data)
-    ? data
-    : [
-        ...(Array.isArray(data?.CurrentOutages) ? data.CurrentOutages : []),
-        ...(Array.isArray(data?.FutureOutages) ? data.FutureOutages : []),
-        ...(Array.isArray(data?.OutageItems) ? data.OutageItems : []),
-        ...(Array.isArray(data?.items) ? data.items : [])
-      ];
-
-  if (!list.length) {
-    console.log(
-      `[ALERTS][DIAG] Tauron: pusta lista (klucze=[${data && typeof data === "object" ? Object.keys(data).slice(0, 6).join(", ") : typeof data}])`
-    );
-    return [];
-  }
-
-  const alerts = [];
-  for (const item of list) {
-    const rawText = [
-      item.Message,
-      item.Description,
-      item.Area,
-      item.Location,
-      item.City,
-      item.Commune,
-      item.District
-    ]
-      .filter(Boolean)
-      .join(" ");
-
-    if (!KLODZKO_PLACES_RE.test(rawText)) continue;
-
-    const start = item.StartDate || item.FromDate || item.DateFrom || null;
-    const end = item.EndDate || item.ToDate || item.DateTo || null;
-    const isFault = Boolean(item.IsActive) || /awari/i.test(`${item.Type || ""} ${rawText}`);
-    const scope = mapKlodzkoScope(rawText);
-
-    alerts.push({
-      id: slugId("tauron", `${item.OutageId || item.Id || ""}-${start || ""}-${rawText.slice(0, 24)}`),
-      category: "media",
-      severity: isFault ? "danger" : "warn",
-      scope,
-      audience: ["resident", "tourist"],
-      title: isFault ? "Tauron: awaria zasilania" : "Tauron: planowane wyłączenie prądu",
-      summary: rawText.replace(/\s+/g, " ").trim().slice(0, 260),
-      source: "Tauron Dystrybucja",
-      url: "https://www.tauron-dystrybucja.pl/wylaczenia",
-      publishedAt: toIsoSafe(start, 0),
-      expiresAt: toIsoSafe(end, 12)
-    });
-  }
-
-  console.log(`[ALERTS][INFO] Tauron: wszystkich=${list.length}, Powiat Kłodzki=${alerts.length}`);
-  return alerts.slice(0, 10);
-}
-
-// --- 7. Wodociągi (Wodociągi Kłodzkie + ZWiK Nowa Ruda) ---
+// --- 6. Wodociągi (Wodociągi Kłodzkie + ZWiK Nowa Ruda) ---
 
 async function fetchWaterUtility({ code, sourceName, feedUrl, pageUrl, scope }) {
   const alerts = [];
@@ -808,7 +710,7 @@ async function fetchWaterUtility({ code, sourceName, feedUrl, pageUrl, scope }) 
   return alerts.slice(0, 4);
 }
 
-// --- 8. Koleje Dolnośląskie (stan linii D9 / D90 / D91 / D92 / D96) ---
+// --- 7. Koleje Dolnośląskie (stan linii D9 / D90 / D91 / D92 / D96) ---
 
 async function fetchKolejeDolnoslaskie() {
   const url = "https://kolejedolnoslaskie.pl/stan-linii/";
@@ -855,7 +757,7 @@ async function fetchKolejeDolnoslaskie() {
   return alerts.slice(0, 6);
 }
 
-// --- 9. PKS Kłodzko (komunikaty pasażerskie) ---
+// --- 8. PKS Kłodzko (komunikaty pasażerskie) ---
 
 async function fetchPksKlodzko() {
   const feedUrl = "https://pks-klodzko.pl/feed/";
@@ -910,7 +812,8 @@ async function fetchPksKlodzko() {
   return alerts.slice(0, 4);
 }
 
-// --- 10. Alerty ręczne (opcjonalne) ---
+// --- 9. Alerty ręczne (opcjonalne) ---
+// Uwaga: Tauron Dystrybucja zwraca HTTP 503 dla IP GitHub Actions — zostaje w QUICK_LINKS.
 
 async function loadManualAlerts() {
   try {
@@ -931,7 +834,6 @@ async function main() {
     gopr,
     pngs,
     gddkia,
-    tauron,
     wzk,
     zwik,
     kd,
@@ -945,7 +847,6 @@ async function main() {
     fetchGoprSudety(),
     fetchPngsNotices(),
     fetchGddkiaRoads(),
-    fetchTauronOutages(),
     fetchWaterUtility({
       code: "WZK",
       sourceName: "Wodociągi Kłodzkie",
@@ -976,7 +877,6 @@ async function main() {
     ...gopr,
     ...pngs,
     ...gddkia,
-    ...tauron,
     ...wzk,
     ...zwik,
     ...kd,
