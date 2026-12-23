@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T16:07:34.800Z",
+  "updatedAt": "2026-12-23T16:10:27.855Z",
   "conditions": {
     "air": [
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 20,
-        "pm25": 16,
+        "pm10": 28,
+        "pm25": 24,
         "index": "Dobry",
-        "measuredAt": "2026-12-23 16:00:00",
+        "measuredAt": "2026-12-23 17:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 27,
-        "pm25": 23,
+        "pm10": 18,
+        "pm25": 15,
         "index": "Dobry",
-        "measuredAt": "2026-12-23 16:00:00",
+        "measuredAt": "2026-12-23 17:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -50,53 +50,127 @@
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
         "waterLevelCm": 120,
-        "measuredAt": "2026-12-23 15:20:00"
+        "measuredAt": "2026-12-23 15:50:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 102,
-        "measuredAt": "2026-12-23 15:20:00"
+        "measuredAt": "2026-12-23 15:50:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
         "waterLevelCm": 114,
-        "measuredAt": "2026-12-23 15:20:00"
+        "measuredAt": "2026-12-23 15:50:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 116,
-        "measuredAt": "2026-12-23 15:20:00"
+        "measuredAt": "2026-12-23 15:50:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
         "waterLevelCm": 46,
-        "measuredAt": "2026-12-23 15:20:00"
+        "measuredAt": "2026-12-23 15:50:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
         "waterLevelCm": 82,
-        "measuredAt": "2026-12-23 15:20:00"
+        "measuredAt": "2026-12-23 15:50:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 56,
-        "measuredAt": "2026-12-23 15:20:00"
+        "measuredAt": "2026-12-23 15:50:00"
       }
     ]
   },
-  "alerts": [],
+  "alerts": [
+    {
+      "id": "wzk-przerwy-w-dostawie-wody",
+      "category": "media",
+      "severity": "warn",
+      "scope": [
+        "MKL",
+        "GKL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Wodociągi Kłodzkie: Przerwy w dostawie wody",
+      "summary": "Przerwy w dostawie wody",
+      "source": "Wodociągi Kłodzkie",
+      "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
+      "publishedAt": "2026-12-23T16:10:12.968Z",
+      "expiresAt": "2026-12-24T16:10:12.968Z"
+    },
+    {
+      "id": "kd-d90-pociag-nr-66651-relacji-wroc-aw-g-godz-04",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (D90): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66651 relacji Wrocław Gł. (godz. 04:20) – Ziębice (godz. 05:08) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D90",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-23T16:10:12.591Z",
+      "expiresAt": "2026-12-23T20:10:12.591Z"
+    },
+    {
+      "id": "kd-d92-pociag-nr-66935-relacji-g-uszyca-godz-13-41",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (D92): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66935 relacji głuszyca (godz. 13:41) – Legnica (godz. 15:26) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-23T16:10:12.591Z",
+      "expiresAt": "2026-12-23T20:10:12.591Z"
+    },
+    {
+      "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
+      "category": "mountain",
+      "severity": "info",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "PNGS: Szlaki turystyczne - propozycje wycieczek",
+      "summary": "Szlaki turystyczne - propozycje wycieczek",
+      "source": "PNGS",
+      "url": "https://pngs.gov.pl/komunikat-turystyczny",
+      "publishedAt": "2026-12-23T16:10:10.920Z",
+      "expiresAt": "2026-12-24T16:10:10.920Z"
+    }
+  ],
   "quickLinks": [
     {
       "code": "IMGW",
@@ -114,19 +188,19 @@
       "code": "GDDKIA",
       "name": "GDDKiA — drogi krajowe (DK8, DK33, DK46)",
       "category": "roads",
-      "url": "https://drogi.gddkia.gov.pl/"
+      "url": "https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien"
     },
     {
       "code": "GOPR",
-      "name": "Grupa Sudecka GOPR",
+      "name": "Grupa Sudecka GOPR — warunki",
       "category": "mountain",
-      "url": "https://www.gopr.org/"
+      "url": "https://sudety.gopr.pl/"
     },
     {
       "code": "PNGS",
       "name": "Park Narodowy Gór Stołowych",
       "category": "mountain",
-      "url": "https://pngs.gov.pl/"
+      "url": "https://pngs.gov.pl/komunikat-turystyczny"
     },
     {
       "code": "TAURON",
@@ -138,25 +212,25 @@
       "code": "ZWIK",
       "name": "ZWiK Nowa Ruda — awarie",
       "category": "media",
-      "url": "https://zwik.nowaruda.pl/"
+      "url": "https://zwiknowaruda.pl/"
     },
     {
       "code": "WZK",
-      "name": "Wodociągi Ziemi Kłodzkiej",
+      "name": "Wodociągi Kłodzkie — awarie",
       "category": "media",
-      "url": "https://wzk.klodzko.pl/"
+      "url": "https://wodociagi-klodzkie.pl/category/awarie/"
     },
     {
       "code": "KD",
-      "name": "Koleje Dolnośląskie — utrudnienia",
+      "name": "Koleje Dolnośląskie — stan linii",
       "category": "transport",
-      "url": "https://kolejedolnoslaskie.pl/"
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/"
     },
     {
       "code": "PKS",
       "name": "PKS Kłodzko — komunikaty",
       "category": "transport",
-      "url": "https://www.pks-klodzko.pl/"
+      "url": "https://pks-klodzko.pl/"
     }
   ]
 }
