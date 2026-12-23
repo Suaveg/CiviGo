@@ -445,30 +445,30 @@ async function fetchPowiatSubsections(rootHtml, source) {
 
 async function fetchSource(source) {
   if (!source?.url) return null;
-  try {
-    const html = await fetchHtml(source.url, 12000);
-    if (!html) {
-      console.warn(`[WARN] ${source.code}: brak HTML`);
-      return null;
-    }
-
-    let extracted = extractItemsFromHtml(html, source);
-
-    if (/bip\.powiat\.klodzko\.pl/i.test(source.url)) {
-      const subItems = await fetchPowiatSubsections(html, source);
-      const merged = new Map();
-      for (const it of [...subItems, ...extracted]) {
-        if (!merged.has(it.u)) merged.set(it.u, it);
-      }
-      extracted = Array.from(merged.values());
-    }
-
-    console.log(`[OK] ${source.code}: pobrano ${extracted.length} wpisów`);
-    return extracted;
-  } catch (err) {
-    console.warn(`[WARN] ${source.code}: ${err.message}`);
+  const page = await fetchPage(source.url, 12000);
+  if (!page.ok || !page.html) {
+    console.warn(`[WARN] ${source.code}: ${page.error || "brak HTML"} (${page.finalUrl})`);
     return null;
   }
+
+  let extracted = extractItemsFromHtml(page.html, source, { baseUrl: page.finalUrl });
+
+  if (/bip\.powiat\.klodzko\.pl/i.test(page.finalUrl)) {
+    const subItems = await fetchPowiatSubsections(page.html, source);
+    const merged = new Map();
+    for (const it of [...subItems, ...extracted]) {
+      if (!merged.has(it.u)) merged.set(it.u, it);
+    }
+    extracted = Array.from(merged.values());
+  }
+
+  if (extracted.length === 0) {
+    const linkCount = (page.html.match(/<a\b/gi) || []).length;
+    console.warn(`[DIAG] ${source.code}: 0 wpisów (html=${page.html.length} B, linków <a>=${linkCount}, finalUrl=${page.finalUrl})`);
+  } else {
+    console.log(`[OK] ${source.code}: pobrano ${extracted.length} wpisów`);
+  }
+  return extracted;
 }
 
 async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCode) {
