@@ -1,0 +1,137 @@
+{
+  "updatedAt": "2026-12-23",
+  "emergency": [
+    {
+      "name": "Numer alarmowy 112",
+      "desc": "Policja, Państwowa Straż Pożarna, Państwowe Ratownictwo Medyczne (całodobowo).",
+      "phone": "112",
+      "urgent": true
+    },
+    {
+      "name": "GOPR — Ratownictwo Górskie",
+      "desc": "Numer ratunkowy w górach (Grupa Sudecka GOPR / aplikacja Ratunek).",
+      "phone": "985",
+      "urgent": true
+    },
+    {
+      "name": "GOPR — numer bezpośredni",
+      "desc": "Alternatywny całodobowy numer ratunkowy w górach.",
+      "phone": "601 100 300",
+      "urgent": true
+    },
+    {
+      "name": "Pogotowie Energetyczne (Tauron)",
+      "desc": "Zgłaszanie awarii sieci elektroenergetycznej (całodobowo).",
+      "phone": "991",
+      "urgent": false
+    },
+    {
+      "name": "Pogotowie Gazowe",
+      "desc": "Zgłaszanie wycieków i awarii sieci gazowej (całodobowo).",
+      "phone": "992",
+      "urgent": false
+    },
+    {
+      "name": "Pogotowie Wodno-Kanalizacyjne",
+      "desc": "Zgłaszanie awarii sieci wodociągowej i kanalizacyjnej.",
+      "phone": "994",
+      "urgent": false
+    }
+  ],
+  "units": [
+    {
+      "id": "KPP-KLODZKO",
+      "jst": ["MKL", "GKL"],
+      "stationName": "Komenda Powiatowa Policji w Kłodzku",
+      "stationAddress": "pl. Chopina 2, 57-300 Kłodzko",
+      "stationPhone": "DO_UZUPELNIENIA",
+      "verifiedAt": "2026-12-23",
+      "url": "https://klodzko.policja.gov.pl/",
+      "precinctOfficers": []
+    },
+    {
+      "id": "KP-NOWA-RUDA",
+      "jst": ["MNR", "GNR", "RAD"],
+      "stationName": "Komisariat Policji w Nowej Rudzie",
+      "stationAddress": "ul. Bohaterów Getta 10, 57-400 Nowa Ruda",
+      "stationPhone": "DO_UZUPELNIENIA",
+      "verifiedAt": "2026-12-23",
+      "url": "https://klodzko.policja.gov.pl/",
+      "precinctOfficers": []
+    },
+    {
+      "id": "KP-BYSTRZYCA",
+      "jst": ["BYS", "MIE"],
+      "stationName": "Komisariat Policji w Bystrzycy Kłodzkiej",
+      "stationAddress": "Bystrzyca Kłodzka (obszar: Bystrzyca Kłodzka, Międzylesie)",
+      "stationPhone": "DO_UZUPELNIENIA",
+      "verifiedAt": "2026-12-23",
+      "url": "https://klodzko.policja.gov.pl/",
+      "precinctOfficers": []
+    },
+    {
+      "id": "KP-KUDOWA",
+      "jst": ["KUD", "LEW", "LEN"],
+      "stationName": "Komisariat Policji w Kudowie-Zdroju",
+      "stationAddress": "Kudowa-Zdrój (obszar: Kudowa-Zdrój, Lewin Kłodzki)",
+      "stationPhone": "DO_UZUPELNIENIA",
+      "verifiedAt": "2026-12-23",
+      "url": "https://klodzko.policja.gov.pl/",
+      "precinctOfficers": []
+    },
+    {
+      "id": "KP-POLANICA",
+      "jst": ["POL", "DUS", "SZC"],
+      "stationName": "Komisariat Policji w Polanicy-Zdroju",
+      "stationAddress": "Polanica-Zdrój (obszar: Polanica-Zdrój, Duszniki-Zdrój, Szczytna)",
+      "stationPhone": "DO_UZUPELNIENIA",
+      "verifiedAt": "2026-12-23",
+      "url": "https://klodzko.policja.gov.pl/",
+      "precinctOfficers": []
+    },
+    {
+      "id": "KP-LADEK",
+      "jst": ["LAD", "STR"],
+      "stationName": "Komisariat Policji w Lądku-Zdroju",
+      "stationAddress": "Lądek-Zdrój (obszar: Lądek-Zdrój, Stronie Śląskie)",
+      "stationPhone": "DO_UZUPELNIENIA",
+      "verifiedAt": "2026-12-23",
+      "url": "https://klodzko.policja.gov.pl/",
+      "precinctOfficers": []
+    }
+  ],
+  "medical": [
+    {
+      "jst": ["ALL"],
+      "name": "ZOZ Kłodzko — Szpital Powiatowy / NPL",
+      "desc": "ul. Szpitalna 1a, Kłodzko — Izba Przyjęć oraz Nocna i Świąteczna Opieka Zdrowotna.",
+      "phone": "DO_UZUPELNIENIA",
+      "url": "https://zoz.klodzko.pl/",
+      "urgent": false
+    },
+    {
+      "jst": ["ALL"],
+      "name": "SCM w Polanicy-Zdroju — SOR",
+      "desc": "ul. Jana Pawła II 2, Polanica-Zdrój — Szpitalny Oddział Ratunkowy.",
+      "phone": "DO_UZUPELNIENIA",
+      "url": "https://www.scm.pl/",
+      "urgent": false
+    },
+    {
+      "jst": ["MNR", "GNR", "RAD"],
+      "name": "ZOZ Kłodzko — Szpital w Nowej Rudzie / NPL",
+      "desc": "ul. Szpitalna 2, Nowa Ruda — Nocna i Świąteczna Opieka Zdrowotna.",
+      "phone": "DO_UZUPELNIENIA",
+      "url": "https://zoz.klodzko.pl/",
+      "urgent": false
+    },
+    {
+      "jst": ["ALL"],
+      "name": "Dyżury aptek — Powiat Kłodzki",
+      "desc": "Aktualny harmonogram dyżurów aptek w porze nocnej oraz w dni wolne (uchwały Zarządu Powiatu).",
+      "phone": "",
+      "url": "https://powiat.klodzko.pl/",
+      "urgent": false
+    }
+  ]
+}
