@@ -1,6 +1,6 @@
 window.APP_META = {
   "name": "LocalWatch",
-  "subtitle": "",
+  "subtitle": "Powiat Kłodzki",
   "version": "1.1.2",
   "stage": "Beta",
   "fullVersion": "1.1.2 Beta",
