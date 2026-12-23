@@ -103,12 +103,20 @@ function stripTags(html) {
   return decodeHtml(String(html || "").replace(/<[^>]+>/g, " "));
 }
 
-function stripChromeSections(html) {
+function stripScriptsAndStyles(html) {
   return String(html || "")
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
-    .replace(/<nav\b[\s\S]*?<\/nav>/gi, " ")
-    .replace(/<footer\b[\s\S]*?<\/footer>/gi, " ");
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ");
+}
+
+function stripChromeSections(html) {
+  return stripScriptsAndStyles(html)
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, (m) =>
+      /<(?:main|article|table)\b/i.test(m) ? m : " "
+    )
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, (m) =>
+      /<(?:main|article|table)\b/i.test(m) ? m : " "
+    );
 }
 
 function resolveUrl(href, baseUrl) {
