@@ -1,0 +1,37 @@
+{
+  "updatedAt": "2026-12-23T15:00:00.000Z",
+  "conditions": {
+    "air": {
+      "station": "Kłodzko / Nowa Ruda",
+      "pm10": null,
+      "pm25": null,
+      "index": null,
+      "measuredAt": null,
+      "sourceUrl": "https://powietrze.gios.gov.pl/"
+    },
+    "hydro": []
+  },
+  "alerts": [
+    {
+      "id": "imgw-meteo-0208-20261223",
+      "category": "meteo",
+      "severity": "warn",
+      "scope": ["ALL"],
+      "audience": ["resident", "tourist"],
+      "title": "Ostrzeżenie IMGW: Oblodzenie (st. 1)",
+      "summary": "Prognozuje się zamarzanie mokrej nawierzchni dróg i chodników po opadach.",
+      "source": "IMGW-PIB",
+      "url": "https://meteo.imgw.pl/",
+      "publishedAt": "2026-12-23T12:00:00.000Z",
+      "expiresAt": "2026-12-24T08:00:00.000Z"
+    }
+  ],
+  "quickLinks": [
+    { "code": "TAURON", "name": "Tauron — awarie i wyłączenia", "category": "media", "url": "https://www.tauron-dystrybucja.pl/wylaczenia" },
+    { "code": "GDDKIA", "name": "GDDKiA — utrudnienia DK8 / DK33 / DK46", "category": "roads", "url": "https://drogi.gddkia.gov.pl/" },
+    { "code": "GOPR", "name": "Grupa Sudecka GOPR — warunki", "category": "mountain", "url": "https://www.gopr.org/" },
+    { "code": "PNGS", "name": "Park Narodowy Gór Stołowych — komunikaty", "category": "mountain", "url": "https://pngs.gov.pl/" },
+    { "code": "KD", "name": "Koleje Dolnośląskie — utrudnienia", "category": "transport", "url": "https://kolejedolnoslaskie.pl/" },
+    { "code": "PKS", "name": "PKS Kłodzko — komunikaty", "category": "transport", "url": "https://www.pks-klodzko.pl/" }
+  ]
+}
