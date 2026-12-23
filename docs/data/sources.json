@@ -48,10 +48,15 @@
     "mode": "esesja"
   },
   {
-    "code": "BIP-DUS",
-    "name": "BIP — Duszniki-Zdrój",
-    "url": "https://bip.duszniki.pl/",
-    "mode": "auto"
+  "code": "BIP-DUS",
+  "name": "BIP — Duszniki-Zdrój",
+  "url": "https://bip.duszniki.pl/",
+  "mode": "auto",
+  "subUrls": [
+    "/rejestr-zmian",
+    "/aktualnosci-146a",
+    "/przetargi-i-ogloszenia-4a/zamowienia-publiczne-2026-247a"
+    ]
   },
   {
     "code": "ES-DUS",
