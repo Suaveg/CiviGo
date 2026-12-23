@@ -31,7 +31,7 @@ const QUICK_LINKS = [
 ];
 
 const PL_MONTHS = {
-  stycznia: 1, styczen: 1, stycznia: 1,
+  stycznia: 1, styczen: 1,
   lutego: 2, luty: 2,
   marca: 3, marzec: 3,
   kwietnia: 4, kwiecien: 4,
@@ -174,7 +174,6 @@ function parsePlDate(text) {
   const s = String(text || "").trim();
   if (!s) return null;
 
-  // DD.MM.YYYY [godz.] [HH:MM]
   const mDmy = s.match(/(\d{1,2})\.(\d{1,2})\.(20\d{2})(?:[\s,]*(?:godz\.?\s*)?(\d{1,2}):(\d{2}))?/i);
   if (mDmy) {
     const d = new Date(
@@ -187,7 +186,6 @@ function parsePlDate(text) {
     if (!Number.isNaN(d.getTime())) return d;
   }
 
-  // YYYY-MM-DD [HH:MM]
   const mYmd = s.match(/(20\d{2})-(\d{1,2})-(\d{1,2})(?:[T\s](\d{1,2}):(\d{2}))?/);
   if (mYmd) {
     const d = new Date(
@@ -200,7 +198,6 @@ function parsePlDate(text) {
     if (!Number.isNaN(d.getTime())) return d;
   }
 
-  // "16 listopada 2026" / "7 grudnia, 2026"
   const norm = s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const mWord = norm.match(/(\d{1,2})\s+([a-z]+)[,\s]+(20\d{2})/);
   if (mWord && PL_MONTHS[mWord[2]]) {
@@ -516,7 +513,14 @@ async function fetchGoprSudety() {
     `[ALERTS][INFO] GOPR: stacje=${found.length} (${found.map((s) => `${s.name}:${s.temp || "?"}`).join(", ") || "brak"})`
   );
 
-  if (!found.length) return [];
+  if (!found.length) {
+    const links = Array.from(
+      res.text.matchAll(/(?:href|src)=["']([^"']*(?:warunk|pogod|komunikat|meteo|stacj|lawin)[^"']*)["']/gi)
+    ).map((m) => m[1]).slice(0, 6);
+    const sample = text.match(/.{0,40}(?:warunki|karłów|zieleniec|sokolec|pogoda).{0,140}/i)?.[0] || text.slice(0, 180);
+    console.log(`[ALERTS][DIAG] GOPR: len=${res.text.length}, links=[${links.join(", ")}], sample="${sample}"`);
+    return [];
+  }
 
   const summaryParts = found.map((s) => {
     const bits = [s.temp, s.phen, s.trail, s.snow ? `śnieg ${s.snow}` : null].filter(Boolean);
@@ -672,7 +676,6 @@ async function fetchTauronOutages() {
   const fromIso = now.toISOString();
   const toIso = to.toISOString();
 
-  // Próba 1: publiczne API items z filtrem czasowym
   const url = `https://www.tauron-dystrybucja.pl/waapi/outages/items?fromDate=${encodeURIComponent(fromIso)}&toDate=${encodeURIComponent(toIso)}`;
   const res = await fetchRaw(url, {
     accept: "application/json, text/plain, */*",
@@ -783,9 +786,7 @@ async function fetchWaterUtility({ code, sourceName, feedUrl, pageUrl, scope }) 
     const hay = `${it.title} ${it.desc}`;
     if (!waterKw.test(hay)) continue;
     const pubDate = parsePlDate(it.pubDate || hay);
-    // Jeśli znamy datę — bierzemy tylko wpisy z ostatnich 7 dni
     if (pubDate && !isWithinDays(pubDate, 7)) continue;
-    // Bez daty przy HTML fallback bierzemy tylko komunikaty wprost z awarią/przerwą
     if (!pubDate && !/(awari|przerw\w*\s+w\s+dostaw|brak\s+wody)/i.test(it.title)) continue;
 
     alerts.push({
@@ -829,7 +830,6 @@ async function fetchKolejeDolnoslaskie() {
     if (kdOkRe.test(lines[i])) continue;
     if (!kdLineRe.test(chunk) && !KLODZKO_PLACES_RE.test(chunk)) continue;
 
-    // Pomijaj nagłówki sekcji / etykiety menu
     if (lines[i].length < 24 || /informacje\s+o\s+utrudnieniach|stan\s+linii/i.test(lines[i])) continue;
 
     const lineCode = chunk.match(kdLineRe)?.[1] || "KD";
