@@ -1356,6 +1356,7 @@ function renderTouristPlaces() {
                 ${getItemDate(ev) ? `<span>${escapeHtml(getItemDate(ev))}</span>` : ""}
               </div>
               <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
+              ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
               ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : ""}
             </article>
           `;
