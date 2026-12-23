@@ -1,6 +1,6 @@
 {
-  "ts": 1798015515,
-  "updated_label": "23.12.2026 09:45",
+  "ts": 1798017922,
+  "updated_label": "23.12.2026 10:25",
   "sources": [
     {
       "code": "ES-MNR",
@@ -40,6 +40,15 @@
     }
   ],
   "items": [
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "23.12.2026 10:02",
+      "iso": "2026-12-23",
+      "t": "Nabór na stanowisko ds. obsługi kancelaryjnej w Wydziale Zagospodarowania Przestrzennego, Architektury i Budownictwa",
+      "summary": "",
+      "u": "https://bip.powiat.klodzko.pl/13576/nabor-na-stanowisko-ds-obslugi-kancelaryjnej-w-wydziale-zagospodarowania-przestrzennego-architektury-i-budownictwa.html"
+    },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
       "s": "BIP-PKL",
