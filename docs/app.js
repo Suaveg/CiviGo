@@ -19,6 +19,24 @@ const FALLBACK_JST = [
   { id: "PKL", name: "Powiat Kłodzki", short: "Pow. Kłodzki", kind: "powiat" }
 ];
 
+const NEAREST_AIR_STATION_BY_JST = {
+  MNR: "MNR",
+  GNR: "MNR",
+  RAD: "MNR",
+  DUS: "DUS",
+  SZC: "DUS",
+  LEN: "DUS",
+  KUD: "DUS",
+  POL: "DUS",
+  MKL: "MKL",
+  GKL: "MKL",
+  BYS: "MKL",
+  LAD: "MKL",
+  STR: "MKL",
+  MIE: "MKL",
+  PKL: "MKL"
+};
+
 const TABS_BY_VIEW = {
   resident: [
     { id: "news", label: "Aktualności" },
@@ -121,7 +139,12 @@ let lastMainTab = state.activeView === "tourist" ? "alerts" : "news";
 let currentTab = lastMainTab;
 
 let feedData = { items: [], events: [], sources: [], updatedAt: null };
-let alertsData = [];
+let alertsBundle = {
+  updatedAt: null,
+  conditions: { air: [], hydro: [] },
+  alerts: [],
+  quickLinks: []
+};
 let servicesData = null;
 let placesData = [];
 let culturalEventsData = [];
@@ -150,6 +173,19 @@ function sanitizeTel(phone) {
   return String(phone || "").replace(/[^+\d]/g, "");
 }
 
+function formatPlDateTime(raw) {
+  if (!raw) return "";
+  const s = String(raw).trim();
+  const normalized = /^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}/.test(s) ? s.replace(" ", "T") : s;
+  const d = new Date(normalized);
+  if (Number.isNaN(d.getTime())) return s;
+  const dd = String(d.getDate()).padStart(2, "0");
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const hh = String(d.getHours()).padStart(2, "0");
+  const min = String(d.getMinutes()).padStart(2, "0");
+  return `${dd}.${mm}, ${hh}:${min}`;
+}
+
 function getJstMeta(id) {
   return config.jst.find((j) => j.id === id) || { id, name: id, short: id };
 }
@@ -167,11 +203,17 @@ function formatJstList(ids) {
 
 function matchesSelectedJst(recordJst, allowed) {
   if (!allowed.length) return false;
-  if (!recordJst || recordJst === "ALL" || recordJst === "POWIAT") return true;
+  if (!recordJst) return true;
   if (Array.isArray(recordJst)) {
-    return recordJst.some((id) => id === "ALL" || allowed.includes(mapCodeToJst(id)));
+    if (!recordJst.length) return false;
+    return recordJst.some((id) => {
+      const up = String(id || "").toUpperCase();
+      return up === "ALL" || up === "POWIAT" || allowed.includes(mapCodeToJst(up));
+    });
   }
-  return allowed.includes(mapCodeToJst(recordJst));
+  const up = String(recordJst).toUpperCase();
+  if (up === "ALL" || up === "POWIAT") return true;
+  return allowed.includes(mapCodeToJst(up));
 }
 
 // --- Motyw ---
@@ -243,7 +285,7 @@ function mapCodeToJst(code) {
   if (s.includes("GNR") || s.includes("GMINA")) return "GNR";
   if (s.includes("RAD")) return "RAD";
   if (s.includes("PKL") || s.includes("POW")) return "PKL";
-  return "MNR";
+  return s || "MNR";
 }
 
 function mapSourceToJst(item) {
@@ -399,6 +441,30 @@ function normalizeFeedCollection(json) {
   };
 }
 
+function normalizeAlertsPayload(json) {
+  if (!json) {
+    return { updatedAt: null, conditions: { air: [], hydro: [] }, alerts: [], quickLinks: [] };
+  }
+  if (Array.isArray(json)) {
+    return { updatedAt: null, conditions: { air: [], hydro: [] }, alerts: json, quickLinks: [] };
+  }
+  const rawAir = json.conditions?.air;
+  const air = Array.isArray(rawAir)
+    ? rawAir.filter(Boolean)
+    : rawAir && typeof rawAir === "object"
+      ? [rawAir]
+      : [];
+  const hydro = Array.isArray(json.conditions?.hydro) ? json.conditions.hydro.filter(Boolean) : [];
+  const alerts = Array.isArray(json.alerts) ? json.alerts.filter(Boolean) : [];
+  const quickLinks = Array.isArray(json.quickLinks) ? json.quickLinks.filter(Boolean) : [];
+  return {
+    updatedAt: json.updatedAt || null,
+    conditions: { air, hydro },
+    alerts,
+    quickLinks
+  };
+}
+
 async function fetchJsonOptional(relPath) {
   try {
     const res = await fetch(`${relPath}?v=${ASSET_VER}`, { cache: "no-store" });
@@ -435,10 +501,7 @@ async function loadOptionalDatasets() {
     fetchJsonOptional("./data/events.json")
   ]);
 
-  alertsData = Array.isArray(alertsJson?.alerts)
-    ? alertsJson.alerts
-    : Array.isArray(alertsJson) ? alertsJson : [];
-
+  alertsBundle = normalizeAlertsPayload(alertsJson);
   servicesData = servicesJson && typeof servicesJson === "object" ? servicesJson : null;
 
   placesData = Array.isArray(placesJson?.places)
@@ -450,21 +513,46 @@ async function loadOptionalDatasets() {
     : Array.isArray(eventsJson) ? eventsJson : [];
 }
 
-// --- Filtry i selektory ---
+// --- Filtry i selektory (Alerty i GIOŚ) ---
 function getActiveAlerts(categoryFilter = null) {
   const allowed = getActiveJst();
-  if (!allowed.length || !alertsData.length) return [];
-  const nowMs = Date.now();
-  const severityOrder = { high: 0, critical: 0, med: 1, medium: 1, warning: 1, info: 2, low: 2 };
+  const list = alertsBundle.alerts || [];
+  if (!allowed.length || !list.length) return [];
 
-  return alertsData
+  const nowMs = Date.now();
+  const severityOrder = {
+    danger: 0,
+    high: 0,
+    critical: 0,
+    warn: 1,
+    warning: 1,
+    med: 1,
+    medium: 1,
+    info: 2,
+    low: 2
+  };
+
+  return list
     .filter((a) => {
-      if (!matchesSelectedJst(a.jst || a.jsts || a.area, allowed)) return false;
-      if (categoryFilter && String(a.category || "").toLowerCase() !== categoryFilter) return false;
-      const exp = a.validUntil || a.expiresAt || a.until;
+      if (Array.isArray(a.audience) && a.audience.length && !a.audience.includes(state.activeView)) {
+        return false;
+      }
+      const recordScope = a.scope ?? a.jst ?? a.jsts ?? a.area;
+      if (!matchesSelectedJst(recordScope, allowed)) return false;
+
+      if (categoryFilter) {
+        const cat = String(a.category || "").toLowerCase();
+        if (categoryFilter === "road") {
+          if (cat !== "road" && cat !== "roads") return false;
+        } else if (cat !== categoryFilter) {
+          return false;
+        }
+      }
+
+      const exp = a.expiresAt || a.validUntil || a.until;
       if (exp) {
         const expMs = Date.parse(exp);
-        if (!Number.isNaN(expMs) && expMs < nowMs) return false;
+        if (!Number.isNaN(expMs) && expMs <= nowMs) return false;
       }
       return true;
     })
@@ -475,6 +563,82 @@ function getActiveAlerts(categoryFilter = null) {
     });
 }
 
+function getAirIndexColor(indexName) {
+  const s = String(indexName || "").toLowerCase();
+  if (s.includes("bardzo dobry")) return "#15803d";
+  if (s.includes("dobry")) return "#16a34a";
+  if (s.includes("umiarkowany")) return "#b45309";
+  if (s.includes("dostateczny")) return "#c2410c";
+  if (s.includes("zły")) return "#b91c1c";
+  return "#475569";
+}
+
+function getAirForSelectedJst(allowed) {
+  const stations = alertsBundle.conditions?.air || [];
+  if (!stations.length || !allowed.length) return [];
+
+  const municipal = allowed.filter((id) => id !== "PKL");
+  if (!municipal.length) {
+    // Wybrano wyłącznie Powiat Kłodzki — pokaż wszystkie stacje powiatu
+    return stations.map((st) => ({ station: st, isNearest: false }));
+  }
+
+  const byKey = new Map();
+
+  for (const jstId of municipal) {
+    let direct = stations.find((st) => Array.isArray(st.scope) && st.scope.includes(jstId));
+    if (direct) {
+      const key = String(direct.id ?? direct.station);
+      byKey.set(key, { station: direct, isNearest: false });
+      continue;
+    }
+
+    const nearestCode = NEAREST_AIR_STATION_BY_JST[jstId] || "MKL";
+    const nearest =
+      stations.find((st) => Array.isArray(st.scope) && st.scope.includes(nearestCode)) ||
+      stations[0];
+
+    if (nearest) {
+      const key = String(nearest.id ?? nearest.station);
+      if (!byKey.has(key)) {
+        byKey.set(key, { station: nearest, isNearest: true });
+      }
+    }
+  }
+
+  return Array.from(byKey.values()).sort((a, b) => {
+    if (a.isNearest !== b.isNearest) return a.isNearest ? 1 : -1;
+    return (b.station.pm10 ?? -1) - (a.station.pm10 ?? -1);
+  });
+}
+
+function renderAirRowHtml(entry, highlightTag = "") {
+  const st = entry.station;
+  const idxLabel = st.index || "Brak indeksu";
+  const idxColor = getAirIndexColor(idxLabel);
+  const pmParts = [];
+  if (st.pm10 !== null && st.pm10 !== undefined) pmParts.push(`PM10: <strong>${escapeHtml(st.pm10)}</strong>`);
+  if (st.pm25 !== null && st.pm25 !== undefined) pmParts.push(`PM2.5: <strong>${escapeHtml(st.pm25)}</strong>`);
+  const metrics = pmParts.length ? `${pmParts.join(" • ")} µg/m³` : "Brak bieżącego odczytu pyłów";
+  const tag = highlightTag || (entry.isNearest ? "najbliższa stacja" : "");
+
+  return `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--border)">
+      <div style="min-width:0">
+        <div style="font-size:13.5px;font-weight:600;line-height:1.3">
+          ${escapeHtml(st.station || st.city || "Stacja GIOŚ")}
+          ${tag ? `<span style="font-size:11.5px;font-weight:500;color:var(--muted)"> (${escapeHtml(tag)})</span>` : ""}
+        </div>
+        <div style="font-size:12.5px;color:var(--muted)">${metrics}</div>
+      </div>
+      <span style="display:inline-block;background:${idxColor};color:#fff;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap">
+        ${escapeHtml(idxLabel)}
+      </span>
+    </div>
+  `;
+}
+
+// --- Filtry i selektory (BIP i Kalendarz) ---
 function getResidentBaseItems() {
   const allowed = getActiveJst();
   if (!allowed.length) return [];
@@ -721,20 +885,31 @@ function renderNoJstNotice() {
 
 function renderAlertCard(a) {
   const lvl = String(a.level || a.severity || "info").toLowerCase();
-  const lvlClass = lvl === "high" || lvl === "critical"
+  const lvlClass = lvl === "danger" || lvl === "high" || lvl === "critical"
     ? ""
-    : lvl === "med" || lvl === "medium" || lvl === "warning"
+    : lvl === "warn" || lvl === "warning" || lvl === "med" || lvl === "medium"
       ? "level-med"
       : "level-info";
   const safeUrl = sanitizeUrl(a.url || a.u || "");
   const sourceLabel = a.source || a.issuer || "Alert";
-  const validLabel = a.validLabel || a.validUntil || "";
+
+  const rawScope = a.scope ?? a.jst ?? a.jsts ?? a.area;
+  let scopeLabel = "";
+  if (Array.isArray(rawScope)) {
+    const clean = rawScope.filter((x) => x && String(x).toUpperCase() !== "ALL");
+    scopeLabel = clean.length ? formatJstList(clean.map(mapCodeToJst)) : "Powiat Kłodzki";
+  } else if (rawScope && String(rawScope).toUpperCase() !== "ALL") {
+    scopeLabel = getJstMeta(mapCodeToJst(rawScope)).short;
+  }
+
+  const expRaw = a.expiresAt || a.validUntil || a.until || "";
+  const validLabel = a.validLabel || (expRaw ? formatPlDateTime(expRaw) : "");
 
   return `
     <article class="alert-card ${lvlClass}">
       <div class="item-meta">
         <span class="badge">${escapeHtml(sourceLabel)}</span>
-        ${a.jst ? `<span>${escapeHtml(getJstMeta(mapCodeToJst(a.jst)).short)}</span>` : ""}
+        ${scopeLabel ? `<span>${escapeHtml(scopeLabel)}</span>` : ""}
         ${validLabel ? `<span>Ważny do: ${escapeHtml(validLabel)}</span>` : ""}
       </div>
       <h4 class="item-title">${escapeHtml(a.title || a.t || "Komunikat")}</h4>
@@ -747,30 +922,61 @@ function renderAlertCard(a) {
 function renderResidentAlertStrip() {
   const strip = document.getElementById("residentAlertStrip");
   if (!strip) return;
-  const active = getActiveAlerts().slice(0, 2);
-  if (!active.length) {
+
+  const allowed = getActiveJst();
+  const active = getActiveAlerts();
+  const airMatches = getAirForSelectedJst(allowed);
+
+  if (!allowed.length || (!active.length && !airMatches.length)) {
     strip.innerHTML = "";
     strip.classList.add("hidden");
     return;
   }
 
+  const blocks = [];
+
+  if (active.length) {
+    const shown = active.slice(0, 3);
+    blocks.push(`
+      <div class="alert-strip" style="margin-bottom:${airMatches.length ? "10px" : "0"}">
+        <div class="alert-strip-head">Aktywne alerty (${active.length})</div>
+        ${shown
+          .map((a) => {
+            const safeUrl = sanitizeUrl(a.url || a.u || "");
+            const validUntil = a.expiresAt ? formatPlDateTime(a.expiresAt) : "";
+            return `
+              <div style="font-size:13.5px;margin-top:5px;line-height:1.4">
+                <strong>${escapeHtml(a.source || "Alert")}:</strong> ${escapeHtml(a.title || a.t || "")}
+                ${validUntil ? `<span style="font-size:12px;color:var(--muted)"> (do ${escapeHtml(validUntil)})</span>` : ""}
+                ${safeUrl ? ` <a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">↗</a>` : ""}
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+    `);
+  }
+
+  if (airMatches.length) {
+    const measured = airMatches[0].station.measuredAt
+      ? formatPlDateTime(airMatches[0].station.measuredAt)
+      : (alertsBundle.updatedAt ? formatPlDateTime(alertsBundle.updatedAt) : "");
+
+    blocks.push(`
+      <div class="card" style="padding:10px 12px;margin-bottom:12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+          <div style="font-size:11.5px;font-weight:700;letter-spacing:0.4px;color:var(--muted);text-transform:uppercase">
+            Jakość powietrza (GIOŚ)${measured ? ` • ${escapeHtml(measured)}` : ""}
+          </div>
+          <a class="item-link" style="margin:0;font-size:12px" href="https://powietrze.gios.gov.pl/" target="_blank" rel="noopener">Mapa GIOŚ ↗</a>
+        </div>
+        ${airMatches.map((entry) => renderAirRowHtml(entry)).join("")}
+      </div>
+    `);
+  }
+
   strip.classList.remove("hidden");
-  strip.innerHTML = `
-    <div class="alert-strip">
-      <div class="alert-strip-head">Aktywne alerty (${active.length})</div>
-      ${active
-        .map((a) => {
-          const safeUrl = sanitizeUrl(a.url || a.u || "");
-          return `
-            <div style="font-size:13.5px;margin-top:4px;line-height:1.4">
-              <strong>${escapeHtml(a.source || "Alert")}:</strong> ${escapeHtml(a.title || a.t || "")}
-              ${safeUrl ? ` <a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">↗</a>` : ""}
-            </div>
-          `;
-        })
-        .join("")}
-    </div>
-  `;
+  strip.innerHTML = blocks.join("");
 }
 
 function renderNextMeetingCard() {
@@ -946,12 +1152,102 @@ function renderTouristAlerts() {
   }
 
   if (alertsEl) {
+    const parts = [];
     const active = getActiveAlerts();
+    const updatedLabel = alertsBundle.updatedAt ? formatPlDateTime(alertsBundle.updatedAt) : "";
+
     if (active.length) {
-      alertsEl.innerHTML = active.map(renderAlertCard).join("");
+      parts.push(active.map(renderAlertCard).join(""));
     } else {
-      alertsEl.innerHTML = `<div class="notice">Brak aktywnych alertów (IMGW, GIOŚ, GOPR, GDDKiA, awarie) dla wybranych gmin.</div>`;
+      parts.push(
+        `<div class="notice">Brak aktywnych ostrzeżeń (IMGW, GIOŚ, GOPR, GDDKiA, awarie) dla wybranych gmin.${updatedLabel ? ` Stan z ${escapeHtml(updatedLabel)}.` : ""}</div>`
+      );
     }
+
+    // Jakość powietrza GIOŚ — stacje dopasowane do wybranych gmin na górze, reszta powiatu niżej
+    const allAir = alertsBundle.conditions?.air || [];
+    if (allAir.length) {
+      const matched = getAirForSelectedJst(allowed);
+      const matchedKeys = new Set(matched.map((m) => String(m.station.id ?? m.station.station)));
+      const otherStations = allAir
+        .filter((st) => !matchedKeys.has(String(st.id ?? st.station)))
+        .map((st) => ({ station: st, isNearest: false }));
+
+      parts.push(`
+        <div class="card" style="padding:12px;margin-top:12px;margin-bottom:12px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.4px;color:var(--muted);text-transform:uppercase">
+              Powietrze w Powiecie Kłodzkim (GIOŚ)
+            </div>
+            <a class="item-link" style="margin:0;font-size:12px" href="https://powietrze.gios.gov.pl/" target="_blank" rel="noopener">Mapa GIOŚ ↗</a>
+          </div>
+          ${matched.map((e) => renderAirRowHtml(e, e.isNearest ? "najbliższa stacja" : "wybrany obszar")).join("")}
+          ${otherStations.map((e) => renderAirRowHtml(e)).join("")}
+        </div>
+      `);
+    }
+
+    // Stany rzek IMGW Hydro
+    const hydro = alertsBundle.conditions?.hydro || [];
+    if (hydro.length) {
+      parts.push(`
+        <div class="card" style="padding:12px;margin-bottom:12px">
+          <details>
+            <summary style="cursor:pointer;font-size:13.5px;font-weight:700">
+              Stany rzek — IMGW Hydro (${hydro.length} stacji)
+            </summary>
+            <div style="margin-top:8px">
+              ${hydro
+                .map((h) => {
+                  const level = h.waterLevelCm !== null && h.waterLevelCm !== undefined
+                    ? `${escapeHtml(h.waterLevelCm)} cm`
+                    : "brak danych";
+                  const when = h.measuredAt ? formatPlDateTime(h.measuredAt) : "";
+                  return `
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--border);font-size:13px">
+                      <div>
+                        <strong>${escapeHtml(h.station || "Stacja")}</strong>
+                        ${h.river ? `<span style="color:var(--muted)"> • ${escapeHtml(h.river)}</span>` : ""}
+                        ${when ? `<div style="font-size:11.5px;color:var(--muted)">Pomiar: ${escapeHtml(when)}</div>` : ""}
+                      </div>
+                      <span class="badge">${level}</span>
+                    </div>
+                  `;
+                })
+                .join("")}
+              <div style="margin-top:8px">
+                <a class="item-link" style="margin:0" href="https://hydro.imgw.pl/" target="_blank" rel="noopener">Pełna mapa IMGW Hydro ↗</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      `);
+    }
+
+    // Szybkie linki do służb i przewoźników
+    const links = alertsBundle.quickLinks || [];
+    if (links.length) {
+      parts.push(`
+        <div class="card" style="padding:12px;margin-bottom:12px">
+          <details>
+            <summary style="cursor:pointer;font-size:13.5px;font-weight:700">
+              Szybkie źródła (góry, drogi, awarie, transport)
+            </summary>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+              ${links
+                .map((l) => {
+                  const safeUrl = sanitizeUrl(l.url);
+                  if (!safeUrl) return "";
+                  return `<a class="btn sm secondary" style="text-decoration:none" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${escapeHtml(l.name || l.code)} ↗</a>`;
+                })
+                .join("")}
+            </div>
+          </details>
+        </div>
+      `);
+    }
+
+    alertsEl.innerHTML = parts.join("");
   }
 
   if (noticesEl) {
@@ -1171,11 +1467,11 @@ function renderConfig() {
   const selected = getActiveJst();
 
   if (title) title.textContent = isResident ? "Gminy — Dla Mieszkańca" : "Gminy — Dla Turysty";
-if (desc) {
-  desc.textContent = isResident
-    ? "Wybierz gminy dla aktualności BIP/eSesji, kalendarza, alertów, dróg i pomocy. Ustawienia są oddzielne od trybu Dla Turysty."
-    : "Wybierz gminy, które odwiedzasz — dla alertów, katalogu miejsc, dróg i numerów pomocowych. Nie zmienia to ustawień trybu Dla Mieszkańca.";
-}
+  if (desc) {
+    desc.textContent = isResident
+      ? "Wybierz gminy dla aktualności BIP/eSesji, kalendarza, alertów, dróg i pomocy. Ustawienia są oddzielne od trybu Dla Turysty."
+      : "Wybierz gminy, które odwiedzasz — dla alertów, katalogu miejsc, dróg i numerów pomocowych. Nie zmienia to ustawień trybu Dla Mieszkańca.";
+  }
 
   wrap.innerHTML = `
     <div class="jst-grid">
