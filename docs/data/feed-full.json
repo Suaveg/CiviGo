@@ -1,6 +1,6 @@
 {
-  "ts": 1798032367,
-  "updated_label": "23.12.2026 14:26",
+  "ts": 1798038449,
+  "updated_label": "23.12.2026 16:07",
   "sources": [
     {
       "code": "ES-MNR",
@@ -181,6 +181,24 @@
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-30-grudnia-2026-r-o-godz-1300-w-sali-narad-przy-ul-zdrojowej-27.html?"
     },
     {
+      "id": "BIP-SZC-f2f1fcb08d14",
+      "s": "BIP-SZC",
+      "d": "29.12.2026 14:00",
+      "iso": "2026-12-29",
+      "t": "XL sesja Rady Miejskiej w Szczytnej (29 grudnia 2026 r. o godz. 14:00 )",
+      "summary": "",
+      "u": "https://bip.szczytna.pl/xl-sesja-rady-miejskiej-w-szczytnej-29-grudnia-2026-r-o-godz-1400-.html"
+    },
+    {
+      "id": "BIP-MNR-1f02f1291450",
+      "s": "BIP-MNR",
+      "d": "23.12.2026 14:54",
+      "iso": "2026-12-23",
+      "t": "Zarządzenie nr 233/2026",
+      "summary": "",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=191&id=11975"
+    },
+    {
       "id": "BIP-MNR-9419601d627c",
       "s": "BIP-MNR",
       "d": "23.12.2026 14:24",
@@ -188,6 +206,24 @@
       "t": "Informacja o wyniku przetargu - ul. Akacjowa nr 9/I/13 (lokal mieszkalny)",
       "summary": "",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11974"
+    },
+    {
+      "id": "BIP-RAD-8ef89359eb8b",
+      "s": "BIP-RAD",
+      "d": "23.12.2026 15:00",
+      "iso": "2026-12-23",
+      "t": "Harmonogram odbioru odpadów komunalnych styczeń 2027 r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=251&id=5849"
+    },
+    {
+      "id": "BIP-RAD-1a38d0f69b46",
+      "s": "BIP-RAD",
+      "d": "23.12.2026 15:00",
+      "iso": "2026-12-23",
+      "t": "Informacja o wywieszeniu wykazu o przeznaczeniu do zbycia gminnej nieruchomości gruntowej usytuowanej w Radkowie oznaczonej według ewidencji gruntów i budynków jako działka nr 264/15.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1267&id=5846"
     },
     {
       "id": "BIP-RAD-8b9b1f33516d",
@@ -246,7 +282,7 @@
     {
       "id": "BIP-PKL-86291edeeff7",
       "s": "BIP-PKL",
-      "d": "23.12.2026 11:42",
+      "d": "23.12.2026 15:23",
       "iso": "2026-12-23",
       "t": "Uchwały Rady Powiatu Kłodzkiego",
       "summary": "",
@@ -442,9 +478,27 @@
       "u": "https://bip.kudowa.pl/lista-kandydatow-spelniajacych-wymagania-formalne-na-stanowisko-ds-ksiegowosci-budzetowej-i-wspolnej-obslugi-finansowej-gminnych-instytucji-kultury.html"
     },
     {
+      "id": "BIP-STR-1b5fdc2438ee",
+      "s": "BIP-STR",
+      "d": "23.12.2026 15:33",
+      "iso": "2026-12-23",
+      "t": "Ogłoszenie otwartego konkursu ofert na realizację zadań publicznych w obszarze kultury fizycznej, sportu i rekreacji w 2027 r.",
+      "summary": "",
+      "u": "https://bip.stronie.pl/1908/ogloszenie-otwartego-konkursu-ofert-na-realizacje-zadan-publicznych-w-obszarze-kultury-fizycznej-sportu-i-rekreacji-w-2027-r.html"
+    },
+    {
+      "id": "BIP-STR-96b90f526bee",
+      "s": "BIP-STR",
+      "d": "23.12.2026",
+      "iso": "2026-12-23",
+      "t": "ZARZĄDZENIE NR 577/26 BURMISTRZA STRONIA ŚLĄSKIEGO z dnia 23 grudnia 2026 r. w sprawie ogłoszenia otwartego konkursu ofert na realizację zadań publicznych w obszarze kultury fizycznej, sportu i rekreacji w 2027 r.",
+      "summary": "",
+      "u": "https://bip.stronie.pl/1917/zarzadzenie-nr-57726-burmistrza-stronia-slaskiego-z-dnia-23-grudnia-2026-r-w-sprawie-ogloszenia-otwartego-konkursu-ofert-na-realizacje-zadan-publicznych-w-obszarze-kultury-fizycznej-sportu-i-rekreacji-w-2027-r.html"
+    },
+    {
       "id": "BIP-STR-c9f30ac57563",
       "s": "BIP-STR",
-      "d": "23.12.2026 09:41",
+      "d": "23.12.2026 14:42",
       "iso": "2026-12-23",
       "t": "Interpelacje i zapytania Radnych - 2026 r.",
       "summary": "",
@@ -530,15 +584,6 @@
       "t": "Uchwały z XVII sesji Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
       "summary": "",
       "u": "https://bip.powiat.klodzko.pl/13700/uchwaly-z-xvii-sesji-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
-    },
-    {
-      "id": "BIP-PKL-51ad989271ba",
-      "s": "BIP-PKL",
-      "d": "22.12.2026 13:33",
-      "iso": "2026-12-22",
-      "t": "Wykaz głosowań sesji - XVII sesja Rady Powiatu Kłodzkiego w dniu 22 grudnia 2026 roku",
-      "summary": "",
-      "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
     },
     {
       "id": "BIP-BYS-063aae63ac65",
@@ -712,13 +757,13 @@
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-826-26"
     },
     {
-      "id": "BIP-RAD-1a38d0f69b46",
+      "id": "BIP-RAD-02546adea1c7",
       "s": "BIP-RAD",
       "d": "21.12.2026 08:37",
       "iso": "2026-12-21",
-      "t": "Informacja o wywieszeniu wykazu o przeznaczeniu do zbycia gminnej nieruchomości gruntowej usytuowanej w Radkowie oznaczonej według ewidencji gruntów i budynków jako działka nr 264/15.",
+      "t": "Obwieszczenie o wszczęciu postepowania pn: \"Budowa instalacji fotowoltaicznej, magazynów energii oraz niezbednej infrastruktury towarzyszącej na działce nr 710/2, obręb Ratno Dolne\"",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1267&id=5846"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=248&id=5850"
     },
     {
       "id": "BIP-RAD-027cf76170ed",
@@ -737,24 +782,6 @@
       "t": "Aktualności",
       "summary": "",
       "u": "https://bip.kudowa.pl/aktualnosci/"
-    },
-    {
-      "id": "BIP-STR-706a6f131c99",
-      "s": "BIP-STR",
-      "d": "21.12.2026 14:48",
-      "iso": "2026-12-21",
-      "t": "[ZAKOŃCZONY] Ogłoszenie otwartego i konkurencyjnego naboru na wolne stanowisko urzędnicze Referenta ds. Wymiaru Podatków i Opłat Lokalnych w Urzędzie Miejskim w Stroniu Śląskim.",
-      "summary": "",
-      "u": "https://bip.stronie.pl/1880/zakonczony-ogloszenie-otwartego-i-konkurencyjnego-naboru-na-wolne-stanowisko-urzednicze-referenta-ds-wymiaru-podatkow-i-oplat-lokalnych-w-urzedzie-miejskim-w-stroniu-slaskim.html"
-    },
-    {
-      "id": "BIP-STR-4af5c848445d",
-      "s": "BIP-STR",
-      "d": "21.12.2026 14:45",
-      "iso": "2026-12-21",
-      "t": "Zawiadomienia o posiedzeniach komisji 2026 r.",
-      "summary": "",
-      "u": "https://bip.stronie.pl/1556/zawiadomienia-o-posiedzeniach-komisji-2026-r.html"
     },
     {
       "id": "BIP-SZC-1699a4da9063",
@@ -883,15 +910,6 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11956"
     },
     {
-      "id": "BIP-MNR-1b46932dea77",
-      "s": "BIP-MNR",
-      "d": "17.12.2026 10:37",
-      "iso": "2026-12-17",
-      "t": "Ryzyko wystąpienia przekroczenia poziomu informowania (100 µg/m3) dla pyłu zawieszonego PM10 w powietrzu.",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=349&id=11954"
-    },
-    {
       "id": "BIP-GNR-45a51f672157",
       "s": "BIP-GNR",
       "d": "17.12.2026 15:07",
@@ -971,6 +989,15 @@
       "t": "Wspólne posiedzenie Komisji Rady Miejskiej - 9.12.2026 r. (środa) o godz. 13:00 oraz w dniu 11.12.2026 r. (piątek) o godz. 14:00",
       "summary": "",
       "u": "https://bip.kudowa.pl/wspolne-posiedzenie-komisji-rady-miejskiej-9122026-r-sroda-o-godz-1300-oraz-w-dniu-11122026-r-piatek-o-godz-1400-.html?"
+    },
+    {
+      "id": "BIP-STR-a25de8f35e8b",
+      "s": "BIP-STR",
+      "d": "08.12.2026",
+      "iso": "2026-12-08",
+      "t": "ZARZĄDZENIE NR 576/26 BURMISTRZA STRONIA ŚLĄSKIEGO z dnia 8 grudnia 2026 r. w sprawie podania do publicznej wiadomości wykazu nieruchomości gruntowych, przeznaczonych do dzierżawy na okres do trzech lat, stanowiących własność Gminy Stronie Śląskie.",
+      "summary": "",
+      "u": "https://bip.stronie.pl/1916/zarzadzenie-nr-57626-burmistrza-stronia-slaskiego-z-dnia-8-grudnia-2026-r-w-sprawie-podania-do-publicznej-wiadomosci-wykazu-nieruchomosci-gruntowych-przeznaczonych-do-dzierzawy-na-okres-do-trzech-lat-stanowiacych-wlasnosc-gminy-stronie-slaskie.html"
     },
     {
       "id": "KOM-MKL-21d0b038464b",
@@ -2341,6 +2368,15 @@
       "iso": "2026-12-28",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
+    },
+    {
+      "id": "BIP-SZC-f2f1fcb08d14",
+      "s": "BIP-SZC",
+      "k": "S",
+      "d": "29.12.2026 14:00",
+      "iso": "2026-12-29",
+      "t": "XL sesja Rady Miejskiej w Szczytnej (29 grudnia 2026 r. o godz. 14:00 )",
+      "u": "https://bip.szczytna.pl/xl-sesja-rady-miejskiej-w-szczytnej-29-grudnia-2026-r-o-godz-1400-.html"
     },
     {
       "id": "BIP-RAD-24185db44ae8",
