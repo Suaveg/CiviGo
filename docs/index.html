@@ -3,18 +3,24 @@
 <head>
   <script>
     (function () {
-      const mq = window.matchMedia('(display-mode: standalone)');
+      const modes = ['standalone', 'minimal-ui', 'window-controls-overlay'];
+      const queries = modes.map((m) => window.matchMedia(`(display-mode: ${m})`));
+
+      function isAppMode() {
+        return queries.some((q) => q.matches) || window.navigator.standalone === true;
+      }
+
       function redirectIfBrowser() {
-        if (!mq.matches && window.navigator.standalone !== true) {
+        if (!isAppMode()) {
           window.location.replace('./install.html');
         }
       }
+
       redirectIfBrowser();
-      if (mq.addEventListener) {
-        mq.addEventListener('change', redirectIfBrowser);
-      } else if (mq.addListener) {
-        mq.addListener(redirectIfBrowser);
-      }
+      queries.forEach((q) => {
+        if (q.addEventListener) q.addEventListener('change', redirectIfBrowser);
+        else if (q.addListener) q.addListener(redirectIfBrowser);
+      });
     })();
   </script>
   <meta charset="UTF-8" />
