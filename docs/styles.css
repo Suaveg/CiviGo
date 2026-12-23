@@ -351,4 +351,6 @@ main { padding: 16px; }
   .circle-btn { width: 34px; height: 34px; }
   .circle-btn svg { width: 16px; height: 16px; }
   .nav-inner button { font-size: 12px; }
+  .mode-switch { gap: 8px; }
+  .mode-btn { padding: 7px 11px; font-size: 13px; }
 }
