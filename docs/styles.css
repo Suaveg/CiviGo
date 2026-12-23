@@ -94,23 +94,49 @@ button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 
 .mode-bar { background: var(--surface); border-bottom: 1px solid var(--card-border); padding: 8px 16px; }
 .mode-bar-inner { display: flex; gap: 8px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
-.segmented {
+.mode-switch {
   display: inline-flex;
-  background: var(--bg);
-  padding: 3px;
-  border-radius: 8px;
-  border: 1px solid var(--card-border);
+  gap: 10px;
+  align-items: center;
 }
-.segmented button {
-  border: none;
-  background: transparent;
-  color: var(--text);
-  padding: 7px 14px;
-  border-radius: 6px;
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--card-border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
 }
-.segmented button.active { background: var(--navy); color: #ffffff; }
+.mode-btn::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+.mode-btn:hover:not(.active) {
+  border-color: var(--muted);
+  color: var(--text);
+}
+.mode-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(200, 16, 46, 0.35);
+}
+.mode-btn.active::before {
+  background: #ffffff;
+  border-color: #ffffff;
+  opacity: 1;
+}
 
 .scope-pill {
   max-width: 100%;
