@@ -3,12 +3,17 @@
 <head>
   <script>
     (function () {
-      const isStandalone =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
-
-      if (!isStandalone) {
-        window.location.replace('./install.html');
+      const mq = window.matchMedia('(display-mode: standalone)');
+      function redirectIfBrowser() {
+        if (!mq.matches && window.navigator.standalone !== true) {
+          window.location.replace('./install.html');
+        }
+      }
+      redirectIfBrowser();
+      if (mq.addEventListener) {
+        mq.addEventListener('change', redirectIfBrowser);
+      } else if (mq.addListener) {
+        mq.addListener(redirectIfBrowser);
       }
     })();
   </script>
