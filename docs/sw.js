@@ -1,10 +1,13 @@
-const CACHE_NAME = "localwatch-v110";
+const CACHE_NAME = "localwatch-1.1.0-beta";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./install.html",
   "./styles.css",
+  "./app-meta.js",
   "./app.js",
   "./manifest.webmanifest",
+  "./icon.svg",
   "./icon-192.png",
   "./icon-512.png"
 ];
@@ -39,6 +42,6 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith(
-    caches.match(req).then((cached) => cached || fetch(req))
+    caches.match(req, { ignoreSearch: true }).then((cached) => cached || fetch(req))
   );
 });
