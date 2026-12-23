@@ -610,16 +610,15 @@ async function fetchGddkiaRoads() {
     return [];
   }
 
-  if (
-    res.text.length < 1500 ||
-    /incapsula|_Incapsula_Resource|Request unsuccessful|Access Denied|cloudflare/i.test(res.text)
-  ) {
-    console.warn(`[ALERTS][DIAG] GDDKiA: blokada WAF/JS na runnerze (len=${res.text.length}) — zostaje szybki link`);
+  const isSmallWaf =
+    res.text.length < 25000 &&
+    /incapsula|_Incapsula_Resource|Request unsuccessful|Access Denied|Attention Required/i.test(res.text);
+  if (isSmallWaf) {
+    console.warn(`[ALERTS][DIAG] GDDKiA: blokada WAF na runnerze (len=${res.text.length}) — zostaje szybki link`);
     return [];
   }
 
   const text = cleanText(res.text);
-  // Blok komunikatu GDDKiA zawiera zwykle "Data rozpoczęcia:", "Data wygaśnięcia:", "Województwo:", "Droga:"
   const blocks = text.split(/(?=(?:Zderzenie|Wjechanie|Wypadnięcie|Prace|Roboty|Inne|Awaria|Zablokowanie|Utrudnienie|Pożar)\b)/i);
   const alerts = [];
 
@@ -627,7 +626,7 @@ async function fetchGddkiaRoads() {
     if (!/Województwo:\s*dolnośląskie/i.test(rawBlock)) continue;
     const roadMatch = rawBlock.match(/Droga:\s*([A-Z]{1,3}\d+[a-z]?)/i);
     const road = roadMatch ? roadMatch[1].toUpperCase() : "";
-    const isCountyRoad = /^(DK8|DK33|DK46)$/i.test(road);
+    const isCountyRoad = /^(DK8|DK33|DK46|8|33|46)$/i.test(road);
     if (!isCountyRoad && !KLODZKO_PLACES_RE.test(rawBlock)) continue;
 
     const startStr = rawBlock.match(/Data rozpoczęcia:\s*([^.]+?)(?=\s+Data wygaśnięcia:|$)/i)?.[1] || "";
@@ -654,7 +653,14 @@ async function fetchGddkiaRoads() {
     });
   }
 
-  console.log(`[ALERTS][INFO] GDDKiA: utrudnienia=${alerts.length}`);
+  if (!alerts.length) {
+    const hasDoln = /dolnośląskie/i.test(text);
+    const sample = text.match(/.{0,60}(?:dolnośląskie|DK8|DK33|DK46|Województwo).{0,140}/i)?.[0] || text.slice(0, 180);
+    console.log(`[ALERTS][DIAG] GDDKiA: len=${res.text.length}, hasDoln=${hasDoln}, sample="${sample}"`);
+  } else {
+    console.log(`[ALERTS][INFO] GDDKiA: utrudnienia=${alerts.length}`);
+  }
+
   return alerts.slice(0, 8);
 }
 
