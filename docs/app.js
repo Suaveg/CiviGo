@@ -1,11 +1,11 @@
 const APP_META = window.APP_META || {};
 const APP_NAME = APP_META.name || "LocalWatch";
-const APP_VERSION = APP_META.shortLabel || APP_META.fullVersion || "v1.1.2 Beta";
+const APP_VERSION = APP_META.shortLabel || APP_META.fullVersion || "v1.2.0 Beta";
 const APP_TITLE = APP_META.stage
   ? `${APP_NAME} (${APP_META.stage.toLowerCase()})`
   : APP_NAME;
 const APP_SLUG = APP_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "localwatch";
-const ASSET_VER = APP_META.cacheId || "1.1.2-beta";
+const ASSET_VER = APP_META.cacheId || "1.2.0-beta";
 
 const STORAGE_KEY = "localwatch_prefs_v1";
 const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
@@ -19,35 +19,55 @@ const FALLBACK_JST = [
   { id: "PKL", name: "Powiat Kłodzki", short: "Pow. Kłodzki", kind: "powiat" }
 ];
 
-const MODULE_LABELS = {
-  entries: "Wpisy (BIP / eSesja)",
-  events: "Terminarz",
-  roads: "Drogi i ZUD",
-  alerts: "Alerty"
+const TABS_BY_VIEW = {
+  resident: [
+    { id: "news", label: "Aktualności" },
+    { id: "calendar", label: "Kalendarz" },
+    { id: "roads", label: "Drogi" },
+    { id: "help", label: "Pomoc" }
+  ],
+  tourist: [
+    { id: "alerts", label: "Alerty" },
+    { id: "places", label: "Miejsca" },
+    { id: "roads", label: "Drogi" },
+    { id: "help", label: "Pomoc" }
+  ]
 };
+
+const TOURIST_KEYWORDS_REGEX =
+  /(alarm|syren|przekroczeni|pm10|pm2[.,]5|smog|powietrz|ostrze[żz]en|zagro[żz]en|pow[oó]d[źz]|podtopien|wichur|wiatr|burz|utrudnien|zamkni[eę]t|wy[łl][aą]czon|objazd|remont\s+drog|parking|awari|przerw[ay]?\s+w\s+dostaw|k[aą]pielisk|basen|szlak|tras|turyst|festyn|koncert|imprez|wydarzen|muzeum|zabytek|kolej|poci[aą]g|autobus|komunikacj|feri|wakacj)/i;
+
+const DEFAULT_EMERGENCY_CONTACTS = [
+  {
+    name: "Numer alarmowy 112",
+    desc: "Policja, Państwowa Straż Pożarna, Państwowe Ratownictwo Medyczne (całodobowo).",
+    phone: "112",
+    urgent: true
+  },
+  {
+    name: "GOPR — Ratownictwo Górskie",
+    desc: "Numer ratunkowy w górach (Grupa Sudecka GOPR / aplikacja Ratunek).",
+    phone: "985",
+    urgent: true
+  },
+  {
+    name: "GOPR — numer bezpośredni",
+    desc: "Alternatywny całodobowy numer ratunkowy w górach.",
+    phone: "601 100 300",
+    urgent: true
+  }
+];
 
 function createDefaultState() {
   return {
     activeView: "resident",
-    resident: {
-      defaultJst: ["MNR", "PKL"],
-      modules: {
-        entries: { enabled: true, inherit: true, jst: [] },
-        events:  { enabled: true, inherit: true, jst: [] },
-        roads:   { enabled: true, inherit: false, jst: ["MNR"] },
-        alerts:  { enabled: true, inherit: true, jst: [] }
-      }
-    },
-    tourist: {
-      currentJst: "MNR",
-      modules: {
-        entries: { enabled: false, inherit: false, jst: [] },
-        events:  { enabled: true,  inherit: false, jst: ["MNR"] },
-        roads:   { enabled: true,  inherit: false, jst: ["MNR"] },
-        alerts:  { enabled: true,  inherit: false, jst: ["MNR"] }
-      }
-    }
+    resident: { jst: ["MNR", "PKL"] },
+    tourist: { jst: ["MNR"] }
   };
+}
+
+function uniqueIds(list) {
+  return Array.from(new Set((Array.isArray(list) ? list : []).filter((x) => typeof x === "string" && x)));
 }
 
 function mergeState(raw) {
@@ -58,37 +78,24 @@ function mergeState(raw) {
   const resRaw = raw.resident || {};
   const turRaw = raw.tourist || {};
 
-  const resident = {
-    defaultJst: Array.isArray(resRaw.defaultJst) ? resRaw.defaultJst.slice() : base.resident.defaultJst.slice(),
-    modules: {}
-  };
+  // Migracja z poprzedniego schematu (defaultJst / currentJst)
+  const resJst = Array.isArray(resRaw.jst)
+    ? uniqueIds(resRaw.jst)
+    : Array.isArray(resRaw.defaultJst)
+      ? uniqueIds(resRaw.defaultJst)
+      : base.resident.jst.slice();
 
-  const turModules = {};
-  for (const key of Object.keys(base.resident.modules)) {
-    const rm = (resRaw.modules && resRaw.modules[key]) || {};
-    resident.modules[key] = {
-      enabled: typeof rm.enabled === "boolean" ? rm.enabled : base.resident.modules[key].enabled,
-      inherit: typeof rm.inherit === "boolean" ? rm.inherit : base.resident.modules[key].inherit,
-      jst: Array.isArray(rm.jst) ? rm.jst.slice() : base.resident.modules[key].jst.slice()
-    };
-
-    const tm = (turRaw.modules && turRaw.modules[key]) || {};
-    turModules[key] = {
-      enabled: typeof tm.enabled === "boolean" ? tm.enabled : base.tourist.modules[key].enabled,
-      inherit: false,
-      jst: Array.isArray(tm.jst) ? tm.jst.slice() : base.tourist.modules[key].jst.slice()
-    };
+  let turJst = base.tourist.jst.slice();
+  if (Array.isArray(turRaw.jst)) {
+    turJst = uniqueIds(turRaw.jst);
+  } else if (typeof turRaw.currentJst === "string" && turRaw.currentJst) {
+    turJst = [turRaw.currentJst];
   }
 
   return {
     activeView,
-    resident,
-    tourist: {
-      currentJst: typeof turRaw.currentJst === "string" && turRaw.currentJst
-        ? turRaw.currentJst
-        : base.tourist.currentJst,
-      modules: turModules
-    }
+    resident: { jst: resJst },
+    tourist: { jst: turJst }
   };
 }
 
@@ -110,11 +117,18 @@ function saveState() {
 
 let config = { jst: FALLBACK_JST.slice() };
 let state = loadState();
-let lastMainTab = "entries";
-let currentTab = "entries";
+let lastMainTab = state.activeView === "tourist" ? "alerts" : "news";
+let currentTab = lastMainTab;
 
 let feedData = { items: [], events: [], sources: [], updatedAt: null };
-let activeJstFilter = "ALL";
+let alertsData = [];
+let servicesData = null;
+let placesData = [];
+let culturalEventsData = [];
+
+let activeNewsJstFilter = "ALL";
+let activeCalendarFilter = "ALL";
+let activePlaceCategory = "ALL";
 let searchQuery = "";
 
 function escapeHtml(str) {
@@ -132,26 +146,32 @@ function sanitizeUrl(url) {
   return "";
 }
 
+function sanitizeTel(phone) {
+  return String(phone || "").replace(/[^+\d]/g, "");
+}
+
 function getJstMeta(id) {
   return config.jst.find((j) => j.id === id) || { id, name: id, short: id };
 }
 
+function getActiveJst() {
+  const validIds = new Set(config.jst.map((j) => j.id));
+  const raw = state.activeView === "tourist" ? state.tourist.jst : state.resident.jst;
+  return raw.filter((id) => validIds.has(id));
+}
+
 function formatJstList(ids) {
-  if (!ids || !ids.length) return "brak";
+  if (!ids || !ids.length) return "nie wybrano";
   return ids.map((id) => getJstMeta(id).short || id).join(", ");
 }
 
-function getEffectiveJst(moduleKey) {
-  if (state.activeView === "tourist") {
-    const mod = state.tourist.modules[moduleKey];
-    if (!mod || !mod.enabled) return [];
-    if (mod.jst.length) return mod.jst.slice();
-    return [state.tourist.currentJst];
+function matchesSelectedJst(recordJst, allowed) {
+  if (!allowed.length) return false;
+  if (!recordJst || recordJst === "ALL" || recordJst === "POWIAT") return true;
+  if (Array.isArray(recordJst)) {
+    return recordJst.some((id) => id === "ALL" || allowed.includes(mapCodeToJst(id)));
   }
-
-  const mod = state.resident.modules[moduleKey];
-  if (!mod || !mod.enabled) return [];
-  return mod.inherit ? state.resident.defaultJst.slice() : mod.jst.slice();
+  return allowed.includes(mapCodeToJst(recordJst));
 }
 
 // --- Motyw ---
@@ -214,9 +234,11 @@ async function forceAppUpdate() {
   window.location.reload();
 }
 
-// --- Dane (wyłącznie lokalne ./data/feed-full.json) ---
+// --- Mapowanie i parsowanie danych ---
 function mapCodeToJst(code) {
   const s = String(code || "").toUpperCase();
+  const exact = config.jst.find((j) => j.id === s || s.endsWith(`-${j.id}`));
+  if (exact) return exact.id;
   if (s.includes("MNR") || s.includes("MIASTO")) return "MNR";
   if (s.includes("GNR") || s.includes("GMINA")) return "GNR";
   if (s.includes("RAD")) return "RAD";
@@ -377,20 +399,84 @@ function normalizeFeedCollection(json) {
   };
 }
 
-async function loadFeed() {
+async function fetchJsonOptional(relPath) {
   try {
-    const res = await fetch(`./data/feed-full.json?v=${ASSET_VER}`, { cache: "no-store" });
-    if (!res.ok) return;
-    const json = await res.json();
-    feedData = normalizeFeedCollection(json);
-    if (feedData.updatedAt) {
-      setStatus(`Aktualizacja: ${feedData.updatedAt}`);
-    }
-  } catch {}
+    const res = await fetch(`${relPath}?v=${ASSET_VER}`, { cache: "no-store" });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    return null;
+  }
 }
 
-function getItemsForAllowedJst() {
-  const allowed = getEffectiveJst("entries");
+async function loadConfig() {
+  const json = await fetchJsonOptional("./data/config.json");
+  if (json && Array.isArray(json.jst) && json.jst.length) {
+    config = json;
+    return;
+  }
+  config = { jst: FALLBACK_JST.slice() };
+}
+
+async function loadFeed() {
+  const json = await fetchJsonOptional("./data/feed-full.json");
+  if (!json) return;
+  feedData = normalizeFeedCollection(json);
+  if (feedData.updatedAt) {
+    setStatus(`Aktualizacja: ${feedData.updatedAt}`);
+  }
+}
+
+async function loadOptionalDatasets() {
+  const [alertsJson, servicesJson, placesJson, eventsJson] = await Promise.all([
+    fetchJsonOptional("./data/alerts.json"),
+    fetchJsonOptional("./data/services.json"),
+    fetchJsonOptional("./data/places.json"),
+    fetchJsonOptional("./data/events.json")
+  ]);
+
+  alertsData = Array.isArray(alertsJson?.alerts)
+    ? alertsJson.alerts
+    : Array.isArray(alertsJson) ? alertsJson : [];
+
+  servicesData = servicesJson && typeof servicesJson === "object" ? servicesJson : null;
+
+  placesData = Array.isArray(placesJson?.places)
+    ? placesJson.places
+    : Array.isArray(placesJson) ? placesJson : [];
+
+  culturalEventsData = Array.isArray(eventsJson?.events)
+    ? eventsJson.events
+    : Array.isArray(eventsJson) ? eventsJson : [];
+}
+
+// --- Filtry i selektory ---
+function getActiveAlerts(categoryFilter = null) {
+  const allowed = getActiveJst();
+  if (!allowed.length || !alertsData.length) return [];
+  const nowMs = Date.now();
+  const severityOrder = { high: 0, critical: 0, med: 1, medium: 1, warning: 1, info: 2, low: 2 };
+
+  return alertsData
+    .filter((a) => {
+      if (!matchesSelectedJst(a.jst || a.jsts || a.area, allowed)) return false;
+      if (categoryFilter && String(a.category || "").toLowerCase() !== categoryFilter) return false;
+      const exp = a.validUntil || a.expiresAt || a.until;
+      if (exp) {
+        const expMs = Date.parse(exp);
+        if (!Number.isNaN(expMs) && expMs < nowMs) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => {
+      const sa = severityOrder[String(a.level || a.severity || "info").toLowerCase()] ?? 9;
+      const sb = severityOrder[String(b.level || b.severity || "info").toLowerCase()] ?? 9;
+      return sa - sb;
+    });
+}
+
+function getResidentBaseItems() {
+  const allowed = getActiveJst();
   if (!allowed.length) return [];
   const q = searchQuery.trim().toLowerCase();
   return feedData.items.filter((item) => {
@@ -402,19 +488,32 @@ function getItemsForAllowedJst() {
   });
 }
 
-function getFilteredItems() {
-  const allowed = getEffectiveJst("entries");
+function getResidentFilteredItems() {
+  const allowed = getActiveJst();
   if (!allowed.length) return [];
-  if (activeJstFilter !== "ALL" && !allowed.includes(activeJstFilter)) {
-    activeJstFilter = "ALL";
+  if (activeNewsJstFilter !== "ALL" && !allowed.includes(activeNewsJstFilter)) {
+    activeNewsJstFilter = "ALL";
   }
-  const base = getItemsForAllowedJst();
-  if (activeJstFilter === "ALL") return base;
-  return base.filter((item) => mapSourceToJst(item) === activeJstFilter);
+  const base = getResidentBaseItems();
+  if (activeNewsJstFilter === "ALL") return base;
+  return base.filter((item) => mapSourceToJst(item) === activeNewsJstFilter);
 }
 
-function getFilteredEvents() {
-  const allowed = getEffectiveJst("events");
+function getTouristKeywordNotices() {
+  const allowed = getActiveJst();
+  if (!allowed.length) return [];
+  return feedData.items
+    .filter((item) => {
+      const jstId = mapSourceToJst(item);
+      if (!allowed.includes(jstId)) return false;
+      const haystack = `${getItemTitle(item)} ${item.summary || ""}`;
+      return TOURIST_KEYWORDS_REGEX.test(haystack);
+    })
+    .slice(0, 25);
+}
+
+function getOfficialEvents() {
+  const allowed = getActiveJst();
   if (!allowed.length) return [];
 
   const now = new Date();
@@ -439,16 +538,13 @@ function getFilteredEvents() {
 
     if (!isUpcoming) continue;
 
-    const titleKey = String(title || "")
-      .replace(/\s*\.\.\.\s*$/, "")
-      .trim()
-      .toLowerCase();
+    const titleKey = String(title || "").replace(/\s*\.\.\.\s*$/, "").trim().toLowerCase();
     const dateKey = parsed.date.toISOString().slice(0, 10);
     const key = `${jst}|${titleKey}|${dateKey}`;
     if (seen.has(key)) continue;
     seen.add(key);
 
-    deduped.push({ ev, parsed });
+    deduped.push({ ev: { ...ev, _kind: "OFFICIAL" }, parsed });
   }
 
   deduped.sort((a, b) => {
@@ -458,37 +554,62 @@ function getFilteredEvents() {
     return String(getItemTitle(a.ev)).localeCompare(String(getItemTitle(b.ev)), "pl");
   });
 
-  return deduped.map((x) => x.ev);
+  return deduped;
 }
 
-function getNextUpcomingEvent() {
-  const events = getFilteredEvents();
-  if (!events.length) return null;
+function getCulturalEvents() {
+  const allowed = getActiveJst();
+  if (!allowed.length || !culturalEventsData.length) return [];
 
   const now = new Date();
-  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0);
-  const candidates = [];
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+  const list = [];
 
-  for (const ev of events) {
-    const title = getItemTitle(ev);
-    if (!isScheduledMeetingTitle(title)) continue;
-
+  for (const ev of culturalEventsData) {
+    if (!matchesSelectedJst(ev.jst || ev.s, allowed)) continue;
     const parsed = parseEventDateObj(ev);
-    if (!parsed) continue;
-
-    if (parsed.hasTime) {
-      if (parsed.date.getTime() >= now.getTime() - 2 * 60 * 60 * 1000) {
-        candidates.push({ ev, ...parsed });
-      }
-    } else {
-      if (parsed.date.getTime() > startOfToday.getTime()) {
-        candidates.push({ ev, ...parsed });
-      }
-    }
+    if (parsed && parsed.date.getTime() < startOfToday) continue;
+    list.push({ ev: { ...ev, _kind: "CULTURE" }, parsed });
   }
 
-  candidates.sort((a, b) => a.date.getTime() - b.date.getTime());
-  return candidates[0] || null;
+  list.sort((a, b) => {
+    const ta = a.parsed ? a.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
+    const tb = b.parsed ? b.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
+    return ta - tb;
+  });
+
+  return list;
+}
+
+function getCombinedCalendarEvents() {
+  const official = activeCalendarFilter === "CULTURE" ? [] : getOfficialEvents();
+  const cultural = activeCalendarFilter === "OFFICIAL" ? [] : getCulturalEvents();
+  const all = [...official, ...cultural];
+  all.sort((a, b) => {
+    const ta = a.parsed ? a.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
+    const tb = b.parsed ? b.parsed.date.getTime() : Number.MAX_SAFE_INTEGER;
+    return ta - tb;
+  });
+  return all.map((x) => x.ev);
+}
+
+function getNextUpcomingMeeting() {
+  const list = getOfficialEvents();
+  if (!list.length) return null;
+
+  const now = new Date();
+  const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0).getTime();
+
+  for (const item of list) {
+    if (item.parsed.hasTime) {
+      if (item.parsed.date.getTime() >= now.getTime() - 2 * 60 * 60 * 1000) {
+        return { ev: item.ev, date: item.parsed.date };
+      }
+    } else if (item.parsed.date.getTime() > startOfToday) {
+      return { ev: item.ev, date: item.parsed.date };
+    }
+  }
+  return null;
 }
 
 function exportEventsIcs(events) {
@@ -503,52 +624,155 @@ function exportEventsIcs(events) {
   const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = `${APP_SLUG}-terminarz.ics`;
+  a.download = `${APP_SLUG}-kalendarz.ics`;
   a.click();
 }
 
-// --- Nawigacja i renderowanie ---
+// --- Nawigacja ---
 function setStatus(text) {
   const el = document.getElementById("lastUpdated");
   if (el) el.textContent = text;
 }
 
-function setView(view) {
-  state.activeView = view === "tourist" ? "tourist" : "resident";
-  saveState();
-  syncViewButtons();
-  render();
+function getAllowedTabsForView(view) {
+  return (TABS_BY_VIEW[view] || TABS_BY_VIEW.resident).map((t) => t.id);
+}
+
+function renderBottomNav() {
+  const nav = document.getElementById("bottomNav");
+  if (!nav) return;
+  const tabs = TABS_BY_VIEW[state.activeView] || TABS_BY_VIEW.resident;
+  nav.innerHTML = tabs
+    .map(
+      (t) =>
+        `<button type="button" class="${currentTab === t.id ? "active" : ""}" data-tab="${escapeHtml(t.id)}"><span>${escapeHtml(t.label)}</span></button>`
+    )
+    .join("");
+}
+
+function syncHeaderButtons() {
+  const btnConfig = document.getElementById("btnConfig");
+  const btnInfo = document.getElementById("btnInfo");
+  btnConfig?.classList.toggle("active", currentTab === "config");
+  btnConfig?.setAttribute("aria-pressed", String(currentTab === "config"));
+  btnInfo?.classList.toggle("active", currentTab === "info");
+  btnInfo?.setAttribute("aria-pressed", String(currentTab === "info"));
 }
 
 function syncViewButtons() {
   document.getElementById("viewResident")?.classList.toggle("active", state.activeView === "resident");
   document.getElementById("viewTourist")?.classList.toggle("active", state.activeView === "tourist");
+  const quickLabel = document.getElementById("quickJstLabel");
+  if (quickLabel) {
+    quickLabel.textContent = `Gminy: ${formatJstList(getActiveJst())}`;
+  }
 }
 
 function switchTab(tab) {
-  if (tab !== "info") lastMainTab = tab;
+  const mainTabs = getAllowedTabsForView(state.activeView);
+  if (mainTabs.includes(tab)) {
+    lastMainTab = tab;
+  }
   currentTab = tab;
-  document.querySelectorAll(".nav-inner button").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.tab === tab);
-  });
-  document.getElementById("btnInfo")?.classList.toggle("active", tab === "info");
+
+  renderBottomNav();
+  syncHeaderButtons();
+
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     panel.classList.toggle("active", panel.id === `tab-${tab}`);
   });
 }
 
-function renderNextMeetingCard() {
-  const tabEl = document.getElementById("tab-entries");
-  if (!tabEl) return;
+function setView(view) {
+  const nextView = view === "tourist" ? "tourist" : "resident";
+  if (state.activeView === nextView) return;
+  state.activeView = nextView;
+  saveState();
 
-  let box = document.getElementById("nextMeetingCard");
-  if (!box) {
-    box = document.createElement("div");
-    box.id = "nextMeetingCard";
-    tabEl.insertBefore(box, tabEl.firstChild);
+  const allowedTabs = getAllowedTabsForView(nextView);
+  if (currentTab !== "config" && currentTab !== "info" && !allowedTabs.includes(currentTab)) {
+    currentTab = allowedTabs[0];
+    lastMainTab = currentTab;
+  } else if (!allowedTabs.includes(lastMainTab)) {
+    lastMainTab = allowedTabs[0];
   }
 
-  const next = getNextUpcomingEvent();
+  syncViewButtons();
+  switchTab(currentTab);
+  render();
+}
+
+// --- Renderowanie zakładek ---
+function renderNoJstNotice() {
+  return `
+    <div class="notice">
+      Nie wybrano żadnej gminy dla trybu <strong>${state.activeView === "tourist" ? "Turysta" : "Mieszkaniec"}</strong>.
+      <div class="btn-row">
+        <button type="button" class="btn sm" data-open-config="1">Wybierz gminy (⚙️)</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderAlertCard(a) {
+  const lvl = String(a.level || a.severity || "info").toLowerCase();
+  const lvlClass = lvl === "high" || lvl === "critical"
+    ? ""
+    : lvl === "med" || lvl === "medium" || lvl === "warning"
+      ? "level-med"
+      : "level-info";
+  const safeUrl = sanitizeUrl(a.url || a.u || "");
+  const sourceLabel = a.source || a.issuer || "Alert";
+  const validLabel = a.validLabel || a.validUntil || "";
+
+  return `
+    <article class="alert-card ${lvlClass}">
+      <div class="item-meta">
+        <span class="badge">${escapeHtml(sourceLabel)}</span>
+        ${a.jst ? `<span>${escapeHtml(getJstMeta(mapCodeToJst(a.jst)).short)}</span>` : ""}
+        ${validLabel ? `<span>Ważny do: ${escapeHtml(validLabel)}</span>` : ""}
+      </div>
+      <h4 class="item-title">${escapeHtml(a.title || a.t || "Komunikat")}</h4>
+      ${a.body || a.summary ? `<p class="item-summary">${escapeHtml(a.body || a.summary)}</p>` : ""}
+      ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : ""}
+    </article>
+  `;
+}
+
+function renderResidentAlertStrip() {
+  const strip = document.getElementById("residentAlertStrip");
+  if (!strip) return;
+  const active = getActiveAlerts().slice(0, 2);
+  if (!active.length) {
+    strip.innerHTML = "";
+    strip.classList.add("hidden");
+    return;
+  }
+
+  strip.classList.remove("hidden");
+  strip.innerHTML = `
+    <div class="alert-strip">
+      <div class="alert-strip-head">Aktywne alerty (${active.length})</div>
+      ${active
+        .map((a) => {
+          const safeUrl = sanitizeUrl(a.url || a.u || "");
+          return `
+            <div style="font-size:13.5px;margin-top:4px;line-height:1.4">
+              <strong>${escapeHtml(a.source || "Alert")}:</strong> ${escapeHtml(a.title || a.t || "")}
+              ${safeUrl ? ` <a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">↗</a>` : ""}
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+  `;
+}
+
+function renderNextMeetingCard() {
+  const box = document.getElementById("nextMeetingCard");
+  if (!box) return;
+
+  const next = getNextUpcomingMeeting();
   if (!next) {
     box.innerHTML = "";
     box.style.display = "none";
@@ -566,8 +790,8 @@ function renderNextMeetingCard() {
 
   box.style.display = "block";
   box.innerHTML = `
-    <div class="card" style="margin-bottom:14px;border-left:4px solid #c8102e">
-      <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:#c8102e;text-transform:uppercase;margin-bottom:4px">
+    <div class="card" style="margin-bottom:14px;border-left:4px solid var(--accent)">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.5px;color:var(--accent);text-transform:uppercase;margin-bottom:4px">
         ${escapeHtml(kindLabel)} • ${escapeHtml(jstName.toUpperCase())}
       </div>
       <div style="font-size:16px;font-weight:700;margin-bottom:4px;line-height:1.35">
@@ -577,7 +801,7 @@ function renderNextMeetingCard() {
         ${escapeHtml(dateText)}${dateText ? " • " : ""}${escapeHtml(jstName)}
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-        <span style="display:inline-block;background:#c8102e;color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px">
+        <span style="display:inline-block;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px">
           ${escapeHtml(countdown)}
         </span>
         ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
@@ -586,12 +810,12 @@ function renderNextMeetingCard() {
   `;
 }
 
-function renderJstChips(allowed, baseItems) {
-  const wrap = document.getElementById("channelChips");
+function renderNewsJstChips(allowed, baseItems) {
+  const wrap = document.getElementById("newsJstChips");
   if (!wrap) return;
 
-  if (activeJstFilter !== "ALL" && !allowed.includes(activeJstFilter)) {
-    activeJstFilter = "ALL";
+  if (activeNewsJstFilter !== "ALL" && !allowed.includes(activeNewsJstFilter)) {
+    activeNewsJstFilter = "ALL";
   }
 
   const counts = {};
@@ -600,43 +824,37 @@ function renderJstChips(allowed, baseItems) {
     counts[id] = (counts[id] || 0) + 1;
   }
 
-  const chips = [
-    `<button type="button" class="chip ${activeJstFilter === "ALL" ? "active" : ""}" data-jst-filter="ALL">Wszystkie (${baseItems.length})</button>`,
+  wrap.innerHTML = [
+    `<button type="button" class="chip ${activeNewsJstFilter === "ALL" ? "active" : ""}" data-jst-filter="ALL">Wszystkie (${baseItems.length})</button>`,
     ...allowed.map((id) => {
-      const label = getJstMeta(id).short || getJstMeta(id).name || id;
-      const cnt = counts[id] || 0;
-      return `<button type="button" class="chip ${activeJstFilter === id ? "active" : ""}" data-jst-filter="${escapeHtml(id)}">${escapeHtml(label)} (${cnt})</button>`;
+      const label = getJstMeta(id).short || id;
+      return `<button type="button" class="chip ${activeNewsJstFilter === id ? "active" : ""}" data-jst-filter="${escapeHtml(id)}">${escapeHtml(label)} (${counts[id] || 0})</button>`;
     })
-  ];
-
-  wrap.innerHTML = chips.join("");
+  ].join("");
 }
 
-function renderEntries() {
+function renderNews() {
+  renderResidentAlertStrip();
   renderNextMeetingCard();
 
-  const isTourist = state.activeView === "tourist";
-  const heading = document.getElementById("entriesHeading");
-  const scope = document.getElementById("entriesScope");
+  const allowed = getActiveJst();
+  const scope = document.getElementById("newsScope");
   const listEl = document.getElementById("entriesList");
+  if (scope) scope.textContent = `Wybrane gminy: ${formatJstList(allowed)}`;
 
-  if (heading) heading.textContent = isTourist ? "Komunikaty dla turysty" : "Wpisy i komunikaty";
-  const active = getEffectiveJst("entries");
-  const regionText = getJstMeta(state.tourist.currentJst).name;
-
-  if (scope) {
-    scope.textContent = isTourist
-      ? `Tryb: Turysta • Obszar: ${regionText} • Aktywne JST: ${formatJstList(active)}`
-      : `Tryb: Mieszkaniec • Aktywne JST: ${formatJstList(active)}`;
+  if (!allowed.length) {
+    renderNewsJstChips([], []);
+    if (listEl) listEl.innerHTML = renderNoJstNotice();
+    return;
   }
 
-  const baseItems = getItemsForAllowedJst();
-  renderJstChips(active, baseItems);
+  const baseItems = getResidentBaseItems();
+  renderNewsJstChips(allowed, baseItems);
   if (!listEl) return;
 
-  const items = getFilteredItems().slice(0, 60);
+  const items = getResidentFilteredItems().slice(0, 60);
   if (!items.length) {
-    listEl.innerHTML = `<div class="notice">Brak wpisów dla aktywnych JST/filtrów.</div>`;
+    listEl.innerHTML = `<div class="notice">Brak wpisów dla wybranych gmin i filtrów.</div>`;
     return;
   }
 
@@ -653,7 +871,7 @@ function renderEntries() {
             ${pubDate ? `<span>${escapeHtml(pubDate)}</span>` : ""}
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
-          ${summary ? `<p class="item-summary" style="margin:4px 0 6px;color:var(--muted);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">${escapeHtml(summary)}</p>` : ""}
+          ${summary ? `<p class="item-summary">${escapeHtml(summary)}</p>` : ""}
           ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
         </article>
       `;
@@ -661,31 +879,349 @@ function renderEntries() {
     .join("");
 }
 
-function renderEvents() {
+function renderCalendar() {
+  const allowed = getActiveJst();
+  const scope = document.getElementById("calendarScope");
   const el = document.getElementById("eventsList");
+  if (scope) scope.textContent = `Wybrane gminy: ${formatJstList(allowed)}`;
+
+  document.querySelectorAll("#calendarTypeChips [data-cal-filter]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.calFilter === activeCalendarFilter);
+  });
+
   if (!el) return;
-  const events = getFilteredEvents().slice(0, 60);
-  if (!events.length) {
-    el.innerHTML = `<div class="notice">Brak wydarzeń/posiedzeń dla aktywnych JST.</div>`;
+  if (!allowed.length) {
+    el.innerHTML = renderNoJstNotice();
     return;
   }
+
+  const events = getCombinedCalendarEvents().slice(0, 60);
+  if (!events.length) {
+    const msg =
+      activeCalendarFilter === "CULTURE" && !culturalEventsData.length
+        ? "Wydarzenia kulturalne i sportowe pojawią się po podpięciu pliku docs/data/events.json."
+        : "Brak nadchodzących wydarzeń dla wybranych gmin.";
+    el.innerHTML = `<div class="notice">${msg}</div>`;
+    return;
+  }
+
   el.innerHTML = events
     .map((ev) => {
       const safeUrl = getItemUrl(ev);
       const jstName = getJstMeta(mapSourceToJst(ev)).name;
       const evDate = getItemDate(ev);
+      const kindBadge = ev._kind === "CULTURE" ? "Kultura i sport" : "Urzędowe";
       return `
         <article class="item-card">
           <div class="item-meta">
             <span class="badge">${escapeHtml(jstName)}</span>
+            <span class="badge">${escapeHtml(kindBadge)}</span>
             ${evDate ? `<span>${escapeHtml(evDate)}</span>` : ""}
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
+          ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
           ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
         </article>
       `;
     })
     .join("");
+}
+
+function renderTouristAlerts() {
+  const allowed = getActiveJst();
+  const scope = document.getElementById("alertsScope");
+  const alertsEl = document.getElementById("touristAlertsList");
+  const noticesEl = document.getElementById("touristNoticesList");
+  if (scope) scope.textContent = `Wybrane gminy: ${formatJstList(allowed)}`;
+
+  if (!allowed.length) {
+    if (alertsEl) alertsEl.innerHTML = renderNoJstNotice();
+    if (noticesEl) noticesEl.innerHTML = "";
+    return;
+  }
+
+  if (alertsEl) {
+    const active = getActiveAlerts();
+    if (active.length) {
+      alertsEl.innerHTML = active.map(renderAlertCard).join("");
+    } else {
+      alertsEl.innerHTML = `<div class="notice">Brak aktywnych alertów (IMGW, GIOŚ, GOPR, GDDKiA, awarie) dla wybranych gmin.</div>`;
+    }
+  }
+
+  if (noticesEl) {
+    const notices = getTouristKeywordNotices();
+    if (!notices.length) {
+      noticesEl.innerHTML = `<div class="notice">Brak bieżących komunikatów z BIP pasujących do filtrów turystycznych dla wybranych gmin.</div>`;
+    } else {
+      noticesEl.innerHTML = notices
+        .map((it) => {
+          const safeUrl = getItemUrl(it);
+          const jstName = getJstMeta(mapSourceToJst(it)).name;
+          const pubDate = getItemDate(it);
+          const summary = String(it.summary || "").trim();
+          return `
+            <article class="item-card">
+              <div class="item-meta">
+                <span class="badge">${escapeHtml(jstName)}</span>
+                ${pubDate ? `<span>${escapeHtml(pubDate)}</span>` : ""}
+              </div>
+              <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
+              ${summary ? `<p class="item-summary">${escapeHtml(summary)}</p>` : ""}
+              ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+            </article>
+          `;
+        })
+        .join("");
+    }
+  }
+}
+
+function renderTouristPlaces() {
+  const allowed = getActiveJst();
+  const scope = document.getElementById("placesScope");
+  const listEl = document.getElementById("placesList");
+  const evEl = document.getElementById("touristEventsList");
+  if (scope) scope.textContent = `Wybrane gminy: ${formatJstList(allowed)}`;
+
+  document.querySelectorAll("#placesCatChips [data-place-cat]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.placeCat === activePlaceCategory);
+  });
+
+  if (!allowed.length) {
+    if (listEl) listEl.innerHTML = renderNoJstNotice();
+    if (evEl) evEl.innerHTML = "";
+    return;
+  }
+
+  if (listEl) {
+    const filtered = placesData.filter((p) => {
+      if (!matchesSelectedJst(p.jst, allowed)) return false;
+      if (activePlaceCategory !== "ALL" && String(p.category || "") !== activePlaceCategory) return false;
+      return true;
+    });
+
+    if (!filtered.length) {
+      listEl.innerHTML = placesData.length
+        ? `<div class="notice">Brak obiektów w wybranej kategorii dla zaznaczonych gmin.</div>`
+        : `<div class="notice">Katalog miejsc i obiektów (zabytki, sport, kultura, punkty widokowe, kąpieliska, noclegi i gastronomia) zostanie zasilony z pliku <code>docs/data/places.json</code>.</div>`;
+    } else {
+      listEl.innerHTML = filtered
+        .map((p) => {
+          const safeUrl = sanitizeUrl(p.url || "");
+          const jstName = getJstMeta(mapCodeToJst(p.jst)).name;
+          return `
+            <article class="item-card">
+              <div class="item-meta">
+                <span class="badge">${escapeHtml(jstName)}</span>
+                ${p.categoryLabel ? `<span class="badge">${escapeHtml(p.categoryLabel)}</span>` : ""}
+              </div>
+              <h3 class="item-title">${escapeHtml(p.name || "Obiekt")}</h3>
+              ${p.desc ? `<p class="item-summary">${escapeHtml(p.desc)}</p>` : ""}
+              ${p.address ? `<div class="help-sub" style="margin-bottom:6px">${escapeHtml(p.address)}</div>` : ""}
+              ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Więcej ↗</a>` : ""}
+            </article>
+          `;
+        })
+        .join("");
+    }
+  }
+
+  if (evEl) {
+    const cultural = getCulturalEvents().slice(0, 20);
+    if (!cultural.length) {
+      evEl.innerHTML = `<div class="notice">Kalendarz wydarzeń kulturalnych i sportowych (MOK/GOK, CTS/OSiR, muzea) zostanie zasilony z pliku <code>docs/data/events.json</code>.</div>`;
+    } else {
+      evEl.innerHTML = cultural
+        .map(({ ev }) => {
+          const safeUrl = getItemUrl(ev);
+          const jstName = getJstMeta(mapSourceToJst(ev)).name;
+          return `
+            <article class="item-card">
+              <div class="item-meta">
+                <span class="badge">${escapeHtml(jstName)}</span>
+                ${getItemDate(ev) ? `<span>${escapeHtml(getItemDate(ev))}</span>` : ""}
+              </div>
+              <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
+              ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : ""}
+            </article>
+          `;
+        })
+        .join("");
+    }
+  }
+}
+
+function renderRoads() {
+  const allowed = getActiveJst();
+  const heading = document.getElementById("roadsHeading");
+  const scope = document.getElementById("roadsScope");
+  const alertsEl = document.getElementById("roadsAlertsList");
+
+  if (heading) {
+    heading.textContent = state.activeView === "tourist" ? "Drogi, utrudnienia i parkingi" : "Drogi i utrzymanie (ZUD)";
+  }
+  if (scope) scope.textContent = `Wybrane gminy: ${formatJstList(allowed)}`;
+
+  if (!alertsEl) return;
+  const roadAlerts = getActiveAlerts("road");
+  alertsEl.innerHTML = roadAlerts.length ? roadAlerts.map(renderAlertCard).join("") : "";
+}
+
+function renderPhoneRow(item) {
+  const tel = sanitizeTel(item.phone);
+  return `
+    <div class="help-row ${item.urgent ? "urgent" : ""}">
+      <div>
+        <div class="help-title">${escapeHtml(item.name || "Kontakt")}</div>
+        ${item.desc ? `<div class="help-sub">${escapeHtml(item.desc)}</div>` : ""}
+      </div>
+      ${tel ? `<a class="phone-btn" href="tel:${escapeHtml(tel)}">${escapeHtml(item.phone)}</a>` : ""}
+    </div>
+  `;
+}
+
+function renderHelp() {
+  const allowed = getActiveJst();
+  const isResident = state.activeView === "resident";
+  const scope = document.getElementById("helpScope");
+  const commonEl = document.getElementById("helpCommonList");
+  const officersCard = document.getElementById("helpResidentOfficersCard");
+  const officersEl = document.getElementById("helpOfficersList");
+
+  if (scope) scope.textContent = `Tryb: ${isResident ? "Mieszkaniec" : "Turysta"} • Wybrane gminy: ${formatJstList(allowed)}`;
+
+  if (commonEl) {
+    const emergency = Array.isArray(servicesData?.emergency) && servicesData.emergency.length
+      ? servicesData.emergency
+      : DEFAULT_EMERGENCY_CONTACTS;
+
+    const localUnits = [];
+    if (servicesData && Array.isArray(servicesData.units)) {
+      for (const u of servicesData.units) {
+        if (!matchesSelectedJst(u.jst, allowed)) continue;
+        if (u.stationPhone) {
+          localUnits.push({
+            name: u.stationName || `Komisariat Policji (${getJstMeta(mapCodeToJst(u.jst)).short})`,
+            desc: u.stationAddress || "",
+            phone: u.stationPhone,
+            urgent: false
+          });
+        }
+      }
+    }
+
+    const medical = Array.isArray(servicesData?.medical)
+      ? servicesData.medical.filter((m) => matchesSelectedJst(m.jst, allowed))
+      : [];
+
+    const extraNote = !servicesData
+      ? `<div class="notice">Lokalne komisariaty, szpitale i dyżury aptek zostaną podpięte w pliku <code>docs/data/services.json</code>.</div>`
+      : "";
+
+    commonEl.innerHTML = [
+      ...emergency.map(renderPhoneRow),
+      ...localUnits.map(renderPhoneRow),
+      ...medical.map(renderPhoneRow),
+      extraNote
+    ].join("");
+  }
+
+  // Dzielnicowi wyłącznie w trybie Mieszkaniec
+  if (officersCard && officersEl) {
+    if (!isResident) {
+      officersCard.classList.add("hidden");
+      officersEl.innerHTML = "";
+    } else {
+      officersCard.classList.remove("hidden");
+      const officers = [];
+      if (servicesData && Array.isArray(servicesData.units)) {
+        for (const u of servicesData.units) {
+          if (!matchesSelectedJst(u.jst, allowed)) continue;
+          const list = Array.isArray(u.precinctOfficers) ? u.precinctOfficers : [];
+          for (const off of list) {
+            officers.push({
+              name: off.name || "Dzielnicowy",
+              desc: [off.area, u.verifiedAt ? `Weryfikacja: ${u.verifiedAt}` : ""].filter(Boolean).join(" • "),
+              phone: off.phone || u.stationPhone || "",
+              urgent: false
+            });
+          }
+        }
+      }
+
+      officersEl.innerHTML = officers.length
+        ? officers.map(renderPhoneRow).join("")
+        : `<div class="notice">Lista dzielnicowych z KPP w Kłodzku (z datą weryfikacji i numerem awaryjnym komisariatu) zostanie podpięta w pliku <code>docs/data/services.json</code>.</div>`;
+    }
+  }
+}
+
+function renderConfig() {
+  const wrap = document.getElementById("configPanel");
+  const title = document.getElementById("configTitle");
+  const desc = document.getElementById("configDesc");
+  if (!wrap) return;
+
+  const isResident = state.activeView === "resident";
+  const selected = getActiveJst();
+
+  if (title) title.textContent = isResident ? "Gminy — tryb Mieszkaniec" : "Gminy — tryb Turysta";
+  if (desc) {
+    desc.textContent = isResident
+      ? "Wybierz gminy dla aktualności BIP/eSesji, kalendarza, alertów, dróg i pomocy. Ustawienia są oddzielne od trybu Turysty."
+      : "Wybierz gminy, które odwiedzasz — dla alertów, katalogu miejsc, dróg i numerów pomocowych. Nie zmienia to ustawień Mieszkańca.";
+  }
+
+  wrap.innerHTML = `
+    <div class="jst-grid">
+      ${config.jst
+        .map((j) => {
+          const checked = selected.includes(j.id);
+          return `
+            <label class="jst-option ${checked ? "selected" : ""}">
+              <input type="checkbox" data-jst-toggle="${escapeHtml(j.id)}" ${checked ? "checked" : ""} />
+              <span>${escapeHtml(j.name)}</span>
+            </label>
+          `;
+        })
+        .join("")}
+    </div>
+    <div class="btn-row">
+      <button type="button" id="btnJstAll" class="btn sm secondary">Zaznacz wszystkie</button>
+      <button type="button" id="btnJstReset" class="btn sm secondary">Domyślne</button>
+    </div>
+  `;
+
+  wrap.querySelectorAll("[data-jst-toggle]").forEach((cb) => {
+    cb.addEventListener("change", () => {
+      const id = cb.dataset.jstToggle;
+      const target = isResident ? state.resident : state.tourist;
+      const set = new Set(target.jst);
+      cb.checked ? set.add(id) : set.delete(id);
+      target.jst = Array.from(set);
+      saveState();
+      syncViewButtons();
+      render();
+    });
+  });
+
+  wrap.querySelector("#btnJstAll")?.addEventListener("click", () => {
+    const target = isResident ? state.resident : state.tourist;
+    target.jst = config.jst.map((j) => j.id);
+    saveState();
+    syncViewButtons();
+    render();
+  });
+
+  wrap.querySelector("#btnJstReset")?.addEventListener("click", () => {
+    const defaults = createDefaultState();
+    if (isResident) state.resident.jst = defaults.resident.jst.slice();
+    else state.tourist.jst = defaults.tourist.jst.slice();
+    saveState();
+    syncViewButtons();
+    render();
+  });
 }
 
 function renderInfo() {
@@ -707,7 +1243,7 @@ function renderInfo() {
       const channel = mapChannel({ mode: s.mode, s: s.code });
       const safeUrl = sanitizeUrl(s.url);
       return `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px">
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-bottom:0">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
             <span class="badge">${escapeHtml(jstName)}</span>
             <span class="badge">${escapeHtml(channel)}</span>
@@ -719,119 +1255,14 @@ function renderInfo() {
     .join("");
 }
 
-function renderConfig() {
-  const wrap = document.getElementById("configModules");
-  if (!wrap) return;
-
-  const isResident = state.activeView === "resident";
-  const profile = isResident ? state.resident : state.tourist;
-
-  const defaultJstHtml = isResident
-    ? `
-      <div class="card" style="padding:12px;margin-bottom:12px">
-        <strong>Domyślne JST mieszkańca</strong>
-        <p class="section-sub" style="margin:4px 0 8px">Używane przez moduły z dziedziczeniem (nie zmieniają się przy przejściu w tryb Turysty).</p>
-        <div>
-          ${config.jst.map((j) => {
-            const checked = profile.defaultJst.includes(j.id);
-            return `<label style="margin-right:12px;display:inline-flex;align-items:center;gap:4px">
-              <input type="checkbox" data-default-jst="${j.id}" ${checked ? "checked" : ""} /> ${escapeHtml(j.short || j.name)}
-            </label>`;
-          }).join("")}
-        </div>
-      </div>`
-    : `
-      <div class="card" style="padding:12px;margin-bottom:12px">
-        <label for="touristJstSelect" style="display:block;font-weight:700;margin-bottom:6px">Wybrana gmina turysty</label>
-        <select id="touristJstSelect" class="search-input" style="margin-bottom:0">
-          ${config.jst.map((j) => `
-            <option value="${escapeHtml(j.id)}" ${state.tourist.currentJst === j.id ? "selected" : ""}>${escapeHtml(j.name)}</option>
-          `).join("")}
-        </select>
-      </div>`;
-
-  const modulesHtml = Object.keys(MODULE_LABELS).map((key) => {
-    const mod = profile.modules[key];
-    const activeList = getEffectiveJst(key);
-    const disabledChecks = !mod.enabled || (isResident && mod.inherit);
-
-    const checks = config.jst.map((j) => {
-      const checked = mod.inherit ? profile.defaultJst.includes(j.id) : mod.jst.includes(j.id);
-      return `<label style="margin-right:12px;display:inline-flex;align-items:center;gap:4px;opacity:${disabledChecks ? 0.6 : 1}">
-        <input type="checkbox" data-mod="${key}" data-jst="${j.id}" ${checked ? "checked" : ""} ${disabledChecks ? "disabled" : ""} /> ${escapeHtml(j.short || j.name)}
-      </label>`;
-    }).join("");
-
-    return `
-      <div class="card" style="padding:12px;margin-bottom:10px">
-        <div class="toggle-row" style="border:none;padding:0 0 8px">
-          <strong>${escapeHtml(MODULE_LABELS[key])}</strong>
-          <label style="display:inline-flex;align-items:center;gap:6px;font-size:13.5px">
-            <input type="checkbox" data-mod-enabled="${key}" ${mod.enabled ? "checked" : ""} /> Włączony
-          </label>
-        </div>
-        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">
-          Aktywne JST: ${escapeHtml(formatJstList(activeList))}
-        </div>
-        ${isResident ? `
-          <label style="display:block;margin-bottom:8px;opacity:${mod.enabled ? 1 : 0.6}">
-            <input type="checkbox" data-inherit="${key}" ${mod.inherit ? "checked" : ""} ${mod.enabled ? "" : "disabled"} />
-            Dziedzicz domyślne JST (${escapeHtml(formatJstList(profile.defaultJst))})
-          </label>` : ""}
-        <div>${checks}</div>
-      </div>`;
-  }).join("");
-
-  wrap.innerHTML = defaultJstHtml + modulesHtml;
-
-  wrap.querySelector("#touristJstSelect")?.addEventListener("change", (e) => {
-    state.tourist.currentJst = e.target.value;
-    saveState();
-    render();
-  });
-
-  wrap.querySelectorAll("[data-default-jst]").forEach((cb) => {
-    cb.addEventListener("change", () => {
-      const id = cb.dataset.defaultJst;
-      const set = new Set(state.resident.defaultJst);
-      cb.checked ? set.add(id) : set.delete(id);
-      state.resident.defaultJst = Array.from(set);
-      saveState(); render();
-    });
-  });
-
-  wrap.querySelectorAll("[data-mod-enabled]").forEach((cb) => {
-    cb.addEventListener("change", () => {
-      profile.modules[cb.dataset.modEnabled].enabled = cb.checked;
-      saveState(); render();
-    });
-  });
-
-  wrap.querySelectorAll("[data-inherit]").forEach((cb) => {
-    cb.addEventListener("change", () => {
-      const key = cb.dataset.inherit;
-      profile.modules[key].inherit = cb.checked;
-      if (!cb.checked && !profile.modules[key].jst.length) {
-        profile.modules[key].jst = state.resident.defaultJst.slice();
-      }
-      saveState(); render();
-    });
-  });
-
-  wrap.querySelectorAll("[data-mod]").forEach((cb) => {
-    cb.addEventListener("change", () => {
-      const { mod, jst } = cb.dataset;
-      const set = new Set(profile.modules[mod].jst);
-      cb.checked ? set.add(jst) : set.delete(jst);
-      profile.modules[mod].jst = Array.from(set);
-      saveState(); render();
-    });
-  });
-}
-
 function render() {
-  renderEntries();
-  renderEvents();
+  syncViewButtons();
+  renderNews();
+  renderCalendar();
+  renderTouristAlerts();
+  renderTouristPlaces();
+  renderRoads();
+  renderHelp();
   renderConfig();
   renderInfo();
 }
@@ -840,47 +1271,66 @@ function bindEvents() {
   document.getElementById("viewResident")?.addEventListener("click", () => setView("resident"));
   document.getElementById("viewTourist")?.addEventListener("click", () => setView("tourist"));
 
+  document.getElementById("btnConfig")?.addEventListener("click", () => {
+    switchTab(currentTab === "config" ? lastMainTab : "config");
+  });
+  document.getElementById("btnQuickJst")?.addEventListener("click", () => switchTab("config"));
+  document.getElementById("btnCloseConfig")?.addEventListener("click", () => switchTab(lastMainTab));
+  document.getElementById("btnInfo")?.addEventListener("click", () => {
+    switchTab(currentTab === "info" ? lastMainTab : "info");
+  });
+
+  document.getElementById("bottomNav")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-tab]");
+    if (!btn) return;
+    switchTab(btn.dataset.tab);
+  });
+
+  document.querySelector("main")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-config]")) {
+      switchTab("config");
+    }
+  });
+
   document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
   document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
   document.getElementById("btnForceUpdate")?.addEventListener("click", forceAppUpdate);
-  document.getElementById("btnExportIcs")?.addEventListener("click", () => exportEventsIcs(getFilteredEvents()));
+  document.getElementById("btnExportIcs")?.addEventListener("click", () => exportEventsIcs(getCombinedCalendarEvents()));
 
   document.getElementById("searchInput")?.addEventListener("input", (e) => {
     searchQuery = e.target.value || "";
-    renderEntries();
+    renderNews();
   });
 
-  document.getElementById("channelChips")?.addEventListener("click", (e) => {
+  document.getElementById("newsJstChips")?.addEventListener("click", (e) => {
     const chip = e.target.closest("[data-jst-filter]");
     if (!chip) return;
-    activeJstFilter = chip.dataset.jstFilter || "ALL";
-    renderEntries();
+    activeNewsJstFilter = chip.dataset.jstFilter || "ALL";
+    renderNews();
   });
 
-  document.querySelectorAll(".nav-inner button").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-  document.getElementById("btnInfo")?.addEventListener("click", () => switchTab(currentTab === "info" ? lastMainTab : "info"));
+  document.getElementById("calendarTypeChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-cal-filter]");
+    if (!chip) return;
+    activeCalendarFilter = chip.dataset.calFilter || "ALL";
+    renderCalendar();
+  });
+
+  document.getElementById("placesCatChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-place-cat]");
+    if (!chip) return;
+    activePlaceCategory = chip.dataset.placeCat || "ALL";
+    renderTouristPlaces();
+  });
+
   document.getElementById("btnTheme")?.addEventListener("click", toggleTheme);
 
   document.getElementById("btnRefresh")?.addEventListener("click", async () => {
     setStatus("Odświeżam dane…");
-    await Promise.allSettled([loadConfig(), loadFeed()]);
+    await Promise.allSettled([loadConfig(), loadFeed(), loadOptionalDatasets()]);
     setStatus(feedData.updatedAt ? `Aktualizacja: ${feedData.updatedAt}` : `Gotowe (${APP_VERSION})`);
     render();
   });
-}
-
-async function loadConfig() {
-  try {
-    const res = await fetch(`./data/config.json?v=${ASSET_VER}`, { cache: "no-store" });
-    if (res.ok) {
-      const json = await res.json();
-      if (Array.isArray(json.jst) && json.jst.length) {
-        config = json;
-        return;
-      }
-    }
-  } catch {}
-  config = { jst: FALLBACK_JST.slice() };
 }
 
 function registerServiceWorker() {
@@ -894,14 +1344,14 @@ function registerServiceWorker() {
   let savedTheme = "light";
   try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || "light"; } catch {}
   applyTheme(savedTheme);
-  syncViewButtons();
   bindEvents();
   registerServiceWorker();
 
+  switchTab(currentTab);
   render();
   setStatus(`Gotowe (${APP_VERSION})`);
 
-  await Promise.allSettled([loadConfig(), loadFeed()]);
+  await Promise.allSettled([loadConfig(), loadFeed(), loadOptionalDatasets()]);
   if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
   render();
 })();
