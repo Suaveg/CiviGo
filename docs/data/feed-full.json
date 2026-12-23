@@ -1,6 +1,6 @@
 {
-  "ts": 1797978827,
-  "updated_label": "22.12.2026 23:33",
+  "ts": 1797997497,
+  "updated_label": "23.12.2026 04:44",
   "sources": [
     {
       "code": "ES-MNR",
@@ -324,6 +324,15 @@
       "s": "BIP-MNR",
       "d": "16.12.2026 14:14",
       "iso": "2026-12-16",
+      "t": "Referat Zarządzania Kryzysowego i Ochrony Ludności (RZKiOL)",
+      "summary": "",
+      "u": "https://nowaruda.biuletyn.net/?bip=1&cid=602&bsc=N"
+    },
+    {
+      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "s": "BIP-MNR",
+      "d": "16.12.2026 14:14",
+      "iso": "2026-12-16",
       "t": "Wydział Spraw Obywatelskich (SO)",
       "summary": "",
       "u": "https://nowaruda.biuletyn.net/?bip=1&cid=105&bsc=N"
@@ -365,13 +374,13 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11951"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
-      "s": "BIP-MNR",
-      "d": "16.12.2026 08:01",
+      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "s": "BIP-RAD",
+      "d": "16.12.2026 13:22",
       "iso": "2026-12-16",
-      "t": "Zarządzenie nr 209/2026",
-      "summary": "Aktualności • Informacje dla mieszkańców",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=191&id=11950"
+      "t": "Sesja 30.12.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
     },
     {
       "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
@@ -410,15 +419,6 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=213&id=5831"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
-      "s": "BIP-MNR",
-      "d": "15.12.2026 14:14",
-      "iso": "2026-12-15",
-      "t": "Referat Zarządzania Kryzysowego i Ochrony Ludności (RZKiOL)",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=1&cid=602&bsc=N"
-    },
-    {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
       "s": "BIP-GNR",
       "d": "15.12.2026 08:47",
@@ -426,15 +426,6 @@
       "t": "276/XXXVIII/26",
       "summary": "przyjęcia Rocznego Programu Współpracy Gminy Nowa Ruda z organizacjami pozarządowymi oraz podmiotami prowadzącymi działalność pożytku publicznego na rok 2027",
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-276-xxxviii-26"
-    },
-    {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
-      "s": "BIP-RAD",
-      "d": "15.12.2026 13:22",
-      "iso": "2026-12-15",
-      "t": "Sesja 30.12.2026r.",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
     },
     {
       "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
