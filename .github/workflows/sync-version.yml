@@ -20,7 +20,9 @@ jobs:
       - run: node scripts/sync-version.mjs
       - name: Commit updated version files
         run: |
-          git add docs/manifest.json docs/sw.js docs/app-meta.js docs/index.html docs/install.html
+          for f in docs/manifest.webmanifest docs/data/config.json docs/sw.js docs/app-meta.js docs/index.html docs/install.html; do
+            [ -f "$f" ] && git add "$f"
+          done
           if git diff --cached --quiet; then
             echo "Brak zmian do zapisania."
             exit 0
