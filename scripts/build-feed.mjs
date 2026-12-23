@@ -708,17 +708,8 @@ async function main() {
 
   const cachedByUrl = new Map();
   for (const oldIt of prevItems) {
-    const key = oldIt.u || oldIt.id;
-    if (!activeSourceCodes.has(oldIt.s)) continue;
-    if (!hasFullYearDate(oldIt.d)) continue;
-    if (seenItemKeys.has(key) || isJunkTitle(oldIt.t)) continue;
-    if (!fetchedBySource.has(oldIt.s)) {
-      seenItemKeys.add(key);
-      combinedItems.push({
-        ...oldIt,
-        id: oldIt.u ? makeItemId(oldIt.s, oldIt.u) : oldIt.id,
-        summary: oldIt.summary ? cleanSummaryText(decodeHtml(oldIt.summary)) : ""
-      });
+    if (oldIt?.u && (hasFullYearDate(oldIt.d) || (oldIt.summary && !isJunkSummary(oldIt.summary)))) {
+      cachedByUrl.set(oldIt.u, oldIt);
     }
   }
 
@@ -751,6 +742,7 @@ async function main() {
   for (const oldIt of prevItems) {
     const key = oldIt.u || oldIt.id;
     if (!activeSourceCodes.has(oldIt.s)) continue;
+    if (!hasFullYearDate(oldIt.d)) continue;
     if (seenItemKeys.has(key) || isJunkTitle(oldIt.t)) continue;
     if (!fetchedBySource.has(oldIt.s)) {
       seenItemKeys.add(key);
