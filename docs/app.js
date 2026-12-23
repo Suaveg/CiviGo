@@ -1938,6 +1938,10 @@ function bindEvents() {
   });
 
   document.getElementById("roadsLayerChips")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-road-locate]")) {
+      toggleUserLocationOnMap();
+      return;
+    }
     const chip = e.target.closest("[data-road-layer]");
     if (!chip) return;
     const key = chip.dataset.roadLayer;
