@@ -147,6 +147,14 @@ let alertsBundle = {
 };
 let servicesData = null;
 let placesData = [];
+let roadsData = null;
+let roadsDkDwGeo = null;
+let roadsMnrGeo = null;
+let roadsGeoLoaded = false;
+
+let roadsMap = null;
+let roadsLayers = { dkdw: null, mnr: null, parkings: null };
+let activeRoadLayers = { dkdw: true, mnr: true, parkings: true };
 let culturalEventsData = [];
 
 let activeNewsJstFilter = "ALL";
