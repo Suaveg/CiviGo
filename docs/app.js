@@ -1840,6 +1840,15 @@ function bindEvents() {
     renderTouristPlaces();
   });
 
+  document.getElementById("roadsLayerChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-road-layer]");
+    if (!chip) return;
+    const key = chip.dataset.roadLayer;
+    activeRoadLayers[key] = !activeRoadLayers[key];
+    chip.classList.toggle("active", activeRoadLayers[key]);
+    renderRoadsMap();
+  });
+
   document.getElementById("btnTheme")?.addEventListener("click", toggleTheme);
 
   document.getElementById("btnRefresh")?.addEventListener("click", async () => {
