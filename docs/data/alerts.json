@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T20:22:57.934Z",
+  "updatedAt": "2026-12-23T22:37:15.068Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 10,
+        "pm10": 9,
         "pm25": 9,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-23 21:00:00",
+        "measuredAt": "2026-12-23 23:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 17,
-        "pm25": 16,
+        "pm10": 27,
+        "pm25": 26,
         "index": "Dobry",
-        "measuredAt": "2026-12-23 21:00:00",
+        "measuredAt": "2026-12-23 23:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 19,
-        "pm25": 15,
-        "index": "Dobry",
-        "measuredAt": "2026-12-23 21:00:00",
+        "pm10": 14,
+        "pm25": 12,
+        "index": "Bardzo dobry",
+        "measuredAt": "2026-12-23 23:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -50,49 +50,49 @@
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
         "waterLevelCm": 119,
-        "measuredAt": "2026-12-23 19:50:00"
+        "measuredAt": "2026-12-23 21:50:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 102,
-        "measuredAt": "2026-12-23 19:50:00"
+        "waterLevelCm": 101,
+        "measuredAt": "2026-12-23 21:50:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
         "waterLevelCm": 114,
-        "measuredAt": "2026-12-23 19:50:00"
+        "measuredAt": "2026-12-23 21:50:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 116,
-        "measuredAt": "2026-12-23 19:50:00"
+        "measuredAt": "2026-12-23 21:50:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
         "waterLevelCm": 45,
-        "measuredAt": "2026-12-23 19:50:00"
+        "measuredAt": "2026-12-23 21:50:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
-        "waterLevelCm": 83,
-        "measuredAt": "2026-12-23 19:50:00"
+        "waterLevelCm": 81,
+        "measuredAt": "2026-12-23 21:50:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 56,
-        "measuredAt": "2026-12-23 19:50:00"
+        "measuredAt": "2026-12-23 21:50:00"
       }
     ]
   },
@@ -149,8 +149,45 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-23T20:22:50.711Z",
-      "expiresAt": "2026-12-24T20:22:50.711Z"
+      "publishedAt": "2026-12-23T22:37:12.324Z",
+      "expiresAt": "2026-12-24T22:37:12.324Z"
+    },
+    {
+      "id": "kd-kd-pociag-nr-66943-2-relacji-g-uszyca-godz-21",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "BYS"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66943/2 relacji Głuszyca (godz. 21:33) – Legnica (godz. 23:22) jest opóźniony o około 25 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Komunikat dotyczy stacji: Burkatów, Bystrzyca Górna, Głuszyca, Jawor, Jaworz",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-23T22:37:12.379Z",
+      "expiresAt": "2026-12-24T02:37:12.379Z"
+    },
+    {
+      "id": "kd-kd-pociag-nr-69631-relacji-wroc-aw-g-owny-godz",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "MKL",
+        "GKL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 69631 relacji Wrocław Główny (godz. 23:07) – Kłodzko Miasto (godz. 00:28) od stacji Wrocław jest opóźniony o około 15 minut z powodu skomunikowania pociągów. Za utrudnienia przepraszamy. Komunikat dotyczy stacji: Bardo Przyłęk, Bardo Śląski",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-23T22:37:12.379Z",
+      "expiresAt": "2026-12-24T02:37:12.379Z"
     },
     {
       "id": "gopr-sudety-2026-12-23",
@@ -164,11 +201,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -2,2 °C • Czarna Góra: 2 °C • Międzygórze: 1,7 °C • Zieleniec: -1 °C • Karłów: 0,3 °C • Sokolec: 0,2 °C",
+      "summary": "Śnieżnik: -1,9 °C • Czarna Góra: 2 °C • Międzygórze: 1,6 °C • Zieleniec: -1 °C • Karłów: 0,6 °C • Sokolec: 0,6 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-23T20:22:49.069Z",
-      "expiresAt": "2026-12-24T02:22:49.069Z"
+      "publishedAt": "2026-12-23T22:37:10.833Z",
+      "expiresAt": "2026-12-24T04:37:10.833Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -185,8 +222,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-23T20:22:49.578Z",
-      "expiresAt": "2026-12-24T20:22:49.578Z"
+      "publishedAt": "2026-12-23T22:37:11.629Z",
+      "expiresAt": "2026-12-24T22:37:11.629Z"
     }
   ],
   "quickLinks": [
