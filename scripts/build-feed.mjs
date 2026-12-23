@@ -2,11 +2,6 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 
-const BROWSER_HEADERS = {
-  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-  "Accept-Language": "pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7"
-};
 const FEED_PATH = path.resolve("docs/data/feed-full.json");
 const SOURCES_PATH = path.resolve("docs/data/sources.json");
 
@@ -301,34 +296,49 @@ function extractSummaryFromHtml(html, title = "", mode = "") {
   return "";
 }
 
-async function fetchHtmlOnce(url, timeoutMs) {
+const BROWSER_HEADERS = {
+  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+  "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+  "Accept-Language": "pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7"
+};
+
+async function fetchPageOnce(url, timeoutMs) {
   const res = await fetch(url, {
-    headers: {
-      "User-Agent": "Mozilla/5.0 (compatible; LocalWatchBot/1.0; +https://suaveg.github.io/LocalWatch/)",
-      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-      "Accept-Language": "pl-PL,pl;q=0.9"
-    },
+    headers: BROWSER_HEADERS,
+    redirect: "follow",
     signal: AbortSignal.timeout(timeoutMs)
   });
-  if (!res.ok) return null;
   const ct = String(res.headers.get("content-type") || "").toLowerCase();
-  if (ct && !ct.includes("html") && !ct.includes("xml") && !ct.includes("text")) return null;
-  return await res.text();
+  if (!res.ok) {
+    return { ok: false, html: null, finalUrl: res.url || url, status: res.status, ct, error: `HTTP ${res.status}` };
+  }
+  if (ct && !ct.includes("html") && !ct.includes("xml") && !ct.includes("text")) {
+    return { ok: false, html: null, finalUrl: res.url || url, status: res.status, ct, error: `typ ${ct}` };
+  }
+  const html = await res.text();
+  return { ok: true, html, finalUrl: res.url || url, status: res.status, ct, error: "" };
+}
+
+async function fetchPage(url, timeoutMs = 12000) {
+  try {
+    return await fetchPageOnce(url, timeoutMs);
+  } catch (err) {
+    const reason = err?.cause?.code || err?.cause?.message || err?.message || "fetch error";
+    if (/^https:\/\//i.test(url)) {
+      try {
+        return await fetchPageOnce(url.replace(/^https:\/\//i, "http://"), timeoutMs);
+      } catch (err2) {
+        const reason2 = err2?.cause?.code || err2?.cause?.message || err2?.message || reason;
+        return { ok: false, html: null, finalUrl: url, status: 0, ct: "", error: `${reason} / http: ${reason2}` };
+      }
+    }
+    return { ok: false, html: null, finalUrl: url, status: 0, ct: "", error: reason };
+  }
 }
 
 async function fetchHtml(url, timeoutMs = 12000) {
-  try {
-    return await fetchHtmlOnce(url, timeoutMs);
-  } catch (err) {
-    if (/^https:\/\//i.test(url)) {
-      try {
-        return await fetchHtmlOnce(url.replace(/^https:\/\//i, "http://"), timeoutMs);
-      } catch {
-        throw err;
-      }
-    }
-    throw err;
-  }
+  const res = await fetchPage(url, timeoutMs);
+  return res.ok ? res.html : null;
 }
 
 function isJunkTitle(title) {
