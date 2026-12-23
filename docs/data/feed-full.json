@@ -1,6 +1,6 @@
 {
-  "ts": 1798029989,
-  "updated_label": "23.12.2026 13:46",
+  "ts": 1798032367,
+  "updated_label": "23.12.2026 14:26",
   "sources": [
     {
       "code": "ES-MNR",
@@ -54,7 +54,12 @@
       "code": "BIP-DUS",
       "name": "BIP — Duszniki-Zdrój",
       "url": "https://bip.duszniki.pl/",
-      "mode": "auto"
+      "mode": "auto",
+      "subUrls": [
+        "/rejestr-zmian",
+        "/aktualnosci-146a",
+        "/przetargi-i-ogloszenia-4a/zamowienia-publiczne-2026-247a"
+      ]
     },
     {
       "code": "ES-DUS",
@@ -174,6 +179,15 @@
       "t": "S E S J A RADY MIEJSKIEJ KUDOWY-ZDROJU odbędzie się 30 grudnia 2026 r. o godz. 13:00 w sali narad przy ul. Zdrojowej 27",
       "summary": "",
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-30-grudnia-2026-r-o-godz-1300-w-sali-narad-przy-ul-zdrojowej-27.html?"
+    },
+    {
+      "id": "BIP-MNR-9419601d627c",
+      "s": "BIP-MNR",
+      "d": "23.12.2026 14:24",
+      "iso": "2026-12-23",
+      "t": "Informacja o wyniku przetargu - ul. Akacjowa nr 9/I/13 (lokal mieszkalny)",
+      "summary": "",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11974"
     },
     {
       "id": "BIP-RAD-8b9b1f33516d",
@@ -716,15 +730,6 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
     },
     {
-      "id": "BIP-KUD-c61848b9dbb6",
-      "s": "BIP-KUD",
-      "d": "21.12.2026 15:21",
-      "iso": "2026-12-21",
-      "t": "Włącz wersję kontrastową strony.",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/?wcag=cr&amp;v=1"
-    },
-    {
       "id": "BIP-KUD-802f7d4b711c",
       "s": "BIP-KUD",
       "d": "21.12.2026 15:21",
@@ -894,15 +899,6 @@
       "t": "822/26",
       "summary": "sprzedaży w drodze I ustnego przetargu nieograniczonego nieruchomości stanowiącej własność Gminy Nowa Ruda",
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-822-26"
-    },
-    {
-      "id": "BIP-MNR-1fbeb34b3e0f",
-      "s": "BIP-MNR",
-      "d": "16.12.2026 14:14",
-      "iso": "2026-12-16",
-      "t": "Referat Zarządzania Kryzysowego i Ochrony Ludności (RZKiOL)",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=1&cid=602&bsc=N"
     },
     {
       "id": "BIP-RAD-24185db44ae8",
@@ -1094,6 +1090,15 @@
       "u": "https://bip.szczytna.pl/815-kadencja-2014-2018.html"
     },
     {
+      "id": "SES-KUD-934efd6a6e22",
+      "s": "SES-KUD",
+      "d": "19.11.2026 12:00",
+      "iso": "2026-11-19",
+      "t": "S E S J A RADY MIEJSKIEJ KUDOWY-ZDROJU odbędzie się 19 listopada 2026 r. o godz. 12:00 w sali narad przy ul. Zdrojowej 27",
+      "summary": "",
+      "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-19-listopada-2026-r-o-godz-1200-w-sali-narad-rady-miejskiej-przy-ul-zdrojowej-27.html?"
+    },
+    {
       "id": "SES-SZC-9940b6c8f909",
       "s": "SES-SZC",
       "d": "19.11.2026 14:05",
@@ -1110,6 +1115,15 @@
       "t": "Wspólne posiedzenie Komisji Rady Miejskiej Kudowy-Zdroju w dniu 16 listopada 2026 r. o godz. 13:00 w sali nr 13 Urzędu Miejskiego",
       "summary": "",
       "u": "https://bip.kudowa.pl/wspolne-posiedzenie-komisji-rady-miejskiej-kudowy-zdroju-w-dniu-16-listopada-2026-r-o-godz-1300-w-sali-nr-13-urzedu-miejskiego.html?"
+    },
+    {
+      "id": "SES-KUD-5608252bb0b8",
+      "s": "SES-KUD",
+      "d": "12.11.2026 08:00",
+      "iso": "2026-11-12",
+      "t": "Posiedzenie Komisji Rewizyjnej - 12 listopada 2026 r. godz.8:00 - sala nr 13 Urząd Miejski ul. Zdrojowa 24",
+      "summary": "",
+      "u": "https://bip.kudowa.pl/posiedzenie-komisji-rewizyjnej-12-listopada-2026-r-godz800-sala-nr-13-urzad-miejski-ul-zdrojowa-24.html?"
     },
     {
       "id": "BIP-LAD-1685847d0f6c",
@@ -1319,6 +1333,33 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacje-o-planowanych-pomiarach-pol-elektromagnetycznych-realizowanych-przez-laboratorium-badan-srodowiskowych-networks"
     },
     {
+      "id": "BIP-DUS-e618c17e380e",
+      "s": "BIP-DUS",
+      "d": "04.08.2025",
+      "iso": "2025-08-04",
+      "t": "POSTANOWIENIE NR 250/2025 KOMISARZA WYBORCZEGO W WAŁBRZYCHU II z dnia 4 sierpnia 2025 r. w sprawie stwierdzenia wygaśnięcia mandatu Burmistrza Miasta Duszniki-Zdrój",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/10977a-POSTANOWIENIE-NR-250-2025-KOMISARZA-WYBORCZEGO-W-WA%C5%81BRZYCHU-II-z-dnia-4-sierpnia-2025-r.-w-sprawie-stwierdzenia-wyga%C5%9Bni%C4%99cia-mandatu-Burmistrza-Miasta-Duszniki-Zdr%C3%B3j"
+    },
+    {
+      "id": "BIP-DUS-08a08c3d118f",
+      "s": "BIP-DUS",
+      "d": "04.08.2025",
+      "iso": "2025-08-04",
+      "t": "Komunikat w sprawie wody w fontannach",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/10936a-Komunikat-w-sprawie-wody-w-fontannach"
+    },
+    {
+      "id": "BIP-DUS-cb883f9a6e97",
+      "s": "BIP-DUS",
+      "d": "01.08.2025",
+      "iso": "2025-08-01",
+      "t": "OBWIESZCZENIE nr VN.ZUZ.4210.160.2025.AS z dnia 01.08.2025 r. dotyczące wszczęcia postępowania administracyjnego POZWOLENIA WODNOPRAWNEGO NA USŁUGĘ WODNĄ",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/10993a-OBWIESZCZENIE-nr-VN.ZUZ.4210.160.2025.AS-z-dnia-01.08.2025-r.-dotycz%C4%85ce-wszcz%C4%99cia-post%C4%99powania-administracyjnego-POZWOLENIA-WODNOPRAWNEGO-NA-US%C5%81UG%C4%98-WODN%C4%84-"
+    },
+    {
       "id": "BIP-LAD-302bf8e4032a",
       "s": "BIP-LAD",
       "d": "10.07.2025",
@@ -1490,6 +1531,159 @@
       "u": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/ogloszenia-o-zwolaniu-sesji/"
     },
     {
+      "id": "BIP-DUS-9e5ce5cda9b7",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Powrót do strony głównej",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/"
+    },
+    {
+      "id": "BIP-DUS-bc6edeff0604",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "OBWIESZCZENIE WOJEWODY DOLNOŚLĄSKIEGO",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/obwieszczenie-wojewody-dolnoslaskiego-5"
+    },
+    {
+      "id": "BIP-DUS-969256fbc8e8",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Konsultacje społeczne – zmiana nazwy „Plac Warszawy” na„Plac Powstańców Warszawy” w Dusznikach-Zdroju.",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/konsultacje-spoleczne-zmiana-nazwy-plac-warszawy-na-plac-powstancow-warszawy-w-dusznikach-zdroju"
+    },
+    {
+      "id": "BIP-DUS-445c943a4e48",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Komunikat dotyczący naruszenia ochrony danych osobowych",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/komunikat-dotyczacy-naruszenia-ochrony-danych-osobowych"
+    },
+    {
+      "id": "BIP-DUS-cd5fa95ef111",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Obwieszczenie dotyczące wszczęcia postępowania administracyjnego",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/obwieszczenie-dotyczace-wszczecia-postepowania-administracyjnego"
+    },
+    {
+      "id": "BIP-DUS-3a21139b48f0",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Zawiadomienie o wszczęciu postępowania administracyjnego",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/zawiadomienie-o-wszczeciu-postepowania-administracyjnego-2"
+    },
+    {
+      "id": "BIP-DUS-5706a2b252ed",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Obwieszczenie dotyczące wszczęcia postępowania administracyjnego w sprawie udzielenia pozwolenia wopodnoprawnego na usługę wodną",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11302a-Obwieszczenie-dotycz%C4%85ce-wszcz%C4%99cia-post%C4%99powania-administracyjnego-w-sprawie-udzielenia-pozwolenia-wopodnoprawnego-na-us%C5%82ug%C4%99-wodn%C4%85-"
+    },
+    {
+      "id": "BIP-DUS-abf98a8e052b",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "OBWIESZCZENIE WOJEWODY DOLNOŚLĄSKIEGO O WYDANIU DECYZJI O POZWOLENIU NA REALIZACJĘ INWESTYCJI W ZAKRESIE BUDOWALI PRZECIWPOWODZIOWYCH",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11276a-OBWIESZCZENIE--WOJEWODY-DOLNO%C5%9AL%C4%84SKIEGO--O-WYDANIU-DECYZJI-O-POZWOLENIU-NA-REALIZACJ%C4%98-INWESTYCJI-W-ZAKRESIE-BUDOWALI-PRZECIWPOWODZIOWYCH"
+    },
+    {
+      "id": "BIP-DUS-0d080251e3cd",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Coroczny obowiązek składania ,,Informacji o wyrobach zawierających azbest\"",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11272a-Coroczny-obowi%C4%85zek-sk%C5%82adania-,,Informacji-o-wyrobach-zawieraj%C4%85cych-azbest&quot;"
+    },
+    {
+      "id": "BIP-DUS-2591cb9387bc",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Obwieszczenie Regionalnego Dyrektora Ochrony Środkowiska we Wrocławiu",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11247a-Obwieszczenie-Regionalnego-Dyrektora-Ochrony-%C5%9Arodkowiska-we-Wroc%C5%82awiu"
+    },
+    {
+      "id": "BIP-DUS-aab694d381a7",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Zawiadomienie Państowego Gospodarstwa Wodnego Wody Polskie",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11245a-Zawiadomienie-Pa%C5%84stowego-Gospodarstwa-Wodnego-Wody-Polskie"
+    },
+    {
+      "id": "BIP-DUS-272c5703c7f1",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "OGŁOSZENIE Burmistrza Miasta Duszniki-Zdrój o możliwości udziału społeczeństwa w postępowaniu dotyczącym oceny oddziaływania na obszar Natura 2000 dla w obrębie Podgórze, gmina Duszniki - Zdrój",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11190a-OG%C5%81OSZENIE-Burmistrza-Miasta-Duszniki-Zdr%C3%B3j-o-mo%C5%BCliwo%C5%9Bci-udzia%C5%82u-spo%C5%82ecze%C5%84stwa-w-post%C4%99powaniu-dotycz%C4%85cym-oceny-oddzia%C5%82ywania-na-obszar-Natura-2000-dla-w-obr%C4%99bie-Podg%C3%B3rze,-gmina-Duszniki---Zdr%C3%B3j"
+    },
+    {
+      "id": "BIP-DUS-32b79be4eb99",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "OBWIESZCZENIE WOJEWODY DOLNOŚLĄSKIEGO o wszczęciu postępowania Zadania 2B.2/2(b) „Ochrona przeciwpowodziowa doliny rzeki Bystrzycy Dusznickiej: Duszniki-Zdrój, Szczytna” – OBIEKT DUSZNIKI-ZDRÓJ",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11186a-OBWIESZCZENIE-WOJEWODY-DOLNO%C5%9AL%C4%84SKIEGO-o-wszcz%C4%99ciu-post%C4%99powania-Zadania-2B.2-2(b)-%E2%80%9EOchrona-przeciwpowodziowa-doliny-rzeki-Bystrzycy-Dusznickiej:-Duszniki-Zdr%C3%B3j,-Szczytna%E2%80%9D-%E2%80%93-OBIEKT-DUSZNIKI-ZDR%C3%93J"
+    },
+    {
+      "id": "BIP-DUS-123836c2f738",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Obwieszczenie o odstąpieniu od przeprowadzenia strategicznej oceny oddziaływania na środowisko dla projektu „Gminnego Programu Rewitalizacji Gminy Duszniki–Zdrój na lata 2025–2031”",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11093a-Obwieszczenie-o-odst%C4%85pieniu-od-przeprowadzenia-strategicznej-oceny-oddzia%C5%82ywania-na-%C5%9Brodowisko-dla-projektu-%E2%80%9EGminnego-Programu-Rewitalizacji-Gminy-Duszniki%E2%80%93Zdr%C3%B3j-na-lata-2025%E2%80%932031%E2%80%9D"
+    },
+    {
+      "id": "BIP-DUS-eeaf5f1ec8bc",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "KONSULTACJE SPOŁECZNE I ZMIANY STRATEGII ZINTEGROWANYCH INWESTYCJI TERYTORIALNYCH POŁUDNIOWEGO OBSZARU FUNKCJONALNEGO",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11091a-KONSULTACJE-SPO%C5%81ECZNE-I-ZMIANY-STRATEGII-ZINTEGROWANYCH-INWESTYCJI-TERYTORIALNYCH-PO%C5%81UDNIOWEGO-OBSZARU-FUNKCJONALNEGO"
+    },
+    {
+      "id": "BIP-DUS-e2f894e6c7b4",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Konsultacje społeczne dot. Gminnego Programu Rewitalizacji Gminy Duszniki-Zdrój na lata 2025-2031",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11087a-Konsultacje-spo%C5%82eczne-dot.-Gminnego-Programu-Rewitalizacji-Gminy-Duszniki-Zdr%C3%B3j-na-lata-2025-2031"
+    },
+    {
+      "id": "BIP-DUS-ed834f6dfb02",
+      "s": "BIP-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Obwieszczenia o wydaniu decyzji środowiskowej i Decyzja o środowiskowych uwarunkowaniach dla przedsięwzięcia pn.: Rozbudowa drogi krajowej nr 8 na odcinku granica państwa (Kudowa-Zdrój) - Duszniki-Zdrój",
+      "summary": "",
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/10919a-Obwieszczenia-o-wydaniu-decyzji-%C5%9Brodowiskowej-i-Decyzja-o-%C5%9Brodowiskowych-uwarunkowaniach-dla-przedsi%C4%99wzi%C4%99cia-pn.:-Rozbudowa-drogi-krajowej-nr-8-na-odcinku-granica-pa%C5%84stwa-(Kudowa-Zdr%C3%B3j)---Duszniki-Zdr%C3%B3j"
+    },
+    {
       "id": "BIP-GKL-cbfab09e48a5",
       "s": "BIP-GKL",
       "d": "",
@@ -1566,7 +1760,7 @@
       "s": "BIP-MKL",
       "d": "",
       "iso": "",
-      "t": "szczegóły",
+      "t": "Polityka prywatności i wykorzystywania plików Cookies",
       "summary": "",
       "u": "https://um.bip.klodzko.pl/index.php?n=cookies"
     },
@@ -1596,15 +1790,6 @@
       "t": "Rejestr Informacji o Środowisku",
       "summary": "",
       "u": "https://bip.kudowa.pl/rios/"
-    },
-    {
-      "id": "BIP-LAD-b6c5873f6fe3",
-      "s": "BIP-LAD",
-      "d": "",
-      "iso": "",
-      "t": "BURMISTRZ 2024-29",
-      "summary": "",
-      "u": "https://bip.ladek.pl/spis-podmiotow/burmistrz/kadencja/burmistrz-ladka-zdroju-kadencja-2024/"
     },
     {
       "id": "BIP-LAD-fee45aae5edd",
@@ -1749,6 +1934,15 @@
       "t": "Kontrole 2023",
       "summary": "",
       "u": "https://bip.ladek.pl/kontrole-zew-2023/"
+    },
+    {
+      "id": "BIP-LAD-19cf557c67e3",
+      "s": "BIP-LAD",
+      "d": "",
+      "iso": "",
+      "t": "Kontrole 2024",
+      "summary": "",
+      "u": "https://bip.ladek.pl/kontrole-2024/"
     },
     {
       "id": "BIP-POL-df8647b28f78",
@@ -1931,15 +2125,6 @@
       "u": "https://bip.polanica.pl/pages/czytaj/931"
     },
     {
-      "id": "BIP-SZC-5ee3335623c4",
-      "s": "BIP-SZC",
-      "d": "",
-      "iso": "",
-      "t": "Włącz wersję kontrastową strony.",
-      "summary": "",
-      "u": "https://bip.szczytna.pl/?wcag=cr&amp;v=1"
-    },
-    {
       "id": "BIP-SZC-efcd574f7a5a",
       "s": "BIP-SZC",
       "d": "",
@@ -1967,6 +2152,15 @@
       "iso": "2026-05-26",
       "t": "Proponowany porządek obrad sesji Rady Miejskiej",
       "u": "https://um.bip.klodzko.pl/index.php?n=i&menu=327#tresc_main"
+    },
+    {
+      "id": "SES-KUD-5608252bb0b8",
+      "s": "SES-KUD",
+      "k": "K",
+      "d": "12.11.2026 08:00",
+      "iso": "2026-11-12",
+      "t": "Posiedzenie Komisji Rewizyjnej - 12 listopada 2026 r. godz.8:00 - sala nr 13 Urząd Miejski ul. Zdrojowa 24",
+      "u": "https://bip.kudowa.pl/posiedzenie-komisji-rewizyjnej-12-listopada-2026-r-godz800-sala-nr-13-urzad-miejski-ul-zdrojowa-24.html?"
     },
     {
       "id": "SES-KUD-4d1e9d17b801",
