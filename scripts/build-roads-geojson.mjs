@@ -78,7 +78,17 @@ function wayToCoords(el) {
 function classifyDkDw(tags) {
   const hw = String(tags.highway || "");
   const ref = String(tags.ref || "").toUpperCase();
-  if (/^(trunk|primary)(_link)?$/.test(hw) || /\b(DK)?(8|33|46)\b/.test(ref)) {
+
+  // 1. Drogi wojewódzkie (3-cyfrowe numery, np. 381, 385, 386...) mają pierwszeństwo przed tagiem primary
+  if (/\b(DW)?\d{3}\b/.test(ref)) {
+    return { category: "regional", managerId: "dsdik" };
+  }
+  // 2. Drogi krajowe w Powiecie Kłodzkim
+  if (/\b(DK|S)?(8|33|46)\b/.test(ref)) {
+    return { category: "national", managerId: "gddkia" };
+  }
+  // 3. Fallback wyłącznie gdy brak numeru ref
+  if (/^(trunk|primary)(_link)?$/.test(hw)) {
     return { category: "national", managerId: "gddkia" };
   }
   return { category: "regional", managerId: "dsdik" };
