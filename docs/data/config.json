@@ -2,6 +2,126 @@
   "version": "1.2.1-beta",
   "jst": [
     {
+      "id": "PKL",
+      "name": "Powiat Kłodzki",
+      "short": "Pow. Kłodzki",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "BYS",
+      "name": "Bystrzyca Kłodzka",
+      "short": "Bystrzyca Kł.",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "DUS",
+      "name": "Duszniki-Zdrój",
+      "short": "Duszniki-Zdrój",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "GKL",
+      "name": "Gmina Kłodzko",
+      "short": "Gm. Kłodzko",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "MKL",
+      "name": "Miasto Kłodzko",
+      "short": "M. Kłodzko",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "KUD",
+      "name": "Kudowa-Zdrój",
+      "short": "Kudowa-Zdrój",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "LAD",
+      "name": "Lądek-Zdrój",
+      "short": "Lądek-Zdrój",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "LEW",
+      "name": "Lewin Kłodzki",
+      "short": "Lewin Kłodzki",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "MIE",
+      "name": "Międzylesie",
+      "short": "Międzylesie",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "GNR",
+      "name": "Gmina Nowa Ruda",
+      "short": "Gm. Nowa Ruda",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
       "id": "MNR",
       "name": "Miasto Nowa Ruda",
       "short": "M. Nowa Ruda",
@@ -14,9 +134,9 @@
       }
     },
     {
-      "id": "GNR",
-      "name": "Gmina Nowa Ruda",
-      "short": "Gm. Nowa Ruda",
+      "id": "POL",
+      "name": "Polanica-Zdrój",
+      "short": "Polanica-Zdrój",
       "modules": {
         "entries": true,
         "events": true,
@@ -38,9 +158,21 @@
       }
     },
     {
-      "id": "PKL",
-      "name": "Powiat Kłodzki",
-      "short": "Pow. Kłodzki",
+      "id": "STR",
+      "name": "Stronie Śląskie",
+      "short": "Stronie Śl.",
+      "modules": {
+        "entries": true,
+        "events": true,
+        "roads": "planned",
+        "tourist": "planned",
+        "alerts": true
+      }
+    },
+    {
+      "id": "SZC",
+      "name": "Szczytna",
+      "short": "Szczytna",
       "modules": {
         "entries": true,
         "events": true,
