@@ -1,6 +1,6 @@
 {
-  "ts": 1798024677,
-  "updated_label": "23.12.2026 12:17",
+  "ts": 1798025757,
+  "updated_label": "23.12.2026 12:35",
   "sources": [
     {
       "code": "ES-MNR",
@@ -1076,15 +1076,6 @@
       "u": "https://bip.szczytna.pl/815-kadencja-2014-2018.html"
     },
     {
-      "id": "SES-KUD-934efd6a6e22",
-      "s": "SES-KUD",
-      "d": "19.11.2026 12:00",
-      "iso": "2026-11-19",
-      "t": "S E S J A RADY MIEJSKIEJ KUDOWY-ZDROJU odbędzie się 19 listopada 2026 r. o godz. 12:00 w sali narad przy ul. Zdrojowej 27",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-19-listopada-2026-r-o-godz-1200-w-sali-narad-rady-miejskiej-przy-ul-zdrojowej-27.html?"
-    },
-    {
       "id": "SES-SZC-9940b6c8f909",
       "s": "SES-SZC",
       "d": "19.11.2026 14:05",
@@ -1247,6 +1238,15 @@
       "u": "https://bip.szczytna.pl/dyzury-radnych.html"
     },
     {
+      "id": "BIP-KUD-ffe48a9882e4",
+      "s": "BIP-KUD",
+      "d": "12.01.2026 13:16",
+      "iso": "2026-01-12",
+      "t": "Zamówienia publiczne poniżej 170 tyś. zł",
+      "summary": "",
+      "u": "https://bip.kudowa.pl/rejestr-zamowien-publicznych-ponizej-130-tys-zl"
+    },
+    {
       "id": "BIP-KUD-673a2a9d9427",
       "s": "BIP-KUD",
       "d": "07.01.2026 12:37",
@@ -1335,6 +1335,15 @@
       "t": "Drukuj Dokument",
       "summary": "",
       "u": "https://bip.kudowa.pl/rej-ogloszenia-o-sesjach-rady-miejskiej.html?print=true"
+    },
+    {
+      "id": "SES-KUD-bbd085616b05",
+      "s": "SES-KUD",
+      "d": "20.05.2025 12:35",
+      "iso": "2025-05-20",
+      "t": "Historia wersji",
+      "summary": "",
+      "u": "https://bip.kudowa.pl/rejestr-zmian.html?changes__reference_id=109&changes__type=site"
     },
     {
       "id": "SES-SZC-0449531194ec",
@@ -1562,51 +1571,6 @@
       "u": "https://bip.kudowa.pl/statystyki.html"
     },
     {
-      "id": "BIP-KUD-ffe48a9882e4",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "Zamówienia publiczne poniżej 170 tyś. zł",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/rejestr-zamowien-publicznych-ponizej-130-tys-zl"
-    },
-    {
-      "id": "BIP-KUD-a9442b3c7815",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "Licytacje komornicze",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/licytacje-komornicze.html"
-    },
-    {
-      "id": "BIP-KUD-3d527a7e3232",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "Przetargi na zbycie nieruchomości Gminnych",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/przetargi-na-zbycie-nieruchomosci-gminnych"
-    },
-    {
-      "id": "BIP-KUD-0827db4fcb4b",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "Przetargi na dzierżawę nieruchomości Gminnych",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/przetargi-na-dzierzawe-nieruchomosci-gminnych"
-    },
-    {
-      "id": "BIP-KUD-2987b7dec63e",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "Oświadczenia majątkowe",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/oswiadczenia-majatkowe.html"
-    },
-    {
       "id": "BIP-KUD-320833c65449",
       "s": "BIP-KUD",
       "d": "",
@@ -1632,24 +1596,6 @@
       "t": "projekt_uchwala_budzetowa_2027.pdf",
       "summary": "",
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-30-grudnia-2026-r-o-godz-1300-w-sali-narad-przy-ul-zdrojowej-27.html"
-    },
-    {
-      "id": "BIP-LAD-09ce933044e5",
-      "s": "BIP-LAD",
-      "d": "",
-      "iso": "",
-      "t": "OŚWIADCZENIA MAJĄTKOWE RADNYCH VIII KADENCJA",
-      "summary": "",
-      "u": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/oswiadczenia-majatkowe/oswiadczenia-majatkowe-radnych-viii-kadencja/"
-    },
-    {
-      "id": "BIP-LAD-80616348a1f2",
-      "s": "BIP-LAD",
-      "d": "",
-      "iso": "",
-      "t": "WYBORY ŁAWNIKÓW – KADENCJA 2023-27",
-      "summary": "",
-      "u": "https://bip.ladek.pl/spis-podmiotow/wybory-lawnikow-kadencja-2023-27/"
     },
     {
       "id": "BIP-LAD-b6c5873f6fe3",
@@ -1785,6 +1731,24 @@
       "t": "SPRAWOZDANIA FINANSOWE 2025",
       "summary": "",
       "u": "https://bip.ladek.pl/spis-podmiotow/sprawozdania-finansowe-2025/"
+    },
+    {
+      "id": "BIP-LAD-92c72b1106cc",
+      "s": "BIP-LAD",
+      "d": "",
+      "iso": "",
+      "t": "KONTROLE ZEWĘTRZNE",
+      "summary": "",
+      "u": "https://bip.ladek.pl/kontrole-zewnetrzne/"
+    },
+    {
+      "id": "BIP-LAD-279a701b10b1",
+      "s": "BIP-LAD",
+      "d": "",
+      "iso": "",
+      "t": "Kontrole 2023",
+      "summary": "",
+      "u": "https://bip.ladek.pl/kontrole-zew-2023/"
     },
     {
       "id": "BIP-SZC-5ee3335623c4",
