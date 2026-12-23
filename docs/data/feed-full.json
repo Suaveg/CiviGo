@@ -1,6 +1,6 @@
 {
-  "ts": 1798017922,
-  "updated_label": "23.12.2026 10:25",
+  "ts": 1798019792,
+  "updated_label": "23.12.2026 10:56",
   "sources": [
     {
       "code": "ES-MNR",
@@ -41,7 +41,7 @@
   ],
   "items": [
     {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-PKL-49d115403852",
       "s": "BIP-PKL",
       "d": "23.12.2026 10:02",
       "iso": "2026-12-23",
@@ -50,7 +50,7 @@
       "u": "https://bip.powiat.klodzko.pl/13576/nabor-na-stanowisko-ds-obslugi-kancelaryjnej-w-wydziale-zagospodarowania-przestrzennego-architektury-i-budownictwa.html"
     },
     {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-PKL-2afe727d98cd",
       "s": "BIP-PKL",
       "d": "23.12.2026 09:17",
       "iso": "2026-12-23",
@@ -59,7 +59,7 @@
       "u": "https://bip.powiat.klodzko.pl/11738/sprawozdania-pokontrolne-2026-rok.html"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-22ce92663d09",
       "s": "BIP-MNR",
       "d": "22.12.2026 09:26",
       "iso": "2026-12-22",
@@ -68,7 +68,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11973"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-d77a58f6ef3e",
       "s": "BIP-MNR",
       "d": "22.12.2026 09:17",
       "iso": "2026-12-22",
@@ -77,7 +77,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11972"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-adece8390c54",
       "s": "BIP-MNR",
       "d": "22.12.2026 09:16",
       "iso": "2026-12-22",
@@ -86,7 +86,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11971"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-4b2994fea232",
       "s": "BIP-MNR",
       "d": "22.12.2026 09:15",
       "iso": "2026-12-22",
@@ -95,7 +95,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11968"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-e8fa0a082761",
       "s": "BIP-RAD",
       "d": "22.12.2026 13:22",
       "iso": "2026-12-22",
@@ -104,7 +104,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=815&bsc=N"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-2328c69a808b",
       "s": "BIP-RAD",
       "d": "22.12.2026 13:08",
       "iso": "2026-12-22",
@@ -113,7 +113,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-62d0d7794e78",
       "s": "BIP-RAD",
       "d": "22.12.2026 12:58",
       "iso": "2026-12-22",
@@ -122,7 +122,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=248&id=5832"
     },
     {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-PKL-e42bb44e7b1a",
       "s": "BIP-PKL",
       "d": "22.12.2026 15:39",
       "iso": "2026-12-22",
@@ -131,7 +131,7 @@
       "u": "https://bip.powiat.klodzko.pl/13700/uchwaly-z-xvii-sesji-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
     },
     {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-PKL-51ad989271ba",
       "s": "BIP-PKL",
       "d": "22.12.2026 13:33",
       "iso": "2026-12-22",
@@ -140,7 +140,7 @@
       "u": "https://bip.powiat.klodzko.pl/13699/wykaz-glosowan-sesji-xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-abce495a55aa",
       "s": "BIP-MNR",
       "d": "21.12.2026 15:35",
       "iso": "2026-12-21",
@@ -149,7 +149,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11969"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-63de7e803fe1",
       "s": "BIP-MNR",
       "d": "21.12.2026 15:35",
       "iso": "2026-12-21",
@@ -158,7 +158,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=601&id=11970"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-3e5e05676b0d",
       "s": "BIP-MNR",
       "d": "21.12.2026 15:35",
       "iso": "2026-12-21",
@@ -167,7 +167,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11967"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-af99c5abb787",
       "s": "BIP-MNR",
       "d": "21.12.2026 11:31",
       "iso": "2026-12-21",
@@ -176,7 +176,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=37&id=11966"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-5a0a61e854c7",
       "s": "BIP-MNR",
       "d": "21.12.2026 11:31",
       "iso": "2026-12-21",
@@ -185,7 +185,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=349&id=11965"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-eb96dfaa6b74",
       "s": "BIP-MNR",
       "d": "21.12.2026 10:11",
       "iso": "2026-12-21",
@@ -194,7 +194,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=276&id=11964"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-3a1c7ec20e8e",
       "s": "BIP-GNR",
       "d": "21.12.2026 15:03",
       "iso": "2026-12-21",
@@ -203,7 +203,7 @@
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-823-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-10e251a8d90a",
       "s": "BIP-GNR",
       "d": "21.12.2026 10:43",
       "iso": "2026-12-21",
@@ -212,7 +212,7 @@
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-825-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-7aaf8253f342",
       "s": "BIP-GNR",
       "d": "21.12.2026 10:16",
       "iso": "2026-12-21",
@@ -221,7 +221,7 @@
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-826-26"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-027cf76170ed",
       "s": "BIP-RAD",
       "d": "21.12.2026 08:37",
       "iso": "2026-12-21",
@@ -230,7 +230,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-9c69871b625d",
       "s": "BIP-MNR",
       "d": "18.12.2026 11:56",
       "iso": "2026-12-18",
@@ -239,7 +239,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=194&id=11963"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-c424b8f0e99b",
       "s": "BIP-MNR",
       "d": "18.12.2026 08:11",
       "iso": "2026-12-18",
@@ -248,7 +248,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11962"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-51f4e87700d2",
       "s": "BIP-MNR",
       "d": "18.12.2026 08:11",
       "iso": "2026-12-18",
@@ -257,7 +257,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=191&id=11961"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-33b78deeb87a",
       "s": "BIP-GNR",
       "d": "18.12.2026 10:34",
       "iso": "2026-12-18",
@@ -266,7 +266,7 @@
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-824-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-ccdbe398810f",
       "s": "BIP-GNR",
       "d": "18.12.2026 09:20",
       "iso": "2026-12-18",
@@ -275,7 +275,7 @@
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-806-26"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-58a0a9ea738c",
       "s": "BIP-MNR",
       "d": "17.12.2026 13:47",
       "iso": "2026-12-17",
@@ -284,7 +284,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=348&id=11960"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-a23aa282b396",
       "s": "BIP-MNR",
       "d": "17.12.2026 13:11",
       "iso": "2026-12-17",
@@ -293,7 +293,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11959"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-4d0e58a8135a",
       "s": "BIP-MNR",
       "d": "17.12.2026 10:48",
       "iso": "2026-12-17",
@@ -302,7 +302,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11958"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-de6f9061a657",
       "s": "BIP-MNR",
       "d": "17.12.2026 10:42",
       "iso": "2026-12-17",
@@ -311,7 +311,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11957"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-1b869cdc1937",
       "s": "BIP-MNR",
       "d": "17.12.2026 10:37",
       "iso": "2026-12-17",
@@ -320,7 +320,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11956"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-1b46932dea77",
       "s": "BIP-MNR",
       "d": "17.12.2026 10:37",
       "iso": "2026-12-17",
@@ -329,7 +329,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=349&id=11954"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-45a51f672157",
       "s": "BIP-GNR",
       "d": "17.12.2026 15:07",
       "iso": "2026-12-17",
@@ -338,7 +338,7 @@
       "u": "https://bip.gmina.nowaruda.pl/zarzadzenie/z-822-26"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-1fbeb34b3e0f",
       "s": "BIP-MNR",
       "d": "16.12.2026 14:14",
       "iso": "2026-12-16",
@@ -347,7 +347,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=1&cid=602&bsc=N"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-159210b32e5f",
       "s": "BIP-MNR",
       "d": "16.12.2026 14:14",
       "iso": "2026-12-16",
@@ -356,7 +356,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=1&cid=105&bsc=N"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-9419601d627c",
       "s": "BIP-MNR",
       "d": "16.12.2026 13:46",
       "iso": "2026-12-16",
@@ -365,7 +365,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11974"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-a2a3766ca15f",
       "s": "BIP-MNR",
       "d": "16.12.2026 11:53",
       "iso": "2026-12-16",
@@ -374,7 +374,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11953"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-e03650e1f8c1",
       "s": "BIP-MNR",
       "d": "16.12.2026 09:13",
       "iso": "2026-12-16",
@@ -383,7 +383,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11952"
     },
     {
-      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "id": "BIP-MNR-26d77c1ee8a8",
       "s": "BIP-MNR",
       "d": "16.12.2026 09:11",
       "iso": "2026-12-16",
@@ -392,7 +392,7 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11951"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-24185db44ae8",
       "s": "BIP-RAD",
       "d": "16.12.2026 13:22",
       "iso": "2026-12-16",
@@ -401,7 +401,16 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-e0ab04ab8340",
+      "s": "BIP-RAD",
+      "d": "16.12.2026 13:22",
+      "iso": "2026-12-16",
+      "t": "Wykaz pracowników",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=141&bsc=N"
+    },
+    {
+      "id": "BIP-RAD-b6ef27af817b",
       "s": "BIP-RAD",
       "d": "16.12.2026 14:47",
       "iso": "2026-12-16",
@@ -410,7 +419,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=571&id=828"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-25d50b1ac591",
       "s": "BIP-RAD",
       "d": "16.12.2026 10:04",
       "iso": "2026-12-16",
@@ -419,7 +428,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1320&id=5795"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-be06de149041",
       "s": "BIP-RAD",
       "d": "16.12.2026 10:04",
       "iso": "2026-12-16",
@@ -428,7 +437,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1320&id=5796"
     },
     {
-      "id": "BIP-RAD-aHR0cHM6Ly9yYWRr",
+      "id": "BIP-RAD-310789a225a6",
       "s": "BIP-RAD",
       "d": "16.12.2026 10:01",
       "iso": "2026-12-16",
@@ -437,7 +446,7 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=213&id=5831"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-f36d22ebd457",
       "s": "BIP-GNR",
       "d": "15.12.2026 08:47",
       "iso": "2026-12-15",
@@ -446,7 +455,7 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-276-xxxviii-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-b1072bd41e93",
       "s": "BIP-GNR",
       "d": "27.11.2026 10:19",
       "iso": "2026-11-27",
@@ -455,7 +464,7 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-278-xxxviii-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-a1a0def678cf",
       "s": "BIP-GNR",
       "d": "27.11.2026 10:15",
       "iso": "2026-11-27",
@@ -464,7 +473,7 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-277-xxxviii-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-a1f87af7b5e2",
       "s": "BIP-GNR",
       "d": "27.11.2026 10:10",
       "iso": "2026-11-27",
@@ -473,7 +482,7 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-275-xxxviii-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-38861a3d7289",
       "s": "BIP-GNR",
       "d": "27.11.2026 10:04",
       "iso": "2026-11-27",
@@ -482,7 +491,7 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-274-xxxviii-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-8ffc88f7173e",
       "s": "BIP-GNR",
       "d": "27.11.2026 09:55",
       "iso": "2026-11-27",
@@ -491,16 +500,16 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-273-xxxviii-26"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-9110021f6474",
       "s": "BIP-GNR",
       "d": "09.07.2026 14:28",
       "iso": "2026-07-09",
       "t": "Ważna informacja",
-      "summary": "W związku z rozpoczynającą się termomodernizacją budynk&oacute;w A i B Urzędu Gminy Nowa Ruda przy ulicy Niepodległości 2 i 4, wprowadzamy czasowe zmiany organizacyjne. • Przepraszamy za ewe",
+      "summary": "W związku z rozpoczynającą się termomodernizacją budynków A i B Urzędu Gminy Nowa Ruda przy ulicy Niepodległości 2 i 4, wprowadzamy czasowe zmiany organizacyjne. • Przepraszamy za ewe",
       "u": "https://bip.gmina.nowaruda.pl/artykul/wazna-informacja"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-94a1803c0b2e",
       "s": "BIP-GNR",
       "d": "12.06.2026 08:22",
       "iso": "2026-06-12",
@@ -509,7 +518,7 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/parking-za-budynkiem-urzedu-gminy-nowa-ruda-wylaczony-z-uzytkowania"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-4d4091f1b634",
       "s": "BIP-GNR",
       "d": "24.03.2026 08:50",
       "iso": "2026-03-24",
@@ -518,7 +527,7 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-164-xxiv-25"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-7a371df75115",
       "s": "BIP-GNR",
       "d": "30.12.2025 14:42",
       "iso": "2025-12-30",
@@ -527,7 +536,7 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/dokumenty-przeslesz-epuap-em-tylko-do-konca-roku"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-92d02e2115f9",
       "s": "BIP-GNR",
       "d": "30.12.2025 14:50",
       "iso": "2025-12-30",
@@ -536,7 +545,7 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-163-xxiv-25"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-429f0c78eb35",
       "s": "BIP-GNR",
       "d": "30.09.2025 13:19",
       "iso": "2025-09-30",
@@ -545,7 +554,7 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacje-o-planowanych-pomiarach-pol-elektromagnetycznych-realizowanych-przez-laboratorium-badan-srodowiskowych-networks"
     },
     {
-      "id": "BIP-GNR-aHR0cHM6Ly9iaXAu",
+      "id": "BIP-GNR-a5f7401eed94",
       "s": "BIP-GNR",
       "d": "03.06.2025 08:59",
       "iso": "2025-06-03",
@@ -556,7 +565,7 @@
   ],
   "events": [
     {
-      "id": "f1d843ee692b4e",
+      "id": "BIP-PKL-12b9b057f572",
       "s": "BIP-PKL",
       "k": "S",
       "d": "22.12.2026",
@@ -565,7 +574,70 @@
       "u": "https://bip.powiat.klodzko.pl/13655/xvii-sesja-rady-powiatu-klodzkiego-w-dniu-22-grudnia-2026-roku.html"
     },
     {
-      "id": "f727028f670a20",
+      "id": "BIP-RAD-2328c69a808b",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
+    },
+    {
+      "id": "BIP-RAD-07f81b1427c5",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1147&id=5838"
+    },
+    {
+      "id": "BIP-RAD-6c05735e5f6e",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5837"
+    },
+    {
+      "id": "BIP-RAD-3ee205814264",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5836"
+    },
+    {
+      "id": "BIP-RAD-d8569729056a",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5835"
+    },
+    {
+      "id": "BIP-RAD-55f8f2e9eec8",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5834"
+    },
+    {
+      "id": "BIP-RAD-5d2f440151fa",
+      "s": "BIP-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
+    },
+    {
+      "id": "BIP-GNR-4be333be9408",
       "s": "BIP-GNR",
       "k": "K",
       "d": "30.12.2026",
@@ -574,7 +646,7 @@
       "u": "https://bip.gmina.nowaruda.pl/attachments/20361/download/informacja"
     },
     {
-      "id": "4e095d1a370f11",
+      "id": "BIP-GNR-e56fd6bce44b",
       "s": "BIP-GNR",
       "k": "K",
       "d": "30.12.2026",
@@ -583,7 +655,7 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
     },
     {
-      "id": "e46791e66903f9",
+      "id": "BIP-GNR-09fbbfd8f8a9",
       "s": "BIP-GNR",
       "k": "K",
       "d": "30.12.2026",
@@ -592,7 +664,7 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-rozwoju-gospodarczego-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
     },
     {
-      "id": "583368089d8a70",
+      "id": "BIP-GNR-ea1d8f795fcf",
       "s": "BIP-GNR",
       "k": "K",
       "d": "30.12.2026",
@@ -601,7 +673,7 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-spraw-spolecznych-bezpieczenstwa-i-porzadku-publicznego-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
     },
     {
-      "id": "1c1236ffc149a2",
+      "id": "BIP-GNR-9d047d4f0ac7",
       "s": "BIP-GNR",
       "k": "K",
       "d": "30.12.2026",
@@ -610,76 +682,13 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-oswiaty-kultury-sportu-i-zdrowia-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
     },
     {
-      "id": "1c48c4fc073a90",
+      "id": "BIP-GNR-f79752e11428",
       "s": "BIP-GNR",
       "k": "K",
       "d": "30.12.2026",
       "iso": "2026-12-30",
       "t": "Informacja o posiedzeniu Komisji Budżetu i Finansów w dniu 30 grudnia 2026 r. w sali remizy Ochotniczej Straży Pożarnej w Bożkowie, 57-441 Bożków 89G",
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-budzetu-i-finansow-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
-    },
-    {
-      "id": "a8a2611cfa2c34",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "22.12 18:24",
-      "iso": "",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
-    },
-    {
-      "id": "3005659d8ee267",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "22.12 18:24",
-      "iso": "",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1147&id=5838"
-    },
-    {
-      "id": "e9cec5c4268b41",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "22.12 18:24",
-      "iso": "",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5837"
-    },
-    {
-      "id": "69f38eaadf19f7",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "22.12 18:24",
-      "iso": "",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5836"
-    },
-    {
-      "id": "e631dec8fd1f59",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "22.12 18:24",
-      "iso": "",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5835"
-    },
-    {
-      "id": "805e1ca6999657",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "22.12 18:24",
-      "iso": "",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5834"
-    },
-    {
-      "id": "174dee97f290f4",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "22.12 12:59",
-      "iso": "",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
     }
   ]
 }
