@@ -3,7 +3,7 @@ const STORAGE_KEY = "localwatch_prefs_v1";
 const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
 const THEME_KEY = "localwatch_theme_v1";
 const LEGACY_THEME_KEY = "civigo_theme_v1";
-const ASSET_VER = "106";
+const ASSET_VER = "110";
 
 const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
