@@ -149,6 +149,23 @@ function extractList(data, keys = []) {
   return Object.values(data).find((v) => Array.isArray(v)) || [];
 }
 
+function mapAirScope(text) {
+  const t = String(text || "").toLowerCase();
+  if (t.includes("nowa ruda")) return ["MNR", "GNR"];
+  if (t.includes("kłodzko")) return ["MKL", "GKL"];
+  if (t.includes("kudow")) return ["KUD"];
+  if (t.includes("polanic")) return ["POL"];
+  if (t.includes("dusznik")) return ["DUS"];
+  if (t.includes("bystrzyc")) return ["BYS"];
+  if (t.includes("lądek")) return ["LAD"];
+  if (t.includes("stroni")) return ["STR"];
+  if (t.includes("szczytn")) return ["SZC"];
+  if (t.includes("międzyles")) return ["MIE"];
+  if (t.includes("radk")) return ["RAD"];
+  if (t.includes("lewin")) return ["LEN"];
+  return ["ALL"];
+}
+
 async function fetchGiosAir() {
   const endpoints = [
     { name: "v1", base: "https://api.gios.gov.pl/pjp-api/v1/rest" },
@@ -177,7 +194,7 @@ async function fetchGiosAir() {
   }
 
   if (!active || stations.length === 0) {
-    return { air: null, alerts: [] };
+    return { air: [], alerts: [] };
   }
 
   const normalized = stations
@@ -189,114 +206,122 @@ async function fetchGiosAir() {
     }))
     .filter((s) => s.id != null);
 
-  const matches = normalized.filter((s) =>
-    /kłodzk/i.test(s.district) ||
-    /kłodzko|nowa ruda|kudowa|polanica|bystrzyc|lądek|stronie|szczytn|międzyles|dusznik|lewin|radk/i.test(
-      `${s.name} ${s.city}`
+  const matches = normalized
+    .filter((s) =>
+      /kłodzk/i.test(s.district) ||
+      /kłodzko|nowa ruda|kudowa|polanica|bystrzyc|lądek|stronie|szczytn|międzyles|dusznik|lewin|radk/i.test(
+        `${s.name} ${s.city}`
+      )
     )
-  );
+    .sort((a, b) => a.name.localeCompare(b.name, "pl"));
 
-  // Priorytet: Nowa Ruda / Kłodzko / Kudowa-Zdrój, potem pozostałe stacje z powiatu
-  const priority = [/nowa ruda/i, /kłodzko/i, /kudowa/i];
-  let target = null;
-  for (const re of priority) {
-    target = matches.find((s) => re.test(`${s.name} ${s.city}`));
-    if (target) break;
-  }
-  target = target || matches[0];
-
-  if (!target) {
+  if (matches.length === 0) {
     console.warn(
       `[ALERTS][DIAG] GIOS ${active.name}: pobrano ${normalized.length} stacji, brak trafień dla Powiatu Kłodzkiego`
     );
-    return { air: null, alerts: [] };
+    return { air: [], alerts: [] };
   }
 
   const isV1 = active.name === "v1";
-  const [idxRaw, sensorsRaw] = await Promise.all([
-    fetchJson(`${active.base}/aqindex/getIndex/${target.id}`),
-    fetchJson(
-      isV1
-        ? `${active.base}/station/sensors/${target.id}?size=50`
-        : `${active.base}/station/sensors/${target.id}`
-    )
-  ]);
-
-  const idx = idxRaw?.AqIndex || idxRaw || {};
-  let pm10 = null;
-  let pm25 = null;
-  let measuredAt = idx?.stCalcDate ?? idx["Data wykonania obliczeń"] ?? null;
-
-  const sensors = extractList(sensorsRaw, [
-    "Lista stanowisk pomiarowych dla podanej stacji"
-  ]);
-
-  for (const code of ["PM10", "PM2.5"]) {
-    const sensor = sensors.find((x) => {
-      const pCode = String(
-        x.param?.paramCode ?? x["Wskaźnik - kod"] ?? x["Kod wskaźnika"] ?? x["Wskaźnik"] ?? ""
-      ).trim();
-      return code === "PM10" ? /^PM10$/i.test(pCode) : /^PM2[.,]5$/i.test(pCode);
-    });
-    const sensorId = sensor ? (sensor.id ?? sensor["Identyfikator stanowiska"]) : null;
-    if (sensorId == null) continue;
-
-    const d = await fetchJson(
-      isV1
-        ? `${active.base}/data/getData/${sensorId}?size=50`
-        : `${active.base}/data/getData/${sensorId}`
-    );
-    const values = extractList(d, ["Lista danych pomiarowych"]);
-    const latest = values.find((v) => {
-      const val = v.value ?? v["Wartość"];
-      return val !== null && val !== undefined && !Number.isNaN(Number(val));
-    });
-    if (latest) {
-      const num = Number(latest.value ?? latest["Wartość"]);
-      const date = latest.date ?? latest["Data"] ?? null;
-      if (code === "PM10") pm10 = Math.round(num);
-      if (code === "PM2.5") pm25 = Math.round(num);
-      measuredAt = measuredAt || date;
-    }
-  }
-
-  const indexName =
-    idx?.stIndexLevel?.indexLevelName ??
-    idx["Nazwa kategorii indeksu"] ??
-    null;
-
-  console.log(
-    `[ALERTS][INFO] GIOS (${active.name}): ${target.name} (id=${target.id}), PM10=${pm10 ?? "-"}, PM2.5=${pm25 ?? "-"}, indeks=${indexName ?? "-"}`
-  );
-
+  const airStations = [];
   const alerts = [];
-  if (pm10 !== null && pm10 >= 80) {
-    alerts.push({
-      id: `gios-air-${target.id}-${String(measuredAt || "").slice(0, 13)}`,
-      category: "air",
-      severity: pm10 >= 150 ? "danger" : "warn",
-      scope: ["ALL"],
-      audience: ["resident", "tourist"],
-      title: `Jakość powietrza (${target.city || target.name}): ${indexName || "podwyższony pył"}`,
-      summary: `PM10: ${pm10} µg/m³${pm25 !== null ? `, PM2.5: ${pm25} µg/m³` : ""}.`,
-      source: "GIOŚ",
-      url: "https://powietrze.gios.gov.pl/",
-      publishedAt: toIsoSafe(measuredAt, 0),
-      expiresAt: toIsoSafe(null, 3)
-    });
-  }
 
-  return {
-    air: {
-      station: target.name || target.city || "Powiat Kłodzki",
+  for (const st of matches) {
+    const [idxRaw, sensorsRaw] = await Promise.all([
+      fetchJson(`${active.base}/aqindex/getIndex/${st.id}`),
+      fetchJson(
+        isV1
+          ? `${active.base}/station/sensors/${st.id}?size=50`
+          : `${active.base}/station/sensors/${st.id}`
+      )
+    ]);
+
+    const idx = idxRaw?.AqIndex || idxRaw || {};
+    let pm10 = null;
+    let pm25 = null;
+    let measuredAt = idx?.stCalcDate ?? idx["Data wykonania obliczeń"] ?? null;
+
+    const sensors = extractList(sensorsRaw, [
+      "Lista stanowisk pomiarowych dla podanej stacji"
+    ]);
+
+    for (const code of ["PM10", "PM2.5"]) {
+      const sensor = sensors.find((x) => {
+        const pCode = String(
+          x.param?.paramCode ?? x["Wskaźnik - kod"] ?? x["Kod wskaźnika"] ?? x["Wskaźnik"] ?? ""
+        ).trim();
+        return code === "PM10" ? /^PM10$/i.test(pCode) : /^PM2[.,]5$/i.test(pCode);
+      });
+      const sensorId = sensor ? (sensor.id ?? sensor["Identyfikator stanowiska"]) : null;
+      if (sensorId == null) continue;
+
+      const d = await fetchJson(
+        isV1
+          ? `${active.base}/data/getData/${sensorId}?size=50`
+          : `${active.base}/data/getData/${sensorId}`
+      );
+      const values = extractList(d, ["Lista danych pomiarowych"]);
+      const latest = values.find((v) => {
+        const val = v.value ?? v["Wartość"];
+        return val !== null && val !== undefined && !Number.isNaN(Number(val));
+      });
+      if (latest) {
+        const num = Number(latest.value ?? latest["Wartość"]);
+        const date = latest.date ?? latest["Data"] ?? null;
+        if (code === "PM10") pm10 = Math.round(num);
+        if (code === "PM2.5") pm25 = Math.round(num);
+        measuredAt = measuredAt || date;
+      }
+    }
+
+    const indexName =
+      idx?.stIndexLevel?.indexLevelName ??
+      idx["Nazwa kategorii indeksu"] ??
+      null;
+
+    const scope = mapAirScope(`${st.city} ${st.name}`);
+
+    airStations.push({
+      id: st.id,
+      station: st.name || st.city || "Powiat Kłodzki",
+      city: st.city || null,
+      scope,
       pm10,
       pm25,
       index: indexName,
       measuredAt,
       sourceUrl: "https://powietrze.gios.gov.pl/"
-    },
-    alerts
-  };
+    });
+
+    console.log(
+      `[ALERTS][INFO] GIOS (${active.name}): ${st.name} (id=${st.id}, scope=${scope.join("/")}), PM10=${pm10 ?? "-"}, PM2.5=${pm25 ?? "-"}, indeks=${indexName ?? "-"}`
+    );
+
+    const isHighPm10 = pm10 !== null && pm10 >= 80;
+    const isHighPm25 = pm25 !== null && pm25 >= 55;
+    if (isHighPm10 || isHighPm25) {
+      const isDanger = (pm10 !== null && pm10 >= 150) || (pm25 !== null && pm25 >= 110);
+      const parts = [];
+      if (pm10 !== null) parts.push(`PM10: ${pm10} µg/m³`);
+      if (pm25 !== null) parts.push(`PM2.5: ${pm25} µg/m³`);
+
+      alerts.push({
+        id: `gios-air-${st.id}-${String(measuredAt || "").slice(0, 13)}`,
+        category: "air",
+        severity: isDanger ? "danger" : "warn",
+        scope,
+        audience: ["resident", "tourist"],
+        title: `Jakość powietrza (${st.city || st.name}): ${indexName || "podwyższony pył"}`,
+        summary: `${parts.join(", ")}.`,
+        source: "GIOŚ",
+        url: "https://powietrze.gios.gov.pl/",
+        publishedAt: toIsoSafe(measuredAt, 0),
+        expiresAt: toIsoSafe(null, 3)
+      });
+    }
+  }
+
+  return { air: airStations, alerts };
 }
 
 async function loadManualAlerts() {
