@@ -1,6 +1,6 @@
 {
-  "ts": 1798012909,
-  "updated_label": "23.12.2026 09:01",
+  "ts": 1798015515,
+  "updated_label": "23.12.2026 09:45",
   "sources": [
     {
       "code": "ES-MNR",
@@ -40,6 +40,15 @@
     }
   ],
   "items": [
+    {
+      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
+      "s": "BIP-PKL",
+      "d": "23.12.2026 09:17",
+      "iso": "2026-12-23",
+      "t": "Sprawozdania pokontrolne- 2026 rok",
+      "summary": "",
+      "u": "https://bip.powiat.klodzko.pl/11738/sprawozdania-pokontrolne-2026-rok.html"
+    },
     {
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
@@ -102,15 +111,6 @@
       "t": "Obwieszczenie o wystąpieniu o wydanie opinii w postępowaniu pod nazwą: „Budowa wiaduktu kolejowego w ciągu linii kolejowej nr 327 na odcinku Ścinawka Średnia – Radków”",
       "summary": "",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=248&id=5832"
-    },
-    {
-      "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
-      "s": "BIP-PKL",
-      "d": "22.12.2026 15:39",
-      "iso": "2026-12-22",
-      "t": "Sprawozdania pokontrolne- 2026 rok",
-      "summary": "",
-      "u": "https://bip.powiat.klodzko.pl/11738/sprawozdania-pokontrolne-2026-rok.html"
     },
     {
       "id": "BIP-PKL-aHR0cHM6Ly9iaXAu",
