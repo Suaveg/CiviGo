@@ -1,9 +1,16 @@
-const APP_VERSION = "1.1.0 beta";
+const APP_META = window.APP_META || {};
+const APP_NAME = APP_META.name || "LocalWatch";
+const APP_VERSION = APP_META.shortLabel || APP_META.fullVersion || "v1.1.0 Beta";
+const APP_TITLE = APP_META.stage
+  ? `${APP_NAME} (${APP_META.stage.toLowerCase()})`
+  : APP_NAME;
+const APP_SLUG = APP_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "localwatch";
+const ASSET_VER = APP_META.cacheId || "1.1.0-beta";
+
 const STORAGE_KEY = "localwatch_prefs_v1";
 const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
 const THEME_KEY = "localwatch_theme_v1";
 const LEGACY_THEME_KEY = "civigo_theme_v1";
-const ASSET_VER = "110";
 
 const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
@@ -113,7 +120,6 @@ let suggestedMatch = null;
 let lastMainTab = "entries";
 let currentTab = "entries";
 
-let deferredInstallPrompt = null;
 let feedData = { items: [], events: [], sources: [], updatedAt: null };
 let activeJstFilter = "ALL";
 let searchQuery = "";
@@ -297,33 +303,11 @@ async function detectGps() {
   );
 }
 
-// --- PWA instalacja, udostępnianie, powiadomienia, aktualizacja ---
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  document.getElementById("installBanner")?.classList.remove("hidden");
-});
-
-async function triggerInstall() {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice.catch(() => {});
-    deferredInstallPrompt = null;
-    document.getElementById("installBanner")?.classList.add("hidden");
-    return;
-  }
-  const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  alert(
-    isIos
-      ? "Na iPhonie/iPadzie: kliknij Udostępnij → Dodaj do ekranu początkowego."
-      : "Otwórz menu przeglądarki (⋮) → Zainstaluj aplikację lub Dodaj do ekranu głównego."
-  );
-}
-
+// --- Udostępnianie, powiadomienia, aktualizacja ---
 async function shareApp() {
-  const url = window.location.href;
+  const url = new URL("./", window.location.href).href;
   if (navigator.share) {
-    try { await navigator.share({ title: "LocalWatch (beta)", url }); return; } catch {}
+    try { await navigator.share({ title: APP_TITLE, url }); return; } catch {}
   }
   await navigator.clipboard?.writeText(url).catch(() => {});
   setStatus("Skopiowano link do schowka");
@@ -335,9 +319,12 @@ async function testLocalAlert() {
   if (perm !== "granted") return alert("Brak zgody na powiadomienia.");
   const reg = await navigator.serviceWorker?.ready;
   if (reg?.showNotification) {
-    reg.showNotification("LocalWatch (beta)", { body: "Test powiadomienia lokalnego działa.", icon: "./icon-192.png" });
+    reg.showNotification(APP_TITLE, {
+      body: "Test powiadomienia lokalnego działa.",
+      icon: `./icon-192.png?v=${ASSET_VER}`
+    });
   } else {
-    new Notification("LocalWatch (beta)", { body: "Test powiadomienia lokalnego działa." });
+    new Notification(APP_TITLE, { body: "Test powiadomienia lokalnego działa." });
   }
 }
 
@@ -409,7 +396,7 @@ function isScheduledMeetingTitle(title) {
   if (/^(uchwa[łl][yaę]|protok[oó][łl]|wykaz(\s+(uchwa[łl]|g[łl]osowa[ńn]))?|wyniki\s+g[łl]osowa[ńn]|transmisj|nagranie|rejestr)/i.test(s)) {
     return false;
   }
-  if (/\b(wykaz|lista|zestawienie|komplet)\b.*\bw\s+dniu\b.*\boku\b/i.test(s)) {
+  if (/\b(wykaz|lista|zestawienie|komplet)\b.*\bw\s+dniu\b.*\broku\b/i.test(s)) {
     return false;
   }
   return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
@@ -641,17 +628,17 @@ function getNextUpcomingEvent() {
 
 function exportEventsIcs(events) {
   if (!events.length) return alert("Brak pozycji do eksportu.");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//LocalWatch//PL"];
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//${APP_NAME}//PL`];
   events.slice(0, 30).forEach((ev, i) => {
     const dt = toIcsDate(ev);
     const title = String(getItemTitle(ev)).replace(/[,;\r\n]/g, " ");
-    lines.push("BEGIN:VEVENT", `UID:localwatch-${i}@local`, `DTSTART;VALUE=DATE:${dt}`, `SUMMARY:${title}`, "END:VEVENT");
+    lines.push("BEGIN:VEVENT", `UID:${APP_SLUG}-${i}@local`, `DTSTART;VALUE=DATE:${dt}`, `SUMMARY:${title}`, "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "localwatch-terminarz.ics";
+  a.download = `${APP_SLUG}-terminarz.ics`;
   a.click();
 }
 
@@ -984,11 +971,6 @@ function bindEvents() {
   document.getElementById("viewTourist")?.addEventListener("click", () => setView("tourist"));
   document.getElementById("btnGpsDetect")?.addEventListener("click", detectGps);
 
-  document.getElementById("btnInstallBanner")?.addEventListener("click", triggerInstall);
-  document.getElementById("btnInstallInfo")?.addEventListener("click", triggerInstall);
-  document.getElementById("btnDismissInstall")?.addEventListener("click", () => {
-    document.getElementById("installBanner")?.classList.add("hidden");
-  });
   document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
   document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
   document.getElementById("btnForceUpdate")?.addEventListener("click", forceAppUpdate);
@@ -1052,7 +1034,7 @@ async function loadConfig() {
 function registerServiceWorker() {
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register(`./sw.js?v=${ASSET_VER}`).catch(() => {});
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
   });
 }
 
