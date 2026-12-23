@@ -623,15 +623,15 @@ function renderAirRowHtml(entry, highlightTag = "") {
   const tag = highlightTag || (entry.isNearest ? "najbliższa stacja" : "");
 
   return `
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 0;border-top:1px solid var(--border)">
-      <div style="min-width:0">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap;padding:6px 0;border-top:1px solid var(--border)">
+      <div style="flex:1;min-width:0">
         <div style="font-size:13.5px;font-weight:600;line-height:1.3">
           ${escapeHtml(st.station || st.city || "Stacja GIOŚ")}
           ${tag ? `<span style="font-size:11.5px;font-weight:500;color:var(--muted)"> (${escapeHtml(tag)})</span>` : ""}
         </div>
         <div style="font-size:12.5px;color:var(--muted)">${metrics}</div>
       </div>
-      <span style="display:inline-block;background:${idxColor};color:#fff;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap">
+      <span style="flex-shrink:0;display:inline-block;background:${idxColor};color:#fff;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap">
         ${escapeHtml(idxLabel)}
       </span>
     </div>
