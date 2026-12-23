@@ -30,22 +30,38 @@ const QUICK_LINKS = [
   { code: "PKS", name: "PKS Kłodzko — komunikaty", category: "transport", url: "https://www.pks-klodzko.pl/" }
 ];
 
-async function fetchJson(url, timeoutMs = 12000) {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: { "User-Agent": "LocalWatch/1.0 (+https://github.com/Suaveg/LocalWatch)" }
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (err) {
-    console.warn(`[ALERTS][WARN] ${url}: ${err.message}`);
-    return null;
-  } finally {
-    clearTimeout(timer);
+async function fetchJson(url, timeoutMs = 15000, retries = 1) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, {
+        signal: ctrl.signal,
+        headers: {
+          "User-Agent": "LocalWatch/1.0 (+https://github.com/Suaveg/LocalWatch)",
+          "Accept": "application/json"
+        }
+      });
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.noRetry = res.status >= 400 && res.status < 500;
+        throw err;
+      }
+      return await res.json();
+    } catch (err) {
+      const cause = err.cause?.code || err.cause?.message || "";
+      const detail = cause ? `${err.message} (${cause})` : err.message;
+      if (!err.noRetry && attempt < retries) {
+        await new Promise((r) => setTimeout(r, 800));
+        continue;
+      }
+      console.warn(`[ALERTS][WARN] ${url}: ${detail}`);
+      return null;
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  return null;
 }
 
 function toIsoSafe(val, fallbackHours = 12) {
