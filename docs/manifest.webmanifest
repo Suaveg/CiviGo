@@ -1,5 +1,5 @@
 {
-  "name": "LocalWatch — Powiat Kłodzki",
+  "name": "LocalWatch",
   "short_name": "LocalWatch",
   "description": "Aktualności BIP/eSesja, terminarz sesji i komisji oraz informacje lokalne dla Powiatu Kłodzkiego.",
   "start_url": "./",
