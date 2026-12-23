@@ -50,7 +50,7 @@ const KLODZKO_PLACES_RE =
 
 // --- Narzędzia HTTP i parsowania ---
 
-async function fetchRaw(url, { timeoutMs = 14000, retries = 1, accept = "*/*" } = {}) {
+async function fetchRaw(url, { timeoutMs = 14000, retries = 1, accept = "*/*", headers = {} } = {}) {
   for (let attempt = 0; attempt <= retries; attempt++) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -59,9 +59,10 @@ async function fetchRaw(url, { timeoutMs = 14000, retries = 1, accept = "*/*" } 
         signal: ctrl.signal,
         redirect: "follow",
         headers: {
-          "User-Agent": "Mozilla/5.0 (compatible; LocalWatch/1.2; +https://github.com/Suaveg/LocalWatch)",
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
           "Accept": accept,
-          "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.5"
+          "Accept-Language": "pl-PL,pl;q=0.9,en;q=0.5",
+          ...headers
         }
       });
       if (!res.ok) {
