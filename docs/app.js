@@ -1441,10 +1441,10 @@ function renderRoadsMap() {
   });
 
   const styleByCat = {
-    national: { color: "#dc2626", weight: 4, opacity: 0.9 },
-    regional: { color: "#f59e0b", weight: 3.5, opacity: 0.9 },
-    county: { color: "#2563eb", weight: 3, opacity: 0.85 },
-    municipal: { color: "#16a34a", weight: 2.2, opacity: 0.8 }
+    national: { color: "#dc2626", weight: 8, opacity: 0.92 },
+    regional: { color: "#f59e0b", weight: 7, opacity: 0.92 },
+    county: { color: "#2563eb", weight: 6, opacity: 0.9 },
+    municipal: { color: "#9333ea", weight: 4.5, opacity: 0.88 }
   };
 
   if (activeRoadLayers.dkdw && roadsDkDwGeo) {
