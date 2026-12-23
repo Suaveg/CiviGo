@@ -59,8 +59,8 @@
       "type": "tourist",
       "name": "Parking — Dawna Kopalnia Nowa Ruda",
       "desc": "Parking przy ul. Obozowej 4 dla odwiedzających podziemną trasę.",
-      "lat": 50.5762,
-      "lng": 16.5125,
+      "lat": 50.591023, 
+      "lng": 16.514587,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.5762,16.5125"
     },
     {
