@@ -5,15 +5,17 @@ const SERVICES_FILE = path.resolve("docs/data/services.json");
 const BASE_ORIGIN = "https://klodzko.policja.gov.pl";
 
 const ENTRY_URLS = [
-  `${BASE_ORIGIN}/dkl/twoj-dzielnicowy`,
-  `${BASE_ORIGIN}/dkl/twoja-komenda`,
-  `${BASE_ORIGIN}/`
+  `${BASE_ORIGIN}/dkl/kontakt/twoj-dzielnicowy`
 ];
 
-const MAX_PAGES = 45;
+const MAX_PAGES = 60;
+const MAX_DEPTH = 3;
 
 const RANK_NAME_RE =
-  /\b((?:st\.?\s*post\.|post\.|sierż\.?\s*szt(?:ab)?\.|st\.?\s*sierż\.|sierż\.|asp\.?\s*szt(?:ab)?\.|st\.?\s*asp\.|mł\.?\s*asp\.|asp\.|podkom\.|kom\.)\s*[A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż-]{1,24}\s+[A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż-]{1,30})/g;
+  /(?:^|[^A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])((?:aspirant\s+sztabowy|starszy\s+aspirant|młodszy\s+aspirant|aspirant|sierżant\s+sztabowy|starszy\s+sierżant|sierżant|starszy\s+posterunkowy|posterunkowy|podkomisarz|komisarz|st\.?\s*post\.|post\.|sierż\.?\s*szt(?:ab)?\.|st\.?\s*sierż\.|sierż\.|asp\.?\s*szt(?:ab)?\.|st\.?\s*asp\.|mł\.?\s*asp\.|asp\.|podkom\.|kom\.)\s+([A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż-]{1,24})\s+([A-ZĄĆĘŁŃÓŚŹŻ][A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż-]{1,30}))/gi;
+
+const NON_NAME_RE =
+  /^(policji|policja|komisariat\w*|komend\w*|posterun\w*|rejon\w*|powiat\w*|gmin\w*|miast\w*|ul\.?|tel\.?|kom\.?|adres|wydział|dzielnicow\w*)$/i;
 
 const PHONE_RE =
   /(?:\+48[\s-]?)?(?:47[\s-]?\d{2,3}[\s-]?\d{2,3}[\s-]?\d{2}|[5-8]\d{2}[\s-]?\d{3}[\s-]?\d{3}|74[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2})/g;
@@ -89,12 +91,12 @@ function extractMainHtml(html) {
   const raw = String(html || "");
   const mainMatch =
     raw.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i) ||
-    raw.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i) ||
-    raw.match(/<div\b[^>]*id=["'](?:content|main|tresc|article)["'][^>]*>([\s\S]*?)<\/div>/i);
+    raw.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i);
   const body = mainMatch ? mainMatch[1] : raw;
   return body
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, " ")
     .replace(/<header[\s\S]*?<\/header>/gi, " ")
     .replace(/<nav[\s\S]*?<\/nav>/gi, " ")
     .replace(/<footer[\s\S]*?<\/footer>/gi, " ")
@@ -120,7 +122,7 @@ function getPageTitle(html) {
     .trim();
 }
 
-function extractCandidateLinks(html, baseUrl) {
+function extractCandidateLinks(html, baseUrl, pdfCollector) {
   const out = [];
   const matches = String(html || "").matchAll(/<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi);
   for (const m of matches) {
@@ -129,25 +131,33 @@ function extractCandidateLinks(html, baseUrl) {
     if (!href || /^mailto:|^tel:|^javascript:/i.test(href)) continue;
 
     let abs = "";
+    let pathLower = "";
     try {
       const u = new URL(href, baseUrl);
       if (u.origin !== BASE_ORIGIN) continue;
-      if (/\.(pdf|jpg|jpeg|png|webp|doc|docx|xls|xlsx|zip)$/i.test(u.pathname)) continue;
       u.hash = "";
+      pathLower = u.pathname.toLowerCase();
       abs = u.href;
     } catch {
       continue;
     }
 
-    const hay = `${abs} ${label}`;
-    const isRelevant =
-      /dzielnicow|rejon(?:y|[\s-_]+nr|\s+służbow)|plan\s+działania\s+priorytetow/i.test(hay) ||
-      (/twoj-dzielnicowy/i.test(baseUrl) &&
-        /(komisariat|posterunek|kłodzk|nowa\s+ruda|radk[oó]w|bystrzyc|międzyles|kudow|lewin|polanic|dusznik|szczytn|lądek|stroni)/i.test(
-          hay
-        ));
+    if (/\.pdf$/i.test(pathLower)) {
+      if (pdfCollector && /dzielnicow|rejon/i.test(`${abs} ${label}`) && pdfCollector.length < 10) {
+        pdfCollector.push(abs);
+      }
+      continue;
+    }
+    if (/\.(jpg|jpeg|png|webp|doc|docx|xls|xlsx|zip)$/i.test(pathLower)) continue;
+    if (/\/aktualnosci\/|\/poszukiwani|\/praca\/|\/bip\/|print=1|drukuj/i.test(abs)) continue;
 
-    if (isRelevant) out.push({ url: abs, label });
+    const isPrecinctSection =
+      pathLower.includes("/twoj-dzielnicowy") ||
+      pathLower.includes("/dzielnicow");
+
+    if (isPrecinctSection) {
+      out.push({ url: abs, label });
+    }
   }
   return out;
 }
@@ -190,7 +200,6 @@ function detectUnitId(contextText, pageTitle, pageUrl) {
   for (const src of ordered) {
     const t = String(src || "");
     if (!t) continue;
-    // Najpierw konkretne komisariaty i posterunki (przed ogólnym "Kłodzko")
     for (const rule of UNIT_RULES) {
       if (rule.id === "KPP-KLODZKO") continue;
       if (rule.re.test(t)) return rule.id;
@@ -227,29 +236,36 @@ function parseOfficersFromPage(html, pageUrl, stationDigits) {
   const lines = htmlToLines(mainHtml);
   const text = lines.join("\n");
 
-  const hasContext = /dzielnicow|rejon\s+(?:służbowy\s+)?nr/i.test(`${title} ${pageUrl} ${text}`);
-  if (!hasContext) return [];
-
   const matches = Array.from(text.matchAll(RANK_NAME_RE));
-  if (!matches.length) return [];
+  if (!matches.length) return { officers: [], sampleText: text.replace(/\s+/g, " ").slice(0, 260) };
 
   const officers = [];
   for (let i = 0; i < matches.length; i++) {
     const m = matches[i];
+    const fullName = m[1];
+    const firstName = m[2];
+    const lastName = m[3];
+
+    if (!/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(firstName) || !/^[A-ZĄĆĘŁŃÓŚŹŻ]/.test(lastName)) continue;
+    if (NON_NAME_RE.test(firstName) || NON_NAME_RE.test(lastName)) continue;
+
     const startIdx = m.index ?? 0;
     const prevContext = text.slice(Math.max(0, startIdx - 55), startIdx);
     if (/(komendant|zastępc|naczelnik|kierownik|rzecznik|oficer\s+prasow)/i.test(prevContext)) {
       continue;
     }
 
-    const nextIdx = i + 1 < matches.length ? (matches[i + 1].index ?? text.length) : Math.min(text.length, startIdx + 700);
+    const nextIdx =
+      i + 1 < matches.length
+        ? (matches[i + 1].index ?? text.length)
+        : Math.min(text.length, startIdx + 700);
     const blockStart = Math.max(0, startIdx - 90);
     const blockEnd = Math.min(nextIdx, startIdx + 650);
     const block = text.slice(blockStart, blockEnd);
 
-    const name = normalizeName(m[1]);
+    const name = normalizeName(fullName);
     const phone = pickBestPhone(block, stationDigits);
-    const area = cleanAreaSnippet(block, m[1]);
+    const area = cleanAreaSnippet(block, fullName);
     const unitId = detectUnitId(block, title, pageUrl);
 
     if (!unitId) continue;
@@ -262,7 +278,7 @@ function parseOfficersFromPage(html, pageUrl, stationDigits) {
     });
   }
 
-  return officers;
+  return { officers, sampleText: text.replace(/\s+/g, " ").slice(0, 260) };
 }
 
 async function main() {
@@ -276,14 +292,15 @@ async function main() {
   const stationDigits = new Set(
     services.units.map((u) => digitsOnly(u.stationPhone)).filter(Boolean)
   );
-  // Wyklucz ogólne numery alarmowe/dyżurne KPP z bezpośrednich numerów dzielnicowych
   stationDigits.add("478752222");
   stationDigits.add("478752333");
 
   const visited = new Set();
   const queue = ENTRY_URLS.map((url) => ({ url, depth: 0 }));
   const discoveredLinks = [];
+  const pdfLinks = [];
   const collected = [];
+  let diagSample = "";
 
   while (queue.length > 0 && visited.size < MAX_PAGES) {
     const { url, depth } = queue.shift();
@@ -292,17 +309,20 @@ async function main() {
 
     const page = await fetchPage(url);
     if (!page.ok) {
-      if (depth === 0) {
-        console.warn(`[SERVICES][WARN] ${url}: HTTP ${page.status || page.error}`);
-      }
+      console.warn(`[SERVICES][WARN] ${url}: HTTP ${page.status || page.error}`);
       continue;
     }
 
-    const foundOnPage = parseOfficersFromPage(page.text, page.url, stationDigits);
-    collected.push(...foundOnPage);
+    const { officers, sampleText } = parseOfficersFromPage(page.text, page.url, stationDigits);
+    collected.push(...officers);
+    if ((!diagSample || depth >= 1) && sampleText && diagSample.length < 40) {
+      diagSample = `[${page.url}] ${sampleText}`;
+    } else if (depth === 1 && sampleText && !diagSample.includes("rejon")) {
+      diagSample = `[${page.url}] ${sampleText}`;
+    }
 
-    if (depth < 2) {
-      const links = extractCandidateLinks(page.text, page.url);
+    if (depth < MAX_DEPTH) {
+      const links = extractCandidateLinks(page.text, page.url, pdfLinks);
       for (const l of links) {
         if (discoveredLinks.length < 20 && !discoveredLinks.includes(l.url)) {
           discoveredLinks.push(l.url);
@@ -316,7 +336,6 @@ async function main() {
     await new Promise((r) => setTimeout(r, 150));
   }
 
-  // Grupowanie i deduplikacja po jednostce i nazwisku
   const byUnit = new Map();
   for (const off of collected) {
     const key = off.name
@@ -336,7 +355,6 @@ async function main() {
         url: off.url
       });
     } else {
-      // Jeśli drugi zapis ma numer lub lepszy opis rejonu — uzupełnij
       if (!prev.phone && off.phone) prev.phone = off.phone;
       if ((off.area || "").length > (prev.area || "").length) prev.area = off.area;
     }
@@ -373,8 +391,9 @@ async function main() {
 
   if (totalOfficers === 0) {
     console.warn(
-      `[SERVICES][DIAG] Odwiedzono=${visited.size}, znaleziono=0. Wykryte linki=[${discoveredLinks.slice(0, 8).join(", ")}]`
+      `[SERVICES][DIAG] Odwiedzono=${visited.size}, linki=[${discoveredLinks.slice(0, 8).join(", ")}], pdf=[${pdfLinks.slice(0, 4).join(", ")}]`
     );
+    if (diagSample) console.warn(`[SERVICES][DIAG-TEXT] ${diagSample}`);
   }
 
   if (changed) {
