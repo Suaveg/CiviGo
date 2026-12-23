@@ -1,7 +1,14 @@
 {
-  "updatedAt": "2026-12-23T15:12:55.127Z",
+  "updatedAt": "2026-12-23T15:18:19.630Z",
   "conditions": {
-    "air": null,
+    "air": {
+      "station": "Nowa Ruda, ul. Jeziorna",
+      "pm10": 27,
+      "pm25": 23,
+      "index": "Dobry",
+      "measuredAt": "2026-12-23 16:00:00",
+      "sourceUrl": "https://powietrze.gios.gov.pl/"
+    },
     "hydro": [
       {
         "id": "150160110",
