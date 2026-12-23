@@ -21,16 +21,17 @@ jobs:
           node scripts/build-feed.mjs
           node scripts/build-alerts.mjs
           node scripts/build-services.mjs
+          node scripts/build-events.mjs
 
       - name: Commit updated feed if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/feed-full.json docs/data/alerts.json docs/data/services.json 2>/dev/null || true
+          git add docs/data/feed-full.json docs/data/alerts.json docs/data/services.json docs/data/events.json 2>/dev/null || true
           if ! git diff --staged --quiet; then
             git commit -m "Update LocalWatch feed"
             git pull --rebase --autostash origin main
             git push
           else
-            echo "Brak zmian w docs/data/feed-full.json, alerts.json i services.json"
+            echo "Brak zmian w plikach danych"
           fi
