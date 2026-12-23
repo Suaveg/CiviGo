@@ -156,6 +156,7 @@ let roadsMap = null;
 let roadsLayers = { dkdw: null, mnr: null, parkings: null };
 let userLocationLayer = null;
 let userLocationActive = false;
+let userCoords = null; // { lat, lng, accuracy }
 let activeRoadLayers = { dkdw: true, mnr: true, parkings: true };
 let culturalEventsData = [];
 
