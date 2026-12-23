@@ -1094,8 +1094,7 @@ function renderHelp() {
   const officersCard = document.getElementById("helpResidentOfficersCard");
   const officersEl = document.getElementById("helpOfficersList");
 
-  if (scope) scope.textContent = `Tryb: ${isResident ? "Mieszkaniec" : "Turysta"} • Wybrane gminy: ${formatJstList(allowed)}`;
-
+  if (scope) scope.textContent = `Tryb: ${isResident ? "Dla Mieszkańca" : "Dla Turysty"} • Wybrane gminy: ${formatJstList(allowed)}`;
   if (commonEl) {
     const emergency = Array.isArray(servicesData?.emergency) && servicesData.emergency.length
       ? servicesData.emergency
