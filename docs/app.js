@@ -1309,8 +1309,20 @@ function renderTouristPlaces() {
     } else {
       listEl.innerHTML = filtered
         .map((p) => {
+          const safeMapUrl = sanitizeUrl(p.mapUrl || "");
           const safeUrl = sanitizeUrl(p.url || "");
           const jstName = getJstMeta(mapCodeToJst(p.jst)).name;
+          const links = [
+            safeMapUrl
+              ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeMapUrl)}" target="_blank" rel="noopener">Mapa ↗</a>`
+              : "",
+            safeUrl
+              ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Strona ↗</a>`
+              : ""
+          ]
+            .filter(Boolean)
+            .join("");
+
           return `
             <article class="item-card">
               <div class="item-meta">
@@ -1320,7 +1332,7 @@ function renderTouristPlaces() {
               <h3 class="item-title">${escapeHtml(p.name || "Obiekt")}</h3>
               ${p.desc ? `<p class="item-summary">${escapeHtml(p.desc)}</p>` : ""}
               ${p.address ? `<div class="help-sub" style="margin-bottom:6px">${escapeHtml(p.address)}</div>` : ""}
-              ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Więcej ↗</a>` : ""}
+              ${links ? `<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:6px">${links}</div>` : ""}
             </article>
           `;
         })
