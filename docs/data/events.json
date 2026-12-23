@@ -1,0 +1,55 @@
+{
+  "updatedAt": "2026-12-23",
+  "events": [
+    {
+      "id": "mkl-2026-12-26-dowiedz-sie-wiecej-raquo-informacja",
+      "jst": "MKL",
+      "iso": "2026-12-26",
+      "date": "26.12.2026",
+      "title": "Dowiedz się więcej &raquo; Informacja",
+      "place": "Muzeum Ziemi Kłodzkiej",
+      "category": "culture",
+      "url": "https://www.muzeum.klodzko.pl/n/informacja/"
+    },
+    {
+      "id": "mkl-2027-01-14-dowiedz-sie-wiecej-raquo-uroczystosc",
+      "jst": "MKL",
+      "iso": "2027-01-14",
+      "date": "14.01.2027 17:00",
+      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH – 14 stycznia 2027",
+      "place": "Muzeum Ziemi Kłodzkiej",
+      "category": "culture",
+      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-14-stycznia-2027/"
+    },
+    {
+      "id": "mkl-2027-02-11-dowiedz-sie-wiecej-raquo-uroczystosc",
+      "jst": "MKL",
+      "iso": "2027-02-11",
+      "date": "11.02.2027 17:00",
+      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH = 11 lutego 2027",
+      "place": "Muzeum Ziemi Kłodzkiej",
+      "category": "culture",
+      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-11-lutego-2027/"
+    },
+    {
+      "id": "mkl-2027-03-11-dowiedz-sie-wiecej-raquo-uroczystosc",
+      "jst": "MKL",
+      "iso": "2027-03-11",
+      "date": "11.03.2027",
+      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH – 11 marca 2027",
+      "place": "Muzeum Ziemi Kłodzkiej",
+      "category": "culture",
+      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-11-marca-2027/"
+    },
+    {
+      "id": "mkl-2027-04-15-dowiedz-sie-wiecej-raquo-uroczystosc",
+      "jst": "MKL",
+      "iso": "2027-04-15",
+      "date": "15.04.2027 17:00",
+      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH – 15 kwietnia 2027",
+      "place": "Muzeum Ziemi Kłodzkiej",
+      "category": "culture",
+      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-15-kwietnia-2027/"
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T17:24:22.355Z",
+  "updatedAt": "2026-12-23T20:07:00.281Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 14,
-        "pm25": 12,
+        "pm10": 12,
+        "pm25": 10,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-23 18:00:00",
+        "measuredAt": "2026-12-23 20:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 27,
-        "pm25": 21,
+        "pm10": 19,
+        "pm25": 16,
         "index": "Dobry",
-        "measuredAt": "2026-12-23 18:00:00",
+        "measuredAt": "2026-12-23 20:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 19,
-        "pm25": 15,
+        "pm10": 29,
+        "pm25": 22,
         "index": "Dobry",
-        "measuredAt": "2026-12-23 18:00:00",
+        "measuredAt": "2026-12-23 20:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -49,50 +49,50 @@
         "id": "150160110",
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
-        "waterLevelCm": 120,
-        "measuredAt": "2026-12-23 16:50:00"
+        "waterLevelCm": 119,
+        "measuredAt": "2026-12-23 19:20:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 102,
-        "measuredAt": "2026-12-23 16:50:00"
+        "measuredAt": "2026-12-23 19:20:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
         "waterLevelCm": 114,
-        "measuredAt": "2026-12-23 16:50:00"
+        "measuredAt": "2026-12-23 19:20:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 116,
-        "measuredAt": "2026-12-23 16:50:00"
+        "measuredAt": "2026-12-23 19:20:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
         "waterLevelCm": 45,
-        "measuredAt": "2026-12-23 16:50:00"
+        "measuredAt": "2026-12-23 19:20:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
         "waterLevelCm": 82,
-        "measuredAt": "2026-12-23 16:50:00"
+        "measuredAt": "2026-12-23 19:20:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 56,
-        "measuredAt": "2026-12-23 16:50:00"
+        "measuredAt": "2026-12-23 19:20:00"
       }
     ]
   },
@@ -149,8 +149,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-23T17:24:20.201Z",
-      "expiresAt": "2026-12-24T17:24:20.201Z"
+      "publishedAt": "2026-12-23T20:06:51.155Z",
+      "expiresAt": "2026-12-24T20:06:51.155Z"
     },
     {
       "id": "kd-d90-pociag-nr-66651-relacji-wroc-aw-g-godz-04",
@@ -167,26 +167,62 @@
       "summary": "Pociąg nr 66651 relacji Wrocław Gł. (godz. 04:20) – Ziębice (godz. 05:08) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D90",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T17:24:20.206Z",
-      "expiresAt": "2026-12-23T21:24:20.206Z"
+      "publishedAt": "2026-12-23T20:06:50.907Z",
+      "expiresAt": "2026-12-24T00:06:50.907Z"
     },
     {
-      "id": "kd-d92-pociag-nr-66935-relacji-g-uszyca-godz-13-41",
+      "id": "kd-kd-pociag-nr-69819-relacji-kamieniec-zabkowicki",
       "category": "transport",
       "severity": "warn",
       "scope": [
-        "ALL"
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 69819 relacji Kamieniec Ząbkowicki (godz. 19:29) – Kudowa Zdrój (godz. 20:40) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu Opóźnienie wtórne",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-23T20:06:50.907Z",
+      "expiresAt": "2026-12-24T00:06:50.907Z"
+    },
+    {
+      "id": "kd-d91-pociag-nr-69819-relacji-kamieniec-zabkowicki",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (D91): utrudnienia w ruchu",
+      "summary": "Pociąg nr 69819 relacji Kamieniec Ząbkowicki (godz. 19:29) – Kudowa Zdrój (godz. 20:40) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D91",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-23T20:06:50.907Z",
+      "expiresAt": "2026-12-24T00:06:50.907Z"
+    },
+    {
+      "id": "kd-d92-pociag-nr-69819-relacji-kamieniec-zabkowicki",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "KUD"
       ],
       "audience": [
         "resident",
         "tourist"
       ],
       "title": "Koleje Dolnośląskie (D92): utrudnienia w ruchu",
-      "summary": "Pociąg nr 66935 relacji głuszyca (godz. 13:41) – Legnica (godz. 15:26) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
+      "summary": "Pociąg nr 69819 relacji Kamieniec Ząbkowicki (godz. 19:29) – Kudowa Zdrój (godz. 20:40) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T17:24:20.206Z",
-      "expiresAt": "2026-12-23T21:24:20.206Z"
+      "publishedAt": "2026-12-23T20:06:50.907Z",
+      "expiresAt": "2026-12-24T00:06:50.907Z"
     },
     {
       "id": "gopr-sudety-2026-12-23",
@@ -200,11 +236,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -2,9 °C • Czarna Góra: 2 °C • Międzygórze: 2,3 °C • Zieleniec: -1 °C • Karłów: 0,1 °C • Sokolec: 0,1 °C",
+      "summary": "Śnieżnik: -2,3 °C • Czarna Góra: 2 °C • Międzygórze: 2,3 °C • Zieleniec: -1 °C • Karłów: 0,1 °C • Sokolec: 0,1 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-23T17:24:18.512Z",
-      "expiresAt": "2026-12-23T23:24:18.512Z"
+      "publishedAt": "2026-12-23T20:06:49.445Z",
+      "expiresAt": "2026-12-24T02:06:49.445Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -221,8 +257,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-23T17:24:18.506Z",
-      "expiresAt": "2026-12-24T17:24:18.507Z"
+      "publishedAt": "2026-12-23T20:06:49.847Z",
+      "expiresAt": "2026-12-24T20:06:49.847Z"
     }
   ],
   "quickLinks": [
