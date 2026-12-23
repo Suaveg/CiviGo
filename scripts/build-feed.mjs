@@ -541,15 +541,15 @@ async function fetchSource(source) {
 
   if (extracted.length === 0) {
     const rawLinks = page.html.match(/<a\b[^>]*href=["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) || [];
-    const cleanedHtml = stripChromeSections(page.html);
-    const afterStripLinks = cleanedHtml.match(/<a\b[^>]*href=["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) || [];
-    const pick = afterStripLinks.length ? afterStripLinks : rawLinks;
+    const noScriptLinks = stripScriptsAndStyles(page.html).match(/<a\b[^>]*href=["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) || [];
+    const noChromeLinks = stripChromeSections(page.html).match(/<a\b[^>]*href=["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) || [];
+    const pick = noScriptLinks.length ? noScriptLinks : rawLinks;
     const sample = pick.slice(0, 6).map((a) => {
       const hm = a.match(/href=["']([^"']+)["']/i);
       return `"${stripTags(a).slice(0, 45)}" -> ${hm ? hm[1] : "?"}`;
     });
     console.warn(
-      `[DIAG] ${source.code}: 0 wpisów (html=${page.html.length} B, <a>=${rawLinks.length}, po stripChrome=${afterStripLinks.length}, finalUrl=${page.finalUrl})`
+      `[DIAG] ${source.code}: 0 wpisów (html=${page.html.length} B, raw<a>=${rawLinks.length}, po script/style=${noScriptLinks.length}, po nav/footer=${noChromeLinks.length}, finalUrl=${page.finalUrl})`
     );
     if (sample.length) {
       console.warn(`[DIAG-SAMPLE] ${source.code}: ${sample.join(" | ")}`);
