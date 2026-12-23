@@ -1,6 +1,6 @@
 {
-  "ts": 1798009554,
-  "updated_label": "23.12.2026 08:05",
+  "ts": 1798011606,
+  "updated_label": "23.12.2026 08:40",
   "sources": [
     {
       "code": "ES-MNR",
@@ -224,6 +224,15 @@
       "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
       "s": "BIP-MNR",
       "d": "18.12.2026 11:56",
+      "iso": "2026-12-18",
+      "t": "OGŁOSZENIE w sprawie przystąpienia do sporządzenia miejscowego planu zagospodarowania przestrzennego dla strefy gospodarczej przy ul. Słupieckiej w Nowej Rudzie wraz z prognozą oddziaływania na środowisko",
+      "summary": "",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=194&id=11963"
+    },
+    {
+      "id": "BIP-MNR-aHR0cHM6Ly9ub3dh",
+      "s": "BIP-MNR",
+      "d": "18.12.2026 08:11",
       "iso": "2026-12-18",
       "t": "Informacja o wyniku przetargu - os. Wojska POlskiego (działka budowlana)",
       "summary": "",
