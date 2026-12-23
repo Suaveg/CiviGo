@@ -1,0 +1,14 @@
+{
+  "updatedAt": "2026-12-23",
+  "events": [
+    {
+      "id": "mnr-2027-01-10-przyklad",
+      "jst": "MNR",
+      "iso": "2027-01-10",
+      "date": "10.01.2027 18:00",
+      "title": "Nazwa wydarzenia",
+      "place": "Miejski Ośrodek Kultury, ul. Strzelecka 2a",
+      "url": "https://mok.nowaruda.pl/..."
+    }
+  ]
+}
