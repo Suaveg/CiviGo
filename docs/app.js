@@ -1,4 +1,4 @@
-const APP_VERSION = "1.0.6 beta";
+const APP_VERSION = "1.1.0 beta";
 const STORAGE_KEY = "localwatch_prefs_v1";
 const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
 const THEME_KEY = "localwatch_theme_v1";
