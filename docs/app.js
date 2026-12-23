@@ -1170,12 +1170,12 @@ function renderConfig() {
   const isResident = state.activeView === "resident";
   const selected = getActiveJst();
 
-  if (title) title.textContent = isResident ? "Gminy — tryb Mieszkaniec" : "Gminy — tryb Turysta";
-  if (desc) {
-    desc.textContent = isResident
-      ? "Wybierz gminy dla aktualności BIP/eSesji, kalendarza, alertów, dróg i pomocy. Ustawienia są oddzielne od trybu Turysty."
-      : "Wybierz gminy, które odwiedzasz — dla alertów, katalogu miejsc, dróg i numerów pomocowych. Nie zmienia to ustawień Mieszkańca.";
-  }
+  if (title) title.textContent = isResident ? "Gminy — Dla Mieszkańca" : "Gminy — Dla Turysty";
+if (desc) {
+  desc.textContent = isResident
+    ? "Wybierz gminy dla aktualności BIP/eSesji, kalendarza, alertów, dróg i pomocy. Ustawienia są oddzielne od trybu Dla Turysty."
+    : "Wybierz gminy, które odwiedzasz — dla alertów, katalogu miejsc, dróg i numerów pomocowych. Nie zmienia to ustawień trybu Dla Mieszkańca.";
+}
 
   wrap.innerHTML = `
     <div class="jst-grid">
