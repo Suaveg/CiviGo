@@ -3,11 +3,17 @@
 <head>
   <script>
     (function () {
-      const isStandalone =
-        window.matchMedia('(display-mode: standalone)').matches ||
-        window.navigator.standalone === true;
-      if (isStandalone) {
-        window.location.replace('./');
+      const mq = window.matchMedia('(display-mode: standalone)');
+      function redirectIfStandalone() {
+        if (mq.matches || window.navigator.standalone === true) {
+          window.location.replace('./');
+        }
+      }
+      redirectIfStandalone();
+      if (mq.addEventListener) {
+        mq.addEventListener('change', redirectIfStandalone);
+      } else if (mq.addListener) {
+        mq.addListener(redirectIfStandalone);
       }
     })();
   </script>
