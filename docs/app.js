@@ -1568,9 +1568,14 @@ function renderRoadsMap() {
         fillColor: p.type === "spp" ? "#0284c7" : "#7c3aed",
         fillOpacity: 0.9
       });
+      const distLabel = userCoords
+        ? formatDistanceLabel(distanceMeters(userCoords.lat, userCoords.lng, p.lat, p.lng))
+        : "";
+
       marker.bindPopup(`
         <div style="font-size:13px;line-height:1.4">
           <strong>${escapeHtml(p.name)}</strong> (${badge})<br/>
+          ${distLabel ? `<div style="font-weight:600;color:#2563eb;margin:2px 0">Odległość: ${escapeHtml(distLabel)}</div>` : ""}
           ${p.desc ? `<span style="color:#475569">${escapeHtml(p.desc)}</span><br/>` : ""}
           ${safeMap ? `<a href="${escapeHtml(safeMap)}" target="_blank" rel="noopener">Nawiguj w Google Maps ↗</a>` : ""}
         </div>
