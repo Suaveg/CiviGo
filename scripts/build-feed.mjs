@@ -422,73 +422,79 @@ function isJunkTitle(title) {
 
 function extractItemsFromHtml(rawHtml, source, options = {}) {
   const allowHubs = Boolean(options.allowHubs);
-  const html = stripChromeSections(rawHtml);
-  const results = [];
-  const seenUrls = new Set();
-  const seenTitles = new Set();
   const baseUrl = options.baseUrl || source.url;
   const mode = String(source.mode || "auto").toLowerCase();
 
-  const anchorRegex = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
-  let match;
+  const runExtract = (html) => {
+    const results = [];
+    const seenUrls = new Set();
+    const seenTitles = new Set();
 
-  while ((match = anchorRegex.exec(html)) !== null) {
-    const rawHref = match[1];
-    const title = stripTags(match[2]);
+    const anchorRegex = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    let match;
 
-    if (isJunkTitle(title)) continue;
-    if (!allowHubs && SECTION_HUB_REGEX.test(title)) continue;
+    while ((match = anchorRegex.exec(html)) !== null) {
+      const rawHref = match[1];
+      const title = stripTags(match[2]);
 
-    const url = resolveUrl(rawHref, baseUrl);
-    if (!url || seenUrls.has(url)) continue;
+      if (isJunkTitle(title)) continue;
+      if (!allowHubs && SECTION_HUB_REGEX.test(title)) continue;
 
-    const titleKey = title.toLowerCase();
-    if (!allowHubs && seenTitles.has(titleKey)) continue;
+      const url = resolveUrl(rawHref, baseUrl);
+      if (!url || seenUrls.has(url)) continue;
 
-    if (mode === "biuletyn_net") {
-      if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
-      if (/cid=19&bsc=N$/i.test(url)) continue;
-    } else if (mode === "esesja") {
-      if (/redakt\.pl|atlas\.esesja\.pl|\/logowanie|\/rejestracja|\/kadencje/i.test(url)) continue;
-      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
-        continue;
+      const titleKey = title.toLowerCase();
+      if (!allowHubs && seenTitles.has(titleKey)) continue;
+
+      if (mode === "biuletyn_net") {
+        if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
+        if (/cid=19&bsc=N$/i.test(url)) continue;
+      } else if (mode === "esesja") {
+        if (/redakt\.pl|atlas\.esesja\.pl|\/logowanie|\/rejestracja|\/kadencje/i.test(url)) continue;
+        if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
+          continue;
+        }
+      } else if (mode === "posiedzenia") {
+        if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|komisj|interpelacj|rada|action=)/i.test(url + " " + title)) {
+          continue;
+        }
+      } else if (mode === "bip_rejestr") {
+        if (!sameHostname(url, baseUrl) && !/\.pdf(\?|$)/i.test(url)) continue;
+        if (!/\/\d{2,}\//i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
+        if (/rejestr-zmian-stron|jak-przegladac-bip/i.test(url)) continue;
+      } else {
+        if (!sameHostname(url, baseUrl) && !/\.pdf(\?|$)/i.test(url)) continue;
+        if (/(\/kontakt|\/dane-kontaktowe|\/kierownictwo|\/godziny-pracy|\/polityka|\/deklaracja|\/mapa-strony|\/mapa-serwisu|\/mapa-biuletynu|\/redakcja|\/instrukcja|\/pomoc|rejestr-zmian(?:\.html)?\/?$|logowanie|rejestracja|\/szukaj|\?page=)/i.test(url)) {
+          continue;
+        }
       }
-    } else if (mode === "posiedzenia") {
-      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|komisj|interpelacj|rada|action=)/i.test(url + " " + title)) {
-        continue;
-      }
-    } else if (mode === "bip_rejestr") {
-      if (!sameHostname(url, baseUrl) && !/\.pdf(\?|$)/i.test(url)) continue;
-      if (!/\/\d{2,}\//i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
-      if (/rejestr-zmian-stron|jak-przegladac-bip/i.test(url)) continue;
-    } else {
-      if (!sameHostname(url, baseUrl) && !/\.pdf(\?|$)/i.test(url)) continue;
-      if (/(\/kontakt|\/dane-kontaktowe|\/kierownictwo|\/godziny-pracy|\/polityka|\/deklaracja|\/mapa-strony|\/mapa-serwisu|\/mapa-biuletynu|\/redakcja|\/instrukcja|\/pomoc|rejestr-zmian(?:\.html)?\/?$|logowanie|rejestracja|\/szukaj|\?page=)/i.test(url)) {
-        continue;
-      }
+
+      const startIdx = Math.max(0, match.index - 220);
+      const endIdx = Math.min(html.length, anchorRegex.lastIndex + 220);
+      const contextText = stripTags(html.slice(startIdx, endIdx));
+      const parsedDate = parseDateFromText(title) || parseDateFromText(contextText);
+
+      seenUrls.add(url);
+      seenTitles.add(titleKey);
+      results.push({
+        id: makeItemId(source.code, url),
+        s: source.code,
+        d: parsedDate ? parsedDate.label : "",
+        iso: parsedDate ? parsedDate.iso : "",
+        t: title,
+        summary: "",
+        u: url
+      });
+
+      if (results.length >= 35) break;
     }
 
-    const startIdx = Math.max(0, match.index - 220);
-    const endIdx = Math.min(html.length, anchorRegex.lastIndex + 220);
-    const contextText = stripTags(html.slice(startIdx, endIdx));
-    const parsedDate = parseDateFromText(title) || parseDateFromText(contextText);
+    return results;
+  };
 
-    seenUrls.add(url);
-    seenTitles.add(titleKey);
-    results.push({
-      id: makeItemId(source.code, url),
-      s: source.code,
-      d: parsedDate ? parsedDate.label : "",
-      iso: parsedDate ? parsedDate.iso : "",
-      t: title,
-      summary: "",
-      u: url
-    });
-
-    if (results.length >= 35) break;
-  }
-
-  return results;
+  const primary = runExtract(stripChromeSections(rawHtml));
+  if (primary.length > 0 || allowHubs) return primary;
+  return runExtract(stripScriptsAndStyles(rawHtml));
 }
 
 async function fetchPowiatSubsections(rootHtml, source) {
