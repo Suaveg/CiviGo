@@ -2,54 +2,114 @@
   "updatedAt": "2026-12-23",
   "events": [
     {
-      "id": "mkl-2026-12-26-dowiedz-sie-wiecej-raquo-informacja",
-      "jst": "MKL",
-      "iso": "2026-12-26",
-      "date": "26.12.2026",
-      "title": "Dowiedz się więcej &raquo; Informacja",
-      "place": "Muzeum Ziemi Kłodzkiej",
+      "id": "rad-2026-12-23-28-grudnia-dniem-wolnym-w-gckibp-w-r",
+      "jst": "RAD",
+      "iso": "2026-12-23",
+      "date": "23.12.2026 23:12",
+      "title": "28 grudnia dniem wolnym w GCKiBP w Radkowie",
+      "place": "GCKiBP / GCKSiT Radków",
       "category": "culture",
-      "url": "https://www.muzeum.klodzko.pl/n/informacja/"
+      "url": "https://gckibpradkow.naszastrona.net/"
     },
     {
-      "id": "mkl-2027-01-14-dowiedz-sie-wiecej-raquo-uroczystosc",
-      "jst": "MKL",
-      "iso": "2027-01-14",
-      "date": "14.01.2027 17:00",
-      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH – 14 stycznia 2027",
-      "place": "Muzeum Ziemi Kłodzkiej",
+      "id": "pol-2026-12-27-koncert-koled",
+      "jst": "POL",
+      "iso": "2026-12-27",
+      "date": "27.12.2026 15:00",
+      "title": "Koncert kolęd",
+      "place": "Teatr Zdrojowy Polanica-Zdrój",
       "category": "culture",
-      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-14-stycznia-2027/"
+      "url": "https://teatr.polanica.pl/koncert-koled-4/"
     },
     {
-      "id": "mkl-2027-02-11-dowiedz-sie-wiecej-raquo-uroczystosc",
-      "jst": "MKL",
-      "iso": "2027-02-11",
-      "date": "11.02.2027 17:00",
-      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH = 11 lutego 2027",
-      "place": "Muzeum Ziemi Kłodzkiej",
+      "id": "rad-2026-12-28-czytaj-dalej-na-temat-28-grudnia-dni",
+      "jst": "RAD",
+      "iso": "2026-12-28",
+      "date": "28.12.2026",
+      "title": "czytaj dalej na temat: 28 grudnia dniem wolnym w GCKiBP w Radkowie",
+      "place": "GCKiBP / GCKSiT Radków",
       "category": "culture",
-      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-11-lutego-2027/"
+      "url": "https://gckibpradkow.naszastrona.net/n,28-grudnia-dniem-wolnym-w-gckibp-w-radkowie"
     },
     {
-      "id": "mkl-2027-03-11-dowiedz-sie-wiecej-raquo-uroczystosc",
-      "jst": "MKL",
-      "iso": "2027-03-11",
-      "date": "11.03.2027",
-      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH – 11 marca 2027",
-      "place": "Muzeum Ziemi Kłodzkiej",
+      "id": "len-2026-12-28-ferie-swiateczne-w-lewinie-w-krainie",
+      "jst": "LEN",
+      "iso": "2026-12-28",
+      "date": "28.12.2026",
+      "title": "Ferie świąteczne w Lewinie. W krainie Astrid Lindgren 28- R.",
+      "place": "GOKiB Lewin Kłodzki",
       "category": "culture",
-      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-11-marca-2027/"
+      "url": "https://goklewinklodzki.pl/2026/12/18/ferie-swiateczne-w-lewinie-w-krainie-astrid-lindgren-28-30-12-2026-r/"
     },
     {
-      "id": "mkl-2027-04-15-dowiedz-sie-wiecej-raquo-uroczystosc",
-      "jst": "MKL",
-      "iso": "2027-04-15",
-      "date": "15.04.2027 17:00",
-      "title": "Dowiedz się więcej &raquo; Uroczystości z okazji Jubileuszu 45-lecia PTH – 15 kwietnia 2027",
-      "place": "Muzeum Ziemi Kłodzkiej",
+      "id": "pol-2027-01-23-operetkowy-koncert-noworoczny",
+      "jst": "POL",
+      "iso": "2027-01-23",
+      "date": "23.01.2027 15:00",
+      "title": "Operetkowy Koncert Noworoczny",
+      "place": "Teatr Zdrojowy Polanica-Zdrój",
       "category": "culture",
-      "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-15-kwietnia-2027/"
+      "url": "https://teatr.polanica.pl/operetkowy-koncert-noworoczny/"
+    },
+    {
+      "id": "gkl-2027-02-02-nasze-boiska",
+      "jst": "GKL",
+      "iso": "2027-02-02",
+      "date": "02.02.2027",
+      "title": "NASZE BOISKA",
+      "place": "OKSiR Gminy Kłodzko",
+      "category": "culture",
+      "url": "https://oksirgk.pl/nasze-boiska/"
+    },
+    {
+      "id": "gkl-2027-03-28-lorem-ipsum",
+      "jst": "GKL",
+      "iso": "2027-03-28",
+      "date": "28.03.2027",
+      "title": "LOREM IPSUM",
+      "place": "OKSiR Gminy Kłodzko",
+      "category": "culture",
+      "url": "https://oksirgk.pl/rekreacja1/"
+    },
+    {
+      "id": "gkl-2027-03-28-lorem-ipsum-2",
+      "jst": "GKL",
+      "iso": "2027-03-28",
+      "date": "28.03.2027",
+      "title": "LOREM IPSUM 2",
+      "place": "OKSiR Gminy Kłodzko",
+      "category": "culture",
+      "url": "https://oksirgk.pl/sport2/"
+    },
+    {
+      "id": "gkl-2027-03-28-lorem-ipsum-3",
+      "jst": "GKL",
+      "iso": "2027-03-28",
+      "date": "28.03.2027",
+      "title": "LOREM IPSUM 3",
+      "place": "OKSiR Gminy Kłodzko",
+      "category": "culture",
+      "url": "https://oksirgk.pl/sport3/"
+    },
+    {
+      "id": "gkl-2027-03-30-komunikat-zmamkniete-obiekty-sportow",
+      "jst": "GKL",
+      "iso": "2027-03-30",
+      "date": "30.03.2027",
+      "title": "KOMUNIKAT – ZMAMKNIĘTE OBIEKTY SPORTOWE",
+      "place": "OKSiR Gminy Kłodzko",
+      "category": "culture",
+      "url": "https://oksirgk.pl/komunikat-zmamkniete-obiekty-sportowe/"
+    },
+    {
+      "id": "pol-2027-04-04-xxviii-miedzynarodowy-festiwal-kalej",
+      "jst": "POL",
+      "iso": "2027-04-04",
+      "date": "04.04.2027",
+      "title": "XXVIII Międzynarodowy Festiwal Kalejdoskop Talentów",
+      "place": "Teatr Zdrojowy Polanica-Zdrój",
+      "category": "culture",
+      "url": "https://teatr.polanica.pl/xxviii-miedzynarodowy-festiwal-kalejdoskop-talentow/"
     }
   ]
 }
