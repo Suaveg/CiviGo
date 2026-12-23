@@ -515,6 +515,29 @@ async function fetchPowiatSubsections(rootHtml, source) {
   return collected;
 }
 
+async function fetchSubUrls(source, baseUrl) {
+  const subUrls = Array.isArray(source?.subUrls) ? source.subUrls : [];
+  if (!subUrls.length) return [];
+
+  const collected = [];
+  const seenUrls = new Set();
+
+  for (const rel of subUrls.slice(0, 4)) {
+    const target = resolveUrl(rel, baseUrl);
+    if (!target || seenUrls.has(target)) continue;
+    seenUrls.add(target);
+
+    const page = await fetchPage(target, 10000);
+    if (!page.ok || !page.html) continue;
+
+    const items = extractItemsFromHtml(page.html, source, { baseUrl: page.finalUrl });
+    for (const it of items) {
+      if (!collected.some((x) => x.u === it.u)) collected.push(it);
+    }
+  }
+  return collected;
+}
+
 async function fetchSource(source) {
   if (!source?.url) return null;
   const page = await fetchPage(source.url, 12000);
