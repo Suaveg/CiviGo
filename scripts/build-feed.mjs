@@ -492,9 +492,7 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
     return results;
   };
 
-  const primary = runExtract(stripChromeSections(rawHtml));
-  if (primary.length > 0 || allowHubs) return primary;
-  return runExtract(stripScriptsAndStyles(rawHtml));
+  return runExtract(stripChromeSections(rawHtml));
 }
 
 async function fetchPowiatSubsections(rootHtml, source) {
