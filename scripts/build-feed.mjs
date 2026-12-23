@@ -538,22 +538,29 @@ async function fetchSource(source) {
   }
 
   if (extracted.length === 0) {
-    const rawLinks = page.html.match(/<a\b[^>]*href=["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) || [];
-    const noScriptLinks = stripScriptsAndStyles(page.html).match(/<a\b[^>]*href=["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) || [];
-    const noChromeLinks = stripChromeSections(page.html).match(/<a\b[^>]*href=["'][^"']+["'][^>]*>[\s\S]*?<\/a>/gi) || [];
-    const pick = noScriptLinks.length ? noScriptLinks : rawLinks;
-    const sample = pick.slice(0, 6).map((a) => {
-      const hm = a.match(/href=["']([^"']+)["']/i);
-      return `"${stripTags(a).slice(0, 45)}" -> ${hm ? hm[1] : "?"}`;
-    });
+    const bodyHtml = stripChromeSections(page.html);
+    const bodyText = stripTags(bodyHtml).slice(0, 260);
+    const tables = (bodyHtml.match(/<table\b/gi) || []).length;
+    const onclicks = (bodyHtml.match(/\bonclick=/gi) || []).length;
+    const hints = [];
+    if (/__NEXT_DATA__|__NUXT__|window\.__/i.test(page.html)) hints.push("SSR-JSON");
+    if (/application\/json|application\/ld\+json/i.test(page.html)) hints.push("script-JSON");
+    if (/\/api\/|wp-json|rejestr/i.test(page.html)) hints.push("API/rejestr");
+    const apiUrls = Array.from(
+      new Set((page.html.match(/https?:\/\/[^"'\\\s<>]+\/api\/[^"'\\\s<>]+|\/api\/[a-z0-9/_-]+/gi) || []))
+    ).slice(0, 4);
+
     console.warn(
-      `[DIAG] ${source.code}: 0 wpisów (html=${page.html.length} B, raw<a>=${rawLinks.length}, po script/style=${noScriptLinks.length}, po nav/footer=${noChromeLinks.length}, finalUrl=${page.finalUrl})`
+      `[DIAG] ${source.code}: 0 wpisów (html=${page.html.length} B, bodyHtml=${bodyHtml.length} B, table=${tables}, onclick=${onclicks}, hints=[${hints.join(",")}], finalUrl=${page.finalUrl})`
     );
-    if (sample.length) {
-      console.warn(`[DIAG-SAMPLE] ${source.code}: ${sample.join(" | ")}`);
+    if (apiUrls.length) {
+      console.warn(`[DIAG-API] ${source.code}: ${apiUrls.join(" | ")}`);
     }
+    console.warn(`[DIAG-TEXT] ${source.code}: ${bodyText || "(pusty tekst poza nav/footer)"}`);
   } else {
-    console.log(`[OK] ${source.code}: pobrano ${extracted.length} wpisów`);
+    const withDate = extracted.filter((x) => hasFullYearDate(x.d)).length;
+    const preview = extracted.slice(0, 2).map((x) => `"${x.t.slice(0, 45)}"`).join(" | ");
+    console.log(`[OK] ${source.code}: ${extracted.length} wpisów (z datą: ${withDate}) -> ${preview}`);
   }
   return extracted;
 }
