@@ -1,0 +1,31 @@
+name: Sync app version
+
+on:
+  push:
+    paths:
+      - docs/version.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/sync-version.mjs
+      - name: Commit updated version files
+        run: |
+          git add docs/manifest.json docs/sw.js docs/app-meta.js docs/index.html docs/install.html
+          if git diff --cached --quiet; then
+            echo "Brak zmian do zapisania."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync app name and version [skip ci]"
+          git push
