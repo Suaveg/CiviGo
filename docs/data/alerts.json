@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T20:15:19.963Z",
+  "updatedAt": "2026-12-23T20:22:57.934Z",
   "conditions": {
     "air": [
       {
@@ -149,80 +149,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-23T20:15:13.659Z",
-      "expiresAt": "2026-12-24T20:15:13.659Z"
-    },
-    {
-      "id": "kd-d90-pociag-nr-66651-relacji-wroc-aw-g-godz-04",
-      "category": "transport",
-      "severity": "warn",
-      "scope": [
-        "ALL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (D90): utrudnienia w ruchu",
-      "summary": "Pociąg nr 66651 relacji Wrocław Gł. (godz. 04:20) – Ziębice (godz. 05:08) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D90",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T20:15:14.118Z",
-      "expiresAt": "2026-12-24T00:15:14.118Z"
-    },
-    {
-      "id": "kd-kd-pociag-nr-69819-relacji-kamieniec-zabkowicki",
-      "category": "transport",
-      "severity": "warn",
-      "scope": [
-        "KUD"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
-      "summary": "Pociąg nr 69819 relacji Kamieniec Ząbkowicki (godz. 19:29) – Kudowa Zdrój (godz. 20:40) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu Opóźnienie wtórne",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T20:15:14.118Z",
-      "expiresAt": "2026-12-24T00:15:14.118Z"
-    },
-    {
-      "id": "kd-d91-pociag-nr-69819-relacji-kamieniec-zabkowicki",
-      "category": "transport",
-      "severity": "warn",
-      "scope": [
-        "KUD"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (D91): utrudnienia w ruchu",
-      "summary": "Pociąg nr 69819 relacji Kamieniec Ząbkowicki (godz. 19:29) – Kudowa Zdrój (godz. 20:40) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D91",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T20:15:14.118Z",
-      "expiresAt": "2026-12-24T00:15:14.118Z"
-    },
-    {
-      "id": "kd-d92-pociag-nr-69819-relacji-kamieniec-zabkowicki",
-      "category": "transport",
-      "severity": "warn",
-      "scope": [
-        "KUD"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (D92): utrudnienia w ruchu",
-      "summary": "Pociąg nr 69819 relacji Kamieniec Ząbkowicki (godz. 19:29) – Kudowa Zdrój (godz. 20:40) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T20:15:14.119Z",
-      "expiresAt": "2026-12-24T00:15:14.119Z"
+      "publishedAt": "2026-12-23T20:22:50.711Z",
+      "expiresAt": "2026-12-24T20:22:50.711Z"
     },
     {
       "id": "gopr-sudety-2026-12-23",
@@ -236,11 +164,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -2,2 °C • Czarna Góra: 2 °C • Międzygórze: 2,2 °C • Zieleniec: -1 °C • Karłów: 0,2 °C • Sokolec: 0,2 °C",
+      "summary": "Śnieżnik: -2,2 °C • Czarna Góra: 2 °C • Międzygórze: 1,7 °C • Zieleniec: -1 °C • Karłów: 0,3 °C • Sokolec: 0,2 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-23T20:15:12.216Z",
-      "expiresAt": "2026-12-24T02:15:12.216Z"
+      "publishedAt": "2026-12-23T20:22:49.069Z",
+      "expiresAt": "2026-12-24T02:22:49.069Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -257,8 +185,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-23T20:15:13.201Z",
-      "expiresAt": "2026-12-24T20:15:13.201Z"
+      "publishedAt": "2026-12-23T20:22:49.578Z",
+      "expiresAt": "2026-12-24T20:22:49.578Z"
     }
   ],
   "quickLinks": [
