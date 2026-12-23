@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T17:14:00.460Z",
+  "updatedAt": "2026-12-23T17:24:22.355Z",
   "conditions": {
     "air": [
       {
@@ -149,8 +149,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-23T17:13:49.246Z",
-      "expiresAt": "2026-12-24T17:13:49.246Z"
+      "publishedAt": "2026-12-23T17:24:20.201Z",
+      "expiresAt": "2026-12-24T17:24:20.201Z"
     },
     {
       "id": "kd-d90-pociag-nr-66651-relacji-wroc-aw-g-godz-04",
@@ -167,8 +167,8 @@
       "summary": "Pociąg nr 66651 relacji Wrocław Gł. (godz. 04:20) – Ziębice (godz. 05:08) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D90",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T17:13:49.817Z",
-      "expiresAt": "2026-12-23T21:13:49.817Z"
+      "publishedAt": "2026-12-23T17:24:20.206Z",
+      "expiresAt": "2026-12-23T21:24:20.206Z"
     },
     {
       "id": "kd-d92-pociag-nr-66935-relacji-g-uszyca-godz-13-41",
@@ -185,8 +185,8 @@
       "summary": "Pociąg nr 66935 relacji głuszyca (godz. 13:41) – Legnica (godz. 15:26) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T17:13:49.817Z",
-      "expiresAt": "2026-12-23T21:13:49.817Z"
+      "publishedAt": "2026-12-23T17:24:20.206Z",
+      "expiresAt": "2026-12-23T21:24:20.206Z"
     },
     {
       "id": "gopr-sudety-2026-12-23",
@@ -200,11 +200,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -2,9 °C • Czarna Góra: 2 °C • Międzygórze: 2 °C • Zieleniec: -1 °C • Karłów: 0,1 °C • Sokolec: 0 °C",
+      "summary": "Śnieżnik: -2,9 °C • Czarna Góra: 2 °C • Międzygórze: 2,3 °C • Zieleniec: -1 °C • Karłów: 0,1 °C • Sokolec: 0,1 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-23T17:13:46.420Z",
-      "expiresAt": "2026-12-23T23:13:46.420Z"
+      "publishedAt": "2026-12-23T17:24:18.512Z",
+      "expiresAt": "2026-12-23T23:24:18.512Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -221,8 +221,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-23T17:13:46.670Z",
-      "expiresAt": "2026-12-24T17:13:46.670Z"
+      "publishedAt": "2026-12-23T17:24:18.506Z",
+      "expiresAt": "2026-12-24T17:24:18.507Z"
     }
   ],
   "quickLinks": [
