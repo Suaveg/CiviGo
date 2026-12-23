@@ -1392,7 +1392,10 @@ function renderHelp() {
   const officersCard = document.getElementById("helpResidentOfficersCard");
   const officersEl = document.getElementById("helpOfficersList");
 
-  if (scope) scope.textContent = `Tryb: ${isResident ? "Dla Mieszkańca" : "Dla Turysty"} • Wybrane gminy: ${formatJstList(allowed)}`;
+  if (scope) {
+    scope.textContent = `Tryb: ${isResident ? "Dla Mieszkańca" : "Dla Turysty"} • Wybrane gminy: ${formatJstList(allowed)}`;
+  }
+
   if (commonEl) {
     const emergency = Array.isArray(servicesData?.emergency) && servicesData.emergency.length
       ? servicesData.emergency
@@ -1402,11 +1405,13 @@ function renderHelp() {
     if (servicesData && Array.isArray(servicesData.units)) {
       for (const u of servicesData.units) {
         if (!matchesSelectedJst(u.jst, allowed)) continue;
-        if (u.stationPhone) {
+        if (u.stationName || u.stationPhone) {
+          const firstJst = Array.isArray(u.jst) ? u.jst[0] : u.jst;
           localUnits.push({
-            name: u.stationName || `Komisariat Policji (${getJstMeta(mapCodeToJst(u.jst)).short})`,
+            name: u.stationName || `Komisariat Policji (${getJstMeta(mapCodeToJst(firstJst)).short})`,
             desc: u.stationAddress || "",
-            phone: u.stationPhone,
+            phone: u.stationPhone || "",
+            url: u.url || "",
             urgent: false
           });
         }
@@ -1437,24 +1442,44 @@ function renderHelp() {
     } else {
       officersCard.classList.remove("hidden");
       const officers = [];
+      let fallbackKppUrl = "https://klodzko.policja.gov.pl/";
+
       if (servicesData && Array.isArray(servicesData.units)) {
         for (const u of servicesData.units) {
           if (!matchesSelectedJst(u.jst, allowed)) continue;
+          if (u.url) fallbackKppUrl = u.url;
           const list = Array.isArray(u.precinctOfficers) ? u.precinctOfficers : [];
           for (const off of list) {
+            const hasDirectPhone = Boolean(sanitizeTel(off.phone));
+            const fallbackNote = !hasDirectPhone && sanitizeTel(u.stationPhone)
+              ? "kontakt przez dyżurnego komisariatu"
+              : "";
             officers.push({
               name: off.name || "Dzielnicowy",
-              desc: [off.area, u.verifiedAt ? `Weryfikacja: ${u.verifiedAt}` : ""].filter(Boolean).join(" • "),
-              phone: off.phone || u.stationPhone || "",
+              desc: [off.area, fallbackNote, u.verifiedAt ? `Weryfikacja: ${u.verifiedAt}` : ""]
+                .filter(Boolean)
+                .join(" • "),
+              phone: hasDirectPhone ? off.phone : (u.stationPhone || ""),
+              url: off.url || u.url || "",
               urgent: false
             });
           }
         }
       }
 
-      officersEl.innerHTML = officers.length
-        ? officers.map(renderPhoneRow).join("")
-        : `<div class="notice">Lista dzielnicowych z KPP w Kłodzku (z datą weryfikacji i numerem awaryjnym komisariatu) zostanie podpięta w pliku <code>docs/data/services.json</code>.</div>`;
+      if (officers.length) {
+        officersEl.innerHTML = officers.map(renderPhoneRow).join("");
+      } else if (servicesData) {
+        const safeKpp = sanitizeUrl(fallbackKppUrl);
+        officersEl.innerHTML = `
+          <div class="notice">
+            Brak zapisanych dzielnicowych dla wybranych gmin w <code>docs/data/services.json</code>.
+            ${safeKpp ? `<div style="margin-top:6px"><a class="item-link" style="margin:0" href="${escapeHtml(safeKpp)}" target="_blank" rel="noopener">Wyszukiwarka dzielnicowych KPP Kłodzko ↗</a></div>` : ""}
+          </div>
+        `;
+      } else {
+        officersEl.innerHTML = `<div class="notice">Lista dzielnicowych z KPP w Kłodzku (z datą weryfikacji i numerem awaryjnym komisariatu) zostanie podpięta w pliku <code>docs/data/services.json</code>.</div>`;
+      }
     }
   }
 }
