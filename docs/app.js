@@ -1,11 +1,11 @@
 const APP_META = window.APP_META || {};
 const APP_NAME = APP_META.name || "LocalWatch";
-const APP_VERSION = APP_META.shortLabel || APP_META.fullVersion || "v1.1.0 Beta";
+const APP_VERSION = APP_META.shortLabel || APP_META.fullVersion || "v1.1.2 Beta";
 const APP_TITLE = APP_META.stage
   ? `${APP_NAME} (${APP_META.stage.toLowerCase()})`
   : APP_NAME;
 const APP_SLUG = APP_NAME.toLowerCase().replace(/[^a-z0-9]+/g, "-") || "localwatch";
-const ASSET_VER = APP_META.cacheId || "1.1.0-beta";
+const ASSET_VER = APP_META.cacheId || "1.1.2-beta";
 
 const STORAGE_KEY = "localwatch_prefs_v1";
 const LEGACY_STORAGE_KEY = "civigo_prefs_v1";
@@ -40,9 +40,6 @@ function createDefaultState() {
     },
     tourist: {
       currentJst: "MNR",
-      regionLabel: "Miasto Nowa Ruda",
-      outsideRegion: false,
-      coords: null,
       modules: {
         entries: { enabled: false, inherit: false, jst: [] },
         events:  { enabled: true,  inherit: false, jst: ["MNR"] },
@@ -87,10 +84,9 @@ function mergeState(raw) {
     activeView,
     resident,
     tourist: {
-      currentJst: typeof turRaw.currentJst === "string" ? turRaw.currentJst : base.tourist.currentJst,
-      regionLabel: typeof turRaw.regionLabel === "string" ? turRaw.regionLabel : base.tourist.regionLabel,
-      outsideRegion: Boolean(turRaw.outsideRegion),
-      coords: turRaw.coords && typeof turRaw.coords === "object" ? turRaw.coords : null,
+      currentJst: typeof turRaw.currentJst === "string" && turRaw.currentJst
+        ? turRaw.currentJst
+        : base.tourist.currentJst,
       modules: turModules
     }
   };
@@ -113,10 +109,7 @@ function saveState() {
 }
 
 let config = { jst: FALLBACK_JST.slice() };
-let boundaries = null;
-let boundariesLoaded = false;
 let state = loadState();
-let suggestedMatch = null;
 let lastMainTab = "entries";
 let currentTab = "entries";
 
@@ -153,7 +146,7 @@ function getEffectiveJst(moduleKey) {
     const mod = state.tourist.modules[moduleKey];
     if (!mod || !mod.enabled) return [];
     if (mod.jst.length) return mod.jst.slice();
-    return state.tourist.outsideRegion ? [] : [state.tourist.currentJst];
+    return [state.tourist.currentJst];
   }
 
   const mod = state.resident.modules[moduleKey];
@@ -175,132 +168,6 @@ function applyTheme(theme) {
 function toggleTheme() {
   const current = document.documentElement.getAttribute("data-theme");
   applyTheme(current === "dark" ? "light" : "dark");
-}
-
-// --- Granice JST (Point-in-Polygon) ---
-function pointInRing(lon, lat, ring) {
-  let inside = false;
-  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-    const xi = ring[i][0], yi = ring[i][1];
-    const xj = ring[j][0], yj = ring[j][1];
-    const denom = yj - yi;
-    const intersect =
-      yi > lat !== yj > lat &&
-      lon < ((xj - xi) * (lat - yi)) / (Math.abs(denom) < 1e-12 ? 1e-12 : denom) + xi;
-    if (intersect) inside = !inside;
-  }
-  return inside;
-}
-
-function pointInPolygon(lon, lat, coords) {
-  if (!Array.isArray(coords) || !coords.length) return false;
-  if (!pointInRing(lon, lat, coords[0])) return false;
-  for (let i = 1; i < coords.length; i++) {
-    if (pointInRing(lon, lat, coords[i])) return false;
-  }
-  return true;
-}
-
-function matchBoundary(lat, lon) {
-  if (!boundaries || !Array.isArray(boundaries.features)) return null;
-  const order = { miasto: 0, gmina: 1, powiat: 2 };
-  const sorted = boundaries.features
-    .slice()
-    .sort((a, b) => (order[a.properties?.kind] ?? 9) - (order[b.properties?.kind] ?? 9));
-
-  for (const feature of sorted) {
-    const geom = feature.geometry;
-    const props = feature.properties || {};
-    if (!geom || !props.jst) continue;
-    if (geom.type === "Polygon" && pointInPolygon(lon, lat, geom.coordinates)) return props;
-    if (
-      geom.type === "MultiPolygon" &&
-      Array.isArray(geom.coordinates) &&
-      geom.coordinates.some((poly) => pointInPolygon(lon, lat, poly))
-    ) {
-      return props;
-    }
-  }
-  return null;
-}
-
-async function loadBoundaries(force = false) {
-  if (boundariesLoaded && !force) return boundaries;
-  try {
-    const res = await fetch(`./data/boundaries.geojson?v=${ASSET_VER}`, { cache: "no-store" });
-    if (res.ok) boundaries = await res.json();
-  } catch {
-    boundaries = null;
-  }
-  boundariesLoaded = true;
-  return boundaries;
-}
-
-function showGpsBanner(title, sub) {
-  const banner = document.getElementById("gpsSuggestBanner");
-  if (!banner) return;
-  document.getElementById("gpsSuggestTitle").textContent = title;
-  document.getElementById("gpsSuggestSub").textContent = sub;
-  banner.classList.remove("hidden");
-}
-
-function hideGpsBanner() {
-  document.getElementById("gpsSuggestBanner")?.classList.add("hidden");
-}
-
-async function detectGps() {
-  const btn = document.getElementById("btnGpsDetect");
-  if (!navigator.geolocation) {
-    setStatus("Przeglądarka nie obsługuje GPS.");
-    return;
-  }
-  if (btn) btn.disabled = true;
-  setStatus("Sprawdzam lokalizację GPS…");
-  await loadBoundaries();
-
-  navigator.geolocation.getCurrentPosition(
-    (pos) => {
-      if (btn) btn.disabled = false;
-      const { latitude: lat, longitude: lon } = pos.coords;
-      const hit = matchBoundary(lat, lon);
-      state.tourist.coords = { lat: Number(lat.toFixed(5)), lon: Number(lon.toFixed(5)) };
-
-      if (hit) {
-        const jstId = hit.jst;
-        const jstName = hit.name || getJstMeta(jstId).name;
-        const home = state.resident.defaultJst;
-
-        if (state.activeView === "resident" && !home.includes(jstId)) {
-          suggestedMatch = { id: jstId, name: jstName, outside: false };
-          showGpsBanner(
-            `Wykryto: ${jstName}`,
-            "Jesteś poza swoimi domyślnymi JST. Przełączyć na widok Turysty dla tej gminy?"
-          );
-          setStatus(`GPS: ${jstName}`);
-        } else {
-          state.tourist.currentJst = jstId;
-          state.tourist.regionLabel = jstName;
-          state.tourist.outsideRegion = false;
-          saveState();
-          setStatus(`GPS: ${jstName}`);
-          render();
-        }
-        return;
-      }
-
-      suggestedMatch = { id: "POZA_POWIATEM", name: "Poza Powiatem Kłodzkim", outside: true };
-      showGpsBanner(
-        "Poza Powiatem Kłodzkim",
-        `Współrzędne ${lat.toFixed(4)}, ${lon.toFixed(4)}. Aplikacja obejmuje wyłącznie gminy Powiatu Kłodzkiego.`
-      );
-      setStatus("GPS: poza Powiatem Kłodzkim");
-    },
-    (err) => {
-      if (btn) btn.disabled = false;
-      setStatus(err && err.code === 1 ? "Brak zgody na lokalizację GPS." : "Nie udało się pobrać pozycji GPS.");
-    },
-    { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 }
-  );
 }
 
 // --- Udostępnianie, powiadomienia, aktualizacja ---
@@ -610,12 +477,10 @@ function getNextUpcomingEvent() {
     if (!parsed) continue;
 
     if (parsed.hasTime) {
-      // Wydarzenie z godziną: pokazuj do 2h po starcie (np. trwa sesja)
       if (parsed.date.getTime() >= now.getTime() - 2 * 60 * 60 * 1000) {
         candidates.push({ ev, ...parsed });
       }
     } else {
-      // Wydarzenie bez godziny: tylko ściśle przyszłe dni (od jutra)
       if (parsed.date.getTime() > startOfToday.getTime()) {
         candidates.push({ ev, ...parsed });
       }
@@ -757,9 +622,7 @@ function renderEntries() {
 
   if (heading) heading.textContent = isTourist ? "Komunikaty dla turysty" : "Wpisy i komunikaty";
   const active = getEffectiveJst("entries");
-  const regionText = state.tourist.outsideRegion
-    ? "Poza Powiatem Kłodzkim"
-    : getJstMeta(state.tourist.currentJst).name;
+  const regionText = getJstMeta(state.tourist.currentJst).name;
 
   if (scope) {
     scope.textContent = isTourist
@@ -878,12 +741,13 @@ function renderConfig() {
         </div>
       </div>`
     : `
-      <div class="notice" style="margin-bottom:12px">
-        Aktywny obszar turysty: <strong>${escapeHtml(
-          state.tourist.outsideRegion
-            ? "Poza Powiatem Kłodzkim"
-            : getJstMeta(state.tourist.currentJst).name
-        )}</strong>.
+      <div class="card" style="padding:12px;margin-bottom:12px">
+        <label for="touristJstSelect" style="display:block;font-weight:700;margin-bottom:6px">Wybrana gmina turysty</label>
+        <select id="touristJstSelect" class="search-input" style="margin-bottom:0">
+          ${config.jst.map((j) => `
+            <option value="${escapeHtml(j.id)}" ${state.tourist.currentJst === j.id ? "selected" : ""}>${escapeHtml(j.name)}</option>
+          `).join("")}
+        </select>
       </div>`;
 
   const modulesHtml = Object.keys(MODULE_LABELS).map((key) => {
@@ -919,6 +783,12 @@ function renderConfig() {
   }).join("");
 
   wrap.innerHTML = defaultJstHtml + modulesHtml;
+
+  wrap.querySelector("#touristJstSelect")?.addEventListener("change", (e) => {
+    state.tourist.currentJst = e.target.value;
+    saveState();
+    render();
+  });
 
   wrap.querySelectorAll("[data-default-jst]").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -969,7 +839,6 @@ function render() {
 function bindEvents() {
   document.getElementById("viewResident")?.addEventListener("click", () => setView("resident"));
   document.getElementById("viewTourist")?.addEventListener("click", () => setView("tourist"));
-  document.getElementById("btnGpsDetect")?.addEventListener("click", detectGps);
 
   document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
   document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
@@ -988,30 +857,13 @@ function bindEvents() {
     renderEntries();
   });
 
-  document.getElementById("btnAcceptGps")?.addEventListener("click", () => {
-    if (suggestedMatch) {
-      if (suggestedMatch.outside) {
-        state.tourist.outsideRegion = true;
-        state.tourist.regionLabel = "Poza Powiatem Kłodzkim";
-      } else {
-        state.tourist.outsideRegion = false;
-        state.tourist.currentJst = suggestedMatch.id;
-        state.tourist.regionLabel = suggestedMatch.name;
-      }
-      saveState();
-    }
-    hideGpsBanner();
-    setView("tourist");
-  });
-
-  document.getElementById("btnDismissGps")?.addEventListener("click", hideGpsBanner);
   document.querySelectorAll(".nav-inner button").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   document.getElementById("btnInfo")?.addEventListener("click", () => switchTab(currentTab === "info" ? lastMainTab : "info"));
   document.getElementById("btnTheme")?.addEventListener("click", toggleTheme);
 
   document.getElementById("btnRefresh")?.addEventListener("click", async () => {
     setStatus("Odświeżam dane…");
-    await Promise.allSettled([loadConfig(), loadBoundaries(true), loadFeed()]);
+    await Promise.allSettled([loadConfig(), loadFeed()]);
     setStatus(feedData.updatedAt ? `Aktualizacja: ${feedData.updatedAt}` : `Gotowe (${APP_VERSION})`);
     render();
   });
@@ -1049,7 +901,7 @@ function registerServiceWorker() {
   render();
   setStatus(`Gotowe (${APP_VERSION})`);
 
-  await Promise.allSettled([loadConfig(), loadBoundaries(), loadFeed()]);
+  await Promise.allSettled([loadConfig(), loadFeed()]);
   if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
   render();
 })();
