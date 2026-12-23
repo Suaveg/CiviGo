@@ -19,6 +19,10 @@ jobs:
       - name: Fetch and normalize feed
         run: |
           node scripts/build-feed.mjs
+          - name: Fetch and normalize feed
+        run: |
+          node scripts/build-feed.mjs
+          node scripts/build-alerts.mjs
 
       - name: Commit updated feed if changed
         run: |
