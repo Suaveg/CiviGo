@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T15:32:11.393Z",
+  "updatedAt": "2026-12-23T16:07:34.800Z",
   "conditions": {
     "air": [
       {
@@ -50,49 +50,49 @@
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
         "waterLevelCm": 120,
-        "measuredAt": "2026-12-23 14:50:00"
+        "measuredAt": "2026-12-23 15:20:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 102,
-        "measuredAt": "2026-12-23 14:50:00"
+        "measuredAt": "2026-12-23 15:20:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
-        "waterLevelCm": 115,
-        "measuredAt": "2026-12-23 14:50:00"
+        "waterLevelCm": 114,
+        "measuredAt": "2026-12-23 15:20:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 116,
-        "measuredAt": "2026-12-23 14:20:00"
+        "measuredAt": "2026-12-23 15:20:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
         "waterLevelCm": 46,
-        "measuredAt": "2026-12-23 14:50:00"
+        "measuredAt": "2026-12-23 15:20:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
         "waterLevelCm": 82,
-        "measuredAt": "2026-12-23 14:50:00"
+        "measuredAt": "2026-12-23 15:20:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 57,
-        "measuredAt": "2026-12-23 14:50:00"
+        "waterLevelCm": 56,
+        "measuredAt": "2026-12-23 15:20:00"
       }
     ]
   },
