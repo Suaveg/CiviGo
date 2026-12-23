@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T16:10:27.855Z",
+  "updatedAt": "2026-12-23T16:13:36.985Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 13,
+        "pm10": 12,
         "pm25": 11,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-23 16:00:00",
+        "measuredAt": "2026-12-23 17:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -113,8 +113,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-23T16:10:12.968Z",
-      "expiresAt": "2026-12-24T16:10:12.968Z"
+      "publishedAt": "2026-12-23T16:13:34.805Z",
+      "expiresAt": "2026-12-24T16:13:34.805Z"
     },
     {
       "id": "kd-d90-pociag-nr-66651-relacji-wroc-aw-g-godz-04",
@@ -131,8 +131,8 @@
       "summary": "Pociąg nr 66651 relacji Wrocław Gł. (godz. 04:20) – Ziębice (godz. 05:08) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D90",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T16:10:12.591Z",
-      "expiresAt": "2026-12-23T20:10:12.591Z"
+      "publishedAt": "2026-12-23T16:13:35.144Z",
+      "expiresAt": "2026-12-23T20:13:35.145Z"
     },
     {
       "id": "kd-d92-pociag-nr-66935-relacji-g-uszyca-godz-13-41",
@@ -149,8 +149,8 @@
       "summary": "Pociąg nr 66935 relacji głuszyca (godz. 13:41) – Legnica (godz. 15:26) jest opóźniony o około 30 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-23T16:10:12.591Z",
-      "expiresAt": "2026-12-23T20:10:12.591Z"
+      "publishedAt": "2026-12-23T16:13:35.145Z",
+      "expiresAt": "2026-12-23T20:13:35.145Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -167,8 +167,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-23T16:10:10.920Z",
-      "expiresAt": "2026-12-24T16:10:10.920Z"
+      "publishedAt": "2026-12-23T16:13:34.008Z",
+      "expiresAt": "2026-12-24T16:13:34.008Z"
     }
   ],
   "quickLinks": [
