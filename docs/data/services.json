@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "emergency": [
     {
       "name": "Numer alarmowy 112",
@@ -117,7 +117,7 @@
       "stationName": "Komisariat Policji w Nowej Rudzie",
       "stationAddress": "ul. Bohaterów Getta 29, 57-400 Nowa Ruda • Posterunek w Radkowie (ul. Piastowska 11a): 47 87 528 01",
       "stationPhone": "47 87 532 00",
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24",
       "url": "https://klodzko.policja.gov.pl/dkl/twoja-komenda",
       "precinctOfficers": [
         {
@@ -136,7 +136,7 @@
           "name": "sierżant Piotr Słowik",
           "area": "REJON SŁUŻBOWY NR 10: Ścinawka Górna, Ścinawka Średnia, Ścinawka Dolna, Ratno Dolne, Suszyna, Raszków, Wambierzyce.",
           "phone": "797 306 349",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22164,Radkow-Klodzki-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22164,dok.html"
         },
         {
           "name": "sierżant Sebastian Mardaus",
@@ -166,7 +166,7 @@
           "name": "starszy posterunkowy Roksana Grygorcewicz",
           "area": "REJON SŁUŻBOWY NR 9: Radków, Ratno Górne, Tłumaczów, Karłów, Pasterka, Gajów, Ostra Góra, Rudawa rejonu służbowego w okresie 01.07.2026r. - 31.12.2026r. będzie realizował zadania zmierzające do wye…",
           "phone": "797 306 348",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22164,Radkow-Klodzki-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22164,dok.html"
         },
         {
           "name": "starszy sierżant Arkadiusz Służały",
@@ -319,7 +319,7 @@
       "stationName": "Komisariat Policji w Lądku-Zdroju",
       "stationAddress": "ul. Kłodzka 36, 57-540 Lądek-Zdrój • Posterunek w Stroniu Śląskim (ul. Mickiewicza 2): 47 87 528 61",
       "stationPhone": "47 87 526 12",
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24",
       "url": "https://klodzko.policja.gov.pl/dkl/twoja-komenda",
       "precinctOfficers": [
         {
@@ -338,13 +338,13 @@
           "name": "sierżant sztabowy Dawid Jania",
           "area": "REJON SŁUŻBOWY NR 4: Nowa Morawa, Kamienica, Bolesławów, Kletno, Stara Morawa, Stronie Śląskie ( wieś ), Stronie Śląskie ulice: Klonowa, Jaworowa, Świerkowa, Kopernika, Morawka, Nadbrzeżna nr: 2, 2…",
           "phone": "797 306 358",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22166,Stronie-Slaskie-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22166,dok.html"
         },
         {
           "name": "sierżant sztabowy Maciej Danik",
           "area": "REJON SŁUŻBOWY NR 3: Bielice, Stary i Nowy Gierłatów, Goszów, Strachocin od nr 1 do 55, Stronie Śląskie ulice : Zielona, Mickiewicza, Nadbrzeżna od nr 1 do 38, Kościuszki od nr 1 do nr 46 oraz od n…",
           "phone": "797 306 357",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22166,Stronie-Slaskie-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22166,dok.html"
         }
       ]
     }
