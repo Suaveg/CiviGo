@@ -13,7 +13,13 @@
     "Płk J. Sokola": { "category": "county" },
     "Płk. J. Sokola": { "category": "county" },
     "Pułkownika Jana Sokola": { "category": "county" },
+    "Stefana Żeromskiego": { "category": "county" },
 
+    "Przechodnia": { "category": "municipal" },
+    "Aleksandra Fredry": { "category": "municipal" },
+    "Marszałka Józefa Piłsudskiego": { "category": "municipal" },
+    "Cmentarna": { "category": "municipal" },
+    "Podjazdowa": { "category": "municipal" },
     "Armii Krajowej": { "category": "municipal" },
     "Bohaterów Getta": { "category": "municipal" },
     "Boh. Getta": { "category": "municipal" },
