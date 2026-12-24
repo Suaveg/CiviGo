@@ -1,4 +1,5 @@
 name: Build Roads GeoJSON
+
 on:
   workflow_dispatch:
 
@@ -12,18 +13,25 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Generate roads GeoJSON from OSM
-        run: node scripts/build-roads-geojson.mjs
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install geospatial packages
+        run: pip install --no-cache-dir geopandas shapely requests
+
+      - name: Generate roads GeoJSON from Geoportal (BDOT10k + PRG)
+        run: python scripts/build-roads-bdot.py
 
       - name: Commit updated GeoJSON if changed
         run: |
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/roads-dk-dw.geojson docs/data/roads-mnr.geojson
-          if ! git diff --staged --quiet; then
-            git commit -m "Update roads GeoJSON"
-            git pull --rebase --autostash origin main
-            git push
+          if git diff --cached --quiet; then
+            echo "Brak zmian w plikach GeoJSON."
           else
-            echo "Brak zmian w plikach GeoJSON"
+            git commit -m "Update roads GeoJSON from Geoportal BDOT10k"
+            git push
           fi
