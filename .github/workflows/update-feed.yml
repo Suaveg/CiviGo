@@ -16,6 +16,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Test eSesja 403
+        run: |
+          curl -i -s --max-time 15 -A "Mozilla/5.0" "https://nowaruda.esesja.pl/" | head -n 30 || true
+      
       - name: Fetch and normalize feed
         run: |
           node scripts/build-feed.mjs
