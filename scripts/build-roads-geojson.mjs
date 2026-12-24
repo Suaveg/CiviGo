@@ -6,6 +6,7 @@ const OUT_MNR = path.resolve("docs/data/roads-mnr.geojson");
 const OVERRIDES_MNR = path.resolve("scripts/mnr-roads-overrides.json");
 
 const OVERPASS_ENDPOINTS = [
+  "https://overpass.openstreetmap.fr/api/interpreter",
   "https://overpass-api.de/api/interpreter",
   "https://overpass.private.coffee/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter"
