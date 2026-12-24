@@ -43,6 +43,7 @@ async function queryOverpass(ql) {
       lastErr = new Error(`Nieprawidłowy JSON z ${endpoint}`);
     } catch (err) {
       lastErr = err;
+      console.warn(`[ROADS][WARN] ${endpoint}: ${err.message}`);
     } finally {
       clearTimeout(timer);
     }
@@ -61,9 +62,9 @@ async function loadOverrides(filePath) {
       ignoreNames: new Set((parsed.ignoreNames || []).map((s) => String(s).toLowerCase().trim()))
     };
   } catch (err) {
-  console.error("[ROADS][ERROR] Nie udało się wczytać overrides:", err.message);
-  return { byOsmId: {}, byRef: {}, byName: {}, ignoreNames: new Set() };
-}
+    console.error("[ROADS][ERROR] Nie udało się wczytać overrides:", err.message);
+    return { byOsmId: {}, byRef: {}, byName: {}, ignoreNames: new Set() };
+  }
 }
 
 function wayToCoords(el) {
@@ -80,19 +81,88 @@ function wayToCoords(el) {
   return coords.length >= 2 ? coords : null;
 }
 
+// Sklejanie relacji granicy administracyjnej z OSM w zamknięte wieloboki (rings)
+function buildBoundaryRings(elements) {
+  const rel = elements.find((e) => e.type === "relation" && Array.isArray(e.members));
+  if (!rel) return [];
+
+  const segs = rel.members
+    .filter((m) => m.type === "way" && m.role === "outer" && Array.isArray(m.geometry) && m.geometry.length >= 2)
+    .map((m) => m.geometry.map((p) => [round5(p.lon), round5(p.lat)]));
+
+  const rings = [];
+  const key = (pt) => `${pt[0]},${pt[1]}`;
+
+  while (segs.length > 0) {
+    const ring = [...segs.shift()];
+    let changed = true;
+    while (changed && key(ring[0]) !== key(ring[ring.length - 1])) {
+      changed = false;
+      const tail = key(ring[ring.length - 1]);
+      for (let i = 0; i < segs.length; i++) {
+        const s = segs[i];
+        if (key(s[0]) === tail) {
+          ring.push(...s.slice(1));
+          segs.splice(i, 1);
+          changed = true;
+          break;
+        }
+        if (key(s[s.length - 1]) === tail) {
+          ring.push(...s.slice(0, -1).reverse());
+          segs.splice(i, 1);
+          changed = true;
+          break;
+        }
+      }
+    }
+    if (ring.length >= 4) rings.push(ring);
+  }
+  return rings;
+}
+
+function pointInRing(pt, ring) {
+  const [x, y] = pt;
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [xi, yi] = ring[i];
+    const [xj, yj] = ring[j];
+    const intersect = (yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function pointInRings(pt, rings) {
+  return rings.some((r) => pointInRing(pt, r));
+}
+
+// Przycinanie linii drogi do punktów leżących wewnątrz granicy miasta
+function clipCoordsToRings(coords, rings) {
+  if (!rings.length) return [coords];
+  const parts = [];
+  let current = [];
+  for (const pt of coords) {
+    if (pointInRings(pt, rings)) {
+      current.push(pt);
+    } else {
+      if (current.length >= 2) parts.push(current);
+      current = [];
+    }
+  }
+  if (current.length >= 2) parts.push(current);
+  return parts;
+}
+
 function classifyDkDw(tags) {
   const hw = String(tags.highway || "");
   const ref = String(tags.ref || "").toUpperCase();
 
-  // 1. Drogi wojewódzkie (3-cyfrowe numery, np. 381, 385, 386...) mają pierwszeństwo przed tagiem primary
   if (/\b(DW)?\d{3}\b/.test(ref)) {
     return { category: "regional", managerId: "dsdik" };
   }
-  // 2. Drogi krajowe w Powiecie Kłodzkim
   if (/\b(DK|S)?(8|33|46)\b/.test(ref)) {
     return { category: "national", managerId: "gddkia" };
   }
-  // 3. Fallback wyłącznie gdy brak numeru ref
   if (/^(trunk|primary)(_link)?$/.test(hw)) {
     return { category: "national", managerId: "gddkia" };
   }
@@ -206,18 +276,24 @@ async function buildMnr() {
   const overrides = await loadOverrides(OVERRIDES_MNR);
   const ql = `
     [out:json][timeout:40];
-    area["boundary"="administrative"]["teryt:terc"="0208041"]->.mnr;
+    relation["boundary"="administrative"]["teryt:terc"="0208041"]->.mnr_rel;
+    .mnr_rel map_to_area->.mnr;
     (
+      .mnr_rel;
       way["highway"~"^(tertiary|unclassified|residential|living_street)(_link)?$"](area.mnr);
     );
     out body geom;
   `;
 
-  console.log("[ROADS][INFO] Pobieram drogi powiatowe i gminne dla Miasta Nowej Rudy (TERC 0208041)...");
+  console.log("[ROADS][INFO] Pobieram granicę oraz drogi dla Miasta Nowej Rudy (TERC 0208041)...");
   const elements = await queryOverpass(ql);
+  const boundaryRings = buildBoundaryRings(elements);
+  console.log(`[ROADS][INFO] Zbudowano wieloboki granicy MNR: ${boundaryRings.length}`);
+
   const features = [];
   let countyCount = 0;
   let munCount = 0;
+  let clippedOut = 0;
 
   for (const el of elements) {
     if (el.type !== "way" || !el.tags) continue;
@@ -227,8 +303,11 @@ async function buildMnr() {
     const cls = classifyMnr(el.tags, overrides, el.id);
     if (!cls) continue;
 
-    if (cls.category === "county") countyCount++;
-    else munCount++;
+    const clippedParts = clipCoordsToRings(coords, boundaryRings);
+    if (clippedParts.length === 0) {
+      clippedOut++;
+      continue;
+    }
 
     const props = {
       c: cls.category,
@@ -238,20 +317,27 @@ async function buildMnr() {
     };
     if (cls.zud) props.z = cls.zud;
 
-    features.push({
-      type: "Feature",
-      properties: props,
-      geometry: {
-        type: "LineString",
-        coordinates: coords
-      }
-    });
+    for (const part of clippedParts) {
+      if (cls.category === "county") countyCount++;
+      else munCount++;
+
+      features.push({
+        type: "Feature",
+        properties: props,
+        geometry: {
+          type: "LineString",
+          coordinates: part
+        }
+      });
+    }
   }
 
   const fc = { type: "FeatureCollection", features };
   await fs.writeFile(OUT_MNR, JSON.stringify(fc), "utf8");
   const kb = Math.round((await fs.stat(OUT_MNR)).size / 1024);
-  console.log(`[ROADS][OK] roads-mnr.geojson: odcinki=${features.length} (powiatowe=${countyCount}, gminne=${munCount}), rozmiar=${kb} KB`);
+  console.log(
+    `[ROADS][OK] roads-mnr.geojson: odcinki=${features.length} (powiatowe=${countyCount}, gminne=${munCount}, odrzucone poza granicą=${clippedOut}), rozmiar=${kb} KB`
+  );
 }
 
 async function main() {
