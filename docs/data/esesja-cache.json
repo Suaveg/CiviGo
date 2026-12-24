@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-24T21:37:51.416Z",
+  "updatedAt": "2026-12-24T22:07:42.864Z",
   "stats": {
     "total": 8,
-    "ok": 2,
-    "cachedFallback": 0,
+    "ok": 1,
+    "cachedFallback": 1,
     "failed": 6
   },
   "bySource": {
@@ -11,62 +11,359 @@
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45200, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T21:35:59.609Z",
+      "lastError": "CF/HTTP 403 (len=45193, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:05:46.434Z",
       "items": []
     },
     "ES-GNR": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45242, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T21:36:15.495Z",
+      "lastError": "CF/HTTP 403 (len=45226, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:06:02.817Z",
       "items": []
     },
     "ES-BYS": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45261, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T21:36:30.800Z",
+      "lastError": "CF/HTTP 403 (len=45250, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:06:18.046Z",
       "items": []
     },
     "ES-DUS": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45290, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T21:36:46.084Z",
+      "lastError": "CF/HTTP 403 (len=45277, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:06:33.268Z",
       "items": []
     },
     "POS-GKL": {
       "ok": true,
-      "method": "playwright-stealth",
-      "count": 2,
-      "updatedAt": "2026-12-24T21:37:01.364Z",
+      "method": "playwright-posiedzenia",
+      "count": 35,
+      "updatedAt": "2026-12-24T22:06:48.480Z",
       "items": [
         {
-          "id": "POS-GKL-3505545206ec",
+          "id": "POS-GKL-a12604f8e3fb",
           "s": "POS-GKL",
-          "d": "",
-          "iso": "",
-          "t": "posiedzenia.pl",
-          "summary": "",
-          "u": "https://posiedzenia.pl/"
+          "d": "14.09.2026",
+          "iso": "2026-09-14",
+          "t": "Interpelacja w sprawie przeznaczenia działek w Planie Ogólnym. Teresa Biel-Lutosławska 2026-09-14 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
         },
         {
-          "id": "POS-GKL-ee25e59d5953",
+          "id": "POS-GKL-ee279187b108",
           "s": "POS-GKL",
-          "d": "",
-          "iso": "",
-          "t": "Kliknij,aby dowiedzieć się więcej.",
-          "summary": "",
-          "u": "https://posiedzenia.pl/politykaprywatnosci.html"
+          "d": "14.09.2026",
+          "iso": "2026-09-14",
+          "t": "Interpelacja w sprawie zamontowania fotoradaru - wjazd do miejscowości Jaszkówka Krzysztof Ryba 2026-09-14 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-884847e611de",
+          "s": "POS-GKL",
+          "d": "14.09.2026",
+          "iso": "2026-09-14",
+          "t": "Interpelacja w sprawie oczyszczenia i uporządkowania potoku przy ul. Młyńskiej w Ołdrzychowicach Kł. Mateusz Cybulski 2026-09-14 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-2454d5324618",
+          "s": "POS-GKL",
+          "d": "14.09.2026",
+          "iso": "2026-09-14",
+          "t": "Interpelacja w sprawie ustawienia lustra drogowego w Ołdrzychowicach Kł. Mateusz Cybulski 2026-09-14 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-347ad01b9f32",
+          "s": "POS-GKL",
+          "d": "14.09.2026",
+          "iso": "2026-09-14",
+          "t": "Interpelacja w sprawie uporządkowania, udrożnienia i zabezpieczenia potoku Skrzynczana w Ołdrzychowicach Kł. Mateusz Cybulski 2026-09-14 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-9c3a2455e101",
+          "s": "POS-GKL",
+          "d": "11.08.2026",
+          "iso": "2026-08-11",
+          "t": "Interpelacja: Wniosek o udostępnienie opinii dolnośląskiego Kuratora Oświaty w związku z przekazaną uchwałą Rady Gminy Kłodzko w sprawie zamiaru likwidacji Szkoły Podstawowej im. Wł. St. Reymonta w Kłodzku. Marek Król...",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-58c8580293c3",
+          "s": "POS-GKL",
+          "d": "22.05.2026",
+          "iso": "2026-05-22",
+          "t": "Interpelacja: w sprawie nasypu utworzonego przez osobę prywatną na działce przy drodze krajowej. Krzysztof Ryba 2026-05-22 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-a806151fb24d",
+          "s": "POS-GKL",
+          "d": "22.05.2026",
+          "iso": "2026-05-22",
+          "t": "Interpelacja: w sprawie zabezpieczenia brzegów rzeki Białej Lądeckiej Piotr Smółka 2026-05-22 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-de47ec7cb8fa",
+          "s": "POS-GKL",
+          "d": "22.05.2026",
+          "iso": "2026-05-22",
+          "t": "Interpelacja: w sprawie poprawy nawierzchni na ulicy Kolejowej w Ołdrzychowicach Kł. Piotr Smółka 2026-05-22 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-7cb812415368",
+          "s": "POS-GKL",
+          "d": "22.05.2026",
+          "iso": "2026-05-22",
+          "t": "Interpelacja: Montaż barierek zabezpieczających Mateusz Cybulski 2026-05-22 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-21b9af82baf5",
+          "s": "POS-GKL",
+          "d": "22.05.2026",
+          "iso": "2026-05-22",
+          "t": "Interpelacja: w sprawie montażu progów zwalniających Mateusz Cybulski 2026-05-22 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-6042a5272e60",
+          "s": "POS-GKL",
+          "d": "22.05.2026",
+          "iso": "2026-05-22",
+          "t": "Interpelacja: zapytanie o inwentaryzację azbestu Aleksandra Kula 2026-05-22 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-517f47793a71",
+          "s": "POS-GKL",
+          "d": "13.03.2026",
+          "iso": "2026-03-13",
+          "t": "Interpelacja: w sprawie stanu technicznego szkoły im. Władysława Stanisława Reymonta w Kłodzku Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-bcf6eb34316c",
+          "s": "POS-GKL",
+          "d": "13.03.2026",
+          "iso": "2026-03-13",
+          "t": "Interpelacja: zapytanie w sprawie sygnalizacji świetlnej na przejazdach kolejowych w Starym Wielisławiu Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-e6c92b67d7ea",
+          "s": "POS-GKL",
+          "d": "13.03.2026",
+          "iso": "2026-03-13",
+          "t": "Interpelacja: w sprawie utrzymania gminnych placówek oświatowych. Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-f9a10efacc0e",
+          "s": "POS-GKL",
+          "d": "13.03.2026",
+          "iso": "2026-03-13",
+          "t": "Interpelacja: w sprawie ograniczenia ustawowych uprawnień radnego przez pracowników Urzędu Gminy Kłodzko. Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-975ef1b8a62b",
+          "s": "POS-GKL",
+          "d": "13.03.2026",
+          "iso": "2026-03-13",
+          "t": "Interpelacja: Zapytanie w sprawie przekazania raportu z kontroli NIK w Urzędzie Gminy. Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-4ac2d0fef0a4",
+          "s": "POS-GKL",
+          "d": "12.02.2026",
+          "iso": "2026-02-12",
+          "t": "Interpelacja: Zapytanie ws. naruszeń obowiązujących przepisów prawnych podczas procedowania uchwały o zamiarze likwidacji Szkoły Podstawowej im. St. Reymonta w Kłodzku. Marek Królikowski 2026-02-12 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-8ec9b3005374",
+          "s": "POS-GKL",
+          "d": "07.01.2026",
+          "iso": "2026-01-07",
+          "t": "Interpelacja: Zapytanie w sprawie funkcjonowania szkół gminnych Marek Królikowski 2026-01-07 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-d4238b93f21c",
+          "s": "POS-GKL",
+          "d": "07.01.2026",
+          "iso": "2026-01-07",
+          "t": "Interpelacja: Zapytanie w sprawie szkół gminnych Marek Królikowski 2026-01-07 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-f7e564e76552",
+          "s": "POS-GKL",
+          "d": "17.12.2025",
+          "iso": "2025-12-17",
+          "t": "Interpelacja: w sprawie realizacji zadania - budowa chodnika wzdłuż drogi powiatowej w Boguszynie Krzysztof Ryba 2025-12-17 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-e392d336df43",
+          "s": "POS-GKL",
+          "d": "17.12.2025",
+          "iso": "2025-12-17",
+          "t": "Interpelacja: zapytanie w sprawie zamiaru zamknięcia Szkoły Podstawowej im. W. S. Reymonta w Kłodzku. Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-9d9ad9adbf1b",
+          "s": "POS-GKL",
+          "d": "17.12.2025",
+          "iso": "2025-12-17",
+          "t": "Interpelacja: Zapytanie w sprawie szkół gminnych Marek Królikowski 2025-12-17 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-d7d2032de72d",
+          "s": "POS-GKL",
+          "d": "17.12.2025",
+          "iso": "2025-12-17",
+          "t": "Interpelacja: Wniosek o podjęcie działań zmierzających do zmiany obwodu szkolnego dla miejscowości Boguszyn Krzysztof Ryba 2025-12-17 Interpelacja Otwarte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-6767f06a6286",
+          "s": "POS-GKL",
+          "d": "17.12.2025",
+          "iso": "2025-12-17",
+          "t": "Interpelacja: Budowy chodnika w kierunku miejscowości Trzebieszowice Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-22ef20d9f60f",
+          "s": "POS-GKL",
+          "d": "17.12.2025",
+          "iso": "2025-12-17",
+          "t": "Interpelacja: Wywóz śmieci popowodziowych w Ołdzychowicach Kłodzkich. Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-8b2636841bf7",
+          "s": "POS-GKL",
+          "d": "17.12.2025",
+          "iso": "2025-12-17",
+          "t": "Interpelacja: Naprawa odcinka drogi na ulicy Zielonej 1 oraz Sportowej 7A w Ołdrzychowicach Kłodzkich Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-ec4ae3310489",
+          "s": "POS-GKL",
+          "d": "26.09.2025",
+          "iso": "2025-09-26",
+          "t": "Interpelacja: w sprawie odpowiedzi od PGW Wody Polskie na pismo z dnia 18 lipca 2025 r. Krzysztof Ryba 2025-09-26 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-ffa4863494c3",
+          "s": "POS-GKL",
+          "d": "26.09.2025",
+          "iso": "2025-09-26",
+          "t": "Interpelacja: w sprawie pilnej naprawy uszkodzonej nawierzchni drogi gminnej w miejscowości Boguszyn. Krzysztof Ryba 2025-09-26 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-2359c5a9fc8c",
+          "s": "POS-GKL",
+          "d": "26.09.2025",
+          "iso": "2025-09-26",
+          "t": "Interpelacja: w sprawie naprawy ubytków w nawierzchni drogi gminnej w miejscowości Boguszyn. Krzysztof Ryba 2025-09-26 Interpelacja Otwarte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-d9d6af4dcf0b",
+          "s": "POS-GKL",
+          "d": "26.09.2025",
+          "iso": "2025-09-26",
+          "t": "Interpelacja: Terminu rozpoczęcia remontu drogi wojewódzkiej o nr 392 w Ołdrzychowicach Kł. Mateusz Cybulski 2025-09-26 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-6a9aa8e701d4",
+          "s": "POS-GKL",
+          "d": "26.09.2025",
+          "iso": "2025-09-26",
+          "t": "Interpelacja ws. odbudowy chodników po powodzi w miejscowości Ołdrzychowice Kł. Mateusz Cybulski 2025-09-26 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-0320763c365c",
+          "s": "POS-GKL",
+          "d": "19.08.2025",
+          "iso": "2025-08-19",
+          "t": "Interpelacja ws. wycięcia zakrzaczeń wzdłuż drogi gminnej w Boguszynie. Krzysztof Ryba 2025-08-19 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-dbc8a9db1295",
+          "s": "POS-GKL",
+          "d": "29.07.2025",
+          "iso": "2025-07-29",
+          "t": "Interpelacja: Wniosek o przywrócenie przystanku autobusowego w Wojborzu. Ryszard Jastrzębski 2025-07-29 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-GKL-865f706d3a22",
+          "s": "POS-GKL",
+          "d": "29.07.2025",
+          "iso": "2025-07-29",
+          "t": "Interpelacja: Zapytanie ws. nieczynnego telefonu w Ośrodku Zdrowia w Wojborzu. Ryszard Jastrzębski 2025-07-29 Interpelacja Zamknięte",
+          "summary": "posiedzenia.tv • Interpelacje",
+          "u": "https://klodzko.posiedzenia.tv/?"
         }
       ]
     },
     "POS-LAD": {
-      "ok": true,
+      "ok": false,
       "method": "playwright-stealth",
       "count": 2,
       "updatedAt": "2026-12-24T21:37:11.495Z",
@@ -89,22 +386,24 @@
           "summary": "",
           "u": "https://posiedzenia.pl/politykaprywatnosci.html"
         }
-      ]
+      ],
+      "lastError": "0 wpisów po przejściu zakładek (HTTP 200)",
+      "lastAttemptAt": "2026-12-24T22:06:59.719Z"
     },
     "ES-POL": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45247, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T21:37:20.810Z",
+      "lastError": "CF/HTTP 403 (len=45233, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:07:12.388Z",
       "items": []
     },
     "ES-STR": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45244, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T21:37:36.085Z",
+      "lastError": "CF/HTTP 403 (len=45234, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:07:27.624Z",
       "items": []
     }
   }
