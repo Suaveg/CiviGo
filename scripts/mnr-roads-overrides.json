@@ -47,5 +47,9 @@
     "Witosa": { "category": "municipal" },
     "Zdrojowisko": { "category": "municipal" }
   },
-  "ignoreNames": []
+  "ignoreNames": [],
+  "byOsmId": {
+    "157384179": { "category": "county" }
+  }
+}
 }
