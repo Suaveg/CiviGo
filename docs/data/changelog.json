@@ -1,16 +1,24 @@
 {
   "updatedAt": "2026-12-24",
   "latest": {
-    "version": "1.3.4",
+    "version": "1.3.7",
     "date": "24.12.2026",
     "highlights": [
-      "Ulepszona obsługa GPS na mapie dróg: przycisk „Moja pozycja” mocno zbliża widok na najbliższą okolicę, a między legendą a mapą pojawia się pasek z miejscowością, ulicą, zarządcą i bezpośrednim numerem telefonu do zimowego utrzymania.",
-      "Nowe sekcje w zakładce „O aplikacji”: podsumowanie nowości ostatniej wersji, lista gotowych funkcji oraz planów rozwoju.",
-      "Automatyczne dopasowanie sołtysów w Gminie Wiejskiej Nowa Ruda — po kliknięciu drogi gminnej na mapie wyświetla się bezpośrednio numer telefonu do właściwego sołtysa.",
-      "Granice wszystkich 14 gmin i Powiatu Kłodzkiego oraz wyraźne oznaczenie dróg wewnętrznych na mapie i w legendzie."
+      "Wygodniejsze klikanie dróg na telefonie: nie trzeba już trafiać idealnie w cienką linię — wystarczy dotknąć mapy w pobliżu wybranej drogi, aby otworzyć jej kartę z zarządcą i telefonem.",
+      "Ciągłe śledzenie GPS na mapie dróg: po włączeniu „Moja pozycja” lokalizacja na bieżąco się doprecyzowuje, a przy słabym sygnale (np. wewnątrz budynku, dokładność powyżej 40 m) wyświetla się wyraźne ostrzeżenie.",
+      "Poprawiona czytelność przycisku z numerem telefonu w pasku lokalizacji GPS w trybie ciemnym."
     ]
   },
   "previous": [
+    {
+      "version": "1.3.4",
+      "date": "24.12.2026",
+      "highlights": [
+        "Mocne zbliżenie na najbliższą okolicę po kliknięciu „Moja pozycja” oraz pasek nad mapą z miejscowością, ulicą, zarządcą i numerem do zimowego utrzymania.",
+        "Nowe sekcje w zakładce „O aplikacji”: podsumowanie nowości ostatniej wersji, lista gotowych funkcji oraz planów rozwoju.",
+        "Automatyczne dopasowanie sołtysów w Gminie Wiejskiej Nowa Ruda oraz granice wszystkich 14 gmin i Powiatu Kłodzkiego na mapie."
+      ]
+    },
     {
       "version": "1.3.0",
       "date": "24.12.2026",
@@ -42,8 +50,8 @@
       "desc": "Ostrzeżenia pogodowe IMGW, stany rzek, jakość powietrza (GIOŚ), utrudnienia na drogach krajowych oraz komunikaty o awariach wodociągów i komunikacji (KD, PKS)."
     },
     {
-      "title": "Mapa dróg i zimowego utrzymania",
-      "desc": "Podgląd kategorii dróg i granic gmin oraz szybki telefon do właściwego zarządcy lub sołtysa po kliknięciu odcinka na mapie."
+      "title": "Mapa dróg, zimowego utrzymania i GPS",
+      "desc": "Podgląd kategorii dróg i granic gmin, wygodne klikanie w pobliżu linii drogi, mocne zbliżenie GPS z paskiem adresu oraz szybki telefon do właściwego zarządcy lub sołtysa."
     },
     {
       "title": "Katalog miejsc i szybka pomoc",
@@ -52,24 +60,24 @@
   ],
   "planned": [
     {
-      "title": "Wygodniejsza nawigacja i prostszy język",
+      "title": "Wygodniejsza nawigacja i prostszy język (v2.0.0)",
       "desc": "Dolne menu oparte na czytelnych ikonach, uporządkowane podstrony wewnątrz zakładek oraz usunięcie niezrozumiałych skrótów urzędowych."
     },
     {
-      "title": "Lepsza lokalizacja GPS na mapie",
-      "desc": "Mocne zbliżenie na najbliższą okolicę po kliknięciu „Moja pozycja” oraz pasek nad mapą pokazujący od razu miejscowość, ulicę, zarządcę i numer telefonu w sprawie odśnieżania."
-    },
-    {
-      "title": "Temperatury w regionie i szybsze odświeżanie",
+      "title": "Temperatury w regionie i szybsze odświeżanie (v2.0.0)",
       "desc": "Przywrócenie bieżących temperatur z różnych miejsc powiatu i gór (GOPR / PNGS) oraz pełna aktualizacja aplikacji jednym kliknięciem ikony odświeżania w nagłówku."
     },
     {
       "title": "Rozbudowa mapy i źródeł danych",
-      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, kolejne gminy na mapie dróg lokalnych, pełniejsze dane z sesji rad oraz automatyczna kontrola aktualności telefonów i linków."
+      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, pełniejsze dane z sesji rad (eSesja), naprawa Lewina Kłodzkiego oraz automatyczna kontrola aktualności telefonów i linków."
     },
     {
-      "title": "Dodatki na później",
-      "desc": "Wybór skórek (motywów kolorystycznych) aplikacji oraz lekki widżet z alertami i warunkami na zegarki Garmin."
+      "title": "Strefy Płatnego Parkowania na mapie (po v2.0.0)",
+      "desc": "Zaznaczenie rzeczywistego zasięgu stref płatnego parkowania (ulic i parkingów) z podglądem aktualnych cen i godzin obowiązywania po kliknięciu."
+    },
+    {
+      "title": "Dodatki na później (po v2.0.0)",
+      "desc": "Kolejne gminy na mapie dróg lokalnych, wybór skórek (motywów kolorystycznych), rozbudowany status jakości sygnału GPS oraz lekki widżet z alertami na zegarki Garmin."
     }
   ]
 }
