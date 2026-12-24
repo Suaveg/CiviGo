@@ -9,7 +9,7 @@ const execFileAsync = promisify(execFile);
 const SOURCES_PATH = path.resolve("docs/data/sources.json");
 const CACHE_PATH = path.resolve("docs/data/esesja-cache.json");
 
-const TARGET_MODES = new Set(["esesja", "posiedzenia"]);
+const TARGET_MODES = new Set(["esesja"]);
 
 const MONTHS_PL = {
   stycznia: 1, lutego: 2, marca: 3, kwietnia: 4, maja: 5, czerwca: 6,
@@ -17,7 +17,7 @@ const MONTHS_PL = {
   pazdziernika: 10, listopada: 11, grudnia: 12
 };
 
-const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|deklaracja dostępności|polityka prywatności.*|bip|esesja|posiedzenia\.pl|kliknij,\s*aby dowiedzieć się więcej\.?|zaloguj|logowanie|rejestracja|powrót|dalej|poprzednia|następna|do góry|drukuj|szczegóły|pokaż więcej.*|rozwiń|zwiń|wyczyść filtr|wszystkie|\d+)$/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|deklaracja dostępności|polityka prywatności.*|bip|esesja|zaloguj|logowanie|rejestracja|powrót|dalej|poprzednia|następna|do góry|drukuj|szczegóły|pokaż więcej.*|rozwiń|zwiń|wyczyść filtr|wszystkie|\d+)$/i;
 
 function pad(n) {
   return String(n).padStart(2, "0");
@@ -117,7 +117,6 @@ function extractPageTitle(html) {
 }
 
 function extractItems(rawHtml, source, baseUrl) {
-  const mode = String(source.mode || "esesja").toLowerCase();
   const html = stripChromeSections(rawHtml);
   const results = [];
   const seenUrls = new Set();
@@ -139,16 +138,9 @@ function extractItems(rawHtml, source, baseUrl) {
     const titleKey = title.toLowerCase();
     if (seenTitles.has(titleKey)) continue;
 
-    if (mode === "esesja") {
-      if (/redakt\.pl|atlas\.esesja\.pl|\/logowanie|\/rejestracja|\/kadencje/i.test(url)) continue;
-      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
-        continue;
-      }
-    } else if (mode === "posiedzenia") {
-      if (/^https?:\/\/(?:www\.)?posiedzenia\.pl\/?(?:politykaprywatnosci\.html|deklaracja|$)/i.test(url)) continue;
-      if (!/(sesj|uchwal|transmisj|glosowani|komisj|interpelacj|rada|action=|stream|video)/i.test(url + " " + title)) {
-        continue;
-      }
+    if (/redakt\.pl|atlas\.esesja\.pl|\/logowanie|\/rejestracja|\/kadencje|\/interpelacje|\/transmisj/i.test(url)) continue;
+    if (!/(posiedzeni|sesj|uchwal|glosowani|rada|komisj|dokument)/i.test(url + " " + title)) {
+      continue;
     }
 
     const startIdx = Math.max(0, match.index - 220);
@@ -174,216 +166,7 @@ function extractItems(rawHtml, source, baseUrl) {
   return results;
 }
 
-// Dedykowany odczyt dla posiedzenia.tv (SPA: kliknięcia w Kalendarz, Posiedzenia, Interpelacje)
-async function fetchPosiedzeniaViaPlaywright(browser, src) {
-  const context = await browser.newContext({
-    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-    locale: "pl-PL",
-    timezoneId: "Europe/Warsaw",
-    viewport: { width: 1366, height: 900 },
-    extraHTTPHeaders: {
-      "Accept-Language": "pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7"
-    }
-  });
-  const page = await context.newPage();
-
-  const collectSectionRecords = async (sectionName) => {
-    return await page.evaluate((sec) => {
-      const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
-      const skipRx = /^(aktualne posiedzenie|transmisja|kalendarz|głosowania|posiedzenia|interpelacje|rozwiń|zwiń|wyczyść filtr|wszystkie|szukana fraza.*|posiedzenia\.pl|polityka prywatności.*|deklaracja dostępności|kliknij,\s*aby dowiedzieć się więcej\.?|kadencja\s+\d{4}.*|lp\s+głosowanie.*|brak danych|lista głosowań.*|202\d)$/i;
-
-      const out = [];
-      const seen = new Set();
-
-      const addCandidate = (rawText, href = "") => {
-        const text = clean(rawText)
-          .replace(/\b(Rozwiń|Zwiń)\b/gi, "")
-          .replace(/\s+/g, " ")
-          .trim();
-        if (!text || text.length < 8 || text.length > 260) return;
-        if (skipRx.test(text)) return;
-        if (/^polityka prywatności|deklaracja dostępności|posiedzenia\.pl$/i.test(text)) return;
-
-        const key = text.toLowerCase();
-        if (seen.has(key)) return;
-        seen.add(key);
-        out.push({ section: sec, text, href: href || "" });
-      };
-
-      // 1. Nagłówki akordeonów, kart, wiersze tabel i elementy list (poza stopką)
-      const selectors = [
-        "h1, h2, h3, h4",
-        "[class*='header'], [class*='title'], [class*='session'], [class*='meeting'], [class*='event'], [class*='interpel']",
-        "table tbody tr",
-        "li"
-      ];
-      for (const sel of selectors) {
-        document.querySelectorAll(sel).forEach((el) => {
-          if (el.closest("footer")) return;
-          const rect = el.getBoundingClientRect();
-          if (rect.width === 0 || rect.height === 0) return;
-          // Pomiń lewe menu nawigacyjne (zwykle x < 240 i krótki tekst)
-          const txt = clean(el.innerText);
-          if (rect.left < 230 && txt.length < 28) return;
-          const link = el.querySelector("a[href]")?.href || (el.tagName === "A" ? el.href : "");
-          if (/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[.-]\d{1,2}[.-]20\d{2}|sesj|posiedzeni|komisj|interpelacj|zapytani)/i.test(txt)) {
-            addCandidate(txt, link);
-          }
-        });
-      }
-
-      // 2. Fallback: czyste linie z innerText głównej strony
-      const lines = String(document.body?.innerText || "").split(/\r?\n/).map(clean).filter(Boolean);
-      for (const line of lines) {
-        if (/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[.-]\d{1,2}[.-]20\d{2})/.test(line) &&
-            /(sesj|posiedzeni|komisj|interpelacj|zapytani|rada|obrady)/i.test(line)) {
-          addCandidate(line, "");
-        }
-      }
-
-      return out;
-    }, sectionName);
-  };
-
-  try {
-    const res = await page.goto(src.url, { waitUntil: "domcontentloaded", timeout: 25000 });
-    try {
-      await page.waitForLoadState("networkidle", { timeout: 8000 });
-    } catch {}
-    await page.waitForTimeout(1500);
-
-    const status = res ? res.status() : 0;
-    try {
-      const cookieBtn = page.getByText(/Akceptuj/i).first();
-      if ((await cookieBtn.count()) > 0) {
-        await cookieBtn.click({ timeout: 2000 });
-        await page.waitForTimeout(400);
-      }
-    } catch {}
-    const allRaw = [];
-
-    // Zbierz z widoku startowego (np. lista sesji z głosowań)
-    allRaw.push(...(await collectSectionRecords("Start")));
-
-    // Klikaj kolejno w sekcje w lewym menu: Kalendarz, Posiedzenia, Interpelacje
-        const tabsToClick = ["Posiedzenia", "Kalendarz", "Głosowania", "Interpelacje"];
-    for (const tabLabel of tabsToClick) {
-      try {
-        const locator = page.getByText(tabLabel, { exact: true }).first();
-        if ((await locator.count()) > 0) {
-          await locator.click({ timeout: 4000 });
-          await page.waitForTimeout(2200);
-          try {
-            await page.waitForLoadState("networkidle", { timeout: 5000 });
-          } catch {}
-
-          // Specyficzny parser dla "Lista posiedzeń" (wiersze z datą, godziną i tytułem sesji)
-          const posRows = await page.evaluate((sec) => {
-            const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
-            const out = [];
-            const seen = new Set();
-            document.querySelectorAll("div, tr, li, article").forEach((el) => {
-              if (el.closest("footer")) return;
-              const txt = clean(el.innerText);
-              if (txt.length < 18 || txt.length > 320) return;
-              const m = txt.match(/(20\d{2}[-.]\d{2}[-.]\d{2})\s*(?:godzina\s*)?([01]?\d:[0-5]\d)?\s+([A-ZŁŚŻŹĆŃÓ][^\n]{6,180})/);
-              if (!m) return;
-              if (!/(sesj|posiedzeni|komisj|rada|obrady)/i.test(txt)) return;
-              const iso = m[1].replace(/\./g, "-");
-              const time = m[2] || "";
-              const title = clean(m[3]).replace(/\s+(?:SESJA|KOMISJA)\s+RADY\s+.*$/i, "").trim() || clean(m[3]);
-              const key = `${iso}|${title.toLowerCase()}`;
-              if (seen.has(key)) return;
-              seen.add(key);
-              out.push({
-                section: sec,
-                text: time ? `${title} (${iso} ${time})` : `${title} (${iso})`,
-                href: ""
-              });
-            });
-            return out.slice(0, 25);
-          }, tabLabel);
-
-          if (posRows.length > 0) {
-            allRaw.push(...posRows);
-          } else {
-            const secItems = await collectSectionRecords(tabLabel);
-            allRaw.push(...secItems);
-          }
-        }
-      } catch (err) {
-        console.warn(`[WARN] ${src.code} zakładka "${tabLabel}": ${err.message}`);
-      }
-    }
-
-    const items = [];
-    const seenKeys = new Set();
-    const baseUrl = page.url() || src.url;
-
-    const cleanPosTitle = (rawText, iso) => {
-      let t = String(rawText || "").replace(/\s+/g, " ").trim();
-      // Usuń powtarzający się ogon z datą, typem i statusem (np. "2026-09-14 Interpelacja Zamknięte")
-      if (iso) {
-        t = t.replace(new RegExp(`\s+${iso.replace(/-/g, "[-.]")}\s+(?:Interpelacja|Zapytanie)\s+(?:Zamkni[eę]te|Otwarte)\s*$`, "i"), "");
-      }
-      t = t.replace(/\s+(?:Interpelacja|Zapytanie)\s+(?:Zamkni[eę]te|Otwarte)\s*$/i, "");
-      // Jeśli tytuł ma format "Temat. Imię Nazwisko YYYY-MM-DD", odetnij sam ogon z datą
-      t = t.replace(/\s+(20\d{2}[-.]\d{2}[-.]\d{2})\s*$/, "");
-      return t.trim();
-    };
-
-    for (const rec of allRaw) {
-      const parsedDate = parseDateFromText(rec.text);
-      const isInterpelacja = rec.section === "Interpelacje" || /interpelacj|zapytani/i.test(rec.text);
-      const isSession = /sesj|posiedzeni|komisj/i.test(rec.text);
-      if (!parsedDate && !isInterpelacja && !isSession) continue;
-
-      let title = cleanPosTitle(rec.text, parsedDate?.iso || "");
-      if (isInterpelacja && !/^interpelacj/i.test(title)) {
-        title = `Interpelacja: ${title}`;
-      }
-      if (title.length > 200) title = `${title.slice(0, 197)}...`;
-
-      const statusMatch = String(rec.text || "").match(/\b(Zamkni[eę]te|Otwarte)\b/i);
-      const summaryParts = [];
-      if (rec.section && rec.section !== "Start") summaryParts.push(`posiedzenia.tv • ${rec.section}`);
-      if (statusMatch) summaryParts.push(statusMatch[1]);
-
-      const dedupKey = `${parsedDate ? parsedDate.iso : ""}|${title.toLowerCase()}`;
-      if (seenKeys.has(dedupKey)) continue;
-      seenKeys.add(dedupKey);
-
-      const safeHref =
-        rec.href && !/^https?:\/\/(?:www\.)?posiedzenia\.pl\/?(?:politykaprywatnosci|deklaracja|$)/i.test(rec.href)
-          ? rec.href
-          : baseUrl;
-
-      items.push({
-        id: makeItemId(src.code, `${safeHref}|${dedupKey}`),
-        s: src.code,
-        d: parsedDate ? parsedDate.label : "",
-        iso: parsedDate ? parsedDate.iso : "",
-        t: title,
-        summary: summaryParts.join(" • "),
-        u: safeHref
-      });
-    }
-
-    items.sort((a, b) => String(b.iso || "").localeCompare(String(a.iso || "")));
-    const trimmed = items.slice(0, 35);
-
-    if (trimmed.length > 0) {
-      return { ok: true, items: trimmed, method: "playwright-posiedzenia", status };
-    }
-    return { ok: false, items: [], method: "playwright-posiedzenia", status, error: `0 wpisów po przejściu zakładek (HTTP ${status})` };
-  } catch (err) {
-    return { ok: false, items: [], method: "playwright-posiedzenia", status: 0, error: err.message };
-  } finally {
-    await context.close();
-  }
-}
-
-// Poziom 1: szybki curl z pełnymi nagłówkami przeglądarkowymi
+// Poziom 1: szybki curl z nagłówkami przeglądarkowymi (na domowym IP zwykle wystarcza)
 async function fetchViaCurl(url) {
   try {
     const { stdout } = await execFileAsync(
@@ -414,7 +197,7 @@ async function fetchViaCurl(url) {
   }
 }
 
-// Poziom 2: playwright-extra + stealth (dla eSesji)
+// Poziom 2: playwright-extra + stealth (fallback, jeśli curl dostanie challenge CF)
 async function fetchViaPlaywright(browser, url) {
   const context = await browser.newContext({
     userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
@@ -473,7 +256,7 @@ async function main() {
     : { bySource: {} };
   const prevBySource = prevCache.bySource || {};
 
-  console.log(`[INFO] Źródła eSesja/posiedzenia do pobrania: ${targetSources.length}`);
+  console.log(`[INFO] Źródła eSesja do pobrania: ${targetSources.length}`);
 
   let browser = null;
   let playwrightTried = false;
@@ -511,65 +294,36 @@ async function main() {
 
   for (const src of targetSources) {
     const nowIso = new Date().toISOString();
-    const mode = String(src.mode || "").toLowerCase();
 
-    if (mode === "posiedzenia") {
+    let fetched = await fetchViaCurl(src.url);
+    if (!fetched.ok) {
       const b = await ensureBrowser();
       if (b) {
-        const res = await fetchPosiedzeniaViaPlaywright(b, src);
-        if (res.ok && res.items.length > 0) {
-          okCount++;
-          nextBySource[src.code] = {
-            ok: true,
-            method: res.method,
-            count: res.items.length,
-            updatedAt: nowIso,
-            items: res.items
-          };
-          const sample = res.items.slice(0, 2).map((x) => `"${x.t.slice(0, 48)}"`).join(" | ");
-          console.log(`[OK] ${src.code} (${res.method}): ${res.items.length} wpisów -> ${sample}`);
-          continue;
-        }
-        var lastError = res.error || "0 wpisów";
-        var lastMethod = res.method;
-      } else {
-        var lastError = "Playwright niedostępny";
-        var lastMethod = "playwright-posiedzenia";
+        fetched = await fetchViaPlaywright(b, src.url);
       }
-    } else {
-      let fetched = await fetchViaCurl(src.url);
-      if (!fetched.ok) {
-        const b = await ensureBrowser();
-        if (b) {
-          fetched = await fetchViaPlaywright(b, src.url);
-        }
-      }
-
-      if (fetched.ok && fetched.html) {
-        const items = extractItems(fetched.html, src, fetched.finalUrl || src.url);
-        if (items.length > 0) {
-          okCount++;
-          nextBySource[src.code] = {
-            ok: true,
-            method: fetched.method,
-            count: items.length,
-            updatedAt: nowIso,
-            items
-          };
-          console.log(`[OK] ${src.code} (${fetched.method}): ${items.length} wpisów`);
-          continue;
-        }
-        fetched.error = `0 wpisów po parsowaniu (HTTP ${fetched.status}, len=${fetched.html.length}, title="${extractPageTitle(fetched.html)}")`;
-      }
-      var lastError = fetched.error || "0 wpisów";
-      var lastMethod = fetched.method;
     }
 
+    if (fetched.ok && fetched.html) {
+      const items = extractItems(fetched.html, src, fetched.finalUrl || src.url);
+      if (items.length > 0) {
+        okCount++;
+        nextBySource[src.code] = {
+          ok: true,
+          method: fetched.method,
+          count: items.length,
+          updatedAt: nowIso,
+          items
+        };
+        const sample = items.slice(0, 2).map((x) => `"${x.t.slice(0, 48)}"`).join(" | ");
+        console.log(`[OK] ${src.code} (${fetched.method}): ${items.length} wpisów -> ${sample}`);
+        continue;
+      }
+      fetched.error = `0 wpisów po parsowaniu (HTTP ${fetched.status}, len=${fetched.html.length}, title="${extractPageTitle(fetched.html)}")`;
+    }
+
+    const lastError = fetched.error || "0 wpisów";
     const prev = prevBySource[src.code];
-    const cleanPrevItems = Array.isArray(prev?.items)
-      ? prev.items.filter((it) => !/^https?:\/\/(?:www\.)?posiedzenia\.pl\/?(?:politykaprywatnosci|deklaracja|$)/i.test(String(it?.u || "")))
-      : [];
-    if (cleanPrevItems.length > 0) {
+    if (prev && Array.isArray(prev.items) && prev.items.length > 0) {
       fallbackCount++;
       nextBySource[src.code] = {
         ...prev,
@@ -581,7 +335,7 @@ async function main() {
     } else {
       nextBySource[src.code] = {
         ok: false,
-        method: lastMethod,
+        method: fetched.method,
         count: 0,
         lastError,
         lastAttemptAt: nowIso,
