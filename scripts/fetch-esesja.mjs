@@ -259,7 +259,7 @@ async function fetchPosiedzeniaViaPlaywright(browser, src) {
     allRaw.push(...(await collectSectionRecords("Start")));
 
     // Klikaj kolejno w sekcje w lewym menu: Kalendarz, Posiedzenia, Interpelacje
-    const tabsToClick = ["Kalendarz", "Posiedzenia", "Interpelacje"];
+    const tabsToClick = ["Kalendarz", "Posiedzenia", "Głosowania", "Interpelacje"];
     for (const tabLabel of tabsToClick) {
       try {
         const locator = page.getByText(tabLabel, { exact: true }).first();
@@ -281,17 +281,34 @@ async function fetchPosiedzeniaViaPlaywright(browser, src) {
     const seenKeys = new Set();
     const baseUrl = page.url() || src.url;
 
+    const cleanPosTitle = (rawText, iso) => {
+      let t = String(rawText || "").replace(/\s+/g, " ").trim();
+      // Usuń powtarzający się ogon z datą, typem i statusem (np. "2026-09-14 Interpelacja Zamknięte")
+      if (iso) {
+        t = t.replace(new RegExp(`\s+${iso.replace(/-/g, "[-.]")}\s+(?:Interpelacja|Zapytanie)\s+(?:Zamkni[eę]te|Otwarte)\s*$`, "i"), "");
+      }
+      t = t.replace(/\s+(?:Interpelacja|Zapytanie)\s+(?:Zamkni[eę]te|Otwarte)\s*$/i, "");
+      // Jeśli tytuł ma format "Temat. Imię Nazwisko YYYY-MM-DD", odetnij sam ogon z datą
+      t = t.replace(/\s+(20\d{2}[-.]\d{2}[-.]\d{2})\s*$/, "");
+      return t.trim();
+    };
+
     for (const rec of allRaw) {
       const parsedDate = parseDateFromText(rec.text);
       const isInterpelacja = rec.section === "Interpelacje" || /interpelacj|zapytani/i.test(rec.text);
       const isSession = /sesj|posiedzeni|komisj/i.test(rec.text);
       if (!parsedDate && !isInterpelacja && !isSession) continue;
 
-      let title = rec.text;
+      let title = cleanPosTitle(rec.text, parsedDate?.iso || "");
       if (isInterpelacja && !/^interpelacj/i.test(title)) {
         title = `Interpelacja: ${title}`;
       }
-      if (title.length > 220) title = `${title.slice(0, 217)}...`;
+      if (title.length > 200) title = `${title.slice(0, 197)}...`;
+
+      const statusMatch = String(rec.text || "").match(/\b(Zamkni[eę]te|Otwarte)\b/i);
+      const summaryParts = [];
+      if (rec.section && rec.section !== "Start") summaryParts.push(`posiedzenia.tv • ${rec.section}`);
+      if (statusMatch) summaryParts.push(statusMatch[1]);
 
       const dedupKey = `${parsedDate ? parsedDate.iso : ""}|${title.toLowerCase()}`;
       if (seenKeys.has(dedupKey)) continue;
@@ -308,7 +325,7 @@ async function fetchPosiedzeniaViaPlaywright(browser, src) {
         d: parsedDate ? parsedDate.label : "",
         iso: parsedDate ? parsedDate.iso : "",
         t: title,
-        summary: rec.section && rec.section !== "Start" ? `posiedzenia.tv • ${rec.section}` : "",
+        summary: summaryParts.join(" • "),
         u: safeHref
       });
     }
@@ -510,7 +527,10 @@ async function main() {
     }
 
     const prev = prevBySource[src.code];
-    if (prev && Array.isArray(prev.items) && prev.items.length > 0) {
+    const cleanPrevItems = Array.isArray(prev?.items)
+      ? prev.items.filter((it) => !/^https?:\/\/(?:www\.)?posiedzenia\.pl\/?(?:politykaprywatnosci|deklaracja|$)/i.test(String(it?.u || "")))
+      : [];
+    if (cleanPrevItems.length > 0) {
       fallbackCount++;
       nextBySource[src.code] = {
         ...prev,
