@@ -253,24 +253,63 @@ async function fetchPosiedzeniaViaPlaywright(browser, src) {
     await page.waitForTimeout(1500);
 
     const status = res ? res.status() : 0;
+    try {
+      const cookieBtn = page.getByText(/Akceptuj/i).first();
+      if ((await cookieBtn.count()) > 0) {
+        await cookieBtn.click({ timeout: 2000 });
+        await page.waitForTimeout(400);
+      }
+    } catch {}
     const allRaw = [];
 
     // Zbierz z widoku startowego (np. lista sesji z głosowań)
     allRaw.push(...(await collectSectionRecords("Start")));
 
     // Klikaj kolejno w sekcje w lewym menu: Kalendarz, Posiedzenia, Interpelacje
-    const tabsToClick = ["Kalendarz", "Posiedzenia", "Głosowania", "Interpelacje"];
+        const tabsToClick = ["Posiedzenia", "Kalendarz", "Głosowania", "Interpelacje"];
     for (const tabLabel of tabsToClick) {
       try {
         const locator = page.getByText(tabLabel, { exact: true }).first();
         if ((await locator.count()) > 0) {
           await locator.click({ timeout: 4000 });
-          await page.waitForTimeout(1800);
+          await page.waitForTimeout(2200);
           try {
-            await page.waitForLoadState("networkidle", { timeout: 4000 });
+            await page.waitForLoadState("networkidle", { timeout: 5000 });
           } catch {}
-          const secItems = await collectSectionRecords(tabLabel);
-          allRaw.push(...secItems);
+
+          // Specyficzny parser dla "Lista posiedzeń" (wiersze z datą, godziną i tytułem sesji)
+          const posRows = await page.evaluate((sec) => {
+            const clean = (t) => String(t || "").replace(/\s+/g, " ").trim();
+            const out = [];
+            const seen = new Set();
+            document.querySelectorAll("div, tr, li, article").forEach((el) => {
+              if (el.closest("footer")) return;
+              const txt = clean(el.innerText);
+              if (txt.length < 18 || txt.length > 320) return;
+              const m = txt.match(/(20\d{2}[-.]\d{2}[-.]\d{2})\s*(?:godzina\s*)?([01]?\d:[0-5]\d)?\s+([A-ZŁŚŻŹĆŃÓ][^\n]{6,180})/);
+              if (!m) return;
+              if (!/(sesj|posiedzeni|komisj|rada|obrady)/i.test(txt)) return;
+              const iso = m[1].replace(/\./g, "-");
+              const time = m[2] || "";
+              const title = clean(m[3]).replace(/\s+(?:SESJA|KOMISJA)\s+RADY\s+.*$/i, "").trim() || clean(m[3]);
+              const key = `${iso}|${title.toLowerCase()}`;
+              if (seen.has(key)) return;
+              seen.add(key);
+              out.push({
+                section: sec,
+                text: time ? `${title} (${iso} ${time})` : `${title} (${iso})`,
+                href: ""
+              });
+            });
+            return out.slice(0, 25);
+          }, tabLabel);
+
+          if (posRows.length > 0) {
+            allRaw.push(...posRows);
+          } else {
+            const secItems = await collectSectionRecords(tabLabel);
+            allRaw.push(...secItems);
+          }
         }
       } catch (err) {
         console.warn(`[WARN] ${src.code} zakładka "${tabLabel}": ${err.message}`);
