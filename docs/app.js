@@ -1533,12 +1533,12 @@ function renderRoadsMap() {
   });
 
   const styleByCat = {
-    national: { color: "#dc2626", weight: 8, opacity: 0.92 },
-    regional: { color: "#f59e0b", weight: 7, opacity: 0.92 },
-    county: { color: "#2563eb", weight: 6, opacity: 0.9 },
-    municipal: { color: "#9333ea", weight: 4.5, opacity: 0.88 }
-  };
-
+  national: { color: "#dc2626", weight: 8, opacity: 0.92 },
+  regional: { color: "#f59e0b", weight: 7, opacity: 0.92 },
+  county: { color: "#2563eb", weight: 6, opacity: 0.9 },
+  municipal: { color: "#9333ea", weight: 4.5, opacity: 0.88 },
+  internal: { color: "#94a3b8", weight: 3, opacity: 0.85, dashArray: "4 4" }
+};
   if (activeRoadLayers.dkdw && roadsDkDwGeo) {
     roadsLayers.dkdw = L.geoJSON(roadsDkDwGeo, {
       style: (f) => styleByCat[f.properties?.c] || styleByCat.regional,
