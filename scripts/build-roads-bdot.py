@@ -14,8 +14,8 @@ OUT_MNR = Path("docs/data/roads-mnr.geojson")
 
 # Oficjalna paczka GUGiK BDOT10k (schemat 2021) dla Powiatu Kłodzkiego (TERYT 0208)
 BDOT_URLS = [
-    "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/SHP/02/0208_SHP.zip",
-    "https://opendata.geoportal.gov.pl/bdot10k/schemat2021/GPKG/02/0208_GPKG.zip",
+    "https://bdot-proxy.TWOJA-NAZWA.workers.dev/bdot10k/schemat2021/SHP/02/0208_SHP.zip",
+    "https://bdot-proxy.TWOJA-NAZWA.workers.dev/bdot10k/schemat2021/GPKG/02/0208_GPKG.zip",
 ]
 
 
