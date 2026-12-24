@@ -40,7 +40,7 @@ def download_bdot_zip():
     for url in BDOT_URLS:
         try:
             print(f"[BDOT][INFO] Pobieram paczkę GUGiK: {url}")
-            r = requests.get(url, headers=headers, timeout=120)
+            r = requests.get(url, headers=headers, timeout=360)
             r.raise_for_status()
             print(f"[BDOT][OK] Pobrano {round(len(r.content) / (1024 * 1024), 1)} MB")
             return r.content
