@@ -89,15 +89,27 @@ def load_layers_from_zip(zip_bytes, tmpdir):
         return roads, admins
 
     # 2. Wariant GPKG (fallback)
+    skjz_gpkg = next((n for n in names if "OT_SKJZ_L" in n.upper() and n.lower().endswith(".gpkg")), None)
+    adja_gpkg = next((n for n in names if "OT_ADJA_A" in n.upper() and n.lower().endswith(".gpkg")), None)
+
+    if skjz_gpkg and adja_gpkg:
+        zf.extract(skjz_gpkg, tmpdir)
+        zf.extract(adja_gpkg, tmpdir)
+        roads = gpd.read_file(Path(tmpdir) / skjz_gpkg)
+        admins = gpd.read_file(Path(tmpdir) / adja_gpkg)
+        return roads, admins
+
     gpkg_file = next((n for n in names if n.lower().endswith(".gpkg")), None)
     if gpkg_file:
         zf.extract(gpkg_file, tmpdir)
         gpkg_path = Path(tmpdir) / gpkg_file
-        roads = gpd.read_file(gpkg_path, layer="OT_SKJZ_L")
-        admins = gpd.read_file(gpkg_path, layer="OT_ADJA_A")
-        return roads, admins
-
-    raise RuntimeError("W archiwum BDOT10k nie znaleziono warstw OT_SKJZ_L oraz OT_ADJA_A")
+        layers = list(gpd.list_layers(gpkg_path)["name"])
+        skjz_layer = next((l for l in layers if "OT_SKJZ_L" in l.upper()), None)
+        adja_layer = next((l for l in layers if "OT_ADJA_A" in l.upper()), None)
+        if skjz_layer and adja_layer:
+            roads = gpd.read_file(gpkg_path, layer=skjz_layer)
+            admins = gpd.read_file(gpkg_path, layer=adja_layer)
+            return roads, admins
 
 
 def find_mnr_polygon(admins):
