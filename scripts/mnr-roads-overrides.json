@@ -58,6 +58,8 @@
   },
   "ignoreNames": [],
   "byOsmId": {
-    "157384179": { "category": "county" }
+    "157384179": { "category": "county" },
+    "434345497": { "category": "municipal" },
+    "290167362": { "category": "municipal" }
   }
 }
