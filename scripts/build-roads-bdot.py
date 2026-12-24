@@ -1,7 +1,6 @@
 import io
 import json
 import os
-import re
 import time
 import zipfile
 from pathlib import Path
@@ -41,7 +40,7 @@ PAVED_SURFACES = {
 
 def download_zip() -> bytes:
     last_err = None
-    headers = {"User-Agent": "LocalWatch-BDOT-Builder/2.0"}
+    headers = {"User-Agent": "LocalWatch-BDOT-Builder/2.1"}
     for url in URLS:
         for attempt in range(1, 4):
             try:
@@ -60,7 +59,9 @@ def download_zip() -> bytes:
     raise RuntimeError(f"Nie udało się pobrać paczki BDOT10k: {last_err}")
 
 
-def read_layer_from_zip(zf: zipfile.ZipFile, workdir: Path, layer_code: str) -> gpd.GeoDataFrame:
+def read_layer_from_zip(
+    zf: zipfile.ZipFile, workdir: Path, layer_code: str, optional: bool = False
+):
     names = zf.namelist()
     gpkg_files = [n for n in names if n.lower().endswith(".gpkg")]
     if gpkg_files:
@@ -68,10 +69,21 @@ def read_layer_from_zip(zf: zipfile.ZipFile, workdir: Path, layer_code: str) -> 
         gpkg_path = workdir / Path(gpkg_name).name
         if not gpkg_path.exists():
             gpkg_path.write_bytes(zf.read(gpkg_name))
-        return gpd.read_file(gpkg_path, layer=layer_code)
+        try:
+            return gpd.read_file(gpkg_path, layer=layer_code)
+        except Exception as exc:
+            if optional:
+                print(f"[BDOT][WARN] Brak opcjonalnej warstwy {layer_code} w GPKG: {exc}")
+                return None
+            raise
 
-    shp_matches = [n for n in names if layer_code.lower() in n.lower() and n.lower().endswith(".shp")]
+    shp_matches = [
+        n for n in names if layer_code.lower() in n.lower() and n.lower().endswith(".shp")
+    ]
     if not shp_matches:
+        if optional:
+            print(f"[BDOT][WARN] Brak opcjonalnej warstwy {layer_code} w archiwum ZIP.")
+            return None
         raise RuntimeError(f"Nie znaleziono warstwy {layer_code} w archiwum ZIP.")
 
     shp_stem = shp_matches[0][:-4].lower()
@@ -121,7 +133,9 @@ def load_overrides() -> dict:
         return {"byId": {}}
 
 
-def export_lines_geojson(gdf_2180: gpd.GeoDataFrame, out_path: Path, props_fn, simplify_m: float = 3.0):
+def export_lines_geojson(
+    gdf_2180: gpd.GeoDataFrame, out_path: Path, props_fn, simplify_m: float = 3.0
+):
     if gdf_2180.empty:
         out_path.write_text('{"type":"FeatureCollection","features":[]}', encoding="utf-8")
         print(f"[BDOT][WARN] {out_path}: brak odcinków")
@@ -141,7 +155,11 @@ def export_lines_geojson(gdf_2180: gpd.GeoDataFrame, out_path: Path, props_fn, s
         if isinstance(geom, (LineString, MultiLineString)):
             geoms = [geom]
         else:
-            geoms = [g for g in getattr(geom, "geoms", []) if isinstance(g, (LineString, MultiLineString)) and not g.is_empty]
+            geoms = [
+                g
+                for g in getattr(geom, "geoms", [])
+                if isinstance(g, (LineString, MultiLineString)) and not g.is_empty
+            ]
         if not geoms:
             continue
 
@@ -152,28 +170,40 @@ def export_lines_geojson(gdf_2180: gpd.GeoDataFrame, out_path: Path, props_fn, s
         for g in geoms:
             geom_json = mapping(g)
             geom_json["coordinates"] = round_coords(geom_json["coordinates"], 5)
-            features.append({"type": "Feature", "properties": props, "geometry": geom_json})
+            features.append(
+                {"type": "Feature", "properties": props, "geometry": geom_json}
+            )
 
-    payload = json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(
+        {"type": "FeatureCollection", "features": features},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
     out_path.write_text(payload, encoding="utf-8")
     kb = len(payload.encode("utf-8")) // 1024
     print(f"[BDOT][OK] {out_path}: odcinki={len(features)} ({counts}), rozmiar={kb} KB")
 
 
-def find_unit_geom(adja: gpd.GeoDataFrame, terc_code: str, name_match: str, kind_hint: str, area_range: tuple):
+def find_unit_geom(
+    adja: gpd.GeoDataFrame,
+    terc_code: str,
+    name_match: str,
+    kind_hint: str,
+    area_range: tuple,
+):
     col_terc = pick_col(adja.columns, ["IDTERYTJED", "TERYT"])
     col_name = pick_col(adja.columns, ["NAZWA"])
     col_kind = pick_col(adja.columns, ["RODZAJ"])
 
-    # 1. Dokładne dopasowanie po TERC (IDTERYTJED)
     if col_terc:
         m = adja[adja[col_terc].astype(str).str.strip() == terc_code]
         if not m.empty:
             geom = unary_union(m.geometry)
-            print(f"[BDOT][OK] Znaleziono granicę {terc_code} ({name_match}) po IDTERYTJED (obszar={geom.area/1e6:.2f} km²)")
+            print(
+                f"[BDOT][OK] Znaleziono granicę {terc_code} ({name_match}) po IDTERYTJED (obszar={geom.area/1e6:.2f} km²)"
+            )
             return geom
 
-    # 2. Dopasowanie po nazwie + rodzaju
     if col_name and col_kind:
         m = adja[
             adja[col_name].astype(str).str.lower().str.contains(name_match.lower(), na=False)
@@ -181,17 +211,22 @@ def find_unit_geom(adja: gpd.GeoDataFrame, terc_code: str, name_match: str, kind
         ]
         if not m.empty:
             geom = unary_union(m.geometry)
-            print(f"[BDOT][OK] Znaleziono granicę {name_match} po nazwie+rodzaju (obszar={geom.area/1e6:.2f} km²)")
+            print(
+                f"[BDOT][OK] Znaleziono granicę {name_match} po nazwie+rodzaju (obszar={geom.area/1e6:.2f} km²)"
+            )
             return geom
 
-    # 3. Dopasowanie po nazwie + przybliżonej powierzchni (km²)
     if col_name:
         lo, hi = area_range
-        cands = adja[adja[col_name].astype(str).str.lower().str.contains(name_match.lower(), na=False)]
+        cands = adja[
+            adja[col_name].astype(str).str.lower().str.contains(name_match.lower(), na=False)
+        ]
         for _, row in cands.iterrows():
             area_km2 = row.geometry.area / 1e6
             if lo <= area_km2 <= hi:
-                print(f"[BDOT][OK] Znaleziono granicę {name_match} po nazwie+obszarze (obszar={area_km2:.2f} km²)")
+                print(
+                    f"[BDOT][OK] Znaleziono granicę {name_match} po nazwie+obszarze (obszar={area_km2:.2f} km²)"
+                )
                 return row.geometry
 
     raise RuntimeError(f"Nie znaleziono granicy dla {name_match} (TERC {terc_code}) w OT_ADJA_A.")
@@ -202,24 +237,20 @@ def export_boundaries(adja: gpd.GeoDataFrame, out_path: Path):
     col_name = pick_col(adja.columns, ["NAZWA"])
     col_kind = pick_col(adja.columns, ["RODZAJ"])
 
-    print("[BDOT][INFO] Jednostki w OT_ADJA_A:")
-    for _, r in adja.iterrows():
-        terc = clean_str(r[col_terc]) if col_terc else ""
-        kind = clean_str(r[col_kind]) if col_kind else ""
-        name = clean_str(r[col_name]) if col_name else ""
-        print(f"  - TERC={terc} | RODZAJ={kind} | NAZWA={name} | obszar={r.geometry.area/1e6:.2f} km²")
-
-    # 14 gmin Powiatu Kłodzkiego: TERC 0208XX1 (miejska), 0208XX2 (wiejska), 0208XX3 (miejsko-wiejska)
     gminy_rows = []
     if col_terc:
-        gminy_df = adja[adja[col_terc].astype(str).str.strip().str.match(r"^0208\d{2}[123]$", na=False)].copy()
+        gminy_df = adja[
+            adja[col_terc].astype(str).str.strip().str.match(r"^0208\d{2}[123]$", na=False)
+        ].copy()
     else:
-        gminy_df = adja[adja[col_kind].astype(str).str.lower().str.contains("gmina", na=False)].copy()
+        gminy_df = adja[
+            adja[col_kind].astype(str).str.lower().str.contains("gmina", na=False)
+        ].copy()
 
-    # Fallback: jeśli w BDOT10k dla gmin miejsko-wiejskich są osobne poligony (4=miasto, 5=obszar wiejski),
-    # a brak zbiorczego rekordu 3, scal je po pierwszych 6 cyfrach TERC.
     if col_terc and len(gminy_df) < 14:
-        sub_df = adja[adja[col_terc].astype(str).str.strip().str.match(r"^0208\d{2}[12345]$", na=False)].copy()
+        sub_df = adja[
+            adja[col_terc].astype(str).str.strip().str.match(r"^0208\d{2}[12345]$", na=False)
+        ].copy()
         sub_df["_prefix6"] = sub_df[col_terc].astype(str).str.strip().str[:6]
         existing_p6 = set(gminy_df[col_terc].astype(str).str.strip().str[:6])
         for p6, grp in sub_df.groupby("_prefix6"):
@@ -227,13 +258,14 @@ def export_boundaries(adja: gpd.GeoDataFrame, out_path: Path):
                 continue
             merged_geom = unary_union(grp.geometry)
             base_name = clean_str(grp.iloc[0][col_name])
-            gminy_rows.append({"t": "gmina", "terc": p6 + "3", "n": base_name, "geometry": merged_geom})
+            gminy_rows.append(
+                {"t": "gmina", "terc": p6 + "3", "n": base_name, "geometry": merged_geom}
+            )
 
     for _, r in gminy_df.iterrows():
         terc = clean_str(r[col_terc]) if col_terc else ""
         name = clean_str(r[col_name]) if col_name else ""
         kind = clean_str(r[col_kind]).lower() if col_kind else ""
-        # Rozróżnienie w etykiecie dla Nowej Rudy i Kłodzka (miasto vs gmina wiejska)
         if name in {"Nowa Ruda", "Kłodzko"}:
             if terc.endswith("1") or "miejska" in kind:
                 label = f"{name} (miasto)"
@@ -245,7 +277,6 @@ def export_boundaries(adja: gpd.GeoDataFrame, out_path: Path):
             label = name
         gminy_rows.append({"t": "gmina", "terc": terc, "n": label, "geometry": r.geometry})
 
-    # Granica Powiatu Kłodzkiego (z OT_ADJA_A lub suma 14 gmin)
     powiat_geom = None
     if col_terc:
         p_df = adja[adja[col_terc].astype(str).str.strip() == "0208"]
@@ -260,7 +291,9 @@ def export_boundaries(adja: gpd.GeoDataFrame, out_path: Path):
 
     all_rows = list(gminy_rows)
     if powiat_geom is not None:
-        all_rows.append({"t": "powiat", "terc": "0208", "n": "Powiat Kłodzki", "geometry": powiat_geom})
+        all_rows.append(
+            {"t": "powiat", "terc": "0208", "n": "Powiat Kłodzki", "geometry": powiat_geom}
+        )
 
     b_gdf = gpd.GeoDataFrame(all_rows, crs=adja.crs)
     b_gdf["geometry"] = b_gdf.geometry.simplify(15.0, preserve_topology=True)
@@ -272,22 +305,92 @@ def export_boundaries(adja: gpd.GeoDataFrame, out_path: Path):
         if geom is None or geom.is_empty:
             continue
         if not isinstance(geom, (Polygon, MultiPolygon)):
-            polys = [g for g in getattr(geom, "geoms", []) if isinstance(g, (Polygon, MultiPolygon))]
+            polys = [
+                g for g in getattr(geom, "geoms", []) if isinstance(g, (Polygon, MultiPolygon))
+            ]
             if not polys:
                 continue
             geom = unary_union(polys)
         geom_json = mapping(geom)
         geom_json["coordinates"] = round_coords(geom_json["coordinates"], 5)
-        features.append({
-            "type": "Feature",
-            "properties": {"t": row["t"], "terc": row["terc"], "n": row["n"]},
-            "geometry": geom_json,
-        })
+        features.append(
+            {
+                "type": "Feature",
+                "properties": {"t": row["t"], "terc": row["terc"], "n": row["n"]},
+                "geometry": geom_json,
+            }
+        )
 
-    payload = json.dumps({"type": "FeatureCollection", "features": features}, ensure_ascii=False, separators=(",", ":"))
+    payload = json.dumps(
+        {"type": "FeatureCollection", "features": features},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
     out_path.write_text(payload, encoding="utf-8")
     kb = len(payload.encode("utf-8")) // 1024
-    print(f"[BDOT][OK] {out_path}: gminy={len(gminy_rows)}, powiat={1 if powiat_geom is not None else 0}, rozmiar={kb} KB")
+    print(
+        f"[BDOT][OK] {out_path}: gminy={len(gminy_rows)}, powiat={1 if powiat_geom is not None else 0}, rozmiar={kb} KB"
+    )
+
+
+def prepare_villages_for_unit(adms: gpd.GeoDataFrame, unit_geom, target_crs):
+    if adms is None or adms.empty:
+        return None
+    if adms.crs is None:
+        adms = adms.set_crs(epsg=2180)
+    if adms.crs != target_crs:
+        adms = adms.to_crs(target_crs)
+
+    col_name = pick_col(adms.columns, ["NAZWA"])
+    col_kind = pick_col(adms.columns, ["RODZAJ"])
+    if not col_name:
+        return None
+
+    unit_gdf = gpd.GeoDataFrame([{"geometry": unit_geom}], crs=target_crs)
+    clipped = gpd.clip(adms, unit_gdf).copy()
+    if clipped.empty:
+        return None
+
+    # Preferuj główne miejscowości (wieś / miasto) zamiast przysiółków, jeśli kolumna RODZAJ istnieje
+    if col_kind:
+        main_mask = clipped[col_kind].astype(str).str.lower().isin(["wieś", "miasto"])
+        if main_mask.any():
+            clipped = clipped[main_mask].copy()
+
+    clipped["_village_name"] = clipped[col_name].apply(clean_str)
+    clipped = clipped[clipped["_village_name"] != ""].copy()
+    if clipped.empty:
+        return None
+
+    names = sorted(clipped["_village_name"].unique().tolist())
+    print(f"[BDOT][OK] Miejscowości z OT_ADMS_A ({len(names)}): {names}")
+    return clipped[["_village_name", "geometry"]].reset_index(drop=True)
+
+
+def assign_village_names(local_gdf: gpd.GeoDataFrame, villages_gdf: gpd.GeoDataFrame):
+    if villages_gdf is None or villages_gdf.empty or local_gdf.empty:
+        local_gdf["_village"] = ""
+        return local_gdf
+
+    # 1. Dopasowanie po punkcie środkowym odcinka wewnątrz poligonu miejscowości
+    pts = local_gdf.copy()
+    pts["geometry"] = pts.geometry.representative_point()
+
+    joined = gpd.sjoin(pts[["geometry"]], villages_gdf, how="left", predicate="within")
+    joined = joined[~joined.index.duplicated(keep="first")]
+    local_gdf["_village"] = joined["_village_name"].fillna("")
+
+    # 2. Fallback: dla odcinków poza zwartą granicą wsi (np. drogi polne/łączniki) przypisz najbliższą wieś
+    missing_mask = local_gdf["_village"] == ""
+    if missing_mask.any():
+        missing_pts = pts.loc[missing_mask, ["geometry"]]
+        nearest = gpd.sjoin_nearest(missing_pts, villages_gdf, how="left", max_distance=3000)
+        nearest = nearest[~nearest.index.duplicated(keep="first")]
+        local_gdf.loc[missing_mask, "_village"] = nearest["_village_name"].fillna("")
+
+    assigned_cnt = int((local_gdf["_village"] != "").sum())
+    print(f"[BDOT][OK] Przypisano miejscowość (OT_ADMS_A) do {assigned_cnt}/{len(local_gdf)} odcinków")
+    return local_gdf
 
 
 def build_local_roads(
@@ -301,6 +404,7 @@ def build_local_roads(
     col_naw: str,
     col_id: str,
     overrides_by_id: dict,
+    villages_gdf: gpd.GeoDataFrame = None,
 ):
     unit_gdf = gpd.GeoDataFrame([{"geometry": unit_geom}], crs=skjz.crs)
     clipped = gpd.clip(skjz, unit_gdf)
@@ -313,6 +417,10 @@ def build_local_roads(
     keep_int = (kat_s == "wewnętrzna") & ((nazwa_s != "") | (naw_s.isin(PAVED_SURFACES)))
 
     local = clipped[keep_pub | keep_int].copy()
+    if villages_gdf is not None:
+        local = assign_village_names(local, villages_gdf)
+    else:
+        local["_village"] = ""
 
     def make_props(row):
         lid = clean_str(row[col_id]) if col_id else ""
@@ -333,6 +441,9 @@ def build_local_roads(
         nazwa = clean_str(row[col_nazwa]) if col_nazwa else ""
         if nazwa:
             props["n"] = nazwa
+        village = clean_str(row.get("_village", ""))
+        if village:
+            props["v"] = village
         if lid:
             props["id"] = lid
             if lid in overrides_by_id:
@@ -354,6 +465,7 @@ def main():
     with zipfile.ZipFile(io.BytesIO(raw_zip)) as zf:
         skjz = read_layer_from_zip(zf, workdir, "OT_SKJZ_L")
         adja = read_layer_from_zip(zf, workdir, "OT_ADJA_A")
+        adms = read_layer_from_zip(zf, workdir, "OT_ADMS_A", optional=True)
 
     if skjz.crs is None:
         skjz = skjz.set_crs(epsg=2180)
@@ -362,7 +474,6 @@ def main():
     if adja.crs != skjz.crs:
         adja = adja.to_crs(skjz.crs)
 
-    print(f"[BDOT][INFO] Kolumny OT_SKJZ_L: {list(skjz.columns)}")
     col_kat = pick_col(skjz.columns, ["KAT_ZARZAD", "kategoriaZarzadzania"])
     col_nr = pick_col(skjz.columns, ["NUMER_DROG", "numer"])
     col_nazwa = pick_col(skjz.columns, ["NAZWA_DROG", "nazwa"])
@@ -370,11 +481,10 @@ def main():
     col_id = pick_col(skjz.columns, ["LOKALNYID"])
     print(f"[BDOT][INFO] Użyte kolumny: kat={col_kat}, nr={col_nr}, nazwa={col_nazwa}, nawierzchnia={col_naw}, id={col_id}")
 
-    kat_counts = skjz[col_kat].astype(str).str.strip().str.lower().value_counts().to_dict()
-    print(f"[BDOT][INFO] Wartości kategorii w OT_SKJZ_L: {kat_counts}")
-
     # 1. DK + DW całego powiatu
-    dk_dw = skjz[skjz[col_kat].astype(str).str.strip().str.lower().isin(["krajowa", "wojewódzka"])].copy()
+    dk_dw = skjz[
+        skjz[col_kat].astype(str).str.strip().str.lower().isin(["krajowa", "wojewódzka"])
+    ].copy()
 
     def dk_dw_props(row):
         k = clean_str(row[col_kat]).lower()
@@ -400,11 +510,13 @@ def main():
         col_kat, col_nr, col_nazwa, col_naw, col_id, overrides,
     )
 
-    # 4. Gmina Wiejska Nowa Ruda (TERC 0208112, ~140 km²)
+    # 4. Gmina Wiejska Nowa Ruda (TERC 0208112, ~140 km²) + miejscowości z OT_ADMS_A
     gnr_geom = find_unit_geom(adja, "0208112", "Nowa Ruda", "wiejska", (120.0, 160.0))
+    gnr_villages = prepare_villages_for_unit(adms, gnr_geom, skjz.crs)
     build_local_roads(
         skjz, gnr_geom, OUT_DIR / "roads-gnr.geojson", "gnr",
         col_kat, col_nr, col_nazwa, col_naw, col_id, overrides,
+        villages_gdf=gnr_villages,
     )
 
 
