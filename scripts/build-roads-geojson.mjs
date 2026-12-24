@@ -294,6 +294,9 @@ async function buildDkDw() {
 
 async function buildMnr() {
   const overrides = await loadOverrides(OVERRIDES_MNR);
+  const extraIds = Object.keys(overrides.byOsmId || {}).filter((id) => /^\d+$/.test(id));
+  const extraWayQl = extraIds.length ? `way(id:${extraIds.join(",")});` : "";
+
   const ql = `
     [out:json][timeout:40];
     relation["boundary"="administrative"]["teryt:terc"="0208041"]->.mnr_rel;
@@ -301,6 +304,7 @@ async function buildMnr() {
     (
       .mnr_rel;
       way["highway"~"^(tertiary|unclassified|residential|living_street)(_link)?$"](area.mnr);
+      ${extraWayQl}
     );
     out body geom;
   `;
