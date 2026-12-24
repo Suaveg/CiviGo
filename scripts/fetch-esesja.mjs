@@ -108,7 +108,12 @@ function parseDateFromText(text) {
 function isCloudflareChallenge(html) {
   const s = String(html || "");
   if (!s || s.length < 200) return true;
-  return /just a moment\.\.\.|checking your browser|cf-browser-verification|challenge-platform|attention required!\s*\|\s*cloudflare/i.test(s);
+  return /<title>\s*just a moment\.\.\.\s*<\/title>|checking your browser|cf-browser-verification|cdn-cgi\/challenge-platform|attention required!\s*\|\s*cloudflare/i.test(s);
+}
+
+function extractPageTitle(html) {
+  const m = String(html || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  return m ? decodeHtml(m[1]).slice(0, 80) : "(brak title)";
 }
 
 function extractItems(rawHtml, source, baseUrl) {
@@ -140,7 +145,7 @@ function extractItems(rawHtml, source, baseUrl) {
         continue;
       }
     } else if (mode === "posiedzenia") {
-      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|komisj|interpelacj|rada|action=)/i.test(url + " " + title)) {
+      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|komisj|interpelacj|rada|action=|stream|video)/i.test(url + " " + title)) {
         continue;
       }
     }
@@ -199,25 +204,31 @@ async function fetchViaCurl(url) {
   }
 }
 
-// Poziom 2: headless Chromium (Playwright) z obejściem podstawowej detekcji automatyzacji
+// Poziom 2: playwright-extra + stealth (Opcja C)
 async function fetchViaPlaywright(browser, url) {
   const context = await browser.newContext({
     userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
     locale: "pl-PL",
-    viewport: { width: 1366, height: 768 }
+    timezoneId: "Europe/Warsaw",
+    viewport: { width: 1366, height: 768 },
+    extraHTTPHeaders: {
+      "Accept-Language": "pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7"
+    }
   });
   const page = await context.newPage();
-  await page.addInitScript(() => {
-    Object.defineProperty(navigator, "webdriver", { get: () => undefined });
-  });
 
   try {
     const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
     let html = await page.content();
 
-    // Jeśli Cloudflare wyświetlił ekran weryfikacji, poczekaj do 8 s na przeładowanie
     if (isCloudflareChallenge(html)) {
-      await page.waitForTimeout(5000);
+      await page.waitForTimeout(7000);
+      try {
+        await page.waitForLoadState("networkidle", { timeout: 8000 });
+      } catch {}
+      html = await page.content();
+    } else {
+      // Daj chwilę SPA (np. posiedzenia.tv) na dociągnięcie listy
       try {
         await page.waitForLoadState("networkidle", { timeout: 6000 });
       } catch {}
@@ -225,12 +236,20 @@ async function fetchViaPlaywright(browser, url) {
     }
 
     const status = res ? res.status() : 0;
-    if (!isCloudflareChallenge(html) && html.length > 500) {
-      return { ok: true, html, finalUrl: page.url() || url, method: "playwright", status };
+    const cf = isCloudflareChallenge(html);
+    if (!cf && html.length > 500) {
+      return { ok: true, html, finalUrl: page.url() || url, method: "playwright-stealth", status };
     }
-    return { ok: false, html: null, finalUrl: page.url() || url, method: "playwright", status, error: `CF/HTTP ${status}` };
+    return {
+      ok: false,
+      html: null,
+      finalUrl: page.url() || url,
+      method: "playwright-stealth",
+      status,
+      error: `CF/HTTP ${status} (len=${html.length}, title="${extractPageTitle(html)}")`
+    };
   } catch (err) {
-    return { ok: false, html: null, finalUrl: url, method: "playwright", status: 0, error: err.message };
+    return { ok: false, html: null, finalUrl: url, method: "playwright-stealth", status: 0, error: err.message };
   } finally {
     await context.close();
   }
@@ -259,13 +278,25 @@ async function main() {
     if (browser || playwrightTried) return browser;
     playwrightTried = true;
     try {
-      const { chromium } = await import("playwright");
+      const { chromium } = await import("playwright-extra");
+      const { default: StealthPlugin } = await import("puppeteer-extra-plugin-stealth");
+      chromium.use(StealthPlugin());
       browser = await chromium.launch({
         headless: true,
         args: ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
       });
+      console.log("[INFO] Uruchomiono playwright-extra + stealth");
     } catch (err) {
-      console.warn(`[WARN] Playwright niedostępny: ${err.message}`);
+      console.warn(`[WARN] playwright-extra niedostępny (${err.message}), próba zwykłego playwright…`);
+      try {
+        const { chromium } = await import("playwright");
+        browser = await chromium.launch({
+          headless: true,
+          args: ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
+        });
+      } catch (err2) {
+        console.warn(`[WARN] Playwright niedostępny: ${err2.message}`);
+      }
     }
     return browser;
   }
@@ -299,9 +330,9 @@ async function main() {
         console.log(`[OK] ${src.code} (${fetched.method}): ${items.length} wpisów`);
         continue;
       }
+      fetched.error = `0 wpisów po parsowaniu (HTTP ${fetched.status}, len=${fetched.html.length}, title="${extractPageTitle(fetched.html)}")`;
     }
 
-    // Poziom 3 (fallback): zachowaj poprzednie poprawne wpisy z cache
     const prev = prevBySource[src.code];
     if (prev && Array.isArray(prev.items) && prev.items.length > 0) {
       fallbackCount++;
