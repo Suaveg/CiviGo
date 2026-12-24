@@ -1,0 +1,74 @@
+{
+  "updatedAt": "2026-12-24",
+  "latest": {
+    "version": "1.3.3",
+    "date": "24.12.2026",
+    "highlights": [
+      "Nowe sekcje w zakładce „O aplikacji”: podsumowanie nowości ostatniej wersji, lista gotowych funkcji oraz planów rozwoju.",
+      "Automatyczne dopasowanie sołtysów w Gminie Wiejskiej Nowa Ruda — po kliknięciu drogi gminnej na mapie wyświetla się bezpośrednio numer telefonu do właściwego sołtysa.",
+      "Granice wszystkich 14 gmin i Powiatu Kłodzkiego oraz wyraźne oznaczenie dróg wewnętrznych na mapie i w legendzie."
+    ]
+  },
+  "previous": [
+    {
+      "version": "1.3.0",
+      "date": "24.12.2026",
+      "highlights": [
+        "Interaktywna mapa dróg (krajowych, wojewódzkich, powiatowych, gminnych i wewnętrznych) z podglądem zarządcy i numerów do zgłaszania odśnieżania.",
+        "Przycisk „Moja pozycja” na mapie oraz warstwa parkingów i stref płatnego parkowania."
+      ]
+    },
+    {
+      "version": "1.2.0",
+      "date": "23.12.2026",
+      "highlights": [
+        "Podział aplikacji na tryb Dla Mieszkańca i Dla Turysty z osobnym wyborem obserwowanych gmin.",
+        "Katalog 49 miejsc i atrakcji w całym Powiecie Kłodzkim, automatyczny kalendarz wydarzeń kulturalnych i sportowych oraz baza 37 dzielnicowych."
+      ]
+    }
+  ],
+  "done": [
+    {
+      "title": "Dwa tryby korzystania",
+      "desc": "Osobny układ zakładek i lista wybranych gmin dla Mieszkańca oraz dla Turysty (konfiguracja pod ikoną ⚙️)."
+    },
+    {
+      "title": "Aktualności urzędowe i kalendarz",
+      "desc": "Wiadomości z urzędów w Powiecie Kłodzkim, nadchodzące posiedzenia oraz wydarzenia kulturalne i sportowe z możliwością zapisania w kalendarzu telefonu."
+    },
+    {
+      "title": "Alerty i bieżące warunki",
+      "desc": "Ostrzeżenia pogodowe IMGW, stany rzek, jakość powietrza (GIOŚ), utrudnienia na drogach krajowych oraz komunikaty o awariach wodociągów i komunikacji (KD, PKS)."
+    },
+    {
+      "title": "Mapa dróg i zimowego utrzymania",
+      "desc": "Podgląd kategorii dróg i granic gmin oraz szybki telefon do właściwego zarządcy lub sołtysa po kliknięciu odcinka na mapie."
+    },
+    {
+      "title": "Katalog miejsc i szybka pomoc",
+      "desc": "49 sprawdzonych miejsc w 14 gminach powiatu, numery alarmowe (112, GOPR), szpitale, komisariaty Policji oraz wyszukiwarka dzielnicowych."
+    }
+  ],
+  "planned": [
+    {
+      "title": "Wygodniejsza nawigacja i prostszy język",
+      "desc": "Dolne menu oparte na czytelnych ikonach, uporządkowane podstrony wewnątrz zakładek oraz usunięcie niezrozumiałych skrótów urzędowych."
+    },
+    {
+      "title": "Lepsza lokalizacja GPS na mapie",
+      "desc": "Mocne zbliżenie na najbliższą okolicę po kliknięciu „Moja pozycja” oraz pasek nad mapą pokazujący od razu miejscowość, ulicę, zarządcę i numer telefonu w sprawie odśnieżania."
+    },
+    {
+      "title": "Temperatury w regionie i szybsze odświeżanie",
+      "desc": "Przywrócenie bieżących temperatur z różnych miejsc powiatu i gór (GOPR / PNGS) oraz pełna aktualizacja aplikacji jednym kliknięciem ikony odświeżania w nagłówku."
+    },
+    {
+      "title": "Rozbudowa mapy i źródeł danych",
+      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, kolejne gminy na mapie dróg lokalnych, pełniejsze dane z sesji rad oraz automatyczna kontrola aktualności telefonów i linków."
+    },
+    {
+      "title": "Dodatki na później",
+      "desc": "Wybór skórek (motywów kolorystycznych) aplikacji oraz lekki widżet z alertami i warunkami na zegarki Garmin."
+    }
+  ]
+}
