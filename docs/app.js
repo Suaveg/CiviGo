@@ -274,12 +274,24 @@ async function testLocalAlert() {
   }
 }
 
+let isUpdatingApp = false;
+
 async function forceAppUpdate() {
-  const btn = document.getElementById("btnForceUpdate");
-  if (btn) {
-    btn.disabled = true;
-    btn.textContent = "Czyszczenie pamięci podręcznej…";
+  if (isUpdatingApp) return;
+  isUpdatingApp = true;
+
+  const refreshBtn = document.getElementById("btnRefresh");
+  if (refreshBtn) {
+    refreshBtn.disabled = true;
+    refreshBtn.style.opacity = "0.65";
+    const svg = refreshBtn.querySelector("svg");
+    if (svg) {
+      svg.style.transition = "transform 0.7s linear";
+      svg.style.transform = "rotate(360deg)";
+    }
   }
+  setStatus("Aktualizuję aplikację…");
+
   try {
     if ("caches" in window) {
       const keys = await caches.keys();
@@ -2330,7 +2342,6 @@ function bindEvents() {
 
   document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
   document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
-  document.getElementById("btnForceUpdate")?.addEventListener("click", forceAppUpdate);
   document.getElementById("btnExportIcs")?.addEventListener("click", () => exportEventsIcs(getCombinedCalendarEvents()));
 
   document.getElementById("searchInput")?.addEventListener("input", (e) => {
@@ -2374,12 +2385,7 @@ function bindEvents() {
 
   document.getElementById("btnTheme")?.addEventListener("click", toggleTheme);
 
-  document.getElementById("btnRefresh")?.addEventListener("click", async () => {
-    setStatus("Odświeżam dane…");
-    await Promise.allSettled([loadConfig(), loadFeed(), loadOptionalDatasets()]);
-    setStatus(feedData.updatedAt ? `Aktualizacja: ${feedData.updatedAt}` : `Gotowe (${APP_VERSION})`);
-    render();
-  });
+  document.getElementById("btnRefresh")?.addEventListener("click", forceAppUpdate);
 }
 
 function registerServiceWorker() {
