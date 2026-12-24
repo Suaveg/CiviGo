@@ -23,10 +23,10 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Install Playwright Chromium (Level 2 fallback)
+      - name: Install Playwright + Stealth (Option C)
         run: |
           npm init -y >/dev/null 2>&1 || true
-          npm install --no-save playwright
+          npm install --no-save playwright playwright-extra puppeteer-extra-plugin-stealth
           npx playwright install chromium
 
       - name: Fetch eSesja & posiedzenia.tv
