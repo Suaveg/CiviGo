@@ -7,6 +7,7 @@ from pathlib import Path
 
 import geopandas as gpd
 import requests
+import time
 from shapely.geometry import LineString, MultiLineString
 
 OUT_DK_DW = Path("docs/data/roads-dk-dw.geojson")
@@ -16,6 +17,7 @@ OUT_MNR = Path("docs/data/roads-mnr.geojson")
 BDOT_URLS = [
     "https://bdot-proxy.suaveg12.workers.dev/bdot10k/schemat2021/SHP/02/0208_SHP.zip",
     "https://bdot-proxy.suaveg12.workers.dev/bdot10k/schemat2021/GPKG/02/0208_GPKG.zip",
+    "https://github.com/Suaveg/LocalWatch/releases/download/bdot-0208/0208_SHP.zip",
 ]
 
 
@@ -35,18 +37,27 @@ def norm_str(val):
 
 
 def download_bdot_zip():
-    headers = {"User-Agent": "LocalWatch-PowiatKlodzki/1.0 (https://github.com/Suaveg/LocalWatch)"}
+    headers = {"User-Agent": "LocalWatch-PowiatKlodzki/1.0"}
+    retry_delays = [15, 30, 60]
     last_err = None
+
     for url in BDOT_URLS:
-        try:
-            print(f"[BDOT][INFO] Pobieram paczkę GUGiK: {url}")
-            r = requests.get(url, headers=headers, timeout=360)
-            r.raise_for_status()
-            print(f"[BDOT][OK] Pobrano {round(len(r.content) / (1024 * 1024), 1)} MB")
-            return r.content
-        except Exception as exc:
-            last_err = exc
-            print(f"[BDOT][WARN] Błąd pobierania {url}: {exc}")
+        for attempt in range(1, len(retry_delays) + 1):
+            try:
+                print(f"[BDOT][INFO] Pobieram paczkę (próba {attempt}/{len(retry_delays)}): {url}")
+                r = requests.get(url, headers=headers, timeout=360)
+                r.raise_for_status()
+                size_mb = len(r.content) / (1024 * 1024)
+                print(f"[BDOT][OK] Pobrano {size_mb:.1f} MB")
+                return r.content
+            except Exception as e:
+                last_err = e
+                print(f"[BDOT][WARN] Błąd pobierania {url} (próba {attempt}): {e}")
+                if attempt < len(retry_delays):
+                    wait = retry_delays[attempt - 1]
+                    print(f"[BDOT][INFO] Czekam {wait} s przed kolejną próbą...")
+                    time.sleep(wait)
+
     raise RuntimeError(f"Nie udało się pobrać paczki BDOT10k: {last_err}")
 
 
