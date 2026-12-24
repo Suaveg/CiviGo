@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T13:18:17.234Z",
+  "updatedAt": "2026-12-24T20:28:53.404Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 7,
-        "pm25": 6,
+        "pm10": 10,
+        "pm25": 8,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-24 14:00:00",
+        "measuredAt": "2026-12-24 21:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 6,
-        "pm25": 5,
+        "pm10": 15,
+        "pm25": 13,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-24 14:00:00",
+        "measuredAt": "2026-12-24 21:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 5,
-        "pm25": 5,
+        "pm10": 10,
+        "pm25": 8,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-24 14:00:00",
+        "measuredAt": "2026-12-24 21:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -49,54 +49,74 @@
         "id": "150160110",
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
-        "waterLevelCm": 122,
-        "measuredAt": "2026-12-24 12:50:00"
+        "waterLevelCm": 130,
+        "measuredAt": "2026-12-24 19:50:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 117,
-        "measuredAt": "2026-12-24 12:50:00"
+        "measuredAt": "2026-12-24 19:50:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
-        "waterLevelCm": 114,
-        "measuredAt": "2026-12-24 12:50:00"
+        "waterLevelCm": 118,
+        "measuredAt": "2026-12-24 19:50:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 115,
-        "measuredAt": "2026-12-24 12:50:00"
+        "waterLevelCm": 120,
+        "measuredAt": "2026-12-24 19:50:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
-        "waterLevelCm": 45,
-        "measuredAt": "2026-12-24 12:50:00"
+        "waterLevelCm": 47,
+        "measuredAt": "2026-12-24 19:50:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
-        "waterLevelCm": 80,
-        "measuredAt": "2026-12-24 12:50:00"
+        "waterLevelCm": 89,
+        "measuredAt": "2026-12-24 19:50:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 59,
-        "measuredAt": "2026-12-24 12:50:00"
+        "waterLevelCm": 74,
+        "measuredAt": "2026-12-24 19:50:00"
       }
     ]
   },
   "alerts": [
+    {
+      "id": "kd-kd-pociag-nr-66112-relacji-kudowa-zdroj-godz-1",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66112 relacji Kudowa Zdrój (godz. 18:02) – Wrocław Gł (godz. 20:01) jest odwołany w całej relacji przejazdu pociągu bez uruchomienia zastępczej komunikacji autobusowej. Podróżni pojadą pociagiem 66204 Kudowa Zdrój (godz. 18:49) - Kłodzko Mi",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-24T20:28:44.959Z",
+      "expiresAt": "2026-12-25T00:28:44.959Z"
+    },
     {
       "id": "gddkia-dk33-u-roztoki-roboty-drogowe-40-s",
       "category": "roads",
@@ -149,26 +169,69 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-24T13:18:10.931Z",
-      "expiresAt": "2026-12-25T13:18:10.931Z"
+      "publishedAt": "2026-12-24T20:28:44.480Z",
+      "expiresAt": "2026-12-25T20:28:44.480Z"
     },
     {
-      "id": "kd-d92-za-utrudnienia-przepraszamy-zak-ocenia-ruchu",
+      "id": "kd-kd-pociag-nr-66204-relacji-kudowa-zdroj-godz-1",
       "category": "transport",
       "severity": "warn",
       "scope": [
-        "ALL"
+        "MKL",
+        "GKL",
+        "KUD",
+        "DUS"
       ],
       "audience": [
         "resident",
         "tourist"
       ],
-      "title": "Koleje Dolnośląskie (D92): utrudnienia w ruchu",
-      "summary": "Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66204 relacji Kudowa Zdrój (godz. 18:49) – Kłodzko Miasto (godz. 19:41) od stacji Kudowa Zdrój jest opóźniony o około 25 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Komunikat dotyczy stacji: Duszniki-Zdrój, Kł",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-24T13:18:11.139Z",
-      "expiresAt": "2026-12-24T17:18:11.139Z"
+      "publishedAt": "2026-12-24T20:28:44.959Z",
+      "expiresAt": "2026-12-25T00:28:44.959Z"
+    },
+    {
+      "id": "kd-kd-pociag-nr-60450-relacji-kudowa-zdroj-godz-2",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 60450 relacji Kudowa Zdrój (godz. 20:46) – Kłodzko Główne (godz. 21:38) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu Opóźnienie pociągu",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-24T20:28:44.959Z",
+      "expiresAt": "2026-12-25T00:28:44.959Z"
+    },
+    {
+      "id": "kd-d91-pociag-nr-60450-relacji-kudowa-zdroj-godz-2",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (D91): utrudnienia w ruchu",
+      "summary": "Pociąg nr 60450 relacji Kudowa Zdrój (godz. 20:46) – Kłodzko Główne (godz. 21:38) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D91",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-24T20:28:44.959Z",
+      "expiresAt": "2026-12-25T00:28:44.959Z"
     },
     {
       "id": "gopr-sudety-2026-12-24",
@@ -182,11 +245,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -0,6 °C • Międzygórze: 3,8 °C • Karłów: 1,3 °C • Sokolec: 1,8 °C",
+      "summary": "Śnieżnik: -0,9 °C • Międzygórze: 2,8 °C • Karłów: 1,6 °C • Sokolec: 2,3 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-24T13:18:10.709Z",
-      "expiresAt": "2026-12-24T19:18:10.709Z"
+      "publishedAt": "2026-12-24T20:28:43.004Z",
+      "expiresAt": "2026-12-25T02:28:43.004Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -203,8 +266,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-24T13:18:10.085Z",
-      "expiresAt": "2026-12-25T13:18:10.091Z"
+      "publishedAt": "2026-12-24T20:28:44.220Z",
+      "expiresAt": "2026-12-25T20:28:44.220Z"
     }
   ],
   "quickLinks": [
