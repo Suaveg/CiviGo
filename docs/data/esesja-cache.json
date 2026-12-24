@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-24T22:07:42.864Z",
+  "updatedAt": "2026-12-24T22:26:17.714Z",
   "stats": {
     "total": 8,
-    "ok": 1,
-    "cachedFallback": 1,
+    "ok": 2,
+    "cachedFallback": 0,
     "failed": 6
   },
   "bySource": {
@@ -11,399 +11,388 @@
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45193, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:05:46.434Z",
+      "lastError": "CF/HTTP 403 (len=45205, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:24:18.692Z",
       "items": []
     },
     "ES-GNR": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45226, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:06:02.817Z",
+      "lastError": "CF/HTTP 403 (len=45237, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:24:34.593Z",
       "items": []
     },
     "ES-BYS": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45250, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:06:18.046Z",
+      "lastError": "CF/HTTP 403 (len=45260, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:24:49.915Z",
       "items": []
     },
     "ES-DUS": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45277, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:06:33.268Z",
+      "lastError": "CF/HTTP 403 (len=45293, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:25:05.299Z",
       "items": []
     },
     "POS-GKL": {
       "ok": true,
       "method": "playwright-posiedzenia",
-      "count": 35,
-      "updatedAt": "2026-12-24T22:06:48.480Z",
+      "count": 1,
+      "updatedAt": "2026-12-24T22:25:20.649Z",
       "items": [
         {
-          "id": "POS-GKL-a12604f8e3fb",
+          "id": "POS-GKL-1221ae0c3af0",
           "s": "POS-GKL",
           "d": "14.09.2026",
           "iso": "2026-09-14",
-          "t": "Interpelacja w sprawie przeznaczenia działek w Planie Ogólnym. Teresa Biel-Lutosławska 2026-09-14 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-ee279187b108",
-          "s": "POS-GKL",
-          "d": "14.09.2026",
-          "iso": "2026-09-14",
-          "t": "Interpelacja w sprawie zamontowania fotoradaru - wjazd do miejscowości Jaszkówka Krzysztof Ryba 2026-09-14 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-884847e611de",
-          "s": "POS-GKL",
-          "d": "14.09.2026",
-          "iso": "2026-09-14",
-          "t": "Interpelacja w sprawie oczyszczenia i uporządkowania potoku przy ul. Młyńskiej w Ołdrzychowicach Kł. Mateusz Cybulski 2026-09-14 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-2454d5324618",
-          "s": "POS-GKL",
-          "d": "14.09.2026",
-          "iso": "2026-09-14",
-          "t": "Interpelacja w sprawie ustawienia lustra drogowego w Ołdrzychowicach Kł. Mateusz Cybulski 2026-09-14 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-347ad01b9f32",
-          "s": "POS-GKL",
-          "d": "14.09.2026",
-          "iso": "2026-09-14",
-          "t": "Interpelacja w sprawie uporządkowania, udrożnienia i zabezpieczenia potoku Skrzynczana w Ołdrzychowicach Kł. Mateusz Cybulski 2026-09-14 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-9c3a2455e101",
-          "s": "POS-GKL",
-          "d": "11.08.2026",
-          "iso": "2026-08-11",
-          "t": "Interpelacja: Wniosek o udostępnienie opinii dolnośląskiego Kuratora Oświaty w związku z przekazaną uchwałą Rady Gminy Kłodzko w sprawie zamiaru likwidacji Szkoły Podstawowej im. Wł. St. Reymonta w Kłodzku. Marek Król...",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-58c8580293c3",
-          "s": "POS-GKL",
-          "d": "22.05.2026",
-          "iso": "2026-05-22",
-          "t": "Interpelacja: w sprawie nasypu utworzonego przez osobę prywatną na działce przy drodze krajowej. Krzysztof Ryba 2026-05-22 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-a806151fb24d",
-          "s": "POS-GKL",
-          "d": "22.05.2026",
-          "iso": "2026-05-22",
-          "t": "Interpelacja: w sprawie zabezpieczenia brzegów rzeki Białej Lądeckiej Piotr Smółka 2026-05-22 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-de47ec7cb8fa",
-          "s": "POS-GKL",
-          "d": "22.05.2026",
-          "iso": "2026-05-22",
-          "t": "Interpelacja: w sprawie poprawy nawierzchni na ulicy Kolejowej w Ołdrzychowicach Kł. Piotr Smółka 2026-05-22 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-7cb812415368",
-          "s": "POS-GKL",
-          "d": "22.05.2026",
-          "iso": "2026-05-22",
-          "t": "Interpelacja: Montaż barierek zabezpieczających Mateusz Cybulski 2026-05-22 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-21b9af82baf5",
-          "s": "POS-GKL",
-          "d": "22.05.2026",
-          "iso": "2026-05-22",
-          "t": "Interpelacja: w sprawie montażu progów zwalniających Mateusz Cybulski 2026-05-22 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-6042a5272e60",
-          "s": "POS-GKL",
-          "d": "22.05.2026",
-          "iso": "2026-05-22",
-          "t": "Interpelacja: zapytanie o inwentaryzację azbestu Aleksandra Kula 2026-05-22 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-517f47793a71",
-          "s": "POS-GKL",
-          "d": "13.03.2026",
-          "iso": "2026-03-13",
-          "t": "Interpelacja: w sprawie stanu technicznego szkoły im. Władysława Stanisława Reymonta w Kłodzku Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-bcf6eb34316c",
-          "s": "POS-GKL",
-          "d": "13.03.2026",
-          "iso": "2026-03-13",
-          "t": "Interpelacja: zapytanie w sprawie sygnalizacji świetlnej na przejazdach kolejowych w Starym Wielisławiu Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-e6c92b67d7ea",
-          "s": "POS-GKL",
-          "d": "13.03.2026",
-          "iso": "2026-03-13",
-          "t": "Interpelacja: w sprawie utrzymania gminnych placówek oświatowych. Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-f9a10efacc0e",
-          "s": "POS-GKL",
-          "d": "13.03.2026",
-          "iso": "2026-03-13",
-          "t": "Interpelacja: w sprawie ograniczenia ustawowych uprawnień radnego przez pracowników Urzędu Gminy Kłodzko. Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-975ef1b8a62b",
-          "s": "POS-GKL",
-          "d": "13.03.2026",
-          "iso": "2026-03-13",
-          "t": "Interpelacja: Zapytanie w sprawie przekazania raportu z kontroli NIK w Urzędzie Gminy. Marek Królikowski 2026-03-13 Zapytanie Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-4ac2d0fef0a4",
-          "s": "POS-GKL",
-          "d": "12.02.2026",
-          "iso": "2026-02-12",
-          "t": "Interpelacja: Zapytanie ws. naruszeń obowiązujących przepisów prawnych podczas procedowania uchwały o zamiarze likwidacji Szkoły Podstawowej im. St. Reymonta w Kłodzku. Marek Królikowski 2026-02-12 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-8ec9b3005374",
-          "s": "POS-GKL",
-          "d": "07.01.2026",
-          "iso": "2026-01-07",
-          "t": "Interpelacja: Zapytanie w sprawie funkcjonowania szkół gminnych Marek Królikowski 2026-01-07 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-d4238b93f21c",
-          "s": "POS-GKL",
-          "d": "07.01.2026",
-          "iso": "2026-01-07",
-          "t": "Interpelacja: Zapytanie w sprawie szkół gminnych Marek Królikowski 2026-01-07 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-f7e564e76552",
-          "s": "POS-GKL",
-          "d": "17.12.2025",
-          "iso": "2025-12-17",
-          "t": "Interpelacja: w sprawie realizacji zadania - budowa chodnika wzdłuż drogi powiatowej w Boguszynie Krzysztof Ryba 2025-12-17 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-e392d336df43",
-          "s": "POS-GKL",
-          "d": "17.12.2025",
-          "iso": "2025-12-17",
-          "t": "Interpelacja: zapytanie w sprawie zamiaru zamknięcia Szkoły Podstawowej im. W. S. Reymonta w Kłodzku. Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-9d9ad9adbf1b",
-          "s": "POS-GKL",
-          "d": "17.12.2025",
-          "iso": "2025-12-17",
-          "t": "Interpelacja: Zapytanie w sprawie szkół gminnych Marek Królikowski 2025-12-17 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-d7d2032de72d",
-          "s": "POS-GKL",
-          "d": "17.12.2025",
-          "iso": "2025-12-17",
-          "t": "Interpelacja: Wniosek o podjęcie działań zmierzających do zmiany obwodu szkolnego dla miejscowości Boguszyn Krzysztof Ryba 2025-12-17 Interpelacja Otwarte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-6767f06a6286",
-          "s": "POS-GKL",
-          "d": "17.12.2025",
-          "iso": "2025-12-17",
-          "t": "Interpelacja: Budowy chodnika w kierunku miejscowości Trzebieszowice Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-22ef20d9f60f",
-          "s": "POS-GKL",
-          "d": "17.12.2025",
-          "iso": "2025-12-17",
-          "t": "Interpelacja: Wywóz śmieci popowodziowych w Ołdzychowicach Kłodzkich. Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-8b2636841bf7",
-          "s": "POS-GKL",
-          "d": "17.12.2025",
-          "iso": "2025-12-17",
-          "t": "Interpelacja: Naprawa odcinka drogi na ulicy Zielonej 1 oraz Sportowej 7A w Ołdrzychowicach Kłodzkich Mateusz Cybulski 2025-12-17 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-ec4ae3310489",
-          "s": "POS-GKL",
-          "d": "26.09.2025",
-          "iso": "2025-09-26",
-          "t": "Interpelacja: w sprawie odpowiedzi od PGW Wody Polskie na pismo z dnia 18 lipca 2025 r. Krzysztof Ryba 2025-09-26 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-ffa4863494c3",
-          "s": "POS-GKL",
-          "d": "26.09.2025",
-          "iso": "2025-09-26",
-          "t": "Interpelacja: w sprawie pilnej naprawy uszkodzonej nawierzchni drogi gminnej w miejscowości Boguszyn. Krzysztof Ryba 2025-09-26 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-2359c5a9fc8c",
-          "s": "POS-GKL",
-          "d": "26.09.2025",
-          "iso": "2025-09-26",
-          "t": "Interpelacja: w sprawie naprawy ubytków w nawierzchni drogi gminnej w miejscowości Boguszyn. Krzysztof Ryba 2025-09-26 Interpelacja Otwarte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-d9d6af4dcf0b",
-          "s": "POS-GKL",
-          "d": "26.09.2025",
-          "iso": "2025-09-26",
-          "t": "Interpelacja: Terminu rozpoczęcia remontu drogi wojewódzkiej o nr 392 w Ołdrzychowicach Kł. Mateusz Cybulski 2025-09-26 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-6a9aa8e701d4",
-          "s": "POS-GKL",
-          "d": "26.09.2025",
-          "iso": "2025-09-26",
-          "t": "Interpelacja ws. odbudowy chodników po powodzi w miejscowości Ołdrzychowice Kł. Mateusz Cybulski 2025-09-26 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-0320763c365c",
-          "s": "POS-GKL",
-          "d": "19.08.2025",
-          "iso": "2025-08-19",
-          "t": "Interpelacja ws. wycięcia zakrzaczeń wzdłuż drogi gminnej w Boguszynie. Krzysztof Ryba 2025-08-19 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-dbc8a9db1295",
-          "s": "POS-GKL",
-          "d": "29.07.2025",
-          "iso": "2025-07-29",
-          "t": "Interpelacja: Wniosek o przywrócenie przystanku autobusowego w Wojborzu. Ryszard Jastrzębski 2025-07-29 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
-          "u": "https://klodzko.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-GKL-865f706d3a22",
-          "s": "POS-GKL",
-          "d": "29.07.2025",
-          "iso": "2025-07-29",
-          "t": "Interpelacja: Zapytanie ws. nieczynnego telefonu w Ośrodku Zdrowia w Wojborzu. Ryszard Jastrzębski 2025-07-29 Interpelacja Zamknięte",
-          "summary": "posiedzenia.tv • Interpelacje",
+          "t": "Interpelacja Zamknięte (2026-09-14)",
+          "summary": "posiedzenia.tv • Interpelacje • Zamknięte",
           "u": "https://klodzko.posiedzenia.tv/?"
         }
       ]
     },
     "POS-LAD": {
-      "ok": false,
-      "method": "playwright-stealth",
-      "count": 2,
-      "updatedAt": "2026-12-24T21:37:11.495Z",
+      "ok": true,
+      "method": "playwright-posiedzenia",
+      "count": 35,
+      "updatedAt": "2026-12-24T22:25:31.534Z",
       "items": [
         {
-          "id": "POS-LAD-3505545206ec",
+          "id": "POS-LAD-def4f2903c8b",
           "s": "POS-LAD",
-          "d": "",
-          "iso": "",
-          "t": "posiedzenia.pl",
-          "summary": "",
-          "u": "https://posiedzenia.pl/"
+          "d": "22.12.2026 15:30",
+          "iso": "2026-12-22",
+          "t": "NADZWYCZAJNA (2026-12-22 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
         },
         {
-          "id": "POS-LAD-ee25e59d5953",
+          "id": "POS-LAD-e87a86963565",
           "s": "POS-LAD",
-          "d": "",
-          "iso": "",
-          "t": "Kliknij,aby dowiedzieć się więcej.",
-          "summary": "",
-          "u": "https://posiedzenia.pl/politykaprywatnosci.html"
+          "d": "22.12.2026",
+          "iso": "2026-12-22",
+          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-12-22)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-575811103de3",
+          "s": "POS-LAD",
+          "d": "10.12.2026 15:30",
+          "iso": "2026-12-10",
+          "t": "NADZWYCZAJNA (2026-12-10 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-29b64d40f429",
+          "s": "POS-LAD",
+          "d": "10.12.2026",
+          "iso": "2026-12-10",
+          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-12-10)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-980cd8c85f13",
+          "s": "POS-LAD",
+          "d": "26.11.2026 15:30",
+          "iso": "2026-11-26",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-11-26 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-6b7c56eb6849",
+          "s": "POS-LAD",
+          "d": "26.11.2026",
+          "iso": "2026-11-26",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-11-26)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-3630e024e82d",
+          "s": "POS-LAD",
+          "d": "28.10.2026 15:30",
+          "iso": "2026-10-28",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-10-28 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-597ee4a867ec",
+          "s": "POS-LAD",
+          "d": "28.10.2026",
+          "iso": "2026-10-28",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-10-28)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-b69095be7df8",
+          "s": "POS-LAD",
+          "d": "24.09.2026 15:30",
+          "iso": "2026-09-24",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-09-24 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-c60a6d733d5c",
+          "s": "POS-LAD",
+          "d": "24.09.2026",
+          "iso": "2026-09-24",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-09-24)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-a7983acb4b7b",
+          "s": "POS-LAD",
+          "d": "15.09.2026 15:30",
+          "iso": "2026-09-15",
+          "t": "NADZWYCZAJNA (2026-09-15 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-8901ebbbff1c",
+          "s": "POS-LAD",
+          "d": "15.09.2026",
+          "iso": "2026-09-15",
+          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-09-15)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-c190b48c3f19",
+          "s": "POS-LAD",
+          "d": "27.08.2026 15:30",
+          "iso": "2026-08-27",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDRÓJ (2026-08-27 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-2a4ef87174a8",
+          "s": "POS-LAD",
+          "d": "27.08.2026",
+          "iso": "2026-08-27",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDRÓJ (2026-08-27)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-66cef0943a1b",
+          "s": "POS-LAD",
+          "d": "07.08.2026 14:30",
+          "iso": "2026-08-07",
+          "t": "NADZWYCZAJNA (2026-08-07 14:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-754dafba2411",
+          "s": "POS-LAD",
+          "d": "07.08.2026",
+          "iso": "2026-08-07",
+          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-08-07)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-b5ed31e655e3",
+          "s": "POS-LAD",
+          "d": "25.06.2026 15:30",
+          "iso": "2026-06-25",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-06-25 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-2fc7e0bb200d",
+          "s": "POS-LAD",
+          "d": "25.06.2026",
+          "iso": "2026-06-25",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-06-25)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-565b1ee9d74a",
+          "s": "POS-LAD",
+          "d": "16.06.2026 15:30",
+          "iso": "2026-06-16",
+          "t": "NADZWYCZAJNA (2026-06-16 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-e1b0e0146cb7",
+          "s": "POS-LAD",
+          "d": "16.06.2026",
+          "iso": "2026-06-16",
+          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-06-16)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-978cf1188bfa",
+          "s": "POS-LAD",
+          "d": "28.05.2026 15:30",
+          "iso": "2026-05-28",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-28 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-bf9b8a338815",
+          "s": "POS-LAD",
+          "d": "28.05.2026",
+          "iso": "2026-05-28",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-28)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-def315495662",
+          "s": "POS-LAD",
+          "d": "12.05.2026 15:30",
+          "iso": "2026-05-12",
+          "t": "NADZWYCZAJNA (2026-05-12 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-2193b8d06dd2",
+          "s": "POS-LAD",
+          "d": "12.05.2026",
+          "iso": "2026-05-12",
+          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-12)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-8ef32dd833b1",
+          "s": "POS-LAD",
+          "d": "05.05.2026 15:30",
+          "iso": "2026-05-05",
+          "t": "NADZWYCZAJNA (2026-05-05 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-e51539a6c802",
+          "s": "POS-LAD",
+          "d": "05.05.2026",
+          "iso": "2026-05-05",
+          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-05)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-ccd69c3f1942",
+          "s": "POS-LAD",
+          "d": "30.04.2026 15:30",
+          "iso": "2026-04-30",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-04-30 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-705f1e43b0fa",
+          "s": "POS-LAD",
+          "d": "30.04.2026",
+          "iso": "2026-04-30",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-04-30)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-c81a5a5cfe3a",
+          "s": "POS-LAD",
+          "d": "26.03.2026 15:30",
+          "iso": "2026-03-26",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-03-26 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-55b66d98a19b",
+          "s": "POS-LAD",
+          "d": "26.03.2026",
+          "iso": "2026-03-26",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-03-26)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-3e79e75e422c",
+          "s": "POS-LAD",
+          "d": "26.02.2026 15:30",
+          "iso": "2026-02-26",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-02-26 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-4e5be01bd1da",
+          "s": "POS-LAD",
+          "d": "26.02.2026",
+          "iso": "2026-02-26",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-02-26)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-6b2dd50bea04",
+          "s": "POS-LAD",
+          "d": "29.01.2026 15:30",
+          "iso": "2026-01-29",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-01-29 15:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-eaeddbc0cca3",
+          "s": "POS-LAD",
+          "d": "29.01.2026",
+          "iso": "2026-01-29",
+          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-01-29)",
+          "summary": "posiedzenia.tv • Głosowania",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
+        },
+        {
+          "id": "POS-LAD-6aa0a769a147",
+          "s": "POS-LAD",
+          "d": "19.01.2026 16:30",
+          "iso": "2026-01-19",
+          "t": "NADZWYCZAJNA (2026-01-19 16:30)",
+          "summary": "posiedzenia.tv • Posiedzenia",
+          "u": "https://ladekzdroj.posiedzenia.tv/?"
         }
-      ],
-      "lastError": "0 wpisów po przejściu zakładek (HTTP 200)",
-      "lastAttemptAt": "2026-12-24T22:06:59.719Z"
+      ]
     },
     "ES-POL": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45233, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:07:12.388Z",
+      "lastError": "CF/HTTP 403 (len=45250, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:25:47.041Z",
       "items": []
     },
     "ES-STR": {
       "ok": false,
       "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403 (len=45234, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:07:27.624Z",
+      "lastError": "CF/HTTP 403 (len=45244, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T22:26:02.332Z",
       "items": []
     }
   }
