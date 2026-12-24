@@ -1,26 +1,6 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "events": [
-    {
-      "id": "rad-2026-12-23-28-grudnia-dniem-wolnym-w-gckibp-w-r",
-      "jst": "RAD",
-      "iso": "2026-12-23",
-      "date": "23.12.2026 23:12",
-      "title": "28 grudnia dniem wolnym w GCKiBP w Radkowie",
-      "place": "GCKiBP / GCKSiT Radków",
-      "category": "culture",
-      "url": "https://gckibpradkow.naszastrona.net/"
-    },
-    {
-      "id": "rad-2026-12-23-wesolych-swiat-bozego-narodzenia",
-      "jst": "RAD",
-      "iso": "2026-12-23",
-      "date": "23.12.2026 23:12",
-      "title": "Wesołych Świąt Bożego Narodzenia!",
-      "place": "GCKiBP / GCKSiT Radków",
-      "category": "culture",
-      "url": "https://gckibpradkow.naszastrona.net/"
-    },
     {
       "id": "mkl-2026-12-26-dowiedz-sie-wiecej-raquo-informacja",
       "jst": "MKL",
@@ -30,6 +10,16 @@
       "place": "Muzeum Ziemi Kłodzkiej",
       "category": "culture",
       "url": "https://www.muzeum.klodzko.pl/n/informacja/"
+    },
+    {
+      "id": "rad-2026-12-28-28-grudnia-dniem-wolnym-w-gckibp-w-r",
+      "jst": "RAD",
+      "iso": "2026-12-28",
+      "date": "28.12.2026 23:12",
+      "title": "28 grudnia dniem wolnym w GCKiBP w Radkowie",
+      "place": "GCKiBP / GCKSiT Radków",
+      "category": "culture",
+      "url": "https://gckibpradkow.naszastrona.net/"
     },
     {
       "id": "rad-2026-12-28-czytaj-dalej-na-temat-28-grudnia-dni",

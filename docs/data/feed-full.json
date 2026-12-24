@@ -1,6 +1,6 @@
 {
-  "ts": 1798065428,
-  "updated_label": "23.12.2026 23:37",
+  "ts": 1798088375,
+  "updated_label": "24.12.2026 05:59",
   "sources": [
     {
       "code": "ES-MNR",
@@ -865,6 +865,15 @@
       "u": "https://bip.szczytna.pl/ogloszenia-dotyczace-nieruchomosci-podlegajace-wywieszeniu-na-tablicy-ogloszen-w-urzedzie-miasta-i-gminy-w-szczytnej.html"
     },
     {
+      "id": "BIP-MNR-d64885a0903a",
+      "s": "BIP-MNR",
+      "d": "17.12.2026 14:54",
+      "iso": "2026-12-17",
+      "t": "OBWIESZCZENIE Wójta Gminy Nowa Ruda - ITOŚ.6220.4.75.2025.AG",
+      "summary": "",
+      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=197&id=11976"
+    },
+    {
       "id": "BIP-MNR-58a0a9ea738c",
       "s": "BIP-MNR",
       "d": "17.12.2026 13:47",
@@ -901,15 +910,6 @@
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11957"
     },
     {
-      "id": "BIP-MNR-1b869cdc1937",
-      "s": "BIP-MNR",
-      "d": "17.12.2026 10:37",
-      "iso": "2026-12-17",
-      "t": "Ogłoszenie otwartego konkursu ofert na zadanie pn. Wyjazd integracyjny dla osób niepełnosprawnych",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=585&id=11956"
-    },
-    {
       "id": "BIP-GNR-45a51f672157",
       "s": "BIP-GNR",
       "d": "17.12.2026 15:07",
@@ -926,42 +926,6 @@
       "t": "Sesja 30.12.2026r.",
       "summary": "",
       "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
-    },
-    {
-      "id": "BIP-RAD-b6ef27af817b",
-      "s": "BIP-RAD",
-      "d": "16.12.2026 14:47",
-      "iso": "2026-12-16",
-      "t": "Rejestr działalności regulowanej w zakresie odbierania odpadów komunalnych od właścicieli nieruchomości z terenu miasta i gminy Radków",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=571&id=828"
-    },
-    {
-      "id": "BIP-RAD-25d50b1ac591",
-      "s": "BIP-RAD",
-      "d": "16.12.2026 10:04",
-      "iso": "2026-12-16",
-      "t": "Projekt budżetu na 2027 r.",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1320&id=5795"
-    },
-    {
-      "id": "BIP-RAD-be06de149041",
-      "s": "BIP-RAD",
-      "d": "16.12.2026 10:04",
-      "iso": "2026-12-16",
-      "t": "Projekt WPF na 2027 r.",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1320&id=5796"
-    },
-    {
-      "id": "BIP-RAD-310789a225a6",
-      "s": "BIP-RAD",
-      "d": "16.12.2026 10:01",
-      "iso": "2026-12-16",
-      "t": "Przetarg nieograniczony na sprzedaż samochodu marki DACIA DUSTER",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=213&id=5831"
     },
     {
       "id": "BIP-GNR-f36d22ebd457",
