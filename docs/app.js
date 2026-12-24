@@ -1668,20 +1668,20 @@ function renderGpsLocationBar() {
   if (solectwo) {
     const phones = [solectwo.mobile, solectwo.phone]
       .filter(Boolean)
-      .map((p) => `<a href="tel:${escapeHtml(sanitizeTel(p))}" style="font-weight:700">📞 ${escapeHtml(p)}</a>`)
+      .map((p) => `<a class="phone-btn" style="padding:4px 10px;font-size:12.5px" href="tel:${escapeHtml(sanitizeTel(p))}">📞 ${escapeHtml(p)}</a>`)
       .join(" ");
     contactHtml = `
       <div><strong>Zimowe utrzymanie:</strong> Sołtys (${escapeHtml(solectwo.village)}) — ${escapeHtml(solectwo.leader)}</div>
-      <div style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         ${phones}
-        ${tel ? `<span style="font-size:12px;color:var(--muted)">UG: <a href="tel:${escapeHtml(tel)}">${escapeHtml(mgr.phone)}</a></span>` : ""}
+        ${tel ? `<span style="font-size:12px;color:var(--muted)">UG: <a href="tel:${escapeHtml(tel)}" style="color:var(--accent);font-weight:600">${escapeHtml(mgr.phone)}</a></span>` : ""}
       </div>
     `;
   } else if (tel) {
     contactHtml = `
-      <div style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <strong>Zimowe utrzymanie:</strong>
-        <a href="tel:${escapeHtml(tel)}" style="font-weight:700">📞 ${escapeHtml(mgr.phone)}</a>
+        <a class="phone-btn" style="padding:4px 10px;font-size:12.5px" href="tel:${escapeHtml(tel)}">📞 ${escapeHtml(mgr.phone)}</a>
       </div>
     `;
   } else if (props.c === "internal") {
