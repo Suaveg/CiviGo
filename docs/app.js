@@ -150,14 +150,17 @@ let placesData = [];
 let roadsData = null;
 let roadsDkDwGeo = null;
 let roadsMnrGeo = null;
+let roadsGnrGeo = null;
+let boundariesGeo = null;
+let solectwaGnrData = null;
 let roadsGeoLoaded = false;
 
 let roadsMap = null;
-let roadsLayers = { dkdw: null, mnr: null, parkings: null };
+let roadsLayers = { dkdw: null, mnr: null, gnr: null, boundaries: null, parkings: null };
 let userLocationLayer = null;
 let userLocationActive = false;
 let userCoords = null; // { lat, lng, accuracy }
-let activeRoadLayers = { dkdw: true, mnr: true, parkings: true };
+let activeRoadLayers = { dkdw: true, mnr: true, gnr: true, boundaries: true, parkings: true };
 let culturalEventsData = [];
 
 let activeNewsJstFilter = "ALL";
@@ -1388,19 +1391,41 @@ function renderTouristPlaces() {
 async function ensureRoadsGeoLoaded() {
   if (roadsGeoLoaded) return;
   roadsGeoLoaded = true;
-  const [dkdw, mnr] = await Promise.all([
+  const [dkdw, mnr, gnr, bounds, solectwa] = await Promise.all([
     fetchJsonOptional("./data/roads-dk-dw.geojson"),
-    fetchJsonOptional("./data/roads-mnr.geojson")
+    fetchJsonOptional("./data/roads-mnr.geojson"),
+    fetchJsonOptional("./data/roads-gnr.geojson"),
+    fetchJsonOptional("./data/boundaries-klodzko.geojson"),
+    fetchJsonOptional("./data/solectwa-gnr.json")
   ]);
   roadsDkDwGeo = dkdw;
   roadsMnrGeo = mnr;
+  roadsGnrGeo = gnr;
+  boundariesGeo = bounds;
+  solectwaGnrData = solectwa;
 }
 
 function getRoadManagerById(id) {
-  return (roadsData?.managers || []).find((m) => m.id === id) || null;
+  if (!id) return null;
+  const aliases = {
+    zdp: "zdp-klodzko",
+    mnr: "um-nowa-ruda",
+    gnr: "gnr"
+  };
+  const target = aliases[id] || id;
+  return (roadsData?.managers || []).find((m) => m.id === id || m.id === target) || null;
 }
+
+function findSolectwoForRoad(props) {
+  const villages = solectwaGnrData?.villages;
+  if (!Array.isArray(villages) || !villages.length) return null;
+  const hay = `${props?.n || ""} ${props?.r || ""}`.toLowerCase();
+  if (!hay.trim()) return null;
+  return villages.find((v) => hay.includes(String(v.village || "").toLowerCase())) || null;
+}
+
 function buildRoadPopupHtml(props) {
-const catLabels = {
+  const catLabels = {
     national: "Droga krajowa",
     regional: "Droga wojewódzka",
     county: "Droga powiatowa",
@@ -1411,17 +1436,28 @@ const catLabels = {
   const title = [props.r, props.n].filter(Boolean).join(" — ") || catLabels[props.c] || "Droga";
   const tel = mgr?.phone ? sanitizeTel(mgr.phone) : "";
   const url = mgr?.url ? sanitizeUrl(mgr.url) : "";
+  const solectwo = props.m === "gnr" ? findSolectwoForRoad(props) : null;
+  const solectwoPhones = solectwo
+    ? [solectwo.mobile, solectwo.phone]
+        .filter(Boolean)
+        .map((p) => `<a href="tel:${escapeHtml(sanitizeTel(p))}" style="font-weight:700">📞 ${escapeHtml(p)}</a>`)
+        .join(" ")
+    : "";
+  const solectwaUrl = sanitizeUrl(solectwaGnrData?.sourceUrl || "https://gmina.nowaruda.pl/artykuly/solectwa-1");
 
   return `
-    <div style="font-size:13px;line-height:1.4;min-width:180px">
+    <div style="font-size:13px;line-height:1.4;min-width:190px">
       <strong>${escapeHtml(title)}</strong><br/>
       <span style="color:#475569">${escapeHtml(catLabels[props.c] || "")}</span>
       ${props.z ? `<br/><span>Standard ZUD: <strong>${escapeHtml(props.z)}</strong></span>` : ""}
       ${mgr ? `<div style="margin-top:4px">${escapeHtml(mgr.name)}</div>` : (props.c === "internal" ? `<div style="margin-top:4px">Zarządca: właściciel terenu / wspólnota / gmina (droga niepubliczna)</div>` : "")}
+      ${solectwo ? `<div style="margin-top:5px;padding-top:5px;border-top:1px solid #e2e8f0"><strong>Sołtys (${escapeHtml(solectwo.village)}):</strong> ${escapeHtml(solectwo.leader)}<br/>${solectwoPhones}</div>` : ""}
       <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
         ${tel ? `<a href="tel:${escapeHtml(tel)}" style="font-weight:700">📞 ${escapeHtml(mgr.phone)}</a>` : ""}
+        ${props.m === "gnr" && !solectwo && solectwaUrl ? `<a href="${escapeHtml(solectwaUrl)}" target="_blank" rel="noopener">Sołtysi ↗</a>` : ""}
         ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Strona ↗</a>` : ""}
       </div>
+      ${props.id ? `<div style="margin-top:4px;font-size:10.5px;color:#94a3b8">ID: ${escapeHtml(props.id)}</div>` : ""}
     </div>
   `;
 }
@@ -1533,12 +1569,28 @@ function renderRoadsMap() {
   });
 
   const styleByCat = {
-  national: { color: "#dc2626", weight: 8, opacity: 0.92 },
-  regional: { color: "#f59e0b", weight: 7, opacity: 0.92 },
-  county: { color: "#2563eb", weight: 6, opacity: 0.9 },
-  municipal: { color: "#9333ea", weight: 4.5, opacity: 0.88 },
-  internal: { color: "#b45309", weight: 3, opacity: 0.85, dashArray: "4 4" }
-};
+    national: { color: "#dc2626", weight: 8, opacity: 0.92 },
+    regional: { color: "#f59e0b", weight: 7, opacity: 0.92 },
+    county: { color: "#2563eb", weight: 6, opacity: 0.9 },
+    municipal: { color: "#9333ea", weight: 4.5, opacity: 0.88 },
+    internal: { color: "#7c3aed", weight: 3, opacity: 0.9, dashArray: "5 5" }
+  };
+
+  if (activeRoadLayers.boundaries && boundariesGeo) {
+    roadsLayers.boundaries = L.geoJSON(boundariesGeo, {
+      style: (f) =>
+        f.properties?.t === "powiat"
+          ? { color: "#0f172a", weight: 3, opacity: 0.85, fill: false, interactive: false }
+          : { color: "#475569", weight: 1.5, opacity: 0.75, dashArray: "4 4", fillOpacity: 0.01 },
+      onEachFeature: (f, layer) => {
+        if (f.properties?.t !== "powiat" && f.properties?.n) {
+          layer.bindTooltip(f.properties.n, { sticky: true, direction: "top" });
+        }
+      }
+    }).addTo(roadsMap);
+    roadsLayers.boundaries.bringToBack();
+  }
+
   if (activeRoadLayers.dkdw && roadsDkDwGeo) {
     roadsLayers.dkdw = L.geoJSON(roadsDkDwGeo, {
       style: (f) => styleByCat[f.properties?.c] || styleByCat.regional,
@@ -1547,8 +1599,15 @@ function renderRoadsMap() {
   }
 
   const allowed = getActiveJst();
-  if (activeRoadLayers.mnr && roadsMnrGeo && allowed.includes("MNR")) {
+  if (activeRoadLayers.mnr && roadsMnrGeo) {
     roadsLayers.mnr = L.geoJSON(roadsMnrGeo, {
+      style: (f) => styleByCat[f.properties?.c] || styleByCat.municipal,
+      onEachFeature: (f, layer) => layer.bindPopup(buildRoadPopupHtml(f.properties || {}))
+    }).addTo(roadsMap);
+  }
+
+  if (activeRoadLayers.gnr && roadsGnrGeo) {
+    roadsLayers.gnr = L.geoJSON(roadsGnrGeo, {
       style: (f) => styleByCat[f.properties?.c] || styleByCat.municipal,
       onEachFeature: (f, layer) => layer.bindPopup(buildRoadPopupHtml(f.properties || {}))
     }).addTo(roadsMap);
