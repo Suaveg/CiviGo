@@ -1399,7 +1399,7 @@ async function ensureRoadsGeoLoaded() {
 function getRoadManagerById(id) {
   return (roadsData?.managers || []).find((m) => m.id === id) || null;
 }
-
+function buildRoadPopupHtml(props) {
 const catLabels = {
     national: "Droga krajowa",
     regional: "Droga wojewódzka",
