@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/roads-*.geojson
+          git add docs/data/roads-*.geojson docs/data/boundaries-*.geojson
           if git diff --cached --quiet; then
             echo "Brak zmian w plikach GeoJSON."
             exit 0
