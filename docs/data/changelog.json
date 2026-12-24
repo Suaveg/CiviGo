@@ -1,15 +1,23 @@
 {
   "updatedAt": "2026-12-24",
   "latest": {
-    "version": "1.3.7",
+    "version": "1.3.8",
     "date": "24.12.2026",
     "highlights": [
-      "Wygodniejsze klikanie dróg na telefonie: nie trzeba już trafiać idealnie w cienką linię — wystarczy dotknąć mapy w pobliżu wybranej drogi, aby otworzyć jej kartę z zarządcą i telefonem.",
-      "Ciągłe śledzenie GPS na mapie dróg: po włączeniu „Moja pozycja” lokalizacja na bieżąco się doprecyzowuje, a przy słabym sygnale (np. wewnątrz budynku, dokładność powyżej 40 m) wyświetla się wyraźne ostrzeżenie.",
-      "Poprawiona czytelność przycisku z numerem telefonu w pasku lokalizacji GPS w trybie ciemnym."
+      "Scalony przycisk odświeżania w nagłówku: kliknięcie ikony odświeżania u góry ekranu czyści pamięć podręczną i pobiera najnowszą wersję aplikacji oraz danych jednym ruchem (bez utraty wybranych gmin i motywu).",
+      "Uporządkowana sekcja „Prywatność i pamięć aplikacji” w zakładce „O aplikacji” (usunięto zdublowany przycisk wymuszania aktualizacji)."
     ]
   },
   "previous": [
+    {
+      "version": "1.3.7",
+      "date": "24.12.2026",
+      "highlights": [
+        "Wygodniejsze klikanie dróg na telefonie: nie trzeba już trafiać idealnie w cienką linię — wystarczy dotknąć mapy w pobliżu wybranej drogi, aby otworzyć jej kartę z zarządcą i telefonem.",
+        "Ciągłe śledzenie GPS na mapie dróg: po włączeniu „Moja pozycja” lokalizacja na bieżąco się doprecyzowuje, a przy słabym sygnale (np. wewnątrz budynku, dokładność powyżej 40 m) wyświetla się wyraźne ostrzeżenie.",
+        "Poprawiona czytelność przycisku z numerem telefonu w pasku lokalizacji GPS w trybie ciemnym."
+      ]
+    },
     {
       "version": "1.3.4",
       "date": "24.12.2026",
@@ -64,8 +72,8 @@
       "desc": "Dolne menu oparte na czytelnych ikonach, uporządkowane podstrony wewnątrz zakładek oraz usunięcie niezrozumiałych skrótów urzędowych."
     },
     {
-      "title": "Temperatury w regionie i szybsze odświeżanie (v2.0.0)",
-      "desc": "Przywrócenie bieżących temperatur z różnych miejsc powiatu i gór (GOPR / PNGS) oraz pełna aktualizacja aplikacji jednym kliknięciem ikony odświeżania w nagłówku."
+      "title": "Temperatury w regionie (v2.0.0)",
+      "desc": "Przywrócenie bieżących temperatur z różnych miejsc powiatu i gór (GOPR / PNGS)."
     },
     {
       "title": "Rozbudowa mapy i źródeł danych",
