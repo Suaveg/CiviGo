@@ -208,9 +208,9 @@ def main():
             admins = admins.to_crs(epsg=2180)
 
         print("[BDOT][INFO] Kolumny OT_SKJZ_L:", list(roads.columns))
-        cat_col = pick_col(roads.columns, ["KAT_ZARZ", "kategoriaZarzadzania", "kategoriaZ"])
-        ref_col = pick_col(roads.columns, ["NR_DROGI", "numer", "NUMER", "NR_DR"])
-        name_col = pick_col(roads.columns, ["NAZWA", "nazwa", "NAZWA_UL", "NAZWA_ULIC"])
+        cat_col = pick_col(roads.columns, ["KAT_ZARZAD", "KAT_ZARZ", "kategoriaZarzadzania", "kategoriaZ"])
+        ref_col = pick_col(roads.columns, ["NUMER_DROG", "NR_DROGI", "numer", "NUMER", "NR_DR"])
+        name_col = pick_col(roads.columns, ["NAZWA_DROG", "ULI_NAZW_1", "NAZWA", "nazwa", "NAZWA_UL"])
 
         if not cat_col:
             raise RuntimeError(f"Nie znaleziono kolumny kategorii zarządzania w OT_SKJZ_L: {list(roads.columns)}")
