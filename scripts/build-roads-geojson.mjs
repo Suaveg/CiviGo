@@ -132,8 +132,28 @@ function pointInRing(pt, ring) {
   return inside;
 }
 
+function distPointToSegMeters(pt, a, b) {
+  const kx = 70600; // ok. 1° długości geogr. na szerokości Nowej Rudy (50.58°N)
+  const ky = 111200; // ok. 1° szerokości geogr.
+  const px = pt[0] * kx, py = pt[1] * ky;
+  const ax = a[0] * kx, ay = a[1] * ky;
+  const bx = b[0] * kx, by = b[1] * ky;
+  const dx = bx - ax, dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  let t = lenSq > 0 ? ((px - ax) * dx + (py - ay) * dy) / lenSq : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+function pointNearRing(pt, ring, tolMeters = 20) {
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    if (distPointToSegMeters(pt, ring[j], ring[i]) <= tolMeters) return true;
+  }
+  return false;
+}
+
 function pointInRings(pt, rings) {
-  return rings.some((r) => pointInRing(pt, r));
+  return rings.some((r) => pointInRing(pt, r) || pointNearRing(pt, r, 20));
 }
 
 // Przycinanie linii drogi do punktów leżących wewnątrz granicy miasta
