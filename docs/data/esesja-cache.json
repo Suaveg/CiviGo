@@ -1,399 +1,1715 @@
 {
-  "updatedAt": "2026-12-24T22:26:17.714Z",
+  "updatedAt": "2026-12-24T23:44:15.029Z",
   "stats": {
-    "total": 8,
-    "ok": 2,
+    "total": 6,
+    "ok": 6,
     "cachedFallback": 0,
-    "failed": 6
+    "failed": 0
   },
   "bySource": {
     "ES-MNR": {
-      "ok": false,
-      "method": "playwright-stealth",
-      "count": 0,
-      "lastError": "CF/HTTP 403 (len=45205, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:24:18.692Z",
-      "items": []
-    },
-    "ES-GNR": {
-      "ok": false,
-      "method": "playwright-stealth",
-      "count": 0,
-      "lastError": "CF/HTTP 403 (len=45237, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:24:34.593Z",
-      "items": []
-    },
-    "ES-BYS": {
-      "ok": false,
-      "method": "playwright-stealth",
-      "count": 0,
-      "lastError": "CF/HTTP 403 (len=45260, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:24:49.915Z",
-      "items": []
-    },
-    "ES-DUS": {
-      "ok": false,
-      "method": "playwright-stealth",
-      "count": 0,
-      "lastError": "CF/HTTP 403 (len=45293, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:25:05.299Z",
-      "items": []
-    },
-    "POS-GKL": {
       "ok": true,
-      "method": "playwright-posiedzenia",
-      "count": 1,
-      "updatedAt": "2026-12-24T22:25:20.649Z",
+      "method": "curl",
+      "count": 35,
+      "updatedAt": "2026-12-24T23:44:12.307Z",
       "items": [
         {
-          "id": "POS-GKL-1221ae0c3af0",
-          "s": "POS-GKL",
-          "d": "14.09.2026",
-          "iso": "2026-09-14",
-          "t": "Interpelacja Zamknięte (2026-09-14)",
-          "summary": "posiedzenia.tv • Interpelacje • Zamknięte",
-          "u": "https://klodzko.posiedzenia.tv/?"
+          "id": "ES-MNR-92f6c7a1ffab",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "Rada Miejska w Nowej Rudzie Portal mieszkańca .",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/"
+        },
+        {
+          "id": "ES-MNR-c39e8c8d1b22",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "Rejestracja / Logowanie Konto",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/konto"
+        },
+        {
+          "id": "ES-MNR-6a4324ee5320",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "Poznaj swoją radę",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/radni"
+        },
+        {
+          "id": "ES-MNR-1a7534077ed4",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "Technologia dla samorządu (otwiera się w nowej karcie)",
+          "summary": "",
+          "u": "https://esesja.pl/"
+        },
+        {
+          "id": "ES-MNR-a1d354263e61",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "Zobacz posiedzenia",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenia"
+        },
+        {
+          "id": "ES-MNR-5836881856e6",
+          "s": "ES-MNR",
+          "d": "30.12.2026 08:30",
+          "iso": "2026-12-30",
+          "t": "48 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 30 grudnia 2026, godz. 08:30",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/6235bbf6-b892-4/48-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
+        },
+        {
+          "id": "ES-MNR-d68b8e3e689f",
+          "s": "ES-MNR",
+          "d": "30.12.2026 08:45",
+          "iso": "2026-12-30",
+          "t": "53 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 30 grudnia 2026, godz. 08:45",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/f616e18e-e02f-4/53-Komisja-Spraw-Spolecznych.html"
+        },
+        {
+          "id": "ES-MNR-5be90234c7b6",
+          "s": "ES-MNR",
+          "d": "30.12.2026 10:00",
+          "iso": "2026-12-30",
+          "t": "XXXVI Sesja Rady Miejskiej , &#x15A;roda, 30 grudnia 2026, godz. 10:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/36934a79-f754-4/XXXVI-Sesja-Rady-Miejskiej.html"
+        },
+        {
+          "id": "ES-MNR-96ba9045edea",
+          "s": "ES-MNR",
+          "d": "16.12.2026 12:00",
+          "iso": "2026-12-16",
+          "t": "XXX Posiedzenie Komisji Skarg, Wniosk&#xF3;w i Petycji , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/b834833f-71ac-4/XXX-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji.html"
+        },
+        {
+          "id": "ES-MNR-8bea2ba1b1bd",
+          "s": "ES-MNR",
+          "d": "16.12.2026 12:00",
+          "iso": "2026-12-16",
+          "t": "52 Posiedzenie Komisji Spraw Spo&#x142;ecznych , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/34b5d88a-562f-4/52-Posiedzenie-Komisji-Spraw-Spolecznych.html"
+        },
+        {
+          "id": "ES-MNR-6f1b14213492",
+          "s": "ES-MNR",
+          "d": "16.12.2026 12:00",
+          "iso": "2026-12-16",
+          "t": "16 Posiedzenie Komisji Rewizyjnej , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/87c96853-c5a6-4/16-Posiedzenie-Komisji-Rewizyjnej.html"
+        },
+        {
+          "id": "ES-MNR-f045a30ee0f5",
+          "s": "ES-MNR",
+          "d": "16.12.2026 12:00",
+          "iso": "2026-12-16",
+          "t": "47 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/710a8462-07db-4/47-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
+        },
+        {
+          "id": "ES-MNR-4ca67e9df2ce",
+          "s": "ES-MNR",
+          "d": "16.12.2026 13:00",
+          "iso": "2026-12-16",
+          "t": "46 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , &#x15A;roda, 16 grudnia 2026, godz. 13:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/7bb31c8f-b565-4/46-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+        },
+        {
+          "id": "ES-MNR-aeee7e0406b9",
+          "s": "ES-MNR",
+          "d": "09.12.2026 12:00",
+          "iso": "2026-12-09",
+          "t": "51 Posiedzenie Komisji Spraw Spo&#x142;ecznych , &#x15A;roda, 9 grudnia 2026, godz. 12:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/66993b2c-0ebb-4/51-Posiedzenie-Komisji-Spraw-Spolecznych.html"
+        },
+        {
+          "id": "ES-MNR-eaf59e277fa1",
+          "s": "ES-MNR",
+          "d": "09.12.2026 12:00",
+          "iso": "2026-12-09",
+          "t": "15 Posiedzenie Komisji Rewizyjnej , &#x15A;roda, 9 grudnia 2026, godz. 12:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/91323acd-98b3-4/15-Posiedzenie-Komisji-Rewizyjnej.html"
+        },
+        {
+          "id": "ES-MNR-336d3c0e03a9",
+          "s": "ES-MNR",
+          "d": "09.12.2026 13:30",
+          "iso": "2026-12-09",
+          "t": "45 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , &#x15A;roda, 9 grudnia 2026, godz. 13:30",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/7b92f8dc-85ef-4/45-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+        },
+        {
+          "id": "ES-MNR-c779da5c6568",
+          "s": "ES-MNR",
+          "d": "25.11.2026 12:00",
+          "iso": "2026-11-25",
+          "t": "50 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 25 listopada 2026, godz. 12:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/01e5c183-fc8e-4/50-Komisja-Spraw-Spolecznych.html"
+        },
+        {
+          "id": "ES-MNR-0b0fd09bb569",
+          "s": "ES-MNR",
+          "d": "25.11.2026 12:30",
+          "iso": "2026-11-25",
+          "t": "46 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 25 listopada 2026, godz. 12:30",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/442519ba-e04f-4/46-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
+        },
+        {
+          "id": "ES-MNR-dc3e4b47a6bc",
+          "s": "ES-MNR",
+          "d": "25.11.2026 14:00",
+          "iso": "2026-11-25",
+          "t": "XXXV Sesja Rady Miejskiej , &#x15A;roda, 25 listopada 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/377777f0-5080-4/XXXV-Sesja-Rady-Miejskiej.html"
+        },
+        {
+          "id": "ES-MNR-2f90d2e863f5",
+          "s": "ES-MNR",
+          "d": "25.11.2026 15:00",
+          "iso": "2026-11-25",
+          "t": "44 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji (po sesji) , &#x15A;roda, 25 listopada 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/2d0430c8-8d4d-4/44-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji-po-sesji.html"
+        },
+        {
+          "id": "ES-MNR-efbb31d84a8c",
+          "s": "ES-MNR",
+          "d": "25.11.2026 15:00",
+          "iso": "2026-11-25",
+          "t": "XXIX Posiedzenie Komisji Skarg Wniosk&#xF3;w i Petycji (po sesji) , &#x15A;roda, 25 listopada 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/18b8eec1-66c8-4/XXIX-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji-po-sesji.html"
+        },
+        {
+          "id": "ES-MNR-af92e3d665b9",
+          "s": "ES-MNR",
+          "d": "20.11.2026 13:00",
+          "iso": "2026-11-20",
+          "t": "43 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , Pi&#x105;tek, 20 listopada 2026, godz. 13:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/6edcbd99-7841-4/43-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+        },
+        {
+          "id": "ES-MNR-f87f61f4ea02",
+          "s": "ES-MNR",
+          "d": "19.11.2026 15:00",
+          "iso": "2026-11-19",
+          "t": "45 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , Czwartek, 19 listopada 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/f773cce4-546a-4/45-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
+        },
+        {
+          "id": "ES-MNR-cc5627295d52",
+          "s": "ES-MNR",
+          "d": "18.11.2026 13:00",
+          "iso": "2026-11-18",
+          "t": "49 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 18 listopada 2026, godz. 13:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/2f74942a-69ff-4/49-Komisja-Spraw-Spolecznych.html"
+        },
+        {
+          "id": "ES-MNR-7d15b506916e",
+          "s": "ES-MNR",
+          "d": "16.11.2026 14:00",
+          "iso": "2026-11-16",
+          "t": "XXVIII Posiedzenie Komisji Skarg, Wniosk&#xF3;w i Petycji , Poniedzia&#x142;ek, 16 listopada 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/c674ce91-91d7-4/XXVIII-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji.html"
+        },
+        {
+          "id": "ES-MNR-0a793f0b4b94",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "44 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 12:30",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/cba357f5-cf3d-4/44-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
+        },
+        {
+          "id": "ES-MNR-e6189dd099bf",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "XXVII Komisja Skarg, Wniosk&#xF3;w i Petycji , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 13:40",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/5ee0aeb2-2728-4/XXVII-Komisja-Skarg-Wnioskow-i-Petycji.html"
+        },
+        {
+          "id": "ES-MNR-91acd4cead8c",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "14 Komisja Rewizyjna , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 13:50",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/6e91741a-35b2-4/14-Komisja-Rewizyjna.html"
+        },
+        {
+          "id": "ES-MNR-9379d77fe6b6",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "XXXIV Sesja Rady Miejskiej , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/0eece948-84c2-4/XXXIV-Sesja-Rady-Miejskiej.html"
+        },
+        {
+          "id": "ES-MNR-1aafe0927925",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "48 Komisja Spraw Spo&#x142;ecznych (po sesji) , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/9f23fdcf-fc22-4/48-Komisja-Spraw-Spolecznych-po-sesji.html"
+        },
+        {
+          "id": "ES-MNR-7ab771cca360",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "42 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , Poniedzia&#x142;ek, 26 pa&#x17A;dziernika 2026, godz. 14:15",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/bd7b5b59-3e5b-4/42-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+        },
+        {
+          "id": "ES-MNR-4470de400e89",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "47 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 21 pa&#x17A;dziernika 2026, godz. 10:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/f57149e7-4481-4/47-Komisja-Spraw-Spolecznych.html"
+        },
+        {
+          "id": "ES-MNR-7720ed11bca0",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "46 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 30 wrze&#x15B;nia 2026, godz. 12:30",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/e7c71e39-df5e-4/46-Komisja-Spraw-Spolecznych.html"
+        },
+        {
+          "id": "ES-MNR-d5c7cf3a2d03",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "43 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 30 wrze&#x15B;nia 2026, godz. 13:00",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/7a728ee6-72b4-4/43-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
+        },
+        {
+          "id": "ES-MNR-448ade7ba331",
+          "s": "ES-MNR",
+          "d": "",
+          "iso": "",
+          "t": "13 Komisja Rewizyjna , &#x15A;roda, 30 wrze&#x15B;nia 2026, godz. 13:45",
+          "summary": "",
+          "u": "https://nowaruda.esesja.pl/posiedzenie/08e50510-31c8-4/13-Komisja-Rewizyjna.html"
         }
       ]
     },
-    "POS-LAD": {
+    "ES-GNR": {
       "ok": true,
-      "method": "playwright-posiedzenia",
-      "count": 35,
-      "updatedAt": "2026-12-24T22:25:31.534Z",
+      "method": "curl",
+      "count": 27,
+      "updatedAt": "2026-12-24T23:44:13.309Z",
       "items": [
         {
-          "id": "POS-LAD-def4f2903c8b",
-          "s": "POS-LAD",
-          "d": "22.12.2026 15:30",
+          "id": "ES-GNR-04a1d9345701",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Rada Gminy Nowa Ruda Portal mieszkańca .",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/"
+        },
+        {
+          "id": "ES-GNR-831e9218a548",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Rejestracja / Logowanie Konto",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/konto"
+        },
+        {
+          "id": "ES-GNR-674e20691f59",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Poznaj swoją radę",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radni"
+        },
+        {
+          "id": "ES-GNR-1a7534077ed4",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Technologia dla samorządu (otwiera się w nowej karcie)",
+          "summary": "",
+          "u": "https://esesja.pl/"
+        },
+        {
+          "id": "ES-GNR-2198ea2561b9",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Zobacz posiedzenia",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/posiedzenia"
+        },
+        {
+          "id": "ES-GNR-410f6d3a423d",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Moi radni · Sprawdź swój okręg",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radni#twoi-radni"
+        },
+        {
+          "id": "ES-GNR-8c24d8507d98",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Marek Bidzi&#x144;ski Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158213/Marek-Bidzinski.html"
+        },
+        {
+          "id": "ES-GNR-a3d3a8734c2b",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Pawe&#x142; Gargol Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158214/Pawel-Gargol.html"
+        },
+        {
+          "id": "ES-GNR-f247aead12fe",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Micha&#x142; Gro&#x144; Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158215/Michal-Gron.html"
+        },
+        {
+          "id": "ES-GNR-57cae5d81e7b",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Ryszard Grze&#x15B;kowiak Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158216/Ryszard-Grzeskowiak.html"
+        },
+        {
+          "id": "ES-GNR-a8ab3d52de80",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Marcin Jali&#x144;ski Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158217/Marcin-Jalinski.html"
+        },
+        {
+          "id": "ES-GNR-9f7dc3456e00",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Katarzyna Majchrzak Radna",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158218/Katarzyna-Majchrzak.html"
+        },
+        {
+          "id": "ES-GNR-fb95091ede86",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Agnieszka O&#x17C;&#xF3;g Radna",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158219/Agnieszka-Ozog.html"
+        },
+        {
+          "id": "ES-GNR-3d59b362ae2e",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Tomasz Pietrzyk Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158220/Tomasz-Pietrzyk.html"
+        },
+        {
+          "id": "ES-GNR-475796d9de5f",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Jacek Podg&#xF3;rski Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158221/Jacek-Podgorski.html"
+        },
+        {
+          "id": "ES-GNR-ef12425ae273",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Urszula Po&#x17A;niak Radna",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158222/Urszula-Pozniak.html"
+        },
+        {
+          "id": "ES-GNR-1a360f6e48ef",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Kamil Sawicki Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158223/Kamil-Sawicki.html"
+        },
+        {
+          "id": "ES-GNR-fdd691d479b6",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Bartosz S&#x142;oninka Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158224/Bartosz-Sloninka.html"
+        },
+        {
+          "id": "ES-GNR-0841a20d6bf9",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Bo&#x17C;ena So&#x142;ek-Muzyka Radna",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158225/Bozena-Solek-Muzyka.html"
+        },
+        {
+          "id": "ES-GNR-65d9318857eb",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Joanna Sypie&#x144; Radna",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158226/Joanna-Sypien.html"
+        },
+        {
+          "id": "ES-GNR-c8b44ba3f835",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Stanis&#x142;aw Was&#x142;owicz Radny",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/radny/158227/Stanislaw-Waslowicz.html"
+        },
+        {
+          "id": "ES-GNR-4835da1ea9ce",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Bud&#x17C;etu i Finans&#xF3;w",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/grupa/35704/Komisja-Budzetu-i-Finansow.html"
+        },
+        {
+          "id": "ES-GNR-2bb1d9df0d68",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Komisja O&#x15B;wiaty, Kultury, Sportu i Zdrowia",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/grupa/35705/Komisja-Oswiaty-Kultury-Sportu-i-Zdrowia.html"
+        },
+        {
+          "id": "ES-GNR-8bf1ba767a54",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Rewizyjna",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/grupa/35706/Komisja-Rewizyjna.html"
+        },
+        {
+          "id": "ES-GNR-bcadccb1e03d",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Rozwoju Gospodarczego",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/grupa/35707/Komisja-Rozwoju-Gospodarczego.html"
+        },
+        {
+          "id": "ES-GNR-9e85d470668c",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Skarg, Wniosk&#xF3;w i Petycji",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/grupa/35708/Komisja-Skarg-Wnioskow-i-Petycji.html"
+        },
+        {
+          "id": "ES-GNR-45aab2757ad6",
+          "s": "ES-GNR",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Spraw Spo&#x142;ecznych, Bezpiecze&#x144;stwa i Porz&#x105;dku Publicznego",
+          "summary": "",
+          "u": "https://gminanowaruda.esesja.pl/grupa/35709/Komisja-Spraw-Spolecznych-Bezpieczenstwa-i-Porzadku-Publicznego.html"
+        }
+      ]
+    },
+    "ES-BYS": {
+      "ok": true,
+      "method": "curl",
+      "count": 27,
+      "updatedAt": "2026-12-24T23:44:13.622Z",
+      "items": [
+        {
+          "id": "ES-BYS-b793b5dacaed",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Rada Miejska Bystrzycy K&#x142;odzkiej Portal mieszkańca .",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/"
+        },
+        {
+          "id": "ES-BYS-260ca4984310",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Rejestracja / Logowanie Konto",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/konto"
+        },
+        {
+          "id": "ES-BYS-109e617dba16",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Poznaj swoją radę",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radni"
+        },
+        {
+          "id": "ES-BYS-1a7534077ed4",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Technologia dla samorządu (otwiera się w nowej karcie)",
+          "summary": "",
+          "u": "https://esesja.pl/"
+        },
+        {
+          "id": "ES-BYS-e3549cd581c3",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Zobacz posiedzenia",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/posiedzenia"
+        },
+        {
+          "id": "ES-BYS-28dac6807a0d",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Moi radni · Sprawdź swój okręg",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radni#twoi-radni"
+        },
+        {
+          "id": "ES-BYS-3aee1107acfc",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Mariusz Barczuk Radny",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157455/Mariusz-Barczuk.html"
+        },
+        {
+          "id": "ES-BYS-9734714b86f1",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Konrad Boczo&#x144; Radny",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157457/Konrad-Boczon.html"
+        },
+        {
+          "id": "ES-BYS-97697978ba06",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Piotr Budnik Przewodnicz&#x105;cy Rady Miejskiej",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157458/Piotr-Budnik.html"
+        },
+        {
+          "id": "ES-BYS-c792add36397",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Przemys&#x142;aw Capaja Radny",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157456/Przemyslaw-Capaja.html"
+        },
+        {
+          "id": "ES-BYS-31e9fa185f8e",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Borys Idzi Radny",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157459/Borys-Idzi.html"
+        },
+        {
+          "id": "ES-BYS-51d9cc270d1c",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Dawid Jarosz Przewodnicz&#x105;cy Komisji Edukacji, Kultury i Sportu",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157460/Dawid-Jarosz.html"
+        },
+        {
+          "id": "ES-BYS-6fd889fc651c",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Mariusz Lis Przewodnicz&#x105;cy Komisji Bud&#x17C;etu i Finans&#xF3;w",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157461/Mariusz-Lis.html"
+        },
+        {
+          "id": "ES-BYS-61ea072d40ac",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Ewa Matys Wiceprzewodnicz&#x105;ca Rady Miejskiej",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157462/Ewa-Matys.html"
+        },
+        {
+          "id": "ES-BYS-019dc86960f1",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Dariusz Piotrowski Radny",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157463/Dariusz-Piotrowski.html"
+        },
+        {
+          "id": "ES-BYS-3b8376a693ea",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Artur Pokora Radny",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157464/Artur-Pokora.html"
+        },
+        {
+          "id": "ES-BYS-1607128a716f",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Marzena Serafin Przewodnicz&#x105;ca Komisji Rolnictwa i Zagospodarowania Gminy",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157465/Marzena-Serafin.html"
+        },
+        {
+          "id": "ES-BYS-58184d98dfa9",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Ireneusz Staniszewski Przewodnicz&#x105;cy Komisji Uzdrowiskowej, Zdrowia i Spraw Spo&#x142;ecznych",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157466/Ireneusz-Staniszewski.html"
+        },
+        {
+          "id": "ES-BYS-422325efab4e",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Leszek Str&#xF3;&#x17C; Wiceprzewodnicz&#x105;cy Rady Miejskiej",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157467/Leszek-Stroz.html"
+        },
+        {
+          "id": "ES-BYS-a7e6093b7720",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Piotr Szyma&#x144;ski Przewodnicz&#x105;cy Komisji Rewizyjnej",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157468/Piotr-Szymanski.html"
+        },
+        {
+          "id": "ES-BYS-15a61e155973",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Pawe&#x142; Wdowiak Przewodnicz&#x105;cy Komisji Skarg, Wniosk&#xF3;w i Petycji",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/radny/157469/Pawel-Wdowiak.html"
+        },
+        {
+          "id": "ES-BYS-29cfa935aeb2",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Bud&#x17C;etu i Finans&#xF3;w",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/grupa/35555/Komisja-Budzetu-i-Finansow.html"
+        },
+        {
+          "id": "ES-BYS-38411cdb5304",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Edukacji, Kultury i Sportu",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/grupa/35556/Komisja-Edukacji-Kultury-i-Sportu.html"
+        },
+        {
+          "id": "ES-BYS-52ae58461fd7",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Rewizyjna",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/grupa/35557/Komisja-Rewizyjna.html"
+        },
+        {
+          "id": "ES-BYS-237e88276167",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Rolnictwa i Zagospodarowania Gminy",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/grupa/35558/Komisja-Rolnictwa-i-Zagospodarowania-Gminy.html"
+        },
+        {
+          "id": "ES-BYS-ff79743bb99c",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Skarg, Wniosk&#xF3;w i Petycji",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/grupa/35559/Komisja-Skarg-Wnioskow-i-Petycji.html"
+        },
+        {
+          "id": "ES-BYS-51fab038160d",
+          "s": "ES-BYS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Uzdrowiskowa, Zdrowia i Spraw Spo&#x142;ecznych",
+          "summary": "",
+          "u": "https://bystrzycaklodzka.esesja.pl/grupa/35560/Komisja-Uzdrowiskowa-Zdrowia-i-Spraw-Spolecznych.html"
+        }
+      ]
+    },
+    "ES-DUS": {
+      "ok": true,
+      "method": "curl",
+      "count": 25,
+      "updatedAt": "2026-12-24T23:44:14.041Z",
+      "items": [
+        {
+          "id": "ES-DUS-a577a58ad354",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Rada Miejska w Dusznikach-Zdroju Portal mieszkańca .",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/"
+        },
+        {
+          "id": "ES-DUS-b88fdf36472d",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Rejestracja / Logowanie Konto",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/konto"
+        },
+        {
+          "id": "ES-DUS-1a7534077ed4",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Technologia dla samorządu (otwiera się w nowej karcie)",
+          "summary": "",
+          "u": "https://esesja.pl/"
+        },
+        {
+          "id": "ES-DUS-636960b30887",
+          "s": "ES-DUS",
+          "d": "28.12.2026 14:00",
+          "iso": "2026-12-28",
+          "t": "32 Komisja Finans&#xF3;w , Poniedzia&#x142;ek, 28 grudnia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/0b3a6c12-f91b-4/32-Komisja-Finansow.html"
+        },
+        {
+          "id": "ES-DUS-09a622d4edd9",
+          "s": "ES-DUS",
+          "d": "29.12.2026 14:00",
+          "iso": "2026-12-29",
+          "t": "XL Sesja Rady Miejskiej , Wtorek, 29 grudnia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/adfe5d13-52a6-4/XL-Sesja-Rady-Miejskiej.html"
+        },
+        {
+          "id": "ES-DUS-7be9e08e242f",
+          "s": "ES-DUS",
+          "d": "22.12.2026 14:00",
           "iso": "2026-12-22",
-          "t": "NADZWYCZAJNA (2026-12-22 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "t": "36 Komisja Uzdrowiskowa i Spraw Gospodarczo-Technicznych , Wtorek, 22 grudnia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/5eeb21ca-f3e6-4/36-Komisja-Uzdrowiskowa-i-Spraw-Gospodarczo-Technicznych.html"
         },
         {
-          "id": "POS-LAD-e87a86963565",
-          "s": "POS-LAD",
-          "d": "22.12.2026",
-          "iso": "2026-12-22",
-          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-12-22)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-d9227247c4ca",
+          "s": "ES-DUS",
+          "d": "21.12.2026 13:30",
+          "iso": "2026-12-21",
+          "t": "32 Komisja ds. Spo&#x142;eczno-Kulturalnych, O&#x15B;wiaty, Zdrowia, sportu i Turystyki , Poniedzia&#x142;ek, 21 grudnia 2026, godz. 13:30",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/17f53990-5230-4/32-Komisja-ds-Spoleczno-Kulturalnych-Oswiaty-Zdrowia-sportu-i-Turystyki.html"
         },
         {
-          "id": "POS-LAD-575811103de3",
-          "s": "POS-LAD",
-          "d": "10.12.2026 15:30",
+          "id": "ES-DUS-44af0f324580",
+          "s": "ES-DUS",
+          "d": "17.12.2026 16:00",
+          "iso": "2026-12-17",
+          "t": "XXXIX Sesja Nadzwyczajna , Czwartek, 17 grudnia 2026, godz. 16:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/fec9f135-bce7-4/XXXIX-Sesja-Nadzwyczajna.html"
+        },
+        {
+          "id": "ES-DUS-b3a23510124f",
+          "s": "ES-DUS",
+          "d": "10.12.2026 15:00",
           "iso": "2026-12-10",
-          "t": "NADZWYCZAJNA (2026-12-10 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "t": "6 Wsp&#xF3;lne posiedzenie komisji , Czwartek, 10 grudnia 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/26e48d49-2a50-4/6-Wspolne-posiedzenie-komisji.html"
         },
         {
-          "id": "POS-LAD-29b64d40f429",
-          "s": "POS-LAD",
-          "d": "10.12.2026",
-          "iso": "2026-12-10",
-          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-12-10)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-980cd8c85f13",
-          "s": "POS-LAD",
-          "d": "26.11.2026 15:30",
+          "id": "ES-DUS-8af755368997",
+          "s": "ES-DUS",
+          "d": "26.11.2026 13:00",
           "iso": "2026-11-26",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-11-26 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "t": "31 Komisja Finans&#xF3;w , Czwartek, 26 listopada 2026, godz. 13:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/be35de4c-e127-4/31-Komisja-Finansow.html"
         },
         {
-          "id": "POS-LAD-6b7c56eb6849",
-          "s": "POS-LAD",
-          "d": "26.11.2026",
+          "id": "ES-DUS-b7d9638c593a",
+          "s": "ES-DUS",
+          "d": "26.11.2026 14:00",
           "iso": "2026-11-26",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-11-26)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "t": "XXXVIII Sesja Rady Miejskiej , Czwartek, 26 listopada 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/edef1013-0b80-4/XXXVIII-Sesja-Rady-Miejskiej.html"
         },
         {
-          "id": "POS-LAD-3630e024e82d",
-          "s": "POS-LAD",
-          "d": "28.10.2026 15:30",
-          "iso": "2026-10-28",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-10-28 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-ed6cdfb0038b",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Nagranie posiedzenia",
+          "summary": "",
+          "u": "https://www.youtube.com/watch?v=6_C1GMTQZrA"
         },
         {
-          "id": "POS-LAD-597ee4a867ec",
-          "s": "POS-LAD",
-          "d": "28.10.2026",
-          "iso": "2026-10-28",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-10-28)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-f557a4b732f4",
+          "s": "ES-DUS",
+          "d": "24.11.2026 13:00",
+          "iso": "2026-11-24",
+          "t": "35 Komisja Uzdrowiskowa i Spraw Gospodarczo-Technicznych , Wtorek, 24 listopada 2026, godz. 13:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/0ce95de9-59e3-4/35-Komisja-Uzdrowiskowa-i-Spraw-Gospodarczo-Technicznych.html"
         },
         {
-          "id": "POS-LAD-b69095be7df8",
-          "s": "POS-LAD",
-          "d": "24.09.2026 15:30",
-          "iso": "2026-09-24",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-09-24 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-799fdddbc115",
+          "s": "ES-DUS",
+          "d": "23.11.2026 13:00",
+          "iso": "2026-11-23",
+          "t": "31 Komisja ds. Spo&#x142;eczno-Kulturalnych, O&#x15B;wiaty, Zdrowia, Sportu i Turystyki , Poniedzia&#x142;ek, 23 listopada 2026, godz. 13:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/61733a6b-af4b-4/31-Komisja-ds-Spoleczno-Kulturalnych-Oswiaty-Zdrowia-Sportu-i-Turystyki.html"
         },
         {
-          "id": "POS-LAD-c60a6d733d5c",
-          "s": "POS-LAD",
-          "d": "24.09.2026",
-          "iso": "2026-09-24",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-09-24)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-d6aad6917d78",
+          "s": "ES-DUS",
+          "d": "05.11.2026 15:30",
+          "iso": "2026-11-05",
+          "t": "Komisja Skarg, Wniosk&#xF3;w i Petycji , Czwartek, 5 listopada 2026, godz. 15:30",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/97d10804-4309-4/Komisja-Skarg-Wnioskow-i-Petycji.html"
         },
         {
-          "id": "POS-LAD-a7983acb4b7b",
-          "s": "POS-LAD",
-          "d": "15.09.2026 15:30",
-          "iso": "2026-09-15",
-          "t": "NADZWYCZAJNA (2026-09-15 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-978598686d62",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "XXXVII Sesja Rady Miejskiej , Czwartek, 29 pa&#x17A;dziernika 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/ff100d6b-0645-4/XXXVII-Sesja-Rady-Miejskiej.html"
         },
         {
-          "id": "POS-LAD-8901ebbbff1c",
-          "s": "POS-LAD",
-          "d": "15.09.2026",
-          "iso": "2026-09-15",
-          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-09-15)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-9483dcd8c6e6",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "30 Komisja Finans&#xF3;w , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/04444b86-7d36-4/30-Komisja-Finansow.html"
         },
         {
-          "id": "POS-LAD-c190b48c3f19",
-          "s": "POS-LAD",
-          "d": "27.08.2026 15:30",
-          "iso": "2026-08-27",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDRÓJ (2026-08-27 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-1d57de4b3a74",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Skarg, Wniosk&#xF3;w i Petycji , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/posiedzenie/d84602df-d1fe-4/Komisja-Skarg-Wnioskow-i-Petycji.html"
         },
         {
-          "id": "POS-LAD-2a4ef87174a8",
-          "s": "POS-LAD",
-          "d": "27.08.2026",
-          "iso": "2026-08-27",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDRÓJ (2026-08-27)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-302d098e5f54",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja ds. Spo&#x142;eczno-Kulturalnych, O&#x15B;wiaty, Zdrowia, Sportu i Turystyki",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/grupa/27953/Komisja-ds-Spoleczno-Kulturalnych-Oswiaty-Zdrowia-Sportu-i-Turystyki.html"
         },
         {
-          "id": "POS-LAD-66cef0943a1b",
-          "s": "POS-LAD",
-          "d": "07.08.2026 14:30",
-          "iso": "2026-08-07",
-          "t": "NADZWYCZAJNA (2026-08-07 14:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-60ae133a76cf",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Finans&#xF3;w",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/grupa/27954/Komisja-Finansow.html"
         },
         {
-          "id": "POS-LAD-754dafba2411",
-          "s": "POS-LAD",
-          "d": "07.08.2026",
-          "iso": "2026-08-07",
-          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-08-07)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-5a00adf5c84f",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Rewizyjna",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/grupa/27955/Komisja-Rewizyjna.html"
         },
         {
-          "id": "POS-LAD-b5ed31e655e3",
-          "s": "POS-LAD",
-          "d": "25.06.2026 15:30",
-          "iso": "2026-06-25",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-06-25 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-81233f3f9cc1",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Skarg, wiosk&#xF3;w i petycji",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/grupa/27956/Komisja-Skarg-wioskow-i-petycji.html"
         },
         {
-          "id": "POS-LAD-2fc7e0bb200d",
-          "s": "POS-LAD",
-          "d": "25.06.2026",
-          "iso": "2026-06-25",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-06-25)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-5966f5b35ed0",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja Uzdrowiskowa i Spraw Gospodarczo-Technicznych",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/grupa/27957/Komisja-Uzdrowiskowa-i-Spraw-Gospodarczo-Technicznych.html"
         },
         {
-          "id": "POS-LAD-565b1ee9d74a",
-          "s": "POS-LAD",
-          "d": "16.06.2026 15:30",
-          "iso": "2026-06-16",
-          "t": "NADZWYCZAJNA (2026-06-16 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-804783917103",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Komisja wsp&#xF3;lna",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/grupa/27958/Komisja-wspolna.html"
         },
         {
-          "id": "POS-LAD-e1b0e0146cb7",
-          "s": "POS-LAD",
-          "d": "16.06.2026",
-          "iso": "2026-06-16",
-          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-06-16)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-978cf1188bfa",
-          "s": "POS-LAD",
-          "d": "28.05.2026 15:30",
-          "iso": "2026-05-28",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-28 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-bf9b8a338815",
-          "s": "POS-LAD",
-          "d": "28.05.2026",
-          "iso": "2026-05-28",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-28)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-def315495662",
-          "s": "POS-LAD",
-          "d": "12.05.2026 15:30",
-          "iso": "2026-05-12",
-          "t": "NADZWYCZAJNA (2026-05-12 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-2193b8d06dd2",
-          "s": "POS-LAD",
-          "d": "12.05.2026",
-          "iso": "2026-05-12",
-          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-12)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-8ef32dd833b1",
-          "s": "POS-LAD",
-          "d": "05.05.2026 15:30",
-          "iso": "2026-05-05",
-          "t": "NADZWYCZAJNA (2026-05-05 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-e51539a6c802",
-          "s": "POS-LAD",
-          "d": "05.05.2026",
-          "iso": "2026-05-05",
-          "t": "NADZWYCZAJNA SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-05-05)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-ccd69c3f1942",
-          "s": "POS-LAD",
-          "d": "30.04.2026 15:30",
-          "iso": "2026-04-30",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-04-30 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-705f1e43b0fa",
-          "s": "POS-LAD",
-          "d": "30.04.2026",
-          "iso": "2026-04-30",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-04-30)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-c81a5a5cfe3a",
-          "s": "POS-LAD",
-          "d": "26.03.2026 15:30",
-          "iso": "2026-03-26",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-03-26 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-55b66d98a19b",
-          "s": "POS-LAD",
-          "d": "26.03.2026",
-          "iso": "2026-03-26",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-03-26)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-3e79e75e422c",
-          "s": "POS-LAD",
-          "d": "26.02.2026 15:30",
-          "iso": "2026-02-26",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-02-26 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-4e5be01bd1da",
-          "s": "POS-LAD",
-          "d": "26.02.2026",
-          "iso": "2026-02-26",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-02-26)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-6b2dd50bea04",
-          "s": "POS-LAD",
-          "d": "29.01.2026 15:30",
-          "iso": "2026-01-29",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-01-29 15:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-eaeddbc0cca3",
-          "s": "POS-LAD",
-          "d": "29.01.2026",
-          "iso": "2026-01-29",
-          "t": "SESJA RADY MIEJSKIEJ LĄDKA-ZDROJU (2026-01-29)",
-          "summary": "posiedzenia.tv • Głosowania",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
-        },
-        {
-          "id": "POS-LAD-6aa0a769a147",
-          "s": "POS-LAD",
-          "d": "19.01.2026 16:30",
-          "iso": "2026-01-19",
-          "t": "NADZWYCZAJNA (2026-01-19 16:30)",
-          "summary": "posiedzenia.tv • Posiedzenia",
-          "u": "https://ladekzdroj.posiedzenia.tv/?"
+          "id": "ES-DUS-cf8c3d1a3313",
+          "s": "ES-DUS",
+          "d": "",
+          "iso": "",
+          "t": "Radni - Sesja",
+          "summary": "",
+          "u": "https://dusznikizdroj.esesja.pl/grupa/27964/Radni-Sesja.html"
         }
       ]
     },
     "ES-POL": {
-      "ok": false,
-      "method": "playwright-stealth",
-      "count": 0,
-      "lastError": "CF/HTTP 403 (len=45250, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:25:47.041Z",
-      "items": []
+      "ok": true,
+      "method": "curl",
+      "count": 35,
+      "updatedAt": "2026-12-24T23:44:14.336Z",
+      "items": [
+        {
+          "id": "ES-POL-8b3811813126",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "Rada Miejska w Polanicy-Zdroju Portal mieszkańca .",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/"
+        },
+        {
+          "id": "ES-POL-7311c4a9641d",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "Rejestracja / Logowanie Konto",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/konto"
+        },
+        {
+          "id": "ES-POL-8d1874f04b6a",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "Poznaj swoją radę",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/radni"
+        },
+        {
+          "id": "ES-POL-1a7534077ed4",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "Technologia dla samorządu (otwiera się w nowej karcie)",
+          "summary": "",
+          "u": "https://esesja.pl/"
+        },
+        {
+          "id": "ES-POL-fd1d5b454455",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "Zobacz posiedzenia",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenia"
+        },
+        {
+          "id": "ES-POL-afc4ba9c7b42",
+          "s": "ES-POL",
+          "d": "16.12.2026 14:30",
+          "iso": "2026-12-16",
+          "t": "XIV Sesja , &#x15A;roda, 16 grudnia 2026, godz. 14:30",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/74823703-6b46-4/XIV-Sesja.html"
+        },
+        {
+          "id": "ES-POL-c05e3520261b",
+          "s": "ES-POL",
+          "d": "25.11.2026 14:00",
+          "iso": "2026-11-25",
+          "t": "XIII Sesja , &#x15A;roda, 25 listopada 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/daf1e6eb-d887-4/XIII-Sesja.html"
+        },
+        {
+          "id": "ES-POL-5bf295f7c565",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "XII Sesja , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5e36e4ea-7f5e-4/XII-Sesja.html"
+        },
+        {
+          "id": "ES-POL-3e518b3d4a95",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "XI Sesja , &#x15A;roda, 30 wrze&#x15B;nia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/4bfb0676-907f-4/XI-Sesja.html"
+        },
+        {
+          "id": "ES-POL-7f7008262cbd",
+          "s": "ES-POL",
+          "d": "26.08.2026 14:00",
+          "iso": "2026-08-26",
+          "t": "X Sesja Radni-Sesja , &#x15A;roda, 26 sierpnia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d85845a0-9908-4/X-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-374ab3b949d9",
+          "s": "ES-POL",
+          "d": "08.07.2026 14:00",
+          "iso": "2026-07-08",
+          "t": "IX Sesja , &#x15A;roda, 8 lipca 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d1446bf6-db9a-4/IX-Sesja.html"
+        },
+        {
+          "id": "ES-POL-4ee6a71e3f51",
+          "s": "ES-POL",
+          "d": "24.06.2026 14:00",
+          "iso": "2026-06-24",
+          "t": "VIII Sesja Radni-Sesja , &#x15A;roda, 24 czerwca 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/622c788a-560b-4/VIII-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-235e7e4deb39",
+          "s": "ES-POL",
+          "d": "10.06.2026 14:00",
+          "iso": "2026-06-10",
+          "t": "VII Sesja Radni-Sesja , &#x15A;roda, 10 czerwca 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/84411395-0be4-4/VII-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-847a8e142fc4",
+          "s": "ES-POL",
+          "d": "26.05.2026 14:00",
+          "iso": "2026-05-26",
+          "t": "VI Sesja Radni-Sesja , Wtorek, 26 maja 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/a5d19689-0807-4/VI-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-e3f0b7d80f9e",
+          "s": "ES-POL",
+          "d": "29.04.2026 14:00",
+          "iso": "2026-04-29",
+          "t": "V Sesja , &#x15A;roda, 29 kwietnia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/ea24c681-8f7f-4/V-Sesja.html"
+        },
+        {
+          "id": "ES-POL-1309bc33501f",
+          "s": "ES-POL",
+          "d": "25.03.2026 14:00",
+          "iso": "2026-03-25",
+          "t": "IV Sesja Radni-Sesja , &#x15A;roda, 25 marca 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5fd6fe01-d4ce-4/IV-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-bfa8a6797154",
+          "s": "ES-POL",
+          "d": "25.02.2026 14:00",
+          "iso": "2026-02-25",
+          "t": "III Sesja Radni-Sesja , &#x15A;roda, 25 lutego 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/0f0ddcfb-7b74-4/III-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-a7e6ccc486cc",
+          "s": "ES-POL",
+          "d": "28.01.2026 14:00",
+          "iso": "2026-01-28",
+          "t": "II Sesja Radni-Sesja , &#x15A;roda, 28 stycznia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/b9899339-2ac9-4/II-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-e9b748cfc26c",
+          "s": "ES-POL",
+          "d": "07.01.2026 15:15",
+          "iso": "2026-01-07",
+          "t": "I Sesja Radni-Sesja , &#x15A;roda, 7 stycznia 2026, godz. 15:15",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5c25ee28-0b2d-4/I-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-a137a70981d9",
+          "s": "ES-POL",
+          "d": "29.12.2025 13:00",
+          "iso": "2025-12-29",
+          "t": "XIV Sesja Radni-Sesja , Poniedzia&#x142;ek, 29 grudnia 2025, godz. 13:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d3e807a9-763a-4/XIV-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-1316f2299ac4",
+          "s": "ES-POL",
+          "d": "03.12.2025 16:00",
+          "iso": "2025-12-03",
+          "t": "XIII Sesja Radni-Sesja , &#x15A;roda, 3 grudnia 2025, godz. 16:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/70189830-1a58-4/XIII-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-f4d2eb121673",
+          "s": "ES-POL",
+          "d": "26.11.2025 14:00",
+          "iso": "2025-11-26",
+          "t": "XII Sesja Radni-Sesja , &#x15A;roda, 26 listopada 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/e09f4f99-96d5-4/XII-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-0527fc66f4b4",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "XI Sesja Radni-Sesja , &#x15A;roda, 29 pa&#x17A;dziernika 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/4be62bc8-c2bf-4/XI-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-2137599d50f4",
+          "s": "ES-POL",
+          "d": "",
+          "iso": "",
+          "t": "X Sesja Radni-Sesja , &#x15A;roda, 24 wrze&#x15B;nia 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/2f819d4c-1e2c-4/X-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-ccf2a4d1c0ec",
+          "s": "ES-POL",
+          "d": "27.08.2025 14:00",
+          "iso": "2025-08-27",
+          "t": "IX Sesja Radni-Sesja , &#x15A;roda, 27 sierpnia 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5b060ed3-ab34-4/IX-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-9f5bc979240a",
+          "s": "ES-POL",
+          "d": "25.06.2025 14:00",
+          "iso": "2025-06-25",
+          "t": "VIII Sesja Radni-Sesja , &#x15A;roda, 25 czerwca 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/f3dec509-5526-4/VIII-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-6c33817f2363",
+          "s": "ES-POL",
+          "d": "13.06.2025 12:00",
+          "iso": "2025-06-13",
+          "t": "VII Sesja Radni-Sesja , Pi&#x105;tek, 13 czerwca 2025, godz. 12:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/46271cab-37e6-4/VII-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-e2f0d20c0db1",
+          "s": "ES-POL",
+          "d": "28.05.2025 14:00",
+          "iso": "2025-05-28",
+          "t": "VI Sesja Radni-Sesja , &#x15A;roda, 28 maja 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/fb322db5-2f30-4/VI-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-3ef9aae06653",
+          "s": "ES-POL",
+          "d": "21.05.2025 14:00",
+          "iso": "2025-05-21",
+          "t": "V Sesja Radni-Sesja , &#x15A;roda, 21 maja 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/8615ef20-d90b-4/V-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-f8dd652b3d7c",
+          "s": "ES-POL",
+          "d": "23.04.2025 14:00",
+          "iso": "2025-04-23",
+          "t": "IV Sesja Radni-Sesja , &#x15A;roda, 23 kwietnia 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/8a773a4e-5dc5-4/IV-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-a3f39153a027",
+          "s": "ES-POL",
+          "d": "26.03.2025 14:00",
+          "iso": "2025-03-26",
+          "t": "III Sesja Radni-Sesja , &#x15A;roda, 26 marca 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/3f764805-f71c-4/III-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-cd2ca338ed73",
+          "s": "ES-POL",
+          "d": "26.02.2025 14:00",
+          "iso": "2025-02-26",
+          "t": "II Sesja Radni-Sesja , &#x15A;roda, 26 lutego 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/9f76dbab-1dea-4/II-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-f4b51be48de2",
+          "s": "ES-POL",
+          "d": "29.01.2025 14:00",
+          "iso": "2025-01-29",
+          "t": "I Sesja Radni-Sesja , &#x15A;roda, 29 stycznia 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/e4e183e3-0e1b-4/I-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-69c331db1ee3",
+          "s": "ES-POL",
+          "d": "30.12.2024 14:00",
+          "iso": "2024-12-30",
+          "t": "XV Sesja Radni-Sesja , Poniedzia&#x142;ek, 30 grudnia 2024, godz. 14:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/e3e7b7f4-aad9-4/XV-Sesja-Radni-Sesja.html"
+        },
+        {
+          "id": "ES-POL-03460ea527b2",
+          "s": "ES-POL",
+          "d": "04.12.2024 16:00",
+          "iso": "2024-12-04",
+          "t": "XIV Sesja Radni-Sesja , &#x15A;roda, 4 grudnia 2024, godz. 16:00",
+          "summary": "",
+          "u": "https://polanica-zdroj.esesja.pl/posiedzenie/ac81ff41-3583-4/XIV-Sesja-Radni-Sesja.html"
+        }
+      ]
     },
     "ES-STR": {
-      "ok": false,
-      "method": "playwright-stealth",
-      "count": 0,
-      "lastError": "CF/HTTP 403 (len=45244, title=\"Cierpliwości...\")",
-      "lastAttemptAt": "2026-12-24T22:26:02.332Z",
-      "items": []
+      "ok": true,
+      "method": "curl",
+      "count": 35,
+      "updatedAt": "2026-12-24T23:44:14.713Z",
+      "items": [
+        {
+          "id": "ES-STR-19f46be0356d",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "Rada Miejska Stronia &#x15A;l&#x105;skiego Portal mieszkańca .",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/"
+        },
+        {
+          "id": "ES-STR-828aa77dfc84",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "Rejestracja / Logowanie Konto",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/konto"
+        },
+        {
+          "id": "ES-STR-68f83cca3559",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "Poznaj swoją radę",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/radni"
+        },
+        {
+          "id": "ES-STR-1a7534077ed4",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "Technologia dla samorządu (otwiera się w nowej karcie)",
+          "summary": "",
+          "u": "https://esesja.pl/"
+        },
+        {
+          "id": "ES-STR-017c64a2e06e",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "Zobacz posiedzenia",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenia"
+        },
+        {
+          "id": "ES-STR-9334297a4123",
+          "s": "ES-STR",
+          "d": "22.12.2026 14:00",
+          "iso": "2026-12-22",
+          "t": "XLVIII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 22 grudnia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/9153daed-0137-4/XLVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-68cda92d6994",
+          "s": "ES-STR",
+          "d": "04.12.2026 07:30",
+          "iso": "2026-12-04",
+          "t": "XLVII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 4 grudnia 2026, godz. 07:30",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/482813e6-30c0-4/XLVII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-5a6d4a402d7b",
+          "s": "ES-STR",
+          "d": "30.11.2026 15:00",
+          "iso": "2026-11-30",
+          "t": "XLVI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 30 listopada 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/63d2a875-3bb0-4/XLVI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-1649cb9f903d",
+          "s": "ES-STR",
+          "d": "17.11.2026 15:15",
+          "iso": "2026-11-17",
+          "t": "XLV Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 17 listopada 2026, godz. 15:15",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/ddfa1e9c-6dbc-4/XLV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-715dcf9ce860",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "XLIV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 29 pa&#x17A;dziernika 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/9e32149a-dc64-4/XLIV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-d94e727b9d96",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "XLIII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 30 wrze&#x15B;nia 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/ddabab31-f40e-4/XLIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-061afceba171",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "XLII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 23 wrze&#x15B;nia 2026, godz. 08:15",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/7d487cc1-8b1c-4/XLII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-d3d7e7452b90",
+          "s": "ES-STR",
+          "d": "31.08.2026 15:00",
+          "iso": "2026-08-31",
+          "t": "XLI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 31 sierpnia 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/2e71b8b7-c6b0-4/XLI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-04bff295f378",
+          "s": "ES-STR",
+          "d": "30.06.2026 15:00",
+          "iso": "2026-06-30",
+          "t": "XL Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 30 czerwca 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/72590833-3802-4/XL-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-5aa65b8dd25e",
+          "s": "ES-STR",
+          "d": "27.05.2026 15:00",
+          "iso": "2026-05-27",
+          "t": "XXXIX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 27 maja 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/f33309d3-f1a5-4/XXXIX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-7db03b6b626f",
+          "s": "ES-STR",
+          "d": "29.04.2026 15:00",
+          "iso": "2026-04-29",
+          "t": "XXXVIII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 29 kwietnia 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/701b09c5-92ef-4/XXXVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-46e350a79904",
+          "s": "ES-STR",
+          "d": "13.04.2026 15:00",
+          "iso": "2026-04-13",
+          "t": "XXXVII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 13 kwietnia 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/099c25a8-d317-4/XXXVII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-7bef13b69bbf",
+          "s": "ES-STR",
+          "d": "31.03.2026 15:00",
+          "iso": "2026-03-31",
+          "t": "XXXVI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 31 marca 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/334e14ef-ce07-4/XXXVI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-9c647ca60565",
+          "s": "ES-STR",
+          "d": "11.03.2026 15:15",
+          "iso": "2026-03-11",
+          "t": "XXXV Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 11 marca 2026, godz. 15:15",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/fd473846-db4e-4/XXXV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-2b6305bcb78a",
+          "s": "ES-STR",
+          "d": "26.02.2026 15:00",
+          "iso": "2026-02-26",
+          "t": "XXXIV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 26 lutego 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/69e42b77-6bd8-4/XXXIV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-3b8d5d15a061",
+          "s": "ES-STR",
+          "d": "06.02.2026 09:00",
+          "iso": "2026-02-06",
+          "t": "XXXIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 6 lutego 2026, godz. 09:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/87a93643-e93a-4/XXXIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-b2d47f3bd14d",
+          "s": "ES-STR",
+          "d": "29.01.2026 15:00",
+          "iso": "2026-01-29",
+          "t": "XXXII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 29 stycznia 2026, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/19d64c71-ee9d-4/XXXII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-9af3105bb038",
+          "s": "ES-STR",
+          "d": "08.01.2026 14:00",
+          "iso": "2026-01-08",
+          "t": "XXXI Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 8 stycznia 2026, godz. 14:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/49717983-d886-4/XXXI-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-7be834341531",
+          "s": "ES-STR",
+          "d": "22.12.2025 10:00",
+          "iso": "2025-12-22",
+          "t": "XXX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 22 grudnia 2025, godz. 10:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/17793789-8944-4/XXX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-71ebd75f5043",
+          "s": "ES-STR",
+          "d": "27.11.2025 14:00",
+          "iso": "2025-11-27",
+          "t": "XXIX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 27 listopada 2025, godz. 14:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/4374c8e8-f30d-4/XXIX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-a38d297663fd",
+          "s": "ES-STR",
+          "d": "14.11.2025 15:00",
+          "iso": "2025-11-14",
+          "t": "XXVIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 14 listopada 2025, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/b5ec82ea-da7c-4/XXVIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-73df6c63731a",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "XXVII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 29 pa&#x17A;dziernika 2025, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/199b8f91-bd90-4/XXVII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-8fb3c8375a5e",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "XXVI Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 7 pa&#x17A;dziernika 2025, godz. 07:30",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/a5f7c7c7-82ff-4/XXVI-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-97b4695a00ce",
+          "s": "ES-STR",
+          "d": "",
+          "iso": "",
+          "t": "XXV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 30 wrze&#x15B;nia 2025, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/f2467b1e-66a1-4/XXV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-f889185a870e",
+          "s": "ES-STR",
+          "d": "28.08.2025 15:00",
+          "iso": "2025-08-28",
+          "t": "XXIV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 28 sierpnia 2025, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/b752c27d-3239-4/XXIV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-e33203932a0f",
+          "s": "ES-STR",
+          "d": "13.08.2025 15:00",
+          "iso": "2025-08-13",
+          "t": "XXIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 13 sierpnia 2025, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/c4b5abb4-08e6-4/XXIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-3086e3699eaf",
+          "s": "ES-STR",
+          "d": "15.07.2025 08:00",
+          "iso": "2025-07-15",
+          "t": "XXII Nadzwyczajna Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 15 lipca 2025, godz. 08:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/3352d8f7-57cd-4/XXII-Nadzwyczajna-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-fa854673ae3d",
+          "s": "ES-STR",
+          "d": "30.06.2025 15:00",
+          "iso": "2025-06-30",
+          "t": "XXI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 30 czerwca 2025, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/c1ffbecd-cf19-4/XXI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-59580ecd235a",
+          "s": "ES-STR",
+          "d": "20.06.2025 15:00",
+          "iso": "2025-06-20",
+          "t": "XX Nadzwyczajna Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 20 czerwca 2025, godz. 15:00",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/87929127-5b64-4/XX-Nadzwyczajna-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+        },
+        {
+          "id": "ES-STR-aeec756d9f24",
+          "s": "ES-STR",
+          "d": "11.06.2025 07:30",
+          "iso": "2025-06-11",
+          "t": "XIX Sesja Nadzwyczajna Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 11 czerwca 2025, godz. 07:30",
+          "summary": "",
+          "u": "https://stronieslaskie.esesja.pl/posiedzenie/a228c19f-9e6e-4/XIX-Sesja-Nadzwyczajna-Rady-Miejskiej-Stronia-Slaskiego.html"
+        }
+      ]
     }
   }
 }
