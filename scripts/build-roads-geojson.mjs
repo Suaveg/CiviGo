@@ -7,6 +7,7 @@ const OVERRIDES_MNR = path.resolve("scripts/mnr-roads-overrides.json");
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter"
 ];
 
