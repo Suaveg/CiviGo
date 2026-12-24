@@ -2,12 +2,12 @@ import io
 import json
 import os
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
 import geopandas as gpd
 import requests
-import time
 from shapely.geometry import LineString, MultiLineString
 
 OUT_DK_DW = Path("docs/data/roads-dk-dw.geojson")
@@ -19,6 +19,16 @@ BDOT_URLS = [
     "https://bdot-proxy.suaveg12.workers.dev/bdot10k/schemat2021/GPKG/02/0208_GPKG.zip",
     "https://github.com/Suaveg/LocalWatch/releases/download/bdot-0208/0208_SHP.zip",
 ]
+
+PAVED_SURFACES = {
+    "masa bitumiczna",
+    "beton",
+    "kostka kamienna",
+    "kostka prefabrykowana",
+    "płyty betonowe",
+    "bruk",
+    "tłuczeń",
+}
 
 
 def pick_col(columns, candidates):
@@ -131,7 +141,29 @@ def classify_bdot_category(raw_cat):
         return ("county", "zdp-klodzko")
     if "gmin" in c:
         return ("municipal", "um-nowa-ruda")
-    return None  # pomijamy drogi wewnętrzne i niesklasyfikowane
+    if "wewn" in c:
+        return ("internal", "internal")
+    return None
+
+
+def get_road_name(row, name_col):
+    name = norm_str(row[name_col]) if name_col else ""
+    if name:
+        return name
+    cecha = norm_str(row["ULI_CECHA"]) if "ULI_CECHA" in row.index else ""
+    ul1 = norm_str(row["ULI_NAZW_1"]) if "ULI_NAZW_1" in row.index else ""
+    ul2 = norm_str(row["ULI_NAZW_2"]) if "ULI_NAZW_2" in row.index else ""
+    return " ".join(p for p in (cecha, ul1, ul2) if p)
+
+
+def keep_internal_road(row, cat_col, name_col, surf_col):
+    if "wewn" not in norm_str(row[cat_col]).lower():
+        return True
+    if get_road_name(row, name_col):
+        return True
+    if surf_col and norm_str(row[surf_col]).lower() in PAVED_SURFACES:
+        return True
+    return False
 
 
 def extract_lines(geom):
@@ -174,7 +206,7 @@ def export_geojson(gdf_2180, out_path, cat_col, ref_col, name_col):
             continue
         cat, manager_id = cls
         ref = norm_str(row[ref_col]) if ref_col else ""
-        name = norm_str(row[name_col]) if name_col else ""
+        name = get_road_name(row, name_col)
 
         for line in extract_lines(row.geometry):
             coords = round_coords(line)
@@ -222,11 +254,12 @@ def main():
         cat_col = pick_col(roads.columns, ["KAT_ZARZAD", "KAT_ZARZ", "kategoriaZarzadzania", "kategoriaZ"])
         ref_col = pick_col(roads.columns, ["NUMER_DROG", "NR_DROGI", "numer", "NUMER", "NR_DR"])
         name_col = pick_col(roads.columns, ["NAZWA_DROG", "ULI_NAZW_1", "NAZWA", "nazwa", "NAZWA_UL"])
+        surf_col = pick_col(roads.columns, ["MATE_NAWIE", "materialNawierzchni"])
 
         if not cat_col:
             raise RuntimeError(f"Nie znaleziono kolumny kategorii zarządzania w OT_SKJZ_L: {list(roads.columns)}")
 
-        print(f"[BDOT][INFO] Użyte kolumny: kat={cat_col}, nr={ref_col}, nazwa={name_col}")
+        print(f"[BDOT][INFO] Użyte kolumny: kat={cat_col}, nr={ref_col}, nazwa={name_col}, nawierzchnia={surf_col}")
         print("[BDOT][INFO] Wartości kategorii w OT_SKJZ_L:", roads[cat_col].value_counts(dropna=False).to_dict())
 
         # 1. Drogi krajowe i wojewódzkie dla całego Powiatu Kłodzkiego
@@ -234,12 +267,15 @@ def main():
         dk_dw = roads[cat_series.str.contains("krajow|wojew", na=False)]
         export_geojson(dk_dw, OUT_DK_DW, cat_col, ref_col, name_col)
 
-        # 2. Drogi powiatowe i gminne przycięte dokładnie do granicy PRG Miasta Nowej Rudy (+5 m tolerancji na granicy)
+        # 2. Drogi powiatowe, gminne oraz wybrane wewnętrzne (z nazwą ulicy lub utwardzone) w granicach MNR (+5 m tolerancji)
         mnr_poly = find_mnr_polygon(admins)
         mnr_clip_area = mnr_poly.buffer(5.0)
 
-        local_roads = roads[cat_series.str.contains("powiat|gmin", na=False)]
+        local_roads = roads[cat_series.str.contains("powiat|gmin|wewn", na=False)]
         local_roads = local_roads[local_roads.intersects(mnr_clip_area)].copy()
+        local_roads = local_roads[
+            local_roads.apply(lambda r: keep_internal_road(r, cat_col, name_col, surf_col), axis=1)
+        ]
         local_roads["geometry"] = local_roads.geometry.intersection(mnr_clip_area)
         local_roads = local_roads[~local_roads.geometry.is_empty]
 
