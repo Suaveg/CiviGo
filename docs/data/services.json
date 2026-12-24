@@ -48,7 +48,7 @@
       "stationName": "Komenda Powiatowa Policji w Kłodzku",
       "stationAddress": "pl. Chopina 2, 57-300 Kłodzko • dyżurny całodobowo (drugi nr: 47 87 523 33)",
       "stationPhone": "47 87 522 22",
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24",
       "url": "https://klodzko.policja.gov.pl/dkl/kontakt/dane-teleadresowe",
       "precinctOfficers": [
         {
@@ -73,25 +73,25 @@
           "name": "młodszy aspirant Paweł Rudawski",
           "area": "REJON SŁUŻBOWY NR 8: Bierkowice, Gołogłowy, Gorzuchów, Kamieniec, Korytów, Łączna, Mikowice, Piszkowice, Roszyce, Ruszowice, Święcko, Wilcza, Wojbórz.",
           "phone": "797 306 377",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,Klodzko-gmina-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,dok.html"
         },
         {
           "name": "sierżant Jacek Stecyk",
           "area": "REJON SŁUŻBOWY NR 9: Krosnowice, Starków, Stary Wielisław, Szalejów Dolny, Szalejów Górny",
           "phone": "797 306 376",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,Klodzko-gmina-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,dok.html"
         },
         {
           "name": "sierżant Paweł Gębczyński",
           "area": "REJON SŁUŻBOWY NR 7: Droszków, Gaj, Jaszkowa Górna, Marcinów, Ołdrzychowice, Rogówek, Romanowo, Żelazno.",
           "phone": "797 306 373",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,Klodzko-gmina-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,dok.html"
         },
         {
           "name": "sierżant sztabowy Roksana Gawrysiuk",
           "area": "REJON SŁUŻBOWY NR 10: Boguszyn, Jaszkowa Dolna, Jaszkówka, Ławica, Młynów, Morzyszów, Podtynie, Podzamek, Ścinawica, Wojciechowice.",
           "phone": "506 172 360",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,Klodzko-gmina-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22131,dok.html"
         },
         {
           "name": "starszy aspirant Piotr Suchorzyński",
@@ -130,13 +130,7 @@
           "name": "sierżant Damian Wojciński",
           "area": "REJON SŁUŻBOWY NR 4: Ludwikowice Kłodzkie, Sokolec, Świerki, Dworki, Bartnica, Bieganów, Krajanów, Sokolica, Włodowice. Plan dzialania priorytetowego: rejonu służbowego w okresie 01.07.2026r. -31.1…",
           "phone": "797 306 350",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22145,Nowa-Ruda-gmina-dzielnicowi.html"
-        },
-        {
-          "name": "sierżant Piotr Słowik",
-          "area": "REJON SŁUŻBOWY NR 10: Ścinawka Górna, Ścinawka Średnia, Ścinawka Dolna, Ratno Dolne, Suszyna, Raszków, Wambierzyce.",
-          "phone": "797 306 349",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22164,Radkow-Klodzki-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22145,dok.html"
         },
         {
           "name": "sierżant Sebastian Mardaus",
@@ -160,13 +154,7 @@
           "name": "starszy posterunkowy Hubert Tyszka",
           "area": "REJON SŁUŻBOWY NR 6: Koszyn, Bożków, Czerwieńczyce, Jugów, Nowa Wieś, Dzikowiec, Dębówka, Przygórze, Wolibórz.",
           "phone": "797 306 354",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22145,Nowa-Ruda-gmina-dzielnicowi.html"
-        },
-        {
-          "name": "starszy posterunkowy Roksana Grygorcewicz",
-          "area": "REJON SŁUŻBOWY NR 9: Radków, Ratno Górne, Tłumaczów, Karłów, Pasterka, Gajów, Ostra Góra, Rudawa rejonu służbowego w okresie 01.07.2026r. - 31.12.2026r. będzie realizował zadania zmierzające do wye…",
-          "phone": "797 306 348",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22164,Radkow-Klodzki-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22145,dok.html"
         },
         {
           "name": "starszy sierżant Arkadiusz Służały",
@@ -185,44 +173,44 @@
       "stationName": "Komisariat Policji w Bystrzycy Kłodzkiej",
       "stationAddress": "ul. Słowackiego 8, 57-500 Bystrzyca Kłodzka • Posterunek w Międzylesiu (ul. Graniczna 3): 47 87 528 42",
       "stationPhone": "47 87 533 00",
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24",
       "url": "https://klodzko.policja.gov.pl/dkl/twoja-komenda",
       "precinctOfficers": [
         {
           "name": "aspirant Bartosz Tomaszek",
           "area": "REJON SŁUŻBOWY NR 6: Domaszków, Długopole Górne, Gajnik, Goworów, Gniewoszów, Jaworek, Lesica, Michałowice, Nagodzice, Niemojów, Nowa Wieś, Roztoki, Różanka.",
           "phone": "797 306 341",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22139,Miedzylesie-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22139,dok.html"
         },
         {
           "name": "młodszy aspirant Bartosz Kuźmiński",
           "area": "REJON SŁUŻBOWY NR 3: Długopole Dolne, Długopole Zdrój, Huta, Kolonia Muszyn, Kolonia Szychów, Lasówka, Mostowice, Młoty, Nowa Łomnica, Nowa Bystrzyca, Ponikwa, Poręba, Poniatów, rzywno, Paszków, Ru…",
           "phone": "797 306 343",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,Bystrzyca-Klodzka-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,dok.html"
         },
         {
           "name": "młodszy aspirant Daniel Capaja",
           "area": "REJON SŁUŻBOWY NR 4: Biała Woda, Idzików, Kamienna, Marianówka, Marcinków, Międzygórze, Nowy Waliszów, Mielnik, Stary Waliszów, Pławnica, Piotrowice, Szklary, Topolice, Wilkanów, Zabłocie.",
           "phone": "797 306 342",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,Bystrzyca-Klodzka-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,dok.html"
         },
         {
           "name": "sierżant Kacper Taczała",
           "area": "REJON SŁUŻBOWY NR 5: Międzylesie, Boboszów, Dolnik, Jodłów, Kamieńczyk, Pisary, Potoczek, Smreczyna, Szklarnia.",
           "phone": "797 306 339",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22139,Miedzylesie-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22139,dok.html"
         },
         {
           "name": "sierżant Mateusz Makarczyk",
           "area": "REJON SŁUŻBOWY NR 2: Bystrzyca Kłodzka ulice: Błękitna, Floriańska, Gagarina, Kłodzka, Kolejowa, Konopnickiej, Kopernika, Kosmiczna, Miodowa, Lotników, Ludowa, 1-go Maja, Mickiewicza, Modrzewiowa…",
           "phone": "797 306 340",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,Bystrzyca-Klodzka-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,dok.html"
         },
         {
           "name": "sierżant Weronika Bajek",
           "area": "REJON SŁUŻBOWY NR 1: Bystrzyca Kłodzka ulice: Asnyka, Broniewskiego, Chopina, Górna, Jana Pawła II, Kasztanowa, Kochanowskiego, Kolonia, Kościelna, Kościuszki, Krakowska, Krótka, Kupiecka, Mały Ryn…",
           "phone": "797 306 344",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,Bystrzyca-Klodzka-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22110,dok.html"
         }
       ]
     },
@@ -236,26 +224,26 @@
       "stationName": "Komisariat Policji w Kudowie-Zdroju",
       "stationAddress": "ul. Zdrojowa 25, 57-350 Kudowa-Zdrój (alt. nr na stronie KPP: 47 87 525 20)",
       "stationPhone": "47 87 525 22",
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24",
       "url": "https://klodzko.policja.gov.pl/dkl/twoja-komenda",
       "precinctOfficers": [
         {
           "name": "młodszy aspirant Michał Maćkowski",
           "area": "REJON SŁUŻBOWY NR 1: Lewin Kłodzki, Jeleniów, Kocioł, Jawornica, Zimne Wody, Witów, Zielone Ludowe, Leśna, Jarków, Taszów, Krzyżanów, Jakubowice, Jerzykowice Wielkie, Jerzykowice Małe, Dańczów, Goł…",
           "phone": "797 306 367",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22134,Kudowa-Zdroj-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22134,dok.html"
         },
         {
           "name": "sierżant sztabowy Łukasz Kochanek",
           "area": "REJON SŁUŻBOWY NR 2: Kudowa-Zdrój ulice: Bluszczowa, Karmelkowa, Liliowa, Szafirkowa, Zesłańców Sybiru, Nad Potokiem od ul. Zdrojowej do Słonego, Słone, Brzozowie, Moniuszki, Kościuszki, Jana Pawła…",
           "phone": "797 306 368",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22134,Kudowa-Zdroj-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22134,dok.html"
         },
         {
           "name": "sierżant sztabowy Patryk Politewicz",
           "area": "REJON SŁUŻBOWY NR 3: Kudowa-Zdrój ulice: Ignacego Krasińskiego, Zofii Nałkowskiej, Zdrojowa, Szkolna, Słowackiego, Mickiewicza, Matejki, Nad Potokiem od ul. Zdrojowej do ul. Głównej, Polna, batantó…",
           "phone": "797 306 369",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22134,Kudowa-Zdroj-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22134,dok.html"
         }
       ]
     },
@@ -269,7 +257,7 @@
       "stationName": "Komisariat Policji w Polanicy-Zdroju",
       "stationAddress": "ul. Warszawska 1, 57-320 Polanica-Zdrój (alt.: 47 87 527 01) • Posterunki: Duszniki-Zdrój 47 87 528 21, Szczytna 47 87 528 90",
       "stationPhone": "47 87 527 00",
-      "verifiedAt": "2026-12-23",
+      "verifiedAt": "2026-12-24",
       "url": "https://klodzko.policja.gov.pl/dkl/twoja-komenda",
       "precinctOfficers": [
         {
@@ -282,25 +270,13 @@
           "name": "sierżant Krzysztof Midura",
           "area": "REJON SŁUŻBOWY NR 6: Duszniki-Zdrój ulice: Chopina, Dworcowa, Graniczna, Klubowa, Kolejowa, Krasińskiego, Krótka, Orzechowa, Podgórze, Rynek, Słoneczna, Słowackiego, Sudecka, Miejska Górka, Willowa…",
           "phone": "797 306 363",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22122,Duszniki-Zdroj-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22122,dok.html"
         },
         {
           "name": "sierżant Rafał Drozdowski",
           "area": "REJON SŁUŻBOWY NR 5: Duszniki-Zdrój ulice: Bohaterów Getta, Górska, Kłodzka, Krakowska, Mickiewicza, Okólna, Osiedlowa, Plac Warszawy, Podgórska, Sportowa, Sprzymierzonych, Stroma, Wiejska, Wojska…",
           "phone": "512 972 131",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22122,Duszniki-Zdroj-dzielnicowi.html"
-        },
-        {
-          "name": "sierżant sztabowy Sara Popławska",
-          "area": "REJON SŁUŻBOWY NR 3: Szczytna ulice : Bobrownicka, Dojazdowa, Górska, Handlowa, Kasprowicza, Kochanowskiego, Kołłątaja, Konopnickiej, Kopernika, Korczaka, Kossaka, Kościelna, Kromera, Krótka, Leśna…",
-          "phone": "797 306 362",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22168,Szczytna-dzielnicowi.html"
-        },
-        {
-          "name": "starszy sierżant Damian Godlewski",
-          "area": "REJON SŁUŻBOWY NR 4: Chocieszów, Łężyce, Niwa, Słoszów, Studzienno, Wolany, Złotno, Batorów, Bobrowniki Stare, Borowina, Bukowa, Dębowa, Kryształowa, Lipowa, Polne Domy, Zacisze, Złota, Złota Dolin…",
-          "phone": "797 306 364",
-          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22168,Szczytna-dzielnicowi.html"
+          "url": "https://klodzko.policja.gov.pl/dkl/kontakt/twoj-dzielnicowy/22122,dok.html"
         },
         {
           "name": "starszy sierżant Natalia Rak",
