@@ -48,14 +48,14 @@
     "mode": "esesja"
   },
   {
-  "code": "BIP-DUS",
-  "name": "BIP — Duszniki-Zdrój",
-  "url": "https://bip.duszniki.pl/",
-  "mode": "auto",
-  "subUrls": [
-    "/rejestr-zmian",
-    "/aktualnosci-146a",
-    "/przetargi-i-ogloszenia-4a/zamowienia-publiczne-2026-247a"
+    "code": "BIP-DUS",
+    "name": "BIP — Duszniki-Zdrój",
+    "url": "https://bip.duszniki.pl/",
+    "mode": "auto",
+    "subUrls": [
+      "/rejestr-zmian",
+      "/aktualnosci-146a",
+      "/przetargi-i-ogloszenia-4a/zamowienia-publiczne-2026-247a"
     ]
   },
   {
@@ -71,10 +71,10 @@
     "mode": "auto"
   },
   {
-    "code": "POS-GKL",
-    "name": "Posiedzenia — Gmina Kłodzko",
-    "url": "https://klodzko.posiedzenia.pl/",
-    "mode": "posiedzenia"
+    "code": "SES-GKL",
+    "name": "BIP (Rada Gminy) — Gmina Kłodzko",
+    "url": "https://bip.ugklodzko.ovh.pl/m,3904,rada-gminy.html",
+    "mode": "auto"
   },
   {
     "code": "BIP-MKL",
@@ -86,12 +86,6 @@
     "code": "KOM-MKL",
     "name": "BIP (Komisje) — Miasto Kłodzko",
     "url": "https://um.bip.klodzko.pl/index.php?n=i&menu=324",
-    "mode": "auto"
-  },
-  {
-    "code": "INT-MKL",
-    "name": "BIP (Interpelacje) — Miasto Kłodzko",
-    "url": "https://um.bip.klodzko.pl/index.php?n=i&menu=737&arch=1&tryb_widoku=normal",
     "mode": "auto"
   },
   {
@@ -110,13 +104,10 @@
     "code": "BIP-LAD",
     "name": "BIP — Lądek-Zdrój",
     "url": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/uchwaly/",
-    "mode": "auto"
-  },
-  {
-    "code": "POS-LAD",
-    "name": "Posiedzenia — Lądek-Zdrój",
-    "url": "https://ladekzdroj.posiedzenia.pl/",
-    "mode": "posiedzenia"
+    "mode": "auto",
+    "subUrls": [
+      "/spis-podmiotow/rada-miejska/komisje-rady-miejskiej/"
+    ]
   },
   {
     "code": "BIP-LEW",
