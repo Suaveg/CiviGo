@@ -1597,7 +1597,7 @@ function findMunicipalityForPoint(lat, lng) {
   return "";
 }
 
-function findNearestRoadFeature(lat, lng, maxDistM = 250) {
+function findNearestRoadFeature(lat, lng, maxDistM = 250, onlyActive = false) {
   const collections = [
     { geo: roadsMnrGeo, source: "mnr" },
     { geo: roadsGnrGeo, source: "gnr" },
@@ -1605,6 +1605,7 @@ function findNearestRoadFeature(lat, lng, maxDistM = 250) {
   ];
   let best = null;
   for (const { geo, source } of collections) {
+    if (onlyActive && !activeRoadLayers[source]) continue;
     const feats = geo?.features;
     if (!Array.isArray(feats)) continue;
     for (const f of feats) {
@@ -1810,6 +1811,21 @@ function renderRoadsMap() {
       maxZoom: 18,
       attribution: "&copy; OpenStreetMap"
     }).addTo(roadsMap);
+
+    // Tolerancja kliknięcia/dotknięcia w pobliżu drogi (~26 px) — wygodniejsze na telefonie
+    roadsMap.on("click", (e) => {
+      const { lat, lng } = e.latlng;
+      const zoom = roadsMap.getZoom();
+      const metersPerPx = (156543.03392 * Math.cos((lat * Math.PI) / 180)) / Math.pow(2, zoom);
+      const toleranceM = Math.max(12, Math.min(350, metersPerPx * 26));
+      const nearest = findNearestRoadFeature(lat, lng, toleranceM, true);
+      if (nearest) {
+        L.popup()
+          .setLatLng(e.latlng)
+          .setContent(buildRoadPopupHtml(nearest.feature.properties || {}))
+          .openOn(roadsMap);
+      }
+    });
   }
 
   // Wyczyść poprzednie warstwy
@@ -1840,10 +1856,15 @@ function renderRoadsMap() {
     roadsLayers.boundaries.bringToBack();
   }
 
+  const bindRoadFeature = (f, layer) => {
+    layer.bindPopup(buildRoadPopupHtml(f.properties || {}));
+    layer.on("click", (ev) => L.DomEvent.stopPropagation(ev));
+  };
+
   if (activeRoadLayers.dkdw && roadsDkDwGeo) {
     roadsLayers.dkdw = L.geoJSON(roadsDkDwGeo, {
       style: (f) => styleByCat[f.properties?.c] || styleByCat.regional,
-      onEachFeature: (f, layer) => layer.bindPopup(buildRoadPopupHtml(f.properties || {}))
+      onEachFeature: bindRoadFeature
     }).addTo(roadsMap);
   }
 
@@ -1851,14 +1872,14 @@ function renderRoadsMap() {
   if (activeRoadLayers.mnr && roadsMnrGeo) {
     roadsLayers.mnr = L.geoJSON(roadsMnrGeo, {
       style: (f) => styleByCat[f.properties?.c] || styleByCat.municipal,
-      onEachFeature: (f, layer) => layer.bindPopup(buildRoadPopupHtml(f.properties || {}))
+      onEachFeature: bindRoadFeature
     }).addTo(roadsMap);
   }
 
   if (activeRoadLayers.gnr && roadsGnrGeo) {
     roadsLayers.gnr = L.geoJSON(roadsGnrGeo, {
       style: (f) => styleByCat[f.properties?.c] || styleByCat.municipal,
-      onEachFeature: (f, layer) => layer.bindPopup(buildRoadPopupHtml(f.properties || {}))
+      onEachFeature: bindRoadFeature
     }).addTo(roadsMap);
   }
 
@@ -1888,6 +1909,7 @@ function renderRoadsMap() {
           ${safeMap ? `<a href="${escapeHtml(safeMap)}" target="_blank" rel="noopener">Nawiguj w Google Maps ↗</a>` : ""}
         </div>
       `);
+      marker.on("click", (ev) => L.DomEvent.stopPropagation(ev));
       group.addLayer(marker);
     }
     roadsLayers.parkings = group.addTo(roadsMap);
