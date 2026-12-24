@@ -162,6 +162,7 @@ let userLocationActive = false;
 let userCoords = null; // { lat, lng, accuracy }
 let activeRoadLayers = { dkdw: true, mnr: true, gnr: true, boundaries: true, parkings: true };
 let culturalEventsData = [];
+let changelogData = null;
 
 let activeNewsJstFilter = "ALL";
 let activeCalendarFilter = "ALL";
@@ -508,17 +509,19 @@ async function loadFeed() {
 }
 
 async function loadOptionalDatasets() {
-  const [alertsJson, servicesJson, placesJson, eventsJson, roadsJson] = await Promise.all([
+  const [alertsJson, servicesJson, placesJson, eventsJson, roadsJson, changelogJson] = await Promise.all([
     fetchJsonOptional("./data/alerts.json"),
     fetchJsonOptional("./data/services.json"),
     fetchJsonOptional("./data/places.json"),
     fetchJsonOptional("./data/events.json"),
-    fetchJsonOptional("./data/roads.json")
+    fetchJsonOptional("./data/roads.json"),
+    fetchJsonOptional("./data/changelog.json")
   ]);
 
   alertsBundle = normalizeAlertsPayload(alertsJson);
   servicesData = servicesJson && typeof servicesJson === "object" ? servicesJson : null;
   roadsData = roadsJson && typeof roadsJson === "object" ? roadsJson : null;
+  changelogData = changelogJson && typeof changelogJson === "object" ? changelogJson : null;
 
   placesData = Array.isArray(placesJson?.places)
     ? placesJson.places
@@ -1934,9 +1937,99 @@ function renderConfig() {
   });
 }
 
+function renderInfoChangelog() {
+  const wrap = document.getElementById("infoRoadmapWrap");
+  if (!wrap) return;
+  if (!changelogData) {
+    wrap.innerHTML = "";
+    return;
+  }
+
+  const blocks = [];
+  const latest = changelogData.latest;
+  const previous = Array.isArray(changelogData.previous) ? changelogData.previous : [];
+
+  if (latest && Array.isArray(latest.highlights) && latest.highlights.length) {
+    const verLabel = latest.version ? `v${latest.version}` : APP_VERSION;
+    const prevHtml = previous.length
+      ? `
+        <details style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
+          <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--muted)">Poprzednie wersje (${previous.length})</summary>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px">
+            ${previous
+              .map((p) => `
+                <div style="font-size:13px;line-height:1.45">
+                  <div><strong>v${escapeHtml(p.version || "")}</strong>${p.date ? ` <span style="color:var(--muted)">(${escapeHtml(p.date)})</span>` : ""}</div>
+                  <ul style="margin:4px 0 0;padding-left:18px;color:var(--muted)">
+                    ${(p.highlights || []).map((h) => `<li style="margin-bottom:3px">${escapeHtml(h)}</li>`).join("")}
+                  </ul>
+                </div>
+              `)
+              .join("")}
+          </div>
+        </details>
+      `
+      : "";
+
+    blocks.push(`
+      <div class="card" style="margin-bottom:0;border-left:4px solid var(--accent)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <h3 style="margin:0">Co nowego w wersji ${escapeHtml(verLabel)}</h3>
+          ${latest.date ? `<span class="badge">${escapeHtml(latest.date)}</span>` : ""}
+        </div>
+        <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.5">
+          ${latest.highlights.map((h) => `<li style="margin-bottom:5px">${escapeHtml(h)}</li>`).join("")}
+        </ul>
+        ${prevHtml}
+      </div>
+    `);
+  }
+
+  const done = Array.isArray(changelogData.done) ? changelogData.done : [];
+  if (done.length) {
+    blocks.push(`
+      <div class="card" style="margin-bottom:0">
+        <h3 style="margin:0 0 8px">Co już działa</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${done
+            .map((item) => `
+              <div style="font-size:13.5px;line-height:1.45;padding-top:6px;border-top:1px solid var(--border)">
+                <div style="font-weight:700">✓ ${escapeHtml(item.title || "")}</div>
+                ${item.desc ? `<div style="color:var(--muted);margin-top:2px">${escapeHtml(item.desc)}</div>` : ""}
+              </div>
+            `)
+            .join("")}
+        </div>
+      </div>
+    `);
+  }
+
+  const planned = Array.isArray(changelogData.planned) ? changelogData.planned : [];
+  if (planned.length) {
+    blocks.push(`
+      <div class="card" style="margin-bottom:0">
+        <h3 style="margin:0 0 8px">W planach</h3>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          ${planned
+            .map((item) => `
+              <div style="font-size:13.5px;line-height:1.45;padding-top:6px;border-top:1px solid var(--border)">
+                <div style="font-weight:700">• ${escapeHtml(item.title || "")}</div>
+                ${item.desc ? `<div style="color:var(--muted);margin-top:2px">${escapeHtml(item.desc)}</div>` : ""}
+              </div>
+            `)
+            .join("")}
+        </div>
+      </div>
+    `);
+  }
+
+  wrap.innerHTML = blocks.join("");
+}
+
 function renderInfo() {
   const updEl = document.getElementById("infoLastUpdated");
   if (updEl) updEl.textContent = feedData.updatedAt || "brak danych";
+  renderInfoChangelog();
 
   const listEl = document.getElementById("infoSourcesList");
   if (!listEl) return;
