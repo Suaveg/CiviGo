@@ -252,8 +252,12 @@ async function buildMnr() {
 }
 
 async function main() {
-  await buildDkDw();
-  await new Promise((r) => setTimeout(r, 1500));
+  try {
+    await buildDkDw();
+  } catch (err) {
+    console.warn("[ROADS][WARN] Pomijam aktualizację DK/DW (zostaje poprzedni plik):", err.message);
+  }
+  await new Promise((r) => setTimeout(r, 2000));
   await buildMnr();
 }
 
