@@ -116,7 +116,41 @@ function classifyMnr(tags, overrides, osmId) {
   }
 
   // 1. Korekty ręczne po ref lub nazwie
-  // ... reszta funkcji bez zmian ...
+  const refKey = Object.keys(overrides.byRef).find(
+    (k) => k.toUpperCase() === ref.toUpperCase()
+  );
+  if (refKey) {
+    const ov = overrides.byRef[refKey];
+    const cat = ov.category === "county" ? "county" : "municipal";
+    return {
+      category: cat,
+      managerId: cat === "county" ? "zdp-klodzko" : "um-nowa-ruda",
+      zud: ov.zud || ""
+    };
+  }
+
+  const nameKey = Object.keys(overrides.byName).find(
+    (k) => k.toLowerCase() === name.toLowerCase()
+  );
+  if (nameKey) {
+    const ov = overrides.byName[nameKey];
+    const cat = ov.category === "county" ? "county" : "municipal";
+    return {
+      category: cat,
+      managerId: cat === "county" ? "zdp-klodzko" : "um-nowa-ruda",
+      zud: ov.zud || ""
+    };
+  }
+
+  // 2. Automat z tagów OSM i numerów dróg powiatowych 33xxD
+  const isCountyRef = /\b33\d{2}D\b/i.test(ref);
+  const isTertiary = /^tertiary(_link)?$/.test(hw);
+
+  if (isCountyRef || isTertiary) {
+    return { category: "county", managerId: "zdp-klodzko", zud: "" };
+  }
+  return { category: "municipal", managerId: "um-nowa-ruda", zud: "" };
+}
 
 async function buildDkDw() {
   const ql = `
