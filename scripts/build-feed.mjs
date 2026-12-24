@@ -455,12 +455,8 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
         if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
         if (/cid=19&bsc=N$/i.test(url)) continue;
       } else if (mode === "esesja") {
-        if (/redakt\.pl|atlas\.esesja\.pl|\/logowanie|\/rejestracja|\/kadencje/i.test(url)) continue;
-        if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
-          continue;
-        }
-      } else if (mode === "posiedzenia") {
-        if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|komisj|interpelacj|rada|action=)/i.test(url + " " + title)) {
+        if (/redakt\.pl|atlas\.esesja\.pl|\/logowanie|\/rejestracja|\/kadencje|\/interpelacje|\/transmisj/i.test(url)) continue;
+        if (!/(posiedzeni|sesj|uchwal|glosowani|rada|komisj|dokument)/i.test(url + " " + title)) {
           continue;
         }
       } else if (mode === "bip_rejestr") {
@@ -549,7 +545,7 @@ async function fetchSubUrls(source, baseUrl) {
 async function fetchSource(source) {
   if (!source?.url) return null;
   const mode = String(source.mode || "auto").toLowerCase();
-  if (mode === "esesja" || mode === "posiedzenia") {
+  if (mode === "esesja") {
     const cached = esesjaBySource[source.code];
     if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
       console.log(`[CACHE-ESESJA] ${source.code}: ${cached.items.length} wpisów (z docs/data/esesja-cache.json)`);
