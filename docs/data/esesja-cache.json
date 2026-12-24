@@ -1,74 +1,110 @@
 {
-  "updatedAt": "2026-12-24T21:25:17.490Z",
+  "updatedAt": "2026-12-24T21:37:51.416Z",
   "stats": {
     "total": 8,
-    "ok": 0,
+    "ok": 2,
     "cachedFallback": 0,
-    "failed": 8
+    "failed": 6
   },
   "bySource": {
     "ES-MNR": {
       "ok": false,
-      "method": "playwright",
+      "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403",
-      "lastAttemptAt": "2026-12-24T21:23:54.399Z",
+      "lastError": "CF/HTTP 403 (len=45200, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T21:35:59.609Z",
       "items": []
     },
     "ES-GNR": {
       "ok": false,
-      "method": "playwright",
+      "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403",
-      "lastAttemptAt": "2026-12-24T21:24:06.227Z",
+      "lastError": "CF/HTTP 403 (len=45242, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T21:36:15.495Z",
       "items": []
     },
     "ES-BYS": {
       "ok": false,
-      "method": "playwright",
+      "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403",
-      "lastAttemptAt": "2026-12-24T21:24:17.463Z",
+      "lastError": "CF/HTTP 403 (len=45261, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T21:36:30.800Z",
       "items": []
     },
     "ES-DUS": {
       "ok": false,
-      "method": "playwright",
+      "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403",
-      "lastAttemptAt": "2026-12-24T21:24:28.822Z",
+      "lastError": "CF/HTTP 403 (len=45290, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T21:36:46.084Z",
       "items": []
     },
     "POS-GKL": {
-      "ok": false,
-      "method": "playwright",
-      "count": 0,
-      "lastError": "CF/HTTP 200",
-      "lastAttemptAt": "2026-12-24T21:24:40.187Z",
-      "items": []
+      "ok": true,
+      "method": "playwright-stealth",
+      "count": 2,
+      "updatedAt": "2026-12-24T21:37:01.364Z",
+      "items": [
+        {
+          "id": "POS-GKL-3505545206ec",
+          "s": "POS-GKL",
+          "d": "",
+          "iso": "",
+          "t": "posiedzenia.pl",
+          "summary": "",
+          "u": "https://posiedzenia.pl/"
+        },
+        {
+          "id": "POS-GKL-ee25e59d5953",
+          "s": "POS-GKL",
+          "d": "",
+          "iso": "",
+          "t": "Kliknij,aby dowiedzieć się więcej.",
+          "summary": "",
+          "u": "https://posiedzenia.pl/politykaprywatnosci.html"
+        }
+      ]
     },
     "POS-LAD": {
-      "ok": false,
-      "method": "playwright",
-      "count": 0,
-      "lastError": "CF/HTTP 200",
-      "lastAttemptAt": "2026-12-24T21:24:47.661Z",
-      "items": []
+      "ok": true,
+      "method": "playwright-stealth",
+      "count": 2,
+      "updatedAt": "2026-12-24T21:37:11.495Z",
+      "items": [
+        {
+          "id": "POS-LAD-3505545206ec",
+          "s": "POS-LAD",
+          "d": "",
+          "iso": "",
+          "t": "posiedzenia.pl",
+          "summary": "",
+          "u": "https://posiedzenia.pl/"
+        },
+        {
+          "id": "POS-LAD-ee25e59d5953",
+          "s": "POS-LAD",
+          "d": "",
+          "iso": "",
+          "t": "Kliknij,aby dowiedzieć się więcej.",
+          "summary": "",
+          "u": "https://posiedzenia.pl/politykaprywatnosci.html"
+        }
+      ]
     },
     "ES-POL": {
       "ok": false,
-      "method": "playwright",
+      "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403",
-      "lastAttemptAt": "2026-12-24T21:24:54.970Z",
+      "lastError": "CF/HTTP 403 (len=45247, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T21:37:20.810Z",
       "items": []
     },
     "ES-STR": {
       "ok": false,
-      "method": "playwright",
+      "method": "playwright-stealth",
       "count": 0,
-      "lastError": "CF/HTTP 403",
-      "lastAttemptAt": "2026-12-24T21:25:06.218Z",
+      "lastError": "CF/HTTP 403 (len=45244, title=\"Cierpliwości...\")",
+      "lastAttemptAt": "2026-12-24T21:37:36.085Z",
       "items": []
     }
   }
