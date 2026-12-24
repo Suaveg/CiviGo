@@ -160,6 +160,8 @@ let roadsLayers = { dkdw: null, mnr: null, gnr: null, boundaries: null, parkings
 let userLocationLayer = null;
 let userLocationActive = false;
 let userCoords = null; // { lat, lng, accuracy }
+let gpsWatchId = null;
+let gpsHasCenteredOnce = false;
 let activeRoadLayers = { dkdw: true, mnr: true, gnr: true, boundaries: true, parkings: true };
 let culturalEventsData = [];
 let changelogData = null;
@@ -1644,6 +1646,7 @@ function renderGpsLocationBar() {
         <div style="font-size:11px;font-weight:700;letter-spacing:0.4px;color:#2563eb;text-transform:uppercase;margin-bottom:3px">
           Twoja lokalizacja GPS (±${Math.round(accuracy || 0)} m)
         </div>
+        ${(accuracy || 0) > 40 ? `<div style="margin:0 0 5px;padding:4px 8px;border-radius:6px;background:rgba(217,119,6,0.16);border:1px solid rgba(217,119,6,0.45);color:#fbbf24;font-size:12px;font-weight:600">⚠ Słaby sygnał GPS — przybliżona lokalizacja (np. wewnątrz budynku).</div>` : ""}
         <div><strong>Miejscowość / gmina:</strong> ${escapeHtml(muni || "Poza granicami Powiatu Kłodzkiego")}</div>
         <div style="color:var(--muted);margin-top:2px">W promieniu 250 m nie znaleziono wczytanej drogi z bazy BDOT10k.</div>
       </div>
@@ -1697,6 +1700,7 @@ function renderGpsLocationBar() {
         </span>
         <span style="font-size:11.5px;color:var(--muted)">~${Math.round(nearest.distanceM)} m do osi drogi</span>
       </div>
+      ${(accuracy || 0) > 40 ? `<div style="margin:2px 0 6px;padding:4px 8px;border-radius:6px;background:rgba(217,119,6,0.16);border:1px solid rgba(217,119,6,0.45);color:#fbbf24;font-size:12px;font-weight:600">⚠ Słaby sygnał GPS — przybliżona lokalizacja (np. wewnątrz budynku), wskazana ulica może być obok.</div>` : ""}
       <div><strong>Miejscowość:</strong> ${escapeHtml(locality)}</div>
       <div><strong>Ulica / droga:</strong> ${escapeHtml(roadLabel)}${catLabel ? ` <span style="color:var(--muted)">(${escapeHtml(catLabel)})</span>` : ""}</div>
       <div><strong>Zarządca:</strong> ${escapeHtml(mgrLabel)}</div>
@@ -1710,10 +1714,19 @@ function syncLocateButtonUi() {
   if (btn) btn.classList.toggle("active", Boolean(userLocationActive));
 }
 
+function stopGpsWatch() {
+  if (gpsWatchId !== null && navigator.geolocation?.clearWatch) {
+    navigator.geolocation.clearWatch(gpsWatchId);
+  }
+  gpsWatchId = null;
+  gpsHasCenteredOnce = false;
+}
+
 function toggleUserLocationOnMap() {
   if (!roadsMap) return;
 
-  if (userLocationActive) {
+  if (userLocationActive || gpsWatchId !== null) {
+    stopGpsWatch();
     if (userLocationLayer && roadsMap.hasLayer(userLocationLayer)) {
       roadsMap.removeLayer(userLocationLayer);
     }
@@ -1732,9 +1745,11 @@ function toggleUserLocationOnMap() {
   }
 
   setStatus("Pobieranie pozycji…");
-  navigator.geolocation.getCurrentPosition(
+  gpsHasCenteredOnce = false;
+  gpsWatchId = navigator.geolocation.watchPosition(
     (pos) => {
       const { latitude, longitude, accuracy } = pos.coords;
+      const acc = Math.round(accuracy || 0);
       userCoords = { lat: latitude, lng: longitude, accuracy: accuracy || 0 };
 
       if (userLocationLayer && roadsMap.hasLayer(userLocationLayer)) {
@@ -1747,7 +1762,7 @@ function toggleUserLocationOnMap() {
         weight: 2.5,
         fillColor: "#2563eb",
         fillOpacity: 1
-      }).bindPopup(`Twoja pozycja (±${Math.round(accuracy || 0)} m)`);
+      }).bindPopup(`Twoja pozycja (±${acc} m)`);
 
       const ring = L.circle([latitude, longitude], {
         radius: Math.min(Math.max(accuracy || 25, 15), 1500),
@@ -1761,11 +1776,16 @@ function toggleUserLocationOnMap() {
       userLocationActive = true;
       syncLocateButtonUi();
       renderGpsLocationBar();
-      roadsMap.flyTo([latitude, longitude], 17, { duration: 0.9 });
+
+      if (!gpsHasCenteredOnce) {
+        gpsHasCenteredOnce = true;
+        roadsMap.flyTo([latitude, longitude], 17, { duration: 0.9 });
+      }
       renderRoadsMap();
-      setStatus("Wyznaczono pozycję na mapie.");
+      setStatus(`Pozycja GPS (±${acc} m)`);
     },
     (err) => {
+      stopGpsWatch();
       userLocationActive = false;
       userCoords = null;
       syncLocateButtonUi();
@@ -1776,7 +1796,7 @@ function toggleUserLocationOnMap() {
           : "Nie udało się ustalić pozycji.";
       setStatus(msg);
     },
-    { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
+    { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
   );
 }
 
