@@ -1519,6 +1519,192 @@ function formatDistanceLabel(meters) {
   return `${(meters / 1000).toFixed(1).replace(".", ",")} km`;
 }
 
+function pointToSegmentMeters(lat, lng, lat1, lng1, lat2, lng2) {
+  const cosLat = Math.cos((lat * Math.PI) / 180);
+  const mPerDegLat = 111132;
+  const mPerDegLng = 111320 * cosLat;
+  const x = 0;
+  const y = 0;
+  const x1 = (lng1 - lng) * mPerDegLng;
+  const y1 = (lat1 - lat) * mPerDegLat;
+  const x2 = (lng2 - lng) * mPerDegLng;
+  const y2 = (lat2 - lat) * mPerDegLat;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const lenSq = dx * dx + dy * dy;
+  let t = 0;
+  if (lenSq > 0) {
+    t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / lenSq));
+  }
+  const px = x1 + t * dx;
+  const py = y1 + t * dy;
+  return Math.hypot(x - px, y - py);
+}
+
+function minDistToGeometryMeters(lat, lng, geom) {
+  if (!geom || !geom.coordinates) return Infinity;
+  let best = Infinity;
+  const lines =
+    geom.type === "LineString"
+      ? [geom.coordinates]
+      : geom.type === "MultiLineString"
+        ? geom.coordinates
+        : [];
+  for (const line of lines) {
+    for (let i = 0; i < line.length - 1; i++) {
+      const [lng1, lat1] = line[i];
+      const [lng2, lat2] = line[i + 1];
+      const d = pointToSegmentMeters(lat, lng, lat1, lng1, lat2, lng2);
+      if (d < best) best = d;
+    }
+  }
+  return best;
+}
+
+function pointInRing(lng, lat, ring) {
+  let inside = false;
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const xi = ring[i][0], yi = ring[i][1];
+    const xj = ring[j][0], yj = ring[j][1];
+    const intersect = (yi > lat) !== (yj > lat) && lng < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-12) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function findMunicipalityForPoint(lat, lng) {
+  const feats = boundariesGeo?.features;
+  if (!Array.isArray(feats)) return "";
+  for (const f of feats) {
+    if (f.properties?.t !== "gmina") continue;
+    const geom = f.geometry;
+    if (!geom || !geom.coordinates) continue;
+    const polys =
+      geom.type === "Polygon"
+        ? [geom.coordinates]
+        : geom.type === "MultiPolygon"
+          ? geom.coordinates
+          : [];
+    for (const poly of polys) {
+      if (poly.length && pointInRing(lng, lat, poly[0])) {
+        const inHole = poly.slice(1).some((hole) => pointInRing(lng, lat, hole));
+        if (!inHole) return f.properties?.n || "";
+      }
+    }
+  }
+  return "";
+}
+
+function findNearestRoadFeature(lat, lng, maxDistM = 250) {
+  const collections = [
+    { geo: roadsMnrGeo, source: "mnr" },
+    { geo: roadsGnrGeo, source: "gnr" },
+    { geo: roadsDkDwGeo, source: "dkdw" }
+  ];
+  let best = null;
+  for (const { geo, source } of collections) {
+    const feats = geo?.features;
+    if (!Array.isArray(feats)) continue;
+    for (const f of feats) {
+      const d = minDistToGeometryMeters(lat, lng, f.geometry);
+      if (d <= maxDistM && (!best || d < best.distanceM)) {
+        best = { feature: f, distanceM: d, source };
+      }
+    }
+  }
+  return best;
+}
+
+function renderGpsLocationBar() {
+  const bar = document.getElementById("gpsLocationBar");
+  if (!bar) return;
+
+  if (!userLocationActive || !userCoords) {
+    bar.innerHTML = "";
+    bar.classList.add("hidden");
+    return;
+  }
+
+  const { lat, lng, accuracy } = userCoords;
+  const muni = findMunicipalityForPoint(lat, lng);
+  const nearest = findNearestRoadFeature(lat, lng, 250);
+
+  const catLabels = {
+    national: "Droga krajowa",
+    regional: "Droga wojewódzka",
+    county: "Droga powiatowa",
+    municipal: "Droga gminna",
+    internal: "Droga wewnętrzna"
+  };
+
+  if (!nearest) {
+    bar.classList.remove("hidden");
+    bar.innerHTML = `
+      <div class="card" style="margin:0;padding:10px 12px;border-left:4px solid #2563eb;font-size:13px;line-height:1.45">
+        <div style="font-size:11px;font-weight:700;letter-spacing:0.4px;color:#2563eb;text-transform:uppercase;margin-bottom:3px">
+          Twoja lokalizacja GPS (±${Math.round(accuracy || 0)} m)
+        </div>
+        <div><strong>Miejscowość / gmina:</strong> ${escapeHtml(muni || "Poza granicami Powiatu Kłodzkiego")}</div>
+        <div style="color:var(--muted);margin-top:2px">W promieniu 250 m nie znaleziono wczytanej drogi z bazy BDOT10k.</div>
+      </div>
+    `;
+    return;
+  }
+
+  const props = nearest.feature.properties || {};
+  const locality = props.v || muni || "Powiat Kłodzki";
+  const roadLabel = [props.r, props.n].filter(Boolean).join(" — ") || catLabels[props.c] || "Droga";
+  const catLabel = catLabels[props.c] || "";
+  const mgr = getRoadManagerById(props.m);
+  const solectwo = props.m === "gnr" ? findSolectwoForRoad(props) : null;
+  const mgrLabel = mgr
+    ? mgr.name
+    : props.c === "internal"
+      ? "Właściciel terenu / wspólnota / gmina (droga wewnętrzna)"
+      : "Brak danych o zarządcy";
+
+  const tel = mgr?.phone ? sanitizeTel(mgr.phone) : "";
+  let contactHtml = "";
+  if (solectwo) {
+    const phones = [solectwo.mobile, solectwo.phone]
+      .filter(Boolean)
+      .map((p) => `<a href="tel:${escapeHtml(sanitizeTel(p))}" style="font-weight:700">📞 ${escapeHtml(p)}</a>`)
+      .join(" ");
+    contactHtml = `
+      <div><strong>Zimowe utrzymanie:</strong> Sołtys (${escapeHtml(solectwo.village)}) — ${escapeHtml(solectwo.leader)}</div>
+      <div style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        ${phones}
+        ${tel ? `<span style="font-size:12px;color:var(--muted)">UG: <a href="tel:${escapeHtml(tel)}">${escapeHtml(mgr.phone)}</a></span>` : ""}
+      </div>
+    `;
+  } else if (tel) {
+    contactHtml = `
+      <div style="margin-top:4px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <strong>Zimowe utrzymanie:</strong>
+        <a href="tel:${escapeHtml(tel)}" style="font-weight:700">📞 ${escapeHtml(mgr.phone)}</a>
+      </div>
+    `;
+  } else if (props.c === "internal") {
+    contactHtml = `<div style="margin-top:2px;color:var(--muted)">Zimowe utrzymanie należy do właściciela terenu lub zarządcy nieruchomości.</div>`;
+  }
+
+  bar.classList.remove("hidden");
+  bar.innerHTML = `
+    <div class="card" style="margin:0;padding:10px 12px;border-left:4px solid #2563eb;font-size:13px;line-height:1.45">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.4px;color:#2563eb;text-transform:uppercase">
+          Twoja lokalizacja GPS (±${Math.round(accuracy || 0)} m)
+        </span>
+        <span style="font-size:11.5px;color:var(--muted)">~${Math.round(nearest.distanceM)} m do osi drogi</span>
+      </div>
+      <div><strong>Miejscowość:</strong> ${escapeHtml(locality)}</div>
+      <div><strong>Ulica / droga:</strong> ${escapeHtml(roadLabel)}${catLabel ? ` <span style="color:var(--muted)">(${escapeHtml(catLabel)})</span>` : ""}</div>
+      <div><strong>Zarządca:</strong> ${escapeHtml(mgrLabel)}</div>
+      ${contactHtml}
+    </div>
+  `;
+}
+
 function syncLocateButtonUi() {
   const btn = document.getElementById("btnLocateMe");
   if (btn) btn.classList.toggle("active", Boolean(userLocationActive));
@@ -1534,6 +1720,7 @@ function toggleUserLocationOnMap() {
     userLocationActive = false;
     userCoords = null;
     syncLocateButtonUi();
+    renderGpsLocationBar();
     renderRoadsMap();
     setStatus("Ukryto pozycję na mapie.");
     return;
@@ -1573,7 +1760,8 @@ function toggleUserLocationOnMap() {
       userLocationLayer = L.layerGroup([ring, dot]).addTo(roadsMap);
       userLocationActive = true;
       syncLocateButtonUi();
-      roadsMap.setView([latitude, longitude], Math.max(roadsMap.getZoom(), 14));
+      renderGpsLocationBar();
+      roadsMap.flyTo([latitude, longitude], 17, { duration: 0.9 });
       renderRoadsMap();
       setStatus("Wyznaczono pozycję na mapie.");
     },
@@ -1581,6 +1769,7 @@ function toggleUserLocationOnMap() {
       userLocationActive = false;
       userCoords = null;
       syncLocateButtonUi();
+      renderGpsLocationBar();
       const msg =
         err.code === 1
           ? "Brak zgody na lokalizację."
@@ -1683,6 +1872,8 @@ function renderRoadsMap() {
     }
     roadsLayers.parkings = group.addTo(roadsMap);
   }
+
+  renderGpsLocationBar();
 }
 
 function renderRoads() {
