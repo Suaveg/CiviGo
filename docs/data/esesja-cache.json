@@ -1,0 +1,75 @@
+{
+  "updatedAt": "2026-12-24T21:25:17.490Z",
+  "stats": {
+    "total": 8,
+    "ok": 0,
+    "cachedFallback": 0,
+    "failed": 8
+  },
+  "bySource": {
+    "ES-MNR": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 403",
+      "lastAttemptAt": "2026-12-24T21:23:54.399Z",
+      "items": []
+    },
+    "ES-GNR": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 403",
+      "lastAttemptAt": "2026-12-24T21:24:06.227Z",
+      "items": []
+    },
+    "ES-BYS": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 403",
+      "lastAttemptAt": "2026-12-24T21:24:17.463Z",
+      "items": []
+    },
+    "ES-DUS": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 403",
+      "lastAttemptAt": "2026-12-24T21:24:28.822Z",
+      "items": []
+    },
+    "POS-GKL": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 200",
+      "lastAttemptAt": "2026-12-24T21:24:40.187Z",
+      "items": []
+    },
+    "POS-LAD": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 200",
+      "lastAttemptAt": "2026-12-24T21:24:47.661Z",
+      "items": []
+    },
+    "ES-POL": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 403",
+      "lastAttemptAt": "2026-12-24T21:24:54.970Z",
+      "items": []
+    },
+    "ES-STR": {
+      "ok": false,
+      "method": "playwright",
+      "count": 0,
+      "lastError": "CF/HTTP 403",
+      "lastAttemptAt": "2026-12-24T21:25:06.218Z",
+      "items": []
+    }
+  }
+}
