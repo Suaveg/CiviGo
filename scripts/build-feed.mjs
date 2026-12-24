@@ -5,6 +5,12 @@ import path from "node:path";
 
 const FEED_PATH = path.resolve("docs/data/feed-full.json");
 const SOURCES_PATH = path.resolve("docs/data/sources.json");
+const ESESJA_CACHE_PATH = path.resolve("docs/data/esesja-cache.json");
+
+const esesjaCache = fs.existsSync(ESESJA_CACHE_PATH)
+  ? JSON.parse(fs.readFileSync(ESESJA_CACHE_PATH, "utf8"))
+  : { bySource: {} };
+const esesjaBySource = esesjaCache.bySource || {};
 
 const raw = fs.existsSync(FEED_PATH)
   ? JSON.parse(fs.readFileSync(FEED_PATH, "utf8"))
@@ -542,6 +548,14 @@ async function fetchSubUrls(source, baseUrl) {
 
 async function fetchSource(source) {
   if (!source?.url) return null;
+  const mode = String(source.mode || "auto").toLowerCase();
+  if (mode === "esesja" || mode === "posiedzenia") {
+    const cached = esesjaBySource[source.code];
+    if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
+      console.log(`[CACHE-ESESJA] ${source.code}: ${cached.items.length} wpisów (z docs/data/esesja-cache.json)`);
+      return cached.items;
+    }
+  }
   const page = await fetchPage(source.url, 12000);
   if (!page.ok || !page.html) {
     console.warn(`[WARN] ${source.code}: ${page.error || "brak HTML"} (${page.finalUrl})`);
