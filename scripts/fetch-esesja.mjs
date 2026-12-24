@@ -1,0 +1,348 @@
+import crypto from "node:crypto";
+import { execFile } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { promisify } from "node:util";
+
+const execFileAsync = promisify(execFile);
+
+const SOURCES_PATH = path.resolve("docs/data/sources.json");
+const CACHE_PATH = path.resolve("docs/data/esesja-cache.json");
+
+const TARGET_MODES = new Set(["esesja", "posiedzenia"]);
+
+const MONTHS_PL = {
+  stycznia: 1, lutego: 2, marca: 3, kwietnia: 4, maja: 5, czerwca: 6,
+  lipca: 7, sierpnia: 8, września: 9, wrzesnia: 9, października: 10,
+  pazdziernika: 10, listopada: 11, grudnia: 12
+};
+
+const IGNORE_TITLE_REGEX = /^(strona główna|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|rejestracja|powrót|dalej|poprzednia|następna|do góry|drukuj|szczegóły|pokaż więcej.*|\d+)$/i;
+
+function pad(n) {
+  return String(n).padStart(2, "0");
+}
+
+function makeItemId(sourceCode, keyText) {
+  const hash = crypto
+    .createHash("sha1")
+    .update(String(keyText || ""))
+    .digest("hex")
+    .slice(0, 12);
+  return `${sourceCode}-${hash}`;
+}
+
+function decodeHtml(str) {
+  return String(str || "")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&oacute;/g, "ó")
+    .replace(/&Oacute;/g, "Ó")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripTags(html) {
+  return decodeHtml(String(html || "").replace(/<[^>]+>/g, " "));
+}
+
+function stripChromeSections(html) {
+  return String(html || "")
+    .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
+    .replace(/<nav\b[\s\S]*?<\/nav>/gi, (m) => (/<(?:main|article|table)\b/i.test(m) ? m : " "))
+    .replace(/<footer\b[\s\S]*?<\/footer>/gi, (m) => (/<(?:main|article|table)\b/i.test(m) ? m : " "));
+}
+
+function resolveUrl(href, baseUrl) {
+  try {
+    const clean = String(href || "").trim();
+    if (!clean || clean.startsWith("#") || /^(javascript|mailto|tel):/i.test(clean)) return "";
+    return new URL(clean, baseUrl).href;
+  } catch {
+    return "";
+  }
+}
+
+function parseDateFromText(text) {
+  const s = String(text || "");
+  let year = 0, month = 0, day = 0;
+
+  let m = s.match(/(?<!\d)(20\d{2})[-./](\d{1,2})[-./](\d{1,2})(?!\d)/);
+  if (m) {
+    year = Number(m[1]);
+    month = Number(m[2]);
+    day = Number(m[3]);
+  } else {
+    m = s.match(/(?<!\d)(\d{1,2})[.-](\d{1,2})[.-](20\d{2})(?=(?:\s*r\.?(?!\w))|(?!\w))/i);
+    if (m) {
+      day = Number(m[1]);
+      month = Number(m[2]);
+      year = Number(m[3]);
+    } else {
+      m = s.match(/(?<!\d)(\d{1,2})\s+(stycznia|lutego|marca|kwietnia|maja|czerwca|lipca|sierpnia|wrze[śs]nia|pa[źz]dziernika|listopada|grudnia)\s+(20\d{2})(?=(?:\s*r\.?(?!\w))|(?!\w))/i);
+      if (m) {
+        day = Number(m[1]);
+        month = MONTHS_PL[m[2].toLowerCase()] || 0;
+        year = Number(m[3]);
+      }
+    }
+  }
+
+  if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
+
+  let time = "";
+  const tm = s.match(/(?:godz\.?\s*|godzinie\s+|g\.?\s*|o\s+|,\s*|\s)\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
+  if (tm) time = `${pad(tm[1])}:${tm[2]}`;
+
+  const iso = `${year}-${pad(month)}-${pad(day)}`;
+  const label = time ? `${pad(day)}.${pad(month)}.${year} ${time}` : `${pad(day)}.${pad(month)}.${year}`;
+  return { iso, label, year };
+}
+
+function isCloudflareChallenge(html) {
+  const s = String(html || "");
+  if (!s || s.length < 200) return true;
+  return /just a moment\.\.\.|checking your browser|cf-browser-verification|challenge-platform|attention required!\s*\|\s*cloudflare/i.test(s);
+}
+
+function extractItems(rawHtml, source, baseUrl) {
+  const mode = String(source.mode || "esesja").toLowerCase();
+  const html = stripChromeSections(rawHtml);
+  const results = [];
+  const seenUrls = new Set();
+  const seenTitles = new Set();
+
+  const anchorRegex = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let match;
+
+  while ((match = anchorRegex.exec(html)) !== null) {
+    const rawHref = match[1];
+    const title = stripTags(match[2]);
+
+    if (!title || title.length < 4 || title.length > 260) continue;
+    if (IGNORE_TITLE_REGEX.test(title)) continue;
+
+    const url = resolveUrl(rawHref, baseUrl);
+    if (!url || seenUrls.has(url)) continue;
+
+    const titleKey = title.toLowerCase();
+    if (seenTitles.has(titleKey)) continue;
+
+    if (mode === "esesja") {
+      if (/redakt\.pl|atlas\.esesja\.pl|\/logowanie|\/rejestracja|\/kadencje/i.test(url)) continue;
+      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|rada|komisj|interpelacj|dokument)/i.test(url + " " + title)) {
+        continue;
+      }
+    } else if (mode === "posiedzenia") {
+      if (!/(posiedzeni|sesj|uchwal|transmisj|glosowani|komisj|interpelacj|rada|action=)/i.test(url + " " + title)) {
+        continue;
+      }
+    }
+
+    const startIdx = Math.max(0, match.index - 220);
+    const endIdx = Math.min(html.length, anchorRegex.lastIndex + 220);
+    const contextText = stripTags(html.slice(startIdx, endIdx));
+    const parsedDate = parseDateFromText(title) || parseDateFromText(contextText);
+
+    seenUrls.add(url);
+    seenTitles.add(titleKey);
+    results.push({
+      id: makeItemId(source.code, url),
+      s: source.code,
+      d: parsedDate ? parsedDate.label : "",
+      iso: parsedDate ? parsedDate.iso : "",
+      t: title,
+      summary: "",
+      u: url
+    });
+
+    if (results.length >= 35) break;
+  }
+
+  return results;
+}
+
+// Poziom 1: szybki curl z pełnymi nagłówkami przeglądarkowymi
+async function fetchViaCurl(url) {
+  try {
+    const { stdout } = await execFileAsync(
+      "curl",
+      [
+        "-sSL",
+        "--compressed",
+        "--max-time", "15",
+        "-H", "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "-H", "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "-H", "Accept-Language: pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7",
+        "-H", "Upgrade-Insecure-Requests: 1",
+        "-w", "\n__HTTP_CODE__:%{http_code}",
+        url
+      ],
+      { maxBuffer: 8 * 1024 * 1024 }
+    );
+    const marker = "\n__HTTP_CODE__:";
+    const idx = stdout.lastIndexOf(marker);
+    const code = idx >= 0 ? Number(stdout.slice(idx + marker.length).trim()) : 0;
+    const html = idx >= 0 ? stdout.slice(0, idx) : stdout;
+    if (code >= 200 && code < 300 && !isCloudflareChallenge(html)) {
+      return { ok: true, html, method: "curl", status: code };
+    }
+    return { ok: false, html: null, method: "curl", status: code, error: code === 403 ? "HTTP 403 (CF)" : `HTTP ${code}` };
+  } catch (err) {
+    return { ok: false, html: null, method: "curl", status: 0, error: err.message };
+  }
+}
+
+// Poziom 2: headless Chromium (Playwright) z obejściem podstawowej detekcji automatyzacji
+async function fetchViaPlaywright(browser, url) {
+  const context = await browser.newContext({
+    userAgent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    locale: "pl-PL",
+    viewport: { width: 1366, height: 768 }
+  });
+  const page = await context.newPage();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "webdriver", { get: () => undefined });
+  });
+
+  try {
+    const res = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 25000 });
+    let html = await page.content();
+
+    // Jeśli Cloudflare wyświetlił ekran weryfikacji, poczekaj do 8 s na przeładowanie
+    if (isCloudflareChallenge(html)) {
+      await page.waitForTimeout(5000);
+      try {
+        await page.waitForLoadState("networkidle", { timeout: 6000 });
+      } catch {}
+      html = await page.content();
+    }
+
+    const status = res ? res.status() : 0;
+    if (!isCloudflareChallenge(html) && html.length > 500) {
+      return { ok: true, html, finalUrl: page.url() || url, method: "playwright", status };
+    }
+    return { ok: false, html: null, finalUrl: page.url() || url, method: "playwright", status, error: `CF/HTTP ${status}` };
+  } catch (err) {
+    return { ok: false, html: null, finalUrl: url, method: "playwright", status: 0, error: err.message };
+  } finally {
+    await context.close();
+  }
+}
+
+async function main() {
+  if (!fs.existsSync(SOURCES_PATH)) {
+    console.error("Brak pliku docs/data/sources.json");
+    process.exit(1);
+  }
+
+  const allSources = JSON.parse(fs.readFileSync(SOURCES_PATH, "utf8"));
+  const targetSources = allSources.filter((s) => TARGET_MODES.has(String(s.mode || "").toLowerCase()));
+
+  const prevCache = fs.existsSync(CACHE_PATH)
+    ? JSON.parse(fs.readFileSync(CACHE_PATH, "utf8"))
+    : { bySource: {} };
+  const prevBySource = prevCache.bySource || {};
+
+  console.log(`[INFO] Źródła eSesja/posiedzenia do pobrania: ${targetSources.length}`);
+
+  let browser = null;
+  let playwrightTried = false;
+
+  async function ensureBrowser() {
+    if (browser || playwrightTried) return browser;
+    playwrightTried = true;
+    try {
+      const { chromium } = await import("playwright");
+      browser = await chromium.launch({
+        headless: true,
+        args: ["--disable-blink-features=AutomationControlled", "--no-sandbox"]
+      });
+    } catch (err) {
+      console.warn(`[WARN] Playwright niedostępny: ${err.message}`);
+    }
+    return browser;
+  }
+
+  const nextBySource = {};
+  let okCount = 0;
+  let fallbackCount = 0;
+
+  for (const src of targetSources) {
+    const nowIso = new Date().toISOString();
+    let fetched = await fetchViaCurl(src.url);
+
+    if (!fetched.ok) {
+      const b = await ensureBrowser();
+      if (b) {
+        fetched = await fetchViaPlaywright(b, src.url);
+      }
+    }
+
+    if (fetched.ok && fetched.html) {
+      const items = extractItems(fetched.html, src, fetched.finalUrl || src.url);
+      if (items.length > 0) {
+        okCount++;
+        nextBySource[src.code] = {
+          ok: true,
+          method: fetched.method,
+          count: items.length,
+          updatedAt: nowIso,
+          items
+        };
+        console.log(`[OK] ${src.code} (${fetched.method}): ${items.length} wpisów`);
+        continue;
+      }
+    }
+
+    // Poziom 3 (fallback): zachowaj poprzednie poprawne wpisy z cache
+    const prev = prevBySource[src.code];
+    if (prev && Array.isArray(prev.items) && prev.items.length > 0) {
+      fallbackCount++;
+      nextBySource[src.code] = {
+        ...prev,
+        ok: false,
+        lastError: fetched.error || "0 wpisów",
+        lastAttemptAt: nowIso
+      };
+      console.warn(`[CACHE] ${src.code}: użyto zapisanych ${prev.items.length} wpisów (${fetched.error || "0 wpisów"})`);
+    } else {
+      nextBySource[src.code] = {
+        ok: false,
+        method: fetched.method,
+        count: 0,
+        lastError: fetched.error || "0 wpisów",
+        lastAttemptAt: nowIso,
+        items: []
+      };
+      console.warn(`[FAIL] ${src.code}: ${fetched.error || "0 wpisów"}`);
+    }
+  }
+
+  if (browser) await browser.close();
+
+  const payload = {
+    updatedAt: new Date().toISOString(),
+    stats: {
+      total: targetSources.length,
+      ok: okCount,
+      cachedFallback: fallbackCount,
+      failed: targetSources.length - okCount - fallbackCount
+    },
+    bySource: nextBySource
+  };
+
+  fs.writeFileSync(CACHE_PATH, JSON.stringify(payload, null, 2) + "\n", "utf8");
+  console.log(`[DONE] Zapisano esesja-cache.json: ok=${okCount}/${targetSources.length}, fallback=${fallbackCount}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
