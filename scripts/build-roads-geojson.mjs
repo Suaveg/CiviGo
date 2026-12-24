@@ -33,6 +33,7 @@ async function queryOverpass(ql) {
       });
       if (!res.ok) {
         lastErr = new Error(`HTTP ${res.status} z ${endpoint}`);
+        console.warn(`[ROADS][WARN] ${lastErr.message}`);
         continue;
       }
       const json = await res.json();
