@@ -1400,12 +1400,12 @@ function getRoadManagerById(id) {
   return (roadsData?.managers || []).find((m) => m.id === id) || null;
 }
 
-function buildRoadPopupHtml(props) {
-  const catLabels = {
+const catLabels = {
     national: "Droga krajowa",
     regional: "Droga wojewódzka",
     county: "Droga powiatowa",
-    municipal: "Droga gminna"
+    municipal: "Droga gminna",
+    internal: "Droga wewnętrzna"
   };
   const mgr = getRoadManagerById(props.m);
   const title = [props.r, props.n].filter(Boolean).join(" — ") || catLabels[props.c] || "Droga";
@@ -1417,7 +1417,7 @@ function buildRoadPopupHtml(props) {
       <strong>${escapeHtml(title)}</strong><br/>
       <span style="color:#475569">${escapeHtml(catLabels[props.c] || "")}</span>
       ${props.z ? `<br/><span>Standard ZUD: <strong>${escapeHtml(props.z)}</strong></span>` : ""}
-      ${mgr ? `<div style="margin-top:4px">${escapeHtml(mgr.name)}</div>` : ""}
+      ${mgr ? `<div style="margin-top:4px">${escapeHtml(mgr.name)}</div>` : (props.c === "internal" ? `<div style="margin-top:4px">Zarządca: właściciel terenu / wspólnota / gmina (droga niepubliczna)</div>` : "")}
       <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
         ${tel ? `<a href="tel:${escapeHtml(tel)}" style="font-weight:700">📞 ${escapeHtml(mgr.phone)}</a>` : ""}
         ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Strona ↗</a>` : ""}
