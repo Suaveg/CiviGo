@@ -1,10 +1,12 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "managers": [
     {
       "id": "gddkia",
       "category": "national",
-      "jst": ["ALL"],
+      "jst": [
+        "ALL"
+      ],
       "name": "GDDKiA — Drogi krajowe (PID)",
       "roads": "DK8, DK33, DK46",
       "desc": "Całodobowa Informacja Drogowa (utrudnienia, śliskość, zimowe utrzymanie dróg krajowych).",
@@ -14,32 +16,50 @@
     {
       "id": "dsdik",
       "category": "regional",
-      "jst": ["ALL"],
+      "jst": [
+        "ALL"
+      ],
       "name": "DSDiK Wrocław — Drogi wojewódzkie",
-      "roads": "DW381, DW385, DW386, DW387, DW388, DW389, DW390, DW392",
-      "desc": "Dolnośląska Służba Dróg i Kolei — zarządca i zimowe utrzymanie dróg wojewódzkich.",
+      "roads": "DW381, DW384, DW385, DW386, DW387, DW388, DW389, DW390, DW392",
+      "desc": "Dolnośląska Służba Dróg i Kolei — zarządca i zimowe utrzymanie dróg wojewódzkich (Obwód Ścinawka 24/7: 74 871 53 95).",
       "phone": "74 848 56 48",
       "url": "https://dsdik.wroc.pl/"
     },
     {
       "id": "zdp-klodzko",
       "category": "county",
-      "jst": ["ALL"],
+      "jst": [
+        "ALL"
+      ],
       "name": "ZDP w Kłodzku — Drogi powiatowe",
       "roads": "Drogi powiatowe (m.in. 33xxD)",
-      "desc": "Zarząd Dróg Powiatowych w Kłodzku — utrzymanie i ZUD dróg powiatowych w Powiecie Kłodzkim.",
+      "desc": "Zarząd Dróg Powiatowych w Kłodzku — Obwód Drogowy nr 3 w Nowej Rudzie (ul. Młyńska 10, pon.–pt. 7:00–15:00); centrala ZDP Kłodzko: 74 868 01 80.",
       "phone": "74 872 78 12",
       "url": "https://zdp.klodzko.pl/"
     },
     {
       "id": "um-nowa-ruda",
       "category": "municipal",
-      "jst": ["MNR"],
+      "jst": [
+        "MNR"
+      ],
       "name": "Noworudzkie Usługi Komunalne — Drogi miejskie",
       "roads": "Ulice gminne Miasta Nowej Rudy",
       "desc": "Zimowe utrzymanie dróg (ZUD) prowadzi NUK. Właścicielem i zarządcą formalnym jest Gmina Miejska Nowa Ruda.",
       "phone": "74 872 23 88",
-      "url": "http://nuk.strefa.pl/ https://um.nowaruda.pl/"
+      "url": "https://um.nowaruda.pl/"
+    },
+    {
+      "id": "gnr",
+      "category": "municipal",
+      "jst": [
+        "GNR"
+      ],
+      "name": "Urząd Gminy Nowa Ruda — Referat ITOŚ (1. kontakt: sołtys)",
+      "roads": "Drogi gminne Gminy Wiejskiej Nowa Ruda",
+      "desc": "Odśnieżanie dróg gminnych w pierwszej kolejności zgłasza się sołtysowi danej wsi; reklamacje i kontakt z Referatem ITOŚ: 74 872 09 40 (infrastruktura: 74 872 09 41).",
+      "phone": "74 872 09 40",
+      "url": "https://gmina.nowaruda.pl/artykul/odsniezanie-dane-kontaktowe-1"
     }
   ],
   "parkings": [
@@ -49,7 +69,7 @@
       "type": "spp",
       "name": "Strefa Płatnego Parkowania — Centrum / Rynek",
       "desc": "Główne miejsca postojowe w śródmieściu Nowej Rudy.",
-      "lat": 50.5800,
+      "lat": 50.58,
       "lng": 16.5015,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.5800,16.5015"
     },
@@ -59,7 +79,7 @@
       "type": "tourist",
       "name": "Parking — Dawna Kopalnia Nowa Ruda",
       "desc": "Parking przy ul. Obozowej 4 dla odwiedzających podziemną trasę.",
-      "lat": 50.591023, 
+      "lat": 50.591023,
       "lng": 16.514587,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.5762,16.514587"
     },
@@ -80,7 +100,7 @@
       "name": "Parking — Przełęcz Sokola (Sokolec)",
       "desc": "Parking górski przy trasach pieszych, rowerowych i narciarskich w Górach Sowich.",
       "lat": 50.6645,
-      "lng": 16.4730,
+      "lng": 16.473,
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.6645,16.4730"
     },
     {
