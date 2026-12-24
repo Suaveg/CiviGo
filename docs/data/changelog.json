@@ -1,9 +1,10 @@
 {
   "updatedAt": "2026-12-24",
   "latest": {
-    "version": "1.3.3",
+    "version": "1.3.4",
     "date": "24.12.2026",
     "highlights": [
+      "Ulepszona obsługa GPS na mapie dróg: przycisk „Moja pozycja” mocno zbliża widok na najbliższą okolicę, a między legendą a mapą pojawia się pasek z miejscowością, ulicą, zarządcą i bezpośrednim numerem telefonu do zimowego utrzymania.",
       "Nowe sekcje w zakładce „O aplikacji”: podsumowanie nowości ostatniej wersji, lista gotowych funkcji oraz planów rozwoju.",
       "Automatyczne dopasowanie sołtysów w Gminie Wiejskiej Nowa Ruda — po kliknięciu drogi gminnej na mapie wyświetla się bezpośrednio numer telefonu do właściwego sołtysa.",
       "Granice wszystkich 14 gmin i Powiatu Kłodzkiego oraz wyraźne oznaczenie dróg wewnętrznych na mapie i w legendzie."
