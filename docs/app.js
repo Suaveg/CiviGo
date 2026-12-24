@@ -1416,12 +1416,35 @@ function getRoadManagerById(id) {
   return (roadsData?.managers || []).find((m) => m.id === id || m.id === target) || null;
 }
 
+function normalizeVillageName(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/\bkł\.?\b/g, "kłodzka")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function findSolectwoForRoad(props) {
   const villages = solectwaGnrData?.villages;
   if (!Array.isArray(villages) || !villages.length) return null;
-  const hay = `${props?.n || ""} ${props?.r || ""}`.toLowerCase();
-  if (!hay.trim()) return null;
-  return villages.find((v) => hay.includes(String(v.village || "").toLowerCase())) || null;
+
+  const vNorm = normalizeVillageName(props?.v);
+  if (vNorm) {
+    const exact = villages.find((item) => normalizeVillageName(item.village) === vNorm);
+    if (exact) return exact;
+    const partial = villages.find((item) => {
+      const iv = normalizeVillageName(item.village);
+      return iv && (vNorm.includes(iv) || iv.includes(vNorm));
+    });
+    if (partial) return partial;
+  }
+
+  const hay = normalizeVillageName(`${props?.n || ""} ${props?.r || ""}`);
+  if (!hay) return null;
+  return villages.find((item) => {
+    const iv = normalizeVillageName(item.village);
+    return iv && hay.includes(iv);
+  }) || null;
 }
 
 function buildRoadPopupHtml(props) {
@@ -1445,18 +1468,32 @@ function buildRoadPopupHtml(props) {
     : "";
   const solectwaUrl = sanitizeUrl(solectwaGnrData?.sourceUrl || "https://gmina.nowaruda.pl/artykuly/solectwa-1");
 
+  const primaryBlock = solectwo
+    ? `
+      <div style="margin-top:5px;padding-top:5px;border-top:1px solid #e2e8f0">
+        <div><strong>Sołtys (${escapeHtml(solectwo.village)}):</strong> ${escapeHtml(solectwo.leader)}</div>
+        <div style="margin-top:4px;display:flex;gap:10px;flex-wrap:wrap">${solectwoPhones}</div>
+        ${tel ? `<div style="margin-top:5px;font-size:11.5px;color:#475569">Brak kontaktu / reklamacje (UG ITOŚ): <a href="tel:${escapeHtml(tel)}">${escapeHtml(mgr.phone)}</a></div>` : ""}
+      </div>
+      <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
+        ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Zasady ZUD ↗</a>` : ""}
+      </div>
+    `
+    : `
+      ${mgr ? `<div style="margin-top:4px">${escapeHtml(mgr.name)}</div>` : (props.c === "internal" ? `<div style="margin-top:4px">Zarządca: właściciel terenu / wspólnota / gmina (droga niepubliczna)</div>` : "")}
+      <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
+        ${tel ? `<a href="tel:${escapeHtml(tel)}" style="font-weight:700">📞 ${escapeHtml(mgr.phone)}</a>` : ""}
+        ${props.m === "gnr" && solectwaUrl ? `<a href="${escapeHtml(solectwaUrl)}" target="_blank" rel="noopener">Sołtysi ↗</a>` : ""}
+        ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Strona ↗</a>` : ""}
+      </div>
+    `;
+
   return `
     <div style="font-size:13px;line-height:1.4;min-width:190px">
       <strong>${escapeHtml(title)}</strong><br/>
-      <span style="color:#475569">${escapeHtml(catLabels[props.c] || "")}</span>
+      <span style="color:#475569">${escapeHtml(catLabels[props.c] || "")}${props.v ? ` • ${escapeHtml(props.v)}` : ""}</span>
       ${props.z ? `<br/><span>Standard ZUD: <strong>${escapeHtml(props.z)}</strong></span>` : ""}
-      ${mgr ? `<div style="margin-top:4px">${escapeHtml(mgr.name)}</div>` : (props.c === "internal" ? `<div style="margin-top:4px">Zarządca: właściciel terenu / wspólnota / gmina (droga niepubliczna)</div>` : "")}
-      ${solectwo ? `<div style="margin-top:5px;padding-top:5px;border-top:1px solid #e2e8f0"><strong>Sołtys (${escapeHtml(solectwo.village)}):</strong> ${escapeHtml(solectwo.leader)}<br/>${solectwoPhones}</div>` : ""}
-      <div style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">
-        ${tel ? `<a href="tel:${escapeHtml(tel)}" style="font-weight:700">📞 ${escapeHtml(mgr.phone)}</a>` : ""}
-        ${props.m === "gnr" && !solectwo && solectwaUrl ? `<a href="${escapeHtml(solectwaUrl)}" target="_blank" rel="noopener">Sołtysi ↗</a>` : ""}
-        ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">Strona ↗</a>` : ""}
-      </div>
+      ${primaryBlock}
       ${props.id ? `<div style="margin-top:4px;font-size:10.5px;color:#94a3b8">ID: ${escapeHtml(props.id)}</div>` : ""}
     </div>
   `;
