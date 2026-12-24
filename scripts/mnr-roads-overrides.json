@@ -6,7 +6,6 @@
     "Radkowska": { "category": "county" },
     "Kwiatkowskiego": { "category": "county" },
     "Żeromskiego": { "category": "county" },
-    "Mikołaja Kopernika": { "category": "county" },
     "Nowa Osada": { "category": "county" },
     "Pionierów": { "category": "county" },
     "Górnicza": { "category": "county" },
@@ -15,6 +14,7 @@
     "Pułkownika Jana Sokola": { "category": "county" },
     "Stefana Żeromskiego": { "category": "county" },
 
+    "Mikołaja Kopernika": { "category": "municipal" },
     "Przechodnia": { "category": "municipal" },
     "Aleksandra Fredry": { "category": "municipal" },
     "Marszałka Józefa Piłsudskiego": { "category": "municipal" },
@@ -57,5 +57,4 @@
   "byOsmId": {
     "157384179": { "category": "county" }
   }
-}
 }
