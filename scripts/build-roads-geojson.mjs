@@ -60,9 +60,10 @@ async function loadOverrides(filePath) {
       byName: parsed.byName || {},
       ignoreNames: new Set((parsed.ignoreNames || []).map((s) => String(s).toLowerCase().trim()))
     };
-  } catch {
-    return { byOsmId: {}, byRef: {}, byName: {}, ignoreNames: new Set() };
-  }
+  } catch (err) {
+  console.error("[ROADS][ERROR] Nie udało się wczytać overrides:", err.message);
+  return { byOsmId: {}, byRef: {}, byName: {}, ignoreNames: new Set() };
+}
 }
 
 function wayToCoords(el) {
