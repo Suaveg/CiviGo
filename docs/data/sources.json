@@ -72,9 +72,12 @@
   },
   {
     "code": "SES-GKL",
-    "name": "BIP (Rada Gminy) — Gmina Kłodzko",
-    "url": "https://bip.ugklodzko.ovh.pl/m,3904,rada-gminy.html",
-    "mode": "auto"
+    "name": "BIP (Sesje i komisje) — Gmina Kłodzko",
+    "url": "https://bip.ugklodzko.nv.pl/m,3911,informacja-o-sesjach-rady-gminy.html",
+    "mode": "auto",
+    "subUrls": [
+      "/m,3913,informacja-o-komisjach-rady-gminy.html"
+    ]
   },
   {
     "code": "BIP-MKL",
