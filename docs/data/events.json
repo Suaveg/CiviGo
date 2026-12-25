@@ -52,6 +52,16 @@
       "url": "https://twierdza.klodzko.pl/851-2/"
     },
     {
+      "id": "pol-2027-01-02-gala-operetkowo-musicalowa-tenorzy-w",
+      "jst": "POL",
+      "iso": "2027-01-02",
+      "date": "02.01.2027 16:30",
+      "title": "Gala operetkowo-musicalowa – Tenorzy w Bieli i Diva",
+      "place": "Teatr Zdrojowy Polanica-Zdrój",
+      "category": "culture",
+      "url": "https://teatr.polanica.pl/wydarzenie/gala-operetkowo-musicalowa-tenorzy-w-bieli-i-diva/"
+    },
+    {
       "id": "mkl-2027-01-14-dowiedz-sie-wiecej-raquo-uroczystosc",
       "jst": "MKL",
       "iso": "2027-01-14",
@@ -62,6 +72,16 @@
       "url": "https://www.muzeum.klodzko.pl/n/uroczystosci-z-okazji-jubileuszu-45-lecia-pth-14-stycznia-2027/"
     },
     {
+      "id": "pol-2027-01-22-operetkowy-koncert-noworoczny",
+      "jst": "POL",
+      "iso": "2027-01-22",
+      "date": "22.01.2027 19:00",
+      "title": "Operetkowy koncert noworoczny",
+      "place": "Teatr Zdrojowy im. M. Ćwiklińskiej",
+      "category": "culture",
+      "url": "https://teatr.polanica.pl/wydarzenie/operetkowy-koncert-noworoczny/"
+    },
+    {
       "id": "gkl-2027-02-02-nasze-boiska",
       "jst": "GKL",
       "iso": "2027-02-02",
@@ -70,6 +90,16 @@
       "place": "OKSiR Gminy Kłodzko",
       "category": "culture",
       "url": "https://oksirgk.pl/nasze-boiska/"
+    },
+    {
+      "id": "pol-2027-02-06-koncert-verba",
+      "jst": "POL",
+      "iso": "2027-02-06",
+      "date": "06.02.2027 18:00",
+      "title": "Koncert Verba",
+      "place": "Teatr Zdrojowy Polanica-Zdrój",
+      "category": "culture",
+      "url": "https://teatr.polanica.pl/wydarzenie/koncert-verba/"
     },
     {
       "id": "mkl-2027-02-11-dowiedz-sie-wiecej-raquo-uroczystosc",
@@ -130,6 +160,16 @@
       "place": "OKSiR Gminy Kłodzko",
       "category": "culture",
       "url": "https://oksirgk.pl/komunikat-zmamkniete-obiekty-sportowe/"
+    },
+    {
+      "id": "pol-2027-04-02-xxviii-miedzynarodowy-festiwal-kalej",
+      "jst": "POL",
+      "iso": "2027-04-02",
+      "date": "02.04.2027 00:00",
+      "title": "XXVIII Międzynarodowy Festiwal Kalejdoskop Talentów",
+      "place": "Teatr Zdrojowy im. M. Ćwiklińskiej",
+      "category": "culture",
+      "url": "https://teatr.polanica.pl/wydarzenie/xxviii-miedzynarodowy-festiwal-kalejdoskop-talentow/"
     },
     {
       "id": "mkl-2027-04-15-dowiedz-sie-wiecej-raquo-uroczystosc",
