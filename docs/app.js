@@ -2713,4 +2713,96 @@ function bindEvents() {
     switchTab(currentTab === "config" ? lastMainTab : "config");
   });
   document.getElementById("btnQuickJst")?.addEventListener("click", () => switchTab("config"));
-  document.getElementById("btnCloseConfig")?.addEventListener("click
+  document.getElementById("btnCloseConfig")?.addEventListener("click", () => switchTab(lastMainTab));
+  document.getElementById("btnInfo")?.addEventListener("click", () => {
+    switchTab(currentTab === "info" ? lastMainTab : "info");
+  });
+
+  document.getElementById("bottomNav")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-tab]");
+    if (!btn) return;
+    switchTab(btn.dataset.tab);
+  });
+
+  document.querySelector("main")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-open-config]")) {
+      switchTab("config");
+      return;
+    }
+    const icsBtn = e.target.closest("[data-ics-key]");
+    if (icsBtn) {
+      const ev = icsEventMap.get(icsBtn.dataset.icsKey);
+      if (ev) addEventToCalendar(ev);
+    }
+  });
+
+  document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
+  document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
+  document.getElementById("btnExportIcs")?.remove();
+
+  document.getElementById("searchInput")?.addEventListener("input", (e) => {
+    searchQuery = e.target.value || "";
+    renderNews();
+  });
+
+  document.getElementById("newsJstChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-jst-filter]");
+    if (!chip) return;
+    activeNewsJstFilter = chip.dataset.jstFilter || "ALL";
+    renderNews();
+  });
+
+  document.getElementById("calendarTypeChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-cal-filter]");
+    if (!chip) return;
+    activeCalendarFilter = chip.dataset.calFilter || "ALL";
+    renderCalendar();
+  });
+
+  document.getElementById("placesCatChips")?.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-place-cat]");
+    if (!chip) return;
+    activePlaceCategory = chip.dataset.placeCat || "ALL";
+    renderTouristPlaces();
+  });
+
+  document.getElementById("roadsLayerChips")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-road-locate]")) {
+      toggleUserLocationOnMap();
+      return;
+    }
+    const chip = e.target.closest("[data-road-layer]");
+    if (!chip) return;
+    const key = chip.dataset.roadLayer;
+    activeRoadLayers[key] = !activeRoadLayers[key];
+    chip.classList.toggle("active", activeRoadLayers[key]);
+    renderRoadsMap();
+  });
+
+  document.getElementById("btnTheme")?.addEventListener("click", toggleTheme);
+
+  document.getElementById("btnRefresh")?.addEventListener("click", forceAppUpdate);
+}
+
+function registerServiceWorker() {
+  if (!("serviceWorker" in navigator)) return;
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
+  });
+}
+
+(async function init() {
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || "light"; } catch {}
+  applyTheme(savedTheme);
+  bindEvents();
+  registerServiceWorker();
+
+  switchTab(currentTab);
+  render();
+  setStatus(`Gotowe (${APP_VERSION})`);
+
+  await Promise.allSettled([loadConfig(), loadFeed(), loadOptionalDatasets()]);
+  if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
+  render();
+})();
