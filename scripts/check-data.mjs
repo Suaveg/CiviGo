@@ -28,8 +28,21 @@ const SOFT_BOT_DOMAINS = [
   "google.com",
   "goo.gl",
   "maps.app.goo.gl",
-  "esesja.pl"
+  "esesja.pl",
+  "policja.gov.pl"
 ];
+
+// Kody błędów sieciowych/TLS częste na serwerach urzędowych (przeglądarki zwykle je otwierają, Node.js jest bardziej restrykcyjny)
+const SOFT_NETWORK_ERRORS = new Set([
+  "TIMEOUT",
+  "UND_ERR_SOCKET",
+  "ECONNRESET",
+  "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+  "ERR_TLS_CERT_ALTNAME_INVALID",
+  "CERT_HAS_EXPIRED",
+  "DEPTH_ZERO_SELF_SIGNED_CERT",
+  "SELF_SIGNED_CERT_IN_CHAIN"
+]);
 
 // Konfiguracja kontroli świeżości plików danych (godziny)
 const FRESHNESS_RULES = [
@@ -152,10 +165,17 @@ async function checkSingleUrl(url) {
   const soft = isSoftDomain(url);
 
   if (!res.ok) {
+    const isSoftErr = SOFT_NETWORK_ERRORS.has(res.error) || soft;
+    const hint =
+      res.error === "UNABLE_TO_VERIFY_LEAF_SIGNATURE" || res.error === "ERR_TLS_CERT_ALTNAME_INVALID"
+        ? `${res.error} (błąd certyfikatu SSL po stronie serwera)`
+        : res.error === "UND_ERR_SOCKET" || res.error === "ECONNRESET"
+          ? `${res.error} (serwer zerwał połączenie / możliwa blokada botów)`
+          : res.error;
     return {
       url,
-      level: res.error === "TIMEOUT" || soft ? "WARN" : "FAIL",
-      detail: res.error
+      level: isSoftErr ? "WARN" : "FAIL",
+      detail: hint
     };
   }
 
