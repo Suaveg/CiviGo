@@ -1,14 +1,24 @@
 {
   "latest": {
-    "version": "1.4.0",
+    "version": "1.4.1",
     "date": "2026-12-25",
     "highlights": [
-      "Terminy sesji i komisji dla Radkowa (auto-wykrywanie najnowszej kadencji i 7 komisji, bezpośrednie linki PDF oraz scalone „Druki na sesję” w jednej karcie), Międzylesia (auto-wykrywanie roku i rozbijanie wielodatowych wpisów) oraz Lądka-Zdroju (bezpośrednie załączniki z ogłoszeń).",
-      "Dopasowane do urządzenia dodawanie wydarzeń do kalendarza: „Dodaj do Kalendarza Google” na Androidzie, Windows i Linux oraz „Dodaj do Kalendarza Apple” (.ics) na iPhone, iPad i MacBook.",
-      "Ujednolicony, równy pionowy układ linków i przycisku kalendarza na kartach mobilnych oraz usunięcie zbędnego górnego przycisku „Eksport .ics”."
+      "Podział Aktualności na 5 czytelnych działów: Sesje i komisje, Uchwały i zarządzenia, Nieruchomości i przetargi, Środowisko i inwestycje oraz Urząd, praca i konkursy.",
+      "Możliwość konfiguracji w ustawieniach (⚙️), które działy Aktualności mają się wyświetlać dla poszczególnych wybranych gmin.",
+      "Kompaktowe, wyraźnie rozdzielone paski filtrów Gmin i Działów (przewijane poziomo na telefonach, zawijane bez pasków przewijania na komputerach).",
+      "Pełny audyt i oczyszczenie źródeł wszystkich 15 samorządów: usunięcie śmieci z menu BIP i list radnych z eSesji, uzupełnienie brakujących posiedzeń komisji w Kalendarzu oraz czytelniejsze tytuły zarządzeń i uchwał."
     ]
   },
   "previous": [
+    {
+      "version": "1.4.0",
+      "date": "2026-12-25",
+      "highlights": [
+        "Terminy sesji i komisji dla Radkowa (auto-wykrywanie najnowszej kadencji i 7 komisji, bezpośrednie linki PDF oraz scalone „Druki na sesję” w jednej karcie), Międzylesia (auto-wykrywanie roku i rozbijanie wielodatowych wpisów) oraz Lądka-Zdroju (bezpośrednie załączniki z ogłoszeń).",
+        "Dopasowane do urządzenia dodawanie wydarzeń do kalendarza: „Dodaj do Kalendarza Google” na Androidzie, Windows i Linux oraz „Dodaj do Kalendarza Apple” (.ics) na iPhone, iPad i MacBook.",
+        "Ujednolicony, równy pionowy układ linków i przycisku kalendarza na kartach mobilnych oraz usunięcie zbędnego górnego przycisku „Eksport .ics”."
+      ]
+    },
     {
       "version": "1.3.9",
       "date": "2026-12-25",
