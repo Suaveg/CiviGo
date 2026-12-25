@@ -1,4 +1,4 @@
-const CACHE_NAME = "localwatch-1.4.1-beta";
+const CACHE_NAME = "localwatch-1.4.2-beta";
 const CORE_ASSETS = [
   "./",
   "./index.html",
