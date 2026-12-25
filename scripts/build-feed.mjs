@@ -1077,14 +1077,12 @@ function getItemYear(it) {
 
 function buildEvents(items, existingEvents) {
   const seen = new Set();
+  const seenTitleDate = new Set();
   const merged = [];
 
   const pushEvent = (ev) => {
     const title = decodeHtml(ev.t);
     if (!title || isJunkTitle(title) || !isScheduledMeetingTitle(title)) return;
-    const key = ev.u || ev.id || `${ev.s}|${title}`;
-    if (seen.has(key)) return;
-    seen.add(key);
 
     const fromTitle = parseDateFromText(title);
     const fromField = parseDateFromText(ev.d);
@@ -1092,6 +1090,13 @@ function buildEvents(items, existingEvents) {
     if (fromTitle && fromField && fromTitle.iso === fromField.iso && !fromTitle.time && fromField.time) {
       best = fromField;
     }
+
+    const isoKey = best ? best.iso : (ev.iso || "");
+    const urlKey = ev.u || ev.id || `${ev.s}|${title}`;
+    const tdKey = `${ev.s}|${title.toLowerCase()}|${isoKey}`;
+    if (seen.has(urlKey) || seenTitleDate.has(tdKey)) return;
+    seen.add(urlKey);
+    seenTitleDate.add(tdKey);
 
     merged.push({
       id: ev.u ? makeItemId(ev.s, ev.u) : (ev.id || makeItemId(ev.s, title)),
