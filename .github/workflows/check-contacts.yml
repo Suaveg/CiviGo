@@ -1,0 +1,22 @@
+name: Verify LocalWatch contacts & dispatchers
+
+on:
+  schedule:
+    # Raz w tygodniu — poniedziałek o 07:30 UTC (08:30 zimą / 09:30 latem w Polsce)
+    - cron: "30 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check-contacts:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify village leaders and road managers
+        run: node scripts/check-contacts.mjs
