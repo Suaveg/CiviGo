@@ -17,63 +17,6 @@
       "Poprawione rozpoznawanie sołectwa Koszyn na mapie dróg i w pasku GPS dla dróg gminnych 120388D, 120389D i 120390D (bezpośredni kontakt do sołtysa Koszyna)."
     ]
   },
-    {
-    "version": "1.4.1",
-    "date": "2026-12-25",
-    "highlights": [
-      "Podział Aktualności na 5 czytelnych działów: Sesje i komisje, Uchwały i zarządzenia, Nieruchomości i przetargi, Środowisko i inwestycje oraz Urząd, praca i konkursy.",
-      "Możliwość konfiguracji w ustawieniach (⚙️), które działy Aktualności mają się wyświetlać dla poszczególnych wybranych gmin.",
-      "Kompaktowe, wyraźnie rozdzielone paski filtrów Gmin i Działów (przewijane poziomo na telefonach, zawijane bez pasków przewijania na komputerach).",
-      "Pełny audyt i oczyszczenie źródeł wszystkich 15 samorządów: usunięcie śmieci z menu BIP i list radnych z eSesji, uzupełnienie brakujących posiedzeń komisji w Kalendarzu oraz czytelniejsze tytuły zarządzeń i uchwał."
-    ]
-  },
-    {
-      "version": "1.4.0",
-      "date": "2026-12-25",
-      "highlights": [
-        "Terminy sesji i komisji dla Radkowa (auto-wykrywanie najnowszej kadencji i 7 komisji, bezpośrednie linki PDF oraz scalone „Druki na sesję” w jednej karcie), Międzylesia (auto-wykrywanie roku i rozbijanie wielodatowych wpisów) oraz Lądka-Zdroju (bezpośrednie załączniki z ogłoszeń).",
-        "Dopasowane do urządzenia dodawanie wydarzeń do kalendarza: „Dodaj do Kalendarza Google” na Androidzie, Windows i Linux oraz „Dodaj do Kalendarza Apple” (.ics) na iPhone, iPad i MacBook.",
-        "Ujednolicony, równy pionowy układ linków i przycisku kalendarza na kartach mobilnych oraz usunięcie zbędnego górnego przycisku „Eksport .ics”."
-      ]
-    },
-    {
-      "version": "1.3.9",
-      "date": "2026-12-25",
-      "highlights": [
-        "Przycisk dodawania pojedynczych wydarzeń do kalendarza (.ics, standard RFC 5545) przy każdej pozycji w Kalendarzu i Miejscach.",
-        "Usprawniony panel wyboru gmin: opcje „Cały powiat”, „Odznacz wszystkie” oraz czytelna nazwa „Starostwo Powiatowe”."
-      ]
-    },
-    {
-      "version": "1.3.8",
-      "date": "2026-12-24",
-      "highlights": [
-        "Hybrydowy automat dla 6 gmin eSesji, kanał RSS dla Gminy Kłodzko i obsługa Systemu Rada dla Lewina Kłodzkiego — komplet 15/15 samorządów Powiatu Kłodzkiego.",
-        "Scalenie przycisku odświeżania w nagłówku (pełna aktualizacja PWA z omijaniem pamięci podręcznej bez utraty wybranych gmin)."
-      ]
-    },
-    {
-      "version": "1.3.7",
-      "date": "2026-12-23",
-      "highlights": [
-        "Większa tolerancja dotknięcia dróg na mapie na telefonach (~26 px), ułatwiająca otwieranie informacji o zarządcy drogi."
-      ]
-    },
-    {
-      "version": "1.3.6",
-      "date": "2026-12-23",
-      "highlights": [
-        "Ciągłe śledzenie pozycji GPS (watchPosition) z ostrzeżeniem przy słabym sygnale (>40 m, np. wewnątrz budynków)."
-      ]
-    },
-    {
-      "version": "1.3.4",
-      "date": "2026-12-22",
-      "highlights": [
-        "Pasek lokalizacji GPS na mapie dróg z miejscowością, ulicą, zarządcą i bezpośrednim przyciskiem telefonu do zimowego utrzymania lub sołtysa.",
-        "Nowe sekcje w zakładce „O aplikacji”: Co nowego, Co już działa oraz W planach."
-      ]
-    }
   ],
   "done": [
     {
@@ -94,18 +37,10 @@
     },
     {
       "title": "Miejsca i Pomoc",
-      "desc": "Katalog 49 miejsc w 14 gminach powiatu oraz numery alarmowe (112, GOPR), komisariaty, szpitale i baza 37 dzielnicowych KPP Kłodzko."
+      "desc": "Katalog ok 500 miejsc w 14 gminach powiatu oraz numery alarmowe (112, GOPR), komisariaty, szpitale i baza 37 dzielnicowych KPP Kłodzko."
     }
   ],
   "planned": [
-    {
-      "title": "Audyt jakości Aktualności i Kalendarza (15/15 gmin)",
-      "desc": "Przegląd wszystkich samorządów, usunięcie zbędnych pozycji z menu BIP, zawężenie źródeł do właściwych podstron oraz ewentualny podział Aktualności na czytelne działy."
-    },
-    {
-      "title": "Automaty jakości danych i mapa w zakładce Miejsca",
-      "desc": "Kontroler martwych linków i świeżości źródeł, okresowa weryfikacja numerów sołtysów i zarządców dróg oraz interaktywna mapa atrakcji bezpośrednio w zakładce Miejsca."
-    },
     {
       "title": "Personalizowane powiadomienia Web Push",
       "desc": "Alerty na telefon dla wybranych gmin i kategorii (pogoda, rzeki, smog, awarie, drogi, sesje i wydarzenia) z ustawieniem ciszy nocnej."
