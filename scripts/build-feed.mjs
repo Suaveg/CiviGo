@@ -129,7 +129,7 @@ function stripChromeSections(html) {
 
 function resolveUrl(href, baseUrl) {
   try {
-    const clean = String(href || "").trim();
+    const clean = decodeHtml(String(href || "")).trim();
     if (
       !clean ||
       clean.startsWith("#") ||
@@ -596,7 +596,9 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
 
       if (mode === "bip_attachments") {
         if (!sameHostname(url, baseUrl)) continue;
-        if (!/\/plik\/\d+/i.test(url) && !/\.(pdf|docx?|odt)(\?|$)/i.test(url)) continue;
+        if (!/\/pliki?\/\d+/i.test(url) && !/\.(pdf|docx?|odt)(\?|$)/i.test(url)) continue;
+      } else if (mode === "biuletyn_net_articles") {
+        if (!/[?&](id|aid)=/i.test(url) && !/[?&]bip=2\b/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
       } else if (mode === "biuletyn_net") {
         if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
         if (/cid=19&bsc=N$/i.test(url)) continue;
@@ -714,7 +716,7 @@ async function fetchBiuletynNetKadencja(sitemapHtml, source, baseUrl) {
   const komisjeByYear = new Map();
 
   for (const a of anchors) {
-    const t = a.title;
+    const t = a.title.replace(/^[>»›•\-–\s]+/, "").trim();
     if (/^zawiadomieni[ea]\s+o\s+sesjach/i.test(t)) {
       section = "sessions";
       continue;
@@ -765,9 +767,11 @@ async function fetchBiuletynNetKadencja(sitemapHtml, source, baseUrl) {
     }
   }
 
+  console.log(`[INFO] ${source.code}: wykryto cele kadencji -> sesje=${bestSession ? bestSession.url : "brak"}, komisje=${Math.max(0, targets.length - (bestSession ? 1 : 0))}`);
+
   const collected = [];
   const seenUrls = new Set();
-  const biuletynSource = { ...source, mode: "biuletyn_net" };
+  const biuletynSource = { ...source, mode: "biuletyn_net_articles" };
 
   for (let i = 0; i < targets.length; i += 4) {
     const batch = targets.slice(i, i + 4);
@@ -1013,7 +1017,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
   for (const { it } of candidates) {
     const maxForSource = String(it.s || "").toUpperCase().includes("PKL") ? 45 : DEFAULT_MAX_PER_SOURCE;
     const cnt = perSourceCount.get(it.s) || 0;
-    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && !/\/plik\/\d+/i.test(it.u) && !/#20\d{2}-/.test(it.u) && cnt < maxForSource) {
+    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && !/\/pliki?\/\d+/i.test(it.u) && !/#20\d{2}-/.test(it.u) && cnt < maxForSource) {
       perSourceCount.set(it.s, cnt + 1);
       toFetch.push(it);
     } else if (!hasFullYearDate(it.d)) {
