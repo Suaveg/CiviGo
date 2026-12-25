@@ -212,6 +212,8 @@ let roadsGeoLoaded = false;
 
 let roadsMap = null;
 let roadsLayers = { dkdw: null, mnr: null, gnr: null, boundaries: null, parkings: null };
+let placesMap = null;
+let placesMarkersLayer = null;
 let userLocationLayer = null;
 let userLocationActive = false;
 let userCoords = null; // { lat, lng, accuracy }
@@ -1143,6 +1145,10 @@ function switchTab(tab) {
       setTimeout(() => roadsMap?.invalidateSize(), 80);
     });
   }
+  if (tab === "places") {
+    renderPlacesMap(getFilteredPlaces());
+    setTimeout(() => placesMap?.invalidateSize(), 80);
+  }
 }
 
 function setView(view) {
@@ -1648,11 +1654,97 @@ function renderTouristAlerts() {
   }
 }
 
+const PLACE_CAT_COLORS = {
+  sights: "#dc2626",
+  sport: "#2563eb",
+  culture: "#9333ea",
+  nature: "#16a34a",
+  stay: "#d97706"
+};
+
+function getFilteredPlaces() {
+  const allowed = getActiveJst();
+  if (!allowed.length) return [];
+  return placesData.filter((p) => {
+    if (!matchesSelectedJst(p.jst, allowed)) return false;
+    if (activePlaceCategory !== "ALL" && String(p.category || "") !== activePlaceCategory) return false;
+    return true;
+  });
+}
+
+function renderPlacesMap(filtered) {
+  const wrap = document.getElementById("placesMapWrap");
+  const mapEl = document.getElementById("placesMap");
+  if (!mapEl || typeof window.L === "undefined") return;
+
+  const allowed = getActiveJst();
+  if (wrap) wrap.classList.toggle("hidden", !allowed.length);
+  if (!allowed.length) return;
+
+  if (!placesMap) {
+    placesMap = L.map(mapEl, { zoomControl: true }).setView([50.42, 16.56], 10);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 18,
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(placesMap);
+  }
+
+  if (placesMarkersLayer && placesMap.hasLayer(placesMarkersLayer)) {
+    placesMap.removeLayer(placesMarkersLayer);
+  }
+
+  const group = L.layerGroup();
+  const bounds = [];
+
+  for (const p of filtered) {
+    if (typeof p.lat !== "number" || typeof p.lng !== "number") continue;
+    const color = PLACE_CAT_COLORS[p.category] || "#0284c7";
+    const safeMap = sanitizeUrl(p.mapUrl || "");
+    const safeUrl = sanitizeUrl(p.url || "");
+    const jstName = getJstMeta(mapCodeToJst(p.jst)).short;
+
+    const marker = L.circleMarker([p.lat, p.lng], {
+      radius: 8,
+      color: "#ffffff",
+      weight: 2,
+      fillColor: color,
+      fillOpacity: 0.92
+    });
+
+    const links = [
+      safeMap ? `<a href="${escapeHtml(safeMap)}" target="_blank" rel="noopener">Nawiguj ↗</a>` : "",
+      safeUrl ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Strona ↗</a>` : ""
+    ].filter(Boolean).join(" &nbsp;•&nbsp; ");
+
+    marker.bindPopup(`
+      <div style="font-size:13px;line-height:1.4;min-width:185px">
+        <strong>${escapeHtml(p.name || "Obiekt")}</strong><br/>
+        <span style="color:#475569">${escapeHtml(p.categoryLabel || "")}${jstName ? ` • ${escapeHtml(jstName)}` : ""}</span>
+        ${p.address ? `<div style="margin-top:3px;font-size:12px;color:#475569">${escapeHtml(p.address)}</div>` : ""}
+        ${links ? `<div style="margin-top:6px;font-weight:600">${links}</div>` : ""}
+      </div>
+    `);
+    group.addLayer(marker);
+    bounds.push([p.lat, p.lng]);
+  }
+
+  placesMarkersLayer = group.addTo(placesMap);
+
+  if (bounds.length === 1) {
+    placesMap.setView(bounds[0], 14);
+  } else if (bounds.length > 1) {
+    placesMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 14 });
+  } else {
+    placesMap.setView([50.42, 16.56], 10);
+  }
+}
+
 function renderTouristPlaces() {
   const allowed = getActiveJst();
   const scope = document.getElementById("placesScope");
   const listEl = document.getElementById("placesList");
   const evEl = document.getElementById("touristEventsList");
+  const mapWrap = document.getElementById("placesMapWrap");
   if (scope) scope.textContent = `Wybrane gminy: ${formatJstList(allowed)}`;
 
   document.querySelectorAll("#placesCatChips [data-place-cat]").forEach((btn) => {
@@ -1660,17 +1752,19 @@ function renderTouristPlaces() {
   });
 
   if (!allowed.length) {
+    if (mapWrap) mapWrap.classList.add("hidden");
     if (listEl) listEl.innerHTML = renderNoJstNotice();
     if (evEl) evEl.innerHTML = "";
     return;
   }
 
+  const filtered = getFilteredPlaces();
+  if (currentTab === "places") {
+    renderPlacesMap(filtered);
+    setTimeout(() => placesMap?.invalidateSize(), 80);
+  }
+
   if (listEl) {
-    const filtered = placesData.filter((p) => {
-      if (!matchesSelectedJst(p.jst, allowed)) return false;
-      if (activePlaceCategory !== "ALL" && String(p.category || "") !== activePlaceCategory) return false;
-      return true;
-    });
 
     if (!filtered.length) {
       listEl.innerHTML = placesData.length
