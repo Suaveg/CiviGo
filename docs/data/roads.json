@@ -24,6 +24,8 @@
       "desc": "Dolnośląska Służba Dróg i Kolei — zarządca i zimowe utrzymanie dróg wojewódzkich (Obwód Ścinawka 24/7: 74 871 53 95).",
       "phone": "74 848 56 48",
       "url": "https://dsdik.wroc.pl/"
+      "skipVerify": true
+      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem"
     },
     {
       "id": "zdp-klodzko",
@@ -36,6 +38,8 @@
       "desc": "Zarząd Dróg Powiatowych w Kłodzku — Obwód Drogowy nr 3 w Nowej Rudzie (ul. Młyńska 10, pon.–pt. 7:00–15:00); centrala ZDP Kłodzko: 74 868 01 80.",
       "phone": "74 872 78 12",
       "url": "https://zdp.bip.klodzko.pl/"
+      "skipVerify": true
+      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem"
     },
     {
       "id": "um-nowa-ruda",
@@ -48,6 +52,8 @@
       "desc": "Zimowe utrzymanie dróg (ZUD) prowadzi NUK. Właścicielem i zarządcą formalnym jest Gmina Miejska Nowa Ruda.",
       "phone": "74 872 23 88",
       "url": "https://um.nowaruda.pl/"
+      "skipVerify": true
+      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem"
     },
     {
       "id": "gnr",
