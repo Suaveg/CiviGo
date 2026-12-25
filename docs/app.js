@@ -953,13 +953,14 @@ function exportSingleEventIcs(ev) {
   exportEventsIcs([ev], `${APP_SLUG}-wydarzenie-${dt}.ics`);
 }
 
-function isAppleIosDevice() {
+function isAppleDevice() {
   const ua = navigator.userAgent || "";
-  return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const platform = navigator.userAgentData?.platform || navigator.platform || "";
+  return /iPad|iPhone|iPod|Macintosh|Mac OS X/i.test(ua) || /^Mac/i.test(platform);
 }
 
 function getAddToCalendarLabel() {
-  return isAppleIosDevice() ? "Dodaj do kalendarza" : "Dodaj do Kalendarza Google";
+  return isAppleDevice() ? "Dodaj do Kalendarza Apple" : "Dodaj do Kalendarza Google";
 }
 
 function buildGoogleCalendarUrl(ev) {
@@ -1005,7 +1006,7 @@ function buildGoogleCalendarUrl(ev) {
 
 function addEventToCalendar(ev) {
   if (!ev) return;
-  if (isAppleIosDevice()) {
+  if (isAppleDevice()) {
     exportSingleEventIcs(ev);
     return;
   }
