@@ -1,0 +1,22 @@
+name: Check LocalWatch data & links
+
+on:
+  schedule:
+    # Codziennie o 07:15 UTC (08:15 zimą / 09:15 latem w Polsce)
+    - cron: "15 7 * * *"
+  workflow_dispatch:
+
+jobs:
+  check-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run data freshness & dead-link checker
+        run: node scripts/check-data.mjs
