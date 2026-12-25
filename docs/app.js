@@ -953,6 +953,66 @@ function exportSingleEventIcs(ev) {
   exportEventsIcs([ev], `${APP_SLUG}-wydarzenie-${dt}.ics`);
 }
 
+function isAppleIosDevice() {
+  const ua = navigator.userAgent || "";
+  return /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function getAddToCalendarLabel() {
+  return isAppleIosDevice() ? "Dodaj do kalendarza" : "Dodaj do Kalendarza Google";
+}
+
+function buildGoogleCalendarUrl(ev) {
+  const parsed = parseEventDateObj(ev);
+  const title = getItemTitle(ev);
+  const url = getItemUrl(ev);
+  const docsUrl = getItemDocsUrl(ev);
+  const jstName = getJstMeta(mapSourceToJst(ev)).name;
+
+  let dates = "";
+  let isTimed = false;
+  if (parsed && parsed.hasTime) {
+    const start = parsed.date;
+    const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    dates = `${formatIcsLocalDateTime(start)}/${formatIcsLocalDateTime(end)}`;
+    isTimed = true;
+  } else if (parsed) {
+    const start = parsed.date;
+    const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+    dates = `${formatIcsLocalDate(start)}/${formatIcsLocalDate(end)}`;
+  } else {
+    const dt = toIcsDate(ev);
+    dates = `${dt}/${dt}`;
+  }
+
+  const descParts = [
+    jstName,
+    url ? `Źródło: ${url}` : "",
+    docsUrl ? `Druki na sesję: ${docsUrl}` : ""
+  ].filter(Boolean);
+
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: title,
+    dates
+  });
+  if (isTimed) params.set("ctz", "Europe/Warsaw");
+  if (descParts.length) params.set("details", descParts.join("\n"));
+  if (ev.place) params.set("location", ev.place);
+
+  return `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function addEventToCalendar(ev) {
+  if (!ev) return;
+  if (isAppleIosDevice()) {
+    exportSingleEventIcs(ev);
+    return;
+  }
+  const gcalUrl = buildGoogleCalendarUrl(ev);
+  window.open(gcalUrl, "_blank", "noopener");
+}
+
 // --- Nawigacja ---
 function setStatus(text) {
   const el = document.getElementById("lastUpdated");
@@ -1302,7 +1362,7 @@ function renderCalendar() {
           ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
             ${renderItemLinksHtml(ev, "Otwórz źródło", true) || `<span></span>`}
-            <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">+ Kalendarz</button>
+            <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">${escapeHtml(getAddToCalendarLabel())}</button>
           </div>
         </article>
       `;
@@ -1533,7 +1593,7 @@ function renderTouristPlaces() {
               ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
               <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
                 ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : `<span></span>`}
-                <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">+ Kalendarz</button>
+                <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">${escapeHtml(getAddToCalendarLabel())}</button>
               </div>
             </article>
           `;
@@ -2493,13 +2553,13 @@ function bindEvents() {
     const icsBtn = e.target.closest("[data-ics-key]");
     if (icsBtn) {
       const ev = icsEventMap.get(icsBtn.dataset.icsKey);
-      if (ev) exportSingleEventIcs(ev);
+      if (ev) addEventToCalendar(ev);
     }
   });
 
   document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
   document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
-  document.getElementById("btnExportIcs")?.addEventListener("click", () => exportEventsIcs(getCombinedCalendarEvents()));
+  document.getElementById("btnExportIcs")?.remove();
 
   document.getElementById("searchInput")?.addEventListener("input", (e) => {
     searchQuery = e.target.value || "";
