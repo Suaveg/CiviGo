@@ -2812,6 +2812,7 @@ function renderInfo() {
   const updEl = document.getElementById("infoLastUpdated");
   if (updEl) updEl.textContent = feedData.updatedAt || "brak danych";
   renderInfoChangelog();
+  return;
 
   const listEl = document.getElementById("infoSourcesList");
   if (!listEl) return;
