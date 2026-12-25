@@ -1,110 +1,95 @@
 {
-  "updatedAt": "2026-12-25",
   "latest": {
-    "version": "1.4.0 Beta",
-    "date": "25.12.2026",
+    "version": "1.4.0",
+    "date": "2026-12-25",
     "highlights": [
-      "Dodano automatyczne pobieranie terminów sesji i komisji dla Radkowa, Międzylesia oraz Lądka-Zdroju — komplet 15/15 jednostek Powiatu Kłodzkiego w Kalendarzu.",
-      "Radków: bezpośrednie linki do plików PDF z zawiadomieniami oraz scalenie projektów uchwał w jednej karcie („Zawiadomienie (PDF)” + „Druki na sesję”) — także w eksporcie .ics.",
-      "Odporność na kolejne lata i kadencje: automatyczne wykrywanie najnowszej kadencji w BIP Radków oraz bieżącego roku posiedzeń w Międzylesiu.",
-      "Drobne porządki w aktualnościach BIP (odfiltrowanie linków z paska cookies i usunięcie duplikatów sesji)."
+      "Terminy sesji i komisji dla Radkowa (auto-wykrywanie najnowszej kadencji i 7 komisji, bezpośrednie linki PDF oraz scalone „Druki na sesję” w jednej karcie), Międzylesia (auto-wykrywanie roku i rozbijanie wielodatowych wpisów) oraz Lądka-Zdroju (bezpośrednie załączniki z ogłoszeń).",
+      "Dopasowane do urządzenia dodawanie wydarzeń do kalendarza: „Dodaj do Kalendarza Google” na Androidzie, Windows i Linux oraz „Dodaj do Kalendarza Apple” (.ics) na iPhone, iPad i MacBook.",
+      "Ujednolicony, równy pionowy układ linków i przycisku kalendarza na kartach mobilnych oraz usunięcie zbędnego górnego przycisku „Eksport .ics”."
     ]
-  }
+  },
   "previous": [
     {
       "version": "1.3.9",
-      "date": "25.12.2026",
+      "date": "2026-12-25",
       "highlights": [
-        "Automatyczne pobieranie sesji i komisji z 6 gmin korzystających z eSesji (Nowa Ruda m. i gm., Bystrzyca Kłodzka, Duszniki-Zdrój, Polanica-Zdrój, Stronie Śląskie).",
-        "Podpięte kanały RSS sesji i komisji dla Gminy Kłodzko oraz kalendarz posiedzeń dla Lewina Kłodzkiego (System Rada) — komplet 15/15 samorządów w powiecie zwraca aktualne dane.",
-        "Poprawione kodowanie polskich znaków i odfiltrowanie technicznych linków nawigacyjnych w aktualnościach z BIP i eSesji."
+        "Przycisk dodawania pojedynczych wydarzeń do kalendarza (.ics, standard RFC 5545) przy każdej pozycji w Kalendarzu i Miejscach.",
+        "Usprawniony panel wyboru gmin: opcje „Cały powiat”, „Odznacz wszystkie” oraz czytelna nazwa „Starostwo Powiatowe”."
       ]
     },
     {
       "version": "1.3.8",
-      "date": "24.12.2026",
+      "date": "2026-12-24",
       "highlights": [
-        "Scalony przycisk odświeżania w nagłówku: kliknięcie ikony odświeżania u góry ekranu czyści pamięć podręczną i pobiera najnowszą wersję aplikacji oraz danych jednym ruchem (bez utraty wybranych gmin i motywu).",
-        "Uporządkowana sekcja „Prywatność i pamięć aplikacji” w zakładce „O aplikacji” (usunięto zdublowany przycisk wymuszania aktualizacji)."
+        "Hybrydowy automat dla 6 gmin eSesji, kanał RSS dla Gminy Kłodzko i obsługa Systemu Rada dla Lewina Kłodzkiego — komplet 15/15 samorządów Powiatu Kłodzkiego.",
+        "Scalenie przycisku odświeżania w nagłówku (pełna aktualizacja PWA z omijaniem pamięci podręcznej bez utraty wybranych gmin)."
       ]
     },
     {
       "version": "1.3.7",
-      "date": "24.12.2026",
+      "date": "2026-12-23",
       "highlights": [
-        "Wygodniejsze klikanie dróg na telefonie: nie trzeba już trafiać idealnie w cienką linię — wystarczy dotknąć mapy w pobliżu wybranej drogi, aby otworzyć jej kartę z zarządcą i telefonem.",
-        "Ciągłe śledzenie GPS na mapie dróg: po włączeniu „Moja pozycja” lokalizacja na bieżąco się doprecyzowuje, a przy słabym sygnale (np. wewnątrz budynku, dokładność powyżej 40 m) wyświetla się wyraźne ostrzeżenie.",
-        "Poprawiona czytelność przycisku z numerem telefonu w pasku lokalizacji GPS w trybie ciemnym."
+        "Większa tolerancja dotknięcia dróg na mapie na telefonach (~26 px), ułatwiająca otwieranie informacji o zarządcy drogi."
+      ]
+    },
+    {
+      "version": "1.3.6",
+      "date": "2026-12-23",
+      "highlights": [
+        "Ciągłe śledzenie pozycji GPS (watchPosition) z ostrzeżeniem przy słabym sygnale (>40 m, np. wewnątrz budynków)."
       ]
     },
     {
       "version": "1.3.4",
-      "date": "24.12.2026",
+      "date": "2026-12-22",
       "highlights": [
-        "Mocne zbliżenie na najbliższą okolicę po kliknięciu „Moja pozycja” oraz pasek nad mapą z miejscowością, ulicą, zarządcą i numerem do zimowego utrzymania.",
-        "Nowe sekcje w zakładce „O aplikacji”: podsumowanie nowości ostatniej wersji, lista gotowych funkcji oraz planów rozwoju.",
-        "Automatyczne dopasowanie sołtysów w Gminie Wiejskiej Nowa Ruda oraz granice wszystkich 14 gmin i Powiatu Kłodzkiego na mapie."
-      ]
-    },
-    {
-      "version": "1.3.0",
-      "date": "24.12.2026",
-      "highlights": [
-        "Interaktywna mapa dróg (krajowych, wojewódzkich, powiatowych, gminnych i wewnętrznych) z podglądem zarządcy i numerów do zgłaszania odśnieżania.",
-        "Przycisk „Moja pozycja” na mapie oraz warstwa parkingów i stref płatnego parkowania."
-      ]
-    },
-    {
-      "version": "1.2.0",
-      "date": "23.12.2026",
-      "highlights": [
-        "Podział aplikacji na tryb Dla Mieszkańca i Dla Turysty z osobnym wyborem obserwowanych gmin.",
-        "Katalog 49 miejsc i atrakcji w całym Powiecie Kłodzkim, automatyczny kalendarz wydarzeń kulturalnych i sportowych oraz baza 37 dzielnicowych."
+        "Pasek lokalizacji GPS na mapie dróg z miejscowością, ulicą, zarządcą i bezpośrednim przyciskiem telefonu do zimowego utrzymania lub sołtysa.",
+        "Nowe sekcje w zakładce „O aplikacji”: Co nowego, Co już działa oraz W planach."
       ]
     }
   ],
   "done": [
     {
-      "title": "Dwa tryby korzystania",
-      "desc": "Osobny układ zakładek i lista wybranych gmin dla Mieszkańca oraz dla Turysty (konfiguracja pod ikoną ⚙️)."
+      "title": "Dwa tryby działania i niezależny wybór gmin",
+      "desc": "Osobne widoki „Dla Mieszkańca” i „Dla Turysty” z niezależną listą obserwowanych gmin (15/15 samorządów Powiatu Kłodzkiego) oraz motywem jasnym i ciemnym."
     },
     {
-      "title": "Aktualności urzędowe i kalendarz",
-      "desc": "Wiadomości z 15/15 samorządów Powiatu Kłodzkiego (BIP, eSesja, RSS, System Rada), nadchodzące posiedzenia oraz wydarzenia kulturalne i sportowe z możliwością zapisania w kalendarzu telefonu."
+      "title": "Aktualności BIP i kalendarz posiedzeń",
+      "desc": "Bieżące wpisy z 15 samorządów, nadchodzące sesje, posiedzenia komisji i wydarzenia kulturalne z dodawaniem do Kalendarza Google lub Apple."
     },
     {
-      "title": "Alerty i bieżące warunki",
-      "desc": "Ostrzeżenia pogodowe IMGW, stany rzek, jakość powietrza (GIOŚ), utrudnienia na drogach krajowych oraz komunikaty o awariach wodociągów i komunikacji (KD, PKS)."
+      "title": "Alerty, jakość powietrza i rzeki",
+      "desc": "Ostrzeżenia IMGW-PIB, stany rzek (IMGW Hydro), jakość powietrza GIOŚ (PM10/PM2.5 z doborem najbliższej stacji), utrudnienia GDDKiA oraz szybkie źródła GOPR, PNGS, awarii i transportu."
     },
     {
-      "title": "Mapa dróg, zimowego utrzymania i GPS",
-      "desc": "Podgląd kategorii dróg i granic gmin, wygodne klikanie w pobliżu linii drogi, mocne zbliżenie GPS z paskiem adresu oraz szybki telefon do właściwego zarządcy lub sołtysa."
+      "title": "Interaktywna mapa dróg, zimowe utrzymanie i GPS",
+      "desc": "Warstwy dróg BDOT10k (krajowe, wojewódzkie, powiatowe, gminne i wewnętrzne), granice gmin, parkingi, automatyczne dopasowanie sołtysów Gminy Nowa Ruda oraz pasek GPS z bezpośrednim numerem telefonu do zarządcy."
     },
     {
-      "title": "Katalog miejsc i szybka pomoc",
-      "desc": "49 sprawdzonych miejsc w 14 gminach powiatu, numery alarmowe (112, GOPR), szpitale, komisariaty Policji oraz wyszukiwarka dzielnicowych."
+      "title": "Miejsca i Pomoc",
+      "desc": "Katalog 49 miejsc w 14 gminach powiatu oraz numery alarmowe (112, GOPR), komisariaty, szpitale i baza 37 dzielnicowych KPP Kłodzko."
     }
   ],
   "planned": [
     {
-      "title": "Wygodniejsza nawigacja i prostszy język (v2.0.0)",
-      "desc": "Dolne menu oparte na czytelnych ikonach, uporządkowane podstrony wewnątrz zakładek oraz usunięcie niezrozumiałych skrótów urzędowych."
+      "title": "Audyt jakości Aktualności i Kalendarza (15/15 gmin)",
+      "desc": "Przegląd wszystkich samorządów, usunięcie zbędnych pozycji z menu BIP, zawężenie źródeł do właściwych podstron oraz ewentualny podział Aktualności na czytelne działy."
     },
     {
-      "title": "Temperatury w regionie (v2.0.0)",
-      "desc": "Przywrócenie bieżących temperatur z różnych miejsc powiatu i gór (GOPR / PNGS)."
+      "title": "Automaty jakości danych i mapa w zakładce Miejsca",
+      "desc": "Kontroler martwych linków i świeżości źródeł, okresowa weryfikacja numerów sołtysów i zarządców dróg oraz interaktywna mapa atrakcji bezpośrednio w zakładce Miejsca."
     },
     {
-      "title": "Rozbudowa mapy i źródeł danych",
-      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, uzupełnienie terminów sesji i komisji dla Radkowa, Międzylesia i Lądka-Zdroju oraz automatyczna kontrola aktualności telefonów i linków."
+      "title": "Personalizowane powiadomienia Web Push",
+      "desc": "Alerty na telefon dla wybranych gmin i kategorii (pogoda, rzeki, smog, awarie, drogi, sesje i wydarzenia) z ustawieniem ciszy nocnej."
     },
     {
-      "title": "Strefy Płatnego Parkowania na mapie (po v2.0.0)",
-      "desc": "Zaznaczenie rzeczywistego zasięgu stref płatnego parkowania (ulic i parkingów) z podglądem aktualnych cen i godzin obowiązywania po kliknięciu."
+      "title": "Nowy wygląd i prostszy język (w drodze do v2.0.0)",
+      "desc": "Dolne menu z ikonami, czytelne podstrony zamiast długich list, usunięcie urzędowych skrótów, ujednolicenie wyglądu przycisków i kart, temperatury w regionie (GOPR/PNGS) oraz kopia i przywracanie ustawień bez logowania."
     },
     {
-      "title": "Dodatki na później (po v2.0.0)",
-      "desc": "Kolejne gminy na mapie dróg lokalnych, ujednolicenie interpelacji radnych, wybór skórek (motywów kolorystycznych), rozbudowany status jakości sygnału GPS oraz lekki widżet z alertami na zegarki Garmin."
+      "title": "Rozwój po v2.0.0: wielojęzyczność, Kurator AI i kolejne powiaty",
+      "desc": "Tłumaczenie aplikacji na języki obce (m.in. EN, CS, DE, UK, SK, FR, HU, LT), streszczenia dokumentów BIP przez AI, Strefy Płatnego Parkowania z cennikami, kolejne gminy na mapie dróg, skórki kolorystyczne oraz widżet na zegarki Garmin."
     }
   ]
 }
