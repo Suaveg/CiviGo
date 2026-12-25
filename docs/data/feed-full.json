@@ -1,6 +1,6 @@
 {
-  "ts": 1798185899,
-  "updated_label": "25.12.2026 09:04",
+  "ts": 1798186893,
+  "updated_label": "25.12.2026 09:21",
   "sources": [
     {
       "code": "ES-MNR",
@@ -298,7 +298,7 @@
       "iso": "2026-12-28",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A2740BEEZ/Komisja_Rewizyjna.pdf"
     },
     {
       "id": "ES-DUS-636960b30887",
@@ -1007,7 +1007,7 @@
       "s": "BIP-RAD",
       "d": "16.12.2026 13:22",
       "iso": "2026-12-16",
-      "t": "Sesja 30.12.2026r.",
+      "t": "Projekty uchwał — Sesja 30.12.2026r.",
       "summary": "",
       "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
     },
@@ -1270,7 +1270,9 @@
       "iso": "2026-11-30",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 30 listopada 2026 r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5786"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF660F35B3C1CB5Z/XL_porzadek_obrad_30_listopada_2026_r..pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1319&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-KUD-3fde6d89a9f6",
@@ -1351,7 +1353,7 @@
       "iso": "2026-11-27",
       "t": "Posiedzenie komisji w dn. 27.11.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5788"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF66118727435B9Z/Komisja_rewizyjna_-_27.11.2026.pdf"
     },
     {
       "id": "SES-GKL-9eccb505a9be",
@@ -1612,7 +1614,7 @@
       "iso": "2026-11-18",
       "t": "Posiedzenie komisji w dn. 18.11.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5780"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF66066221FCB45Z/47_zawiadomienie_-_18.11.2026.pdf"
     },
     {
       "id": "SES-GKL-21f5da8b53aa",
@@ -1648,7 +1650,7 @@
       "iso": "2026-11-16",
       "t": "Posiedzenie komisji w dn. 16.11.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5777"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF660141C4DC9AZ/46_zawiadomienie_-_16.11.2026.pdf"
     },
     {
       "id": "SES-GKL-63f4e4cb0970",
@@ -1702,7 +1704,7 @@
       "iso": "2026-11-09",
       "t": "Posiedzenie komisji w dn. 09.11.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5766"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF65F8BBC91396EZ/45_zawiadomienie_-_09.11.2026.pdf"
     },
     {
       "id": "SES-RAD-176e5b608ecf",
@@ -1711,7 +1713,9 @@
       "iso": "2026-11-05",
       "t": "Zawiadomienie o sesji nadzwyczajnej Rady Miejskiej w Radkowie w dniu 5 listopada 2026 r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5753"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_10/BIPF65F0FC8283413Z/XXXIX_porzadek_obrad_5_listopada_2026_r_-_sesja_nadzwyczajna.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1318&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-RAD-85df4bcfc35d",
@@ -1720,7 +1724,7 @@
       "iso": "2026-11-05",
       "t": "Posiedzenie komisji w dn. 05.11.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5755"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF65F4780BE0318Z/Zawiadomienie__Komisja_Rewizyjna_-_05.11.2026.pdf"
     },
     {
       "id": "ES-DUS-d6aad6917d78",
@@ -1747,7 +1751,9 @@
       "iso": "2026-10-29",
       "t": "Zawiadomienie o XXXVIII sesji Rady Miejskiej w Radkowie w dn. 29.10.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5741"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_10/BIPF65E6DB0C2D703Z/XXXVIII_porzadek_obrad_29_pazdziernika_2026_r._bez_podstawy.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1316&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-LEW-057d833e0313",
@@ -1801,7 +1807,7 @@
       "iso": "2026-10-26",
       "t": "Posiedzenie komisji w dn. 26.10.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5734"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_10/BIPF65E6DC129ED8DZ/Komisja_Rewizyjna_-_26.10.2026.pdf"
     },
     {
       "id": "SES-RAD-7e28cbb416a2",
@@ -1900,7 +1906,9 @@
       "iso": "2026-09-28",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 28 września 2026 r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5705"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF69835990Z/ZAWIADOMIENIE_NA_BIP.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1312&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-GKL-a6cc7aaee878",
@@ -1927,7 +1935,7 @@
       "iso": "2026-09-23",
       "t": "Posiedzenie komisji w dn. 23.09.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5698"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF37C2B535Z/komisja_rewizyjna_-_23.09.2026.pdf"
     },
     {
       "id": "SES-LAD-fef6405ad937",
@@ -2053,7 +2061,9 @@
       "iso": "2026-08-24",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 24 sierpnia 2026 r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5646"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6593FA36131F2Z/XXXVI_porzadek_obrad_24_sierpnia_2026r..pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1309&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-RAD-d44f41b55091",
@@ -2071,7 +2081,7 @@
       "iso": "2026-08-21",
       "t": "Posiedzenie komisji w dn. 21.08.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5648"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6598953D66D93Z/33_zawiadomienie_-_24.08.2026.pdf"
     },
     {
       "id": "SES-GKL-23a8375d897e",
@@ -3053,24 +3063,6 @@
       "t": "Komisja Oświaty, Kultury, Sportu i Zdrowia",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/grupa/35705/Komisja-Oswiaty-Kultury-Sportu-i-Zdrowia.html"
-    },
-    {
-      "id": "BIP-MNR-4f9127c35483",
-      "s": "BIP-MNR",
-      "d": "",
-      "iso": "",
-      "t": "Polityce prywatności",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=1&cid=258&bsc=N"
-    },
-    {
-      "id": "BIP-RAD-f927078f6154",
-      "s": "BIP-RAD",
-      "d": "",
-      "iso": "",
-      "t": "Polityce prywatności",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=22&bsc=N"
     },
     {
       "id": "ES-BYS-109e617dba16",
@@ -4371,22 +4363,24 @@
       "u": "https://bip.ladek.pl/pliki/9211"
     },
     {
-      "id": "SES-RAD-1a87b9fbbb83",
+      "id": "SES-RAD-1f9792320f92",
       "s": "SES-RAD",
       "k": "K",
       "d": "21.08.2026",
       "iso": "2026-08-21",
       "t": "Posiedzenie komisji w dn. 21.08.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5648"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6598953D66D93Z/33_zawiadomienie_-_24.08.2026.pdf"
     },
     {
-      "id": "SES-RAD-42769097d863",
+      "id": "SES-RAD-69c02a748485",
       "s": "SES-RAD",
       "k": "S",
       "d": "24.08.2026",
       "iso": "2026-08-24",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 24 sierpnia 2026 r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5646"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6593FA36131F2Z/XXXVI_porzadek_obrad_24_sierpnia_2026r..pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1309&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-RAD-d44f41b55091",
@@ -4506,13 +4500,13 @@
       "u": "https://bip.ladek.pl/pliki/9547"
     },
     {
-      "id": "SES-RAD-4c69545fcc96",
+      "id": "SES-RAD-737fb1676cd4",
       "s": "SES-RAD",
       "k": "K",
       "d": "23.09.2026",
       "iso": "2026-09-23",
       "t": "Posiedzenie komisji w dn. 23.09.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5698"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF37C2B535Z/komisja_rewizyjna_-_23.09.2026.pdf"
     },
     {
       "id": "SES-GKL-a6cc7aaee878",
@@ -4533,13 +4527,15 @@
       "u": "https://bip.ladek.pl/pliki/9533"
     },
     {
-      "id": "SES-RAD-1b170b24331a",
+      "id": "SES-RAD-bbdc6000ba43",
       "s": "SES-RAD",
       "k": "S",
       "d": "28.09.2026",
       "iso": "2026-09-28",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 28 września 2026 r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5705"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF69835990Z/ZAWIADOMIENIE_NA_BIP.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1312&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-GKL-4fc10cfa8651",
@@ -4605,13 +4601,13 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5728"
     },
     {
-      "id": "SES-RAD-6ad0f2f924ed",
+      "id": "SES-RAD-b6f748bc104b",
       "s": "SES-RAD",
       "k": "K",
       "d": "26.10.2026",
       "iso": "2026-10-26",
       "t": "Posiedzenie komisji w dn. 26.10.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5734"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_10/BIPF65E6DC129ED8DZ/Komisja_Rewizyjna_-_26.10.2026.pdf"
     },
     {
       "id": "SES-LAD-0426750453bf",
@@ -4650,13 +4646,15 @@
       "u": "https://miedzylesie.pl/21125/terminy-posiedzen-pazdziernik-2026-r.html#2026-10-28-0-1"
     },
     {
-      "id": "SES-RAD-15cbff395878",
+      "id": "SES-RAD-4c9d3422205a",
       "s": "SES-RAD",
       "k": "S",
       "d": "29.10.2026",
       "iso": "2026-10-29",
       "t": "Zawiadomienie o XXXVIII sesji Rady Miejskiej w Radkowie w dn. 29.10.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5741"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_10/BIPF65E6DB0C2D703Z/XXXVIII_porzadek_obrad_29_pazdziernika_2026_r._bez_podstawy.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1316&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-LEW-057d833e0313",
@@ -4677,22 +4675,24 @@
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/ff100d6b-0645-4/XXXVII-Sesja-Rady-Miejskiej.html"
     },
     {
-      "id": "SES-RAD-176e5b608ecf",
+      "id": "SES-RAD-5c0def6d7369",
       "s": "SES-RAD",
       "k": "S",
       "d": "05.11.2026",
       "iso": "2026-11-05",
       "t": "Zawiadomienie o sesji nadzwyczajnej Rady Miejskiej w Radkowie w dniu 5 listopada 2026 r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5753"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_10/BIPF65F0FC8283413Z/XXXIX_porzadek_obrad_5_listopada_2026_r_-_sesja_nadzwyczajna.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1318&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
-      "id": "SES-RAD-85df4bcfc35d",
+      "id": "SES-RAD-ad17f5c9b2bb",
       "s": "SES-RAD",
       "k": "K",
       "d": "05.11.2026",
       "iso": "2026-11-05",
       "t": "Posiedzenie komisji w dn. 05.11.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5755"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF65F4780BE0318Z/Zawiadomienie__Komisja_Rewizyjna_-_05.11.2026.pdf"
     },
     {
       "id": "SES-GKL-244675501a63",
@@ -4704,13 +4704,13 @@
       "u": "https://bip.ugklodzko.nv.pl/a,38046,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-5-listopada-2026-r.html"
     },
     {
-      "id": "SES-RAD-cda7dff12f0b",
+      "id": "SES-RAD-63729f3dfd4c",
       "s": "SES-RAD",
       "k": "K",
       "d": "09.11.2026",
       "iso": "2026-11-09",
       "t": "Posiedzenie komisji w dn. 09.11.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5766"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF65F8BBC91396EZ/45_zawiadomienie_-_09.11.2026.pdf"
     },
     {
       "id": "SES-GKL-22b81aabbbc1",
@@ -4740,13 +4740,13 @@
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/102"
     },
     {
-      "id": "SES-RAD-96b5af073bb8",
+      "id": "SES-RAD-937d41f716af",
       "s": "SES-RAD",
       "k": "K",
       "d": "16.11.2026",
       "iso": "2026-11-16",
       "t": "Posiedzenie komisji w dn. 16.11.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5777"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF660141C4DC9AZ/46_zawiadomienie_-_16.11.2026.pdf"
     },
     {
       "id": "SES-KUD-4d1e9d17b801",
@@ -4785,13 +4785,13 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/ddfa1e9c-6dbc-4/XLV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
-      "id": "SES-RAD-572fecc20700",
+      "id": "SES-RAD-5c01df3635dd",
       "s": "SES-RAD",
       "k": "K",
       "d": "18.11.2026",
       "iso": "2026-11-18",
       "t": "Posiedzenie komisji w dn. 18.11.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5780"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF66066221FCB45Z/47_zawiadomienie_-_18.11.2026.pdf"
     },
     {
       "id": "SES-GKL-21f5da8b53aa",
@@ -4929,13 +4929,13 @@
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/edef1013-0b80-4/XXXVIII-Sesja-Rady-Miejskiej.html"
     },
     {
-      "id": "SES-RAD-eceec17314ca",
+      "id": "SES-RAD-98f2d662bf88",
       "s": "SES-RAD",
       "k": "K",
       "d": "27.11.2026",
       "iso": "2026-11-27",
       "t": "Posiedzenie komisji w dn. 27.11.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5788"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF66118727435B9Z/Komisja_rewizyjna_-_27.11.2026.pdf"
     },
     {
       "id": "SES-GKL-9eccb505a9be",
@@ -4965,13 +4965,15 @@
       "u": "https://bip.kudowa.pl/posiedzenie-komisji-skarg-wnioskow-i-petycji-27-listopada-2026-r-o-godz-1400-sala-nr-13-urzad-miejski.html?"
     },
     {
-      "id": "SES-RAD-d73c7620fa9a",
+      "id": "SES-RAD-d102237ae389",
       "s": "SES-RAD",
       "k": "S",
       "d": "30.11.2026",
       "iso": "2026-11-30",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 30 listopada 2026 r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5786"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_11/BIPF660F35B3C1CB5Z/XL_porzadek_obrad_30_listopada_2026_r..pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1319&bsc=N",
+      "docsLabel": "Druki na sesję"
     },
     {
       "id": "SES-LEW-b1ff22410f36",
@@ -5271,13 +5273,13 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/9153daed-0137-4/XLVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
-      "id": "SES-RAD-5d2f440151fa",
+      "id": "SES-RAD-dc1508ccb005",
       "s": "SES-RAD",
       "k": "K",
       "d": "28.12.2026",
       "iso": "2026-12-28",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A2740BEEZ/Komisja_Rewizyjna.pdf"
     },
     {
       "id": "BIP-RAD-2328c69a808b",
@@ -5287,51 +5289,6 @@
       "iso": "2026-12-28",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
-    },
-    {
-      "id": "BIP-RAD-07f81b1427c5",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "28.12.2026",
-      "iso": "2026-12-28",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1147&id=5838"
-    },
-    {
-      "id": "BIP-RAD-6c05735e5f6e",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "28.12.2026",
-      "iso": "2026-12-28",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5837"
-    },
-    {
-      "id": "BIP-RAD-3ee205814264",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "28.12.2026",
-      "iso": "2026-12-28",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5836"
-    },
-    {
-      "id": "BIP-RAD-d8569729056a",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "28.12.2026",
-      "iso": "2026-12-28",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5835"
-    },
-    {
-      "id": "BIP-RAD-55f8f2e9eec8",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "28.12.2026",
-      "iso": "2026-12-28",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5834"
     },
     {
       "id": "ES-DUS-09a622d4edd9",
@@ -5377,15 +5334,6 @@
       "iso": "2026-12-30",
       "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
-    },
-    {
-      "id": "BIP-RAD-24185db44ae8",
-      "s": "BIP-RAD",
-      "k": "S",
-      "d": "30.12.2026",
-      "iso": "2026-12-30",
-      "t": "Sesja 30.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
     },
     {
       "id": "BIP-GNR-4be333be9408",

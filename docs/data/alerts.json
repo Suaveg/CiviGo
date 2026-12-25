@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T08:05:24.038Z",
+  "updatedAt": "2026-12-25T08:21:37.625Z",
   "conditions": {
     "air": [
       {
@@ -12,7 +12,7 @@
         "pm10": 6,
         "pm25": 5,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-25 08:00:00",
+        "measuredAt": "2026-12-25 09:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -24,9 +24,9 @@
           "GKL"
         ],
         "pm10": 8,
-        "pm25": 6,
+        "pm25": 7,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-25 08:00:00",
+        "measuredAt": "2026-12-25 09:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 6,
-        "pm25": 6,
+        "pm10": 11,
+        "pm25": 9,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-25 08:00:00",
+        "measuredAt": "2026-12-25 09:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -49,54 +49,170 @@
         "id": "150160110",
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
-        "waterLevelCm": 132,
-        "measuredAt": "2026-12-25 07:20:00"
+        "waterLevelCm": 131,
+        "measuredAt": "2026-12-25 07:50:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 111,
-        "measuredAt": "2026-12-25 07:20:00"
+        "measuredAt": "2026-12-25 07:50:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
         "waterLevelCm": 117,
-        "measuredAt": "2026-12-25 07:20:00"
+        "measuredAt": "2026-12-25 07:50:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 125,
-        "measuredAt": "2026-12-25 07:20:00"
+        "measuredAt": "2026-12-25 07:50:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
         "waterLevelCm": 47,
-        "measuredAt": "2026-12-25 07:20:00"
+        "measuredAt": "2026-12-25 07:50:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
         "waterLevelCm": 89,
-        "measuredAt": "2026-12-25 07:20:00"
+        "measuredAt": "2026-12-25 07:50:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 69,
-        "measuredAt": "2026-12-25 07:20:00"
+        "measuredAt": "2026-12-25 07:50:00"
       }
     ]
   },
   "alerts": [
+    {
+      "id": "kd-kd-pociag-nr-60432-relacji-kudowa-zdroj-godz-0",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 60432 relacji Kudowa Zdrój (godz. 06:37) – Kłodzko Miasto (godz. 07:29) jest odwołany na odcinku Kudowa Zdrój – Kłodzko Miasto. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Za utrudnienia przepraszamy. Komunikat",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-25T08:21:36.337Z",
+      "expiresAt": "2026-12-25T12:21:36.337Z"
+    },
+    {
+      "id": "kd-kd-pociag-nr-60403-relacji-k-odzko-miasto-godz",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 60403 relacji Kłodzko Miasto (godz. 07:52) – Kudowa Zdrój (godz. 08:45) jest odwołany na odcinku Kłodzko Miasto – Kudowa Zdrój. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Za utrudnienia przepraszamy. Komunikat",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-25T08:21:36.338Z",
+      "expiresAt": "2026-12-25T12:21:36.338Z"
+    },
+    {
+      "id": "kd-kd-pociag-nr-66102-relacji-kudowa-zdroj-godz-0",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66102 relacji Kudowa Zdrój (godz. 09:07) – Wrocław Główny (godz. 11:00) jest odwołany na odcinku Kudowa Zdrój – Kłodzko Główne. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Za utrudnienia przepraszamy. Komunikat",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-25T08:21:36.338Z",
+      "expiresAt": "2026-12-25T12:21:36.338Z"
+    },
+    {
+      "id": "kd-kd-pociag-nr-60401-relacji-k-odzko-g-owne-godz",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 60401 relacji Kłodzko Główne (godz. 05:25) – Kudowa Zdrój (godz. 06:21) jest odwołany na odcinku Kłodzko Główne – Kudowa Zdrój. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Za utrudnienia przepraszamy. Komunikat",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-25T08:21:36.338Z",
+      "expiresAt": "2026-12-25T12:21:36.338Z"
+    },
+    {
+      "id": "gddkia-dk33-u-roztoki-roboty-drogowe-40-s",
+      "category": "roads",
+      "severity": "warn",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "GDDKiA DK33: utrudnienie na drodze krajowej",
+      "summary": "U • Roztoki • Roboty drogowe • 40 sygnalizacja świetlna ruch wahadłowy • 13.07.2026 godz. 13:30 • 15.09.2027 godz. 15:00 • -->",
+      "source": "GDDKiA",
+      "url": "https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien",
+      "publishedAt": "2026-07-13T12:00:00.000Z",
+      "expiresAt": "2027-09-15T12:00:00.000Z"
+    },
+    {
+      "id": "gddkia-dk8-u-m-mleczna-inne-50-11-08",
+      "category": "roads",
+      "severity": "warn",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "GDDKiA DK8: utrudnienie na drodze krajowej",
+      "summary": "U • m. Mleczna • Inne • 50 • 11.08.2025 godz. 07:00 • 31.12.2026 godz. 15:00 • -->",
+      "source": "GDDKiA",
+      "url": "https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien",
+      "publishedAt": "2025-08-11T12:00:00.000Z",
+      "expiresAt": "2026-12-31T12:00:00.000Z"
+    },
     {
       "id": "wzk-przerwy-w-dostawie-wody",
       "category": "media",
@@ -113,8 +229,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-25T08:05:02.935Z",
-      "expiresAt": "2026-12-26T08:05:02.935Z"
+      "publishedAt": "2026-12-25T08:21:36.678Z",
+      "expiresAt": "2026-12-26T08:21:36.678Z"
     },
     {
       "id": "gopr-sudety-2026-12-25",
@@ -128,11 +244,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -1,2 °C • Międzygórze: 2,5 °C • Zieleniec: 0 °C • Karłów: 1,5 °C • Sokolec: 0,7 °C",
+      "summary": "Śnieżnik: -1,2 °C • Międzygórze: 3,5 °C • Zieleniec: 0 °C • Karłów: 1,5 °C • Sokolec: 0,6 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-25T08:05:02.227Z",
-      "expiresAt": "2026-12-25T14:05:02.227Z"
+      "publishedAt": "2026-12-25T08:21:35.094Z",
+      "expiresAt": "2026-12-25T14:21:35.094Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -149,8 +265,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-25T08:05:02.575Z",
-      "expiresAt": "2026-12-26T08:05:02.575Z"
+      "publishedAt": "2026-12-25T08:21:35.585Z",
+      "expiresAt": "2026-12-26T08:21:35.585Z"
     }
   ],
   "quickLinks": [
