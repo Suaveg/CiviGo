@@ -352,6 +352,37 @@ function getItemDate(it) {
   return it.d || it.date || it.date_label || it.pubDate || it.published || it.publishedAt || it.created_at || "";
 }
 
+function getItemDocsUrl(it) {
+  return sanitizeUrl(it?.docsUrl || "");
+}
+
+function renderItemLinksHtml(it, fallbackLabel = "Otwórz źródło", inline = false) {
+  const safeUrl = getItemUrl(it);
+  const safeDocs = getItemDocsUrl(it);
+  if (!safeUrl && !safeDocs) return "";
+
+  const isPdf = /\.pdf(\?|$)/i.test(safeUrl);
+  const isMeeting = isScheduledMeetingTitle(getItemTitle(it));
+  let primaryLabel = fallbackLabel;
+  if (safeDocs) {
+    primaryLabel = isPdf ? "Zawiadomienie (PDF)" : (isMeeting ? "Zawiadomienie" : fallbackLabel);
+  } else if (isPdf && isMeeting) {
+    primaryLabel = "Zawiadomienie (PDF)";
+  }
+
+  const docsLabel = String(it?.docsLabel || "Druki na sesję").trim();
+  const links = [];
+  if (safeUrl) {
+    links.push(`<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">${escapeHtml(primaryLabel)} ↗</a>`);
+  }
+  if (safeDocs && safeDocs !== safeUrl) {
+    links.push(`<a class="item-link" style="margin:0" href="${escapeHtml(safeDocs)}" target="_blank" rel="noopener">${escapeHtml(docsLabel)} ↗</a>`);
+  }
+
+  const marginStyle = inline ? "" : "margin-top:8px;";
+  return `<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;${marginStyle}">${links.join("")}</div>`;
+}
+
 function isScheduledMeetingTitle(title) {
   const s = String(title || "").trim();
   if (!s) return false;
@@ -893,7 +924,8 @@ function exportEventsIcs(events, filename = `${APP_SLUG}-kalendarz.ics`) {
     if (ev.place) {
       lines.push(`LOCATION:${escapeIcsText(ev.place)}`);
     }
-    const descParts = [jstName, url].filter(Boolean);
+    const docsUrl = getItemDocsUrl(ev);
+    const descParts = [jstName, url, docsUrl ? `Druki: ${docsUrl}` : ""].filter(Boolean);
     if (descParts.length) {
       lines.push(`DESCRIPTION:${escapeIcsText(descParts.join(" — "))}`);
     }
@@ -1150,7 +1182,7 @@ function renderNextMeetingCard() {
         <span style="display:inline-block;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:8px">
           ${escapeHtml(countdown)}
         </span>
-        ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+        ${renderItemLinksHtml(ev, "Otwórz źródło", true)}
       </div>
     </div>
   `;
@@ -1218,7 +1250,7 @@ function renderNews() {
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
           ${summary ? `<p class="item-summary">${escapeHtml(summary)}</p>` : ""}
-          ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+          ${renderItemLinksHtml(it, "Otwórz źródło", false)}
         </article>
       `;
     })
@@ -1269,7 +1301,7 @@ function renderCalendar() {
           <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
           ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
-            ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : `<span></span>`}
+            ${renderItemLinksHtml(ev, "Otwórz źródło", true) || `<span></span>`}
             <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">+ Kalendarz</button>
           </div>
         </article>
