@@ -39,7 +39,7 @@
       "address": "Nowa Ruda / Góra Świętej Anny",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.56805,16.49798",
       "url": "https://singletrackglacensis.com/",
-      "lat": 50.56805,,
+      "lat": 50.56805,
       "lng": 16.49798,
       "tier": "public"
     },
@@ -53,8 +53,8 @@
       "address": "ul. Strzelecka 2a, Nowa Ruda",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Miejski+Osrodek+Kultury+Nowa+Ruda+Strzelecka+2a",
       "url": "https://mok.nowaruda.pl/",
-      "lat": 50.5788,
-      "lng": 16.5036,
+      "lat": 50.5766649,
+      "lng": 16.503704,
       "tier": "public"
     },
     {
