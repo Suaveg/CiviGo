@@ -302,6 +302,8 @@ async function forceAppUpdate() {
       await Promise.all(regs.map((r) => r.unregister()));
     }
   } catch {}
+  const nextUrl = new URL(window.location.href);
+  nextUrl.searchParams.set("_u", String(Date.now()));
   window.location.replace(nextUrl.toString());
 }
 
@@ -809,20 +811,107 @@ function getNextUpcomingMeeting() {
   return null;
 }
 
-function exportEventsIcs(events) {
-  if (!events.length) return alert("Brak pozycji do eksportu.");
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", `PRODID:-//${APP_NAME}//PL`];
+const icsEventMap = new Map();
+
+function escapeIcsText(str) {
+  return String(str || "")
+    .replace(/\\/g, "\\\\")
+    .replace(/\r?\n/g, "\\n")
+    .replace(/,/g, "\\,")
+    .replace(/;/g, "\\;");
+}
+
+function formatIcsLocalDate(d) {
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}${m}${day}`;
+}
+
+function formatIcsLocalDateTime(d) {
+  const hh = String(d.getHours()).padStart(2, "0");
+  const mm = String(d.getMinutes()).padStart(2, "0");
+  return `${formatIcsLocalDate(d)}T${hh}${mm}00`;
+}
+
+function formatIcsUtcStamp(d) {
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  const hh = String(d.getUTCHours()).padStart(2, "0");
+  const mm = String(d.getUTCMinutes()).padStart(2, "0");
+  const ss = String(d.getUTCSeconds()).padStart(2, "0");
+  return `${y}${m}${day}T${hh}${mm}${ss}Z`;
+}
+
+function exportEventsIcs(events, filename = `${APP_SLUG}-kalendarz.ics`) {
+  if (!events || !events.length) return alert("Brak pozycji do eksportu.");
+  const stamp = formatIcsUtcStamp(new Date());
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    `PRODID:-//${APP_NAME}//PL`,
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH"
+  ];
+
   events.slice(0, 30).forEach((ev, i) => {
-    const dt = toIcsDate(ev);
-    const title = String(getItemTitle(ev)).replace(/[,;\r\n]/g, " ");
-    lines.push("BEGIN:VEVENT", `UID:${APP_SLUG}-${i}@local`, `DTSTART;VALUE=DATE:${dt}`, `SUMMARY:${title}`, "END:VEVENT");
+    const parsed = parseEventDateObj(ev);
+    const title = escapeIcsText(getItemTitle(ev));
+    const url = getItemUrl(ev);
+    const jstName = getJstMeta(mapSourceToJst(ev)).name;
+    const uidBase = String(ev.id || `${toIcsDate(ev)}-${i}`).replace(/[^a-zA-Z0-9_-]/g, "");
+
+    lines.push("BEGIN:VEVENT");
+    lines.push(`UID:${APP_SLUG}-${uidBase}@localwatch`);
+    lines.push(`DTSTAMP:${stamp}`);
+
+    if (parsed && parsed.hasTime) {
+      const start = parsed.date;
+      const end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+      lines.push(`DTSTART:${formatIcsLocalDateTime(start)}`);
+      lines.push(`DTEND:${formatIcsLocalDateTime(end)}`);
+    } else if (parsed) {
+      const start = parsed.date;
+      const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1);
+      lines.push(`DTSTART;VALUE=DATE:${formatIcsLocalDate(start)}`);
+      lines.push(`DTEND;VALUE=DATE:${formatIcsLocalDate(end)}`);
+    } else {
+      const dt = toIcsDate(ev);
+      lines.push(`DTSTART;VALUE=DATE:${dt}`);
+      lines.push(`DTEND;VALUE=DATE:${dt}`);
+    }
+
+    lines.push(`SUMMARY:${title}`);
+    if (ev.place) {
+      lines.push(`LOCATION:${escapeIcsText(ev.place)}`);
+    }
+    const descParts = [jstName, url].filter(Boolean);
+    if (descParts.length) {
+      lines.push(`DESCRIPTION:${escapeIcsText(descParts.join(" — "))}`);
+    }
+    if (url) {
+      lines.push(`URL:${url}`);
+    }
+    lines.push("END:VEVENT");
   });
+
   lines.push("END:VCALENDAR");
-  const blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" });
+  const blobUrl = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${APP_SLUG}-kalendarz.ics`;
+  a.href = blobUrl;
+  a.download = filename;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+}
+
+function exportSingleEventIcs(ev) {
+  if (!ev) return;
+  const dt = toIcsDate(ev);
+  exportEventsIcs([ev], `${APP_SLUG}-wydarzenie-${dt}.ics`);
 }
 
 // --- Nawigacja ---
@@ -1156,11 +1245,13 @@ function renderCalendar() {
   }
 
   el.innerHTML = events
-    .map((ev) => {
+    .map((ev, idx) => {
       const safeUrl = getItemUrl(ev);
       const jstName = getJstMeta(mapSourceToJst(ev)).name;
       const evDate = getItemDate(ev);
       const kindBadge = ev._kind === "CULTURE" ? "Kultura i sport" : "Urzędowe";
+      const icsKey = `cal-${idx}`;
+      icsEventMap.set(icsKey, ev);
       return `
         <article class="item-card">
           <div class="item-meta">
@@ -1170,7 +1261,10 @@ function renderCalendar() {
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
           ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
-          ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : ""}
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
+            ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz źródło ↗</a>` : `<span></span>`}
+            <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">+ Kalendarz</button>
+          </div>
         </article>
       `;
     })
@@ -1385,9 +1479,11 @@ function renderTouristPlaces() {
       evEl.innerHTML = `<div class="notice">Kalendarz wydarzeń kulturalnych i sportowych (MOK/GOK, CTS/OSiR, muzea) zostanie zasilony z pliku <code>docs/data/events.json</code>.</div>`;
     } else {
       evEl.innerHTML = cultural
-        .map(({ ev }) => {
+        .map(({ ev }, idx) => {
           const safeUrl = getItemUrl(ev);
           const jstName = getJstMeta(mapSourceToJst(ev)).name;
+          const icsKey = `tur-${idx}`;
+          icsEventMap.set(icsKey, ev);
           return `
             <article class="item-card">
               <div class="item-meta">
@@ -1396,7 +1492,10 @@ function renderTouristPlaces() {
               </div>
               <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
               ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
-              ${safeUrl ? `<a class="item-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : ""}
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
+                ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : `<span></span>`}
+                <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">+ Kalendarz</button>
+              </div>
             </article>
           `;
         })
@@ -2337,6 +2436,12 @@ function bindEvents() {
   document.querySelector("main")?.addEventListener("click", (e) => {
     if (e.target.closest("[data-open-config]")) {
       switchTab("config");
+      return;
+    }
+    const icsBtn = e.target.closest("[data-ics-key]");
+    if (icsBtn) {
+      const ev = icsEventMap.get(icsBtn.dataset.icsKey);
+      if (ev) exportSingleEventIcs(ev);
     }
   });
 
