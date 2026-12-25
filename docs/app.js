@@ -1777,11 +1777,36 @@ function normalizeVillageName(s) {
     .trim();
 }
 
-function findSolectwoForRoad(props) {
+const KOSZYN_ROAD_NUMBERS = new Set(["120388D", "120389D", "120390D"]);
+
+function getFeatureMidpointLatLng(geom) {
+  if (!geom || !geom.coordinates) return null;
+  const pts =
+    geom.type === "MultiLineString"
+      ? geom.coordinates.flat()
+      : geom.type === "LineString"
+        ? geom.coordinates
+        : [];
+  if (!pts.length) return null;
+  const mid = pts[Math.floor(pts.length / 2)];
+  return Array.isArray(mid) && mid.length >= 2 ? { lat: mid[1], lng: mid[0] } : null;
+}
+
+function isKoszynArea(props) {
+  const roadNo = String(props?.r || "").trim().toUpperCase();
+  return KOSZYN_ROAD_NUMBERS.has(roadNo);
+}
+
+function resolveRoadVillage(props, point) {
+  if (isKoszynArea(props, point)) return "Koszyn";
+  return props?.v || "";
+}
+
+function findSolectwoForRoad(props, point = null) {
   const villages = solectwaGnrData?.villages;
   if (!Array.isArray(villages) || !villages.length) return null;
 
-  const vNorm = normalizeVillageName(props?.v);
+  const vNorm = normalizeVillageName(resolveRoadVillage(props, point));
   if (vNorm) {
     const exact = villages.find((item) => normalizeVillageName(item.village) === vNorm);
     if (exact) return exact;
@@ -1800,7 +1825,7 @@ function findSolectwoForRoad(props) {
   }) || null;
 }
 
-function buildRoadPopupHtml(props) {
+function buildRoadPopupHtml(props, point = null) {
   const catLabels = {
     national: "Droga krajowa",
     regional: "Droga wojewódzka",
@@ -1812,7 +1837,8 @@ function buildRoadPopupHtml(props) {
   const title = [props.r, props.n].filter(Boolean).join(" — ") || catLabels[props.c] || "Droga";
   const tel = mgr?.phone ? sanitizeTel(mgr.phone) : "";
   const url = mgr?.url ? sanitizeUrl(mgr.url) : "";
-  const solectwo = props.m === "gnr" ? findSolectwoForRoad(props) : null;
+  const villageName = resolveRoadVillage(props, point);
+  const solectwo = props.m === "gnr" ? findSolectwoForRoad(props, point) : null;
   const solectwoPhones = solectwo
     ? [solectwo.mobile, solectwo.phone]
         .filter(Boolean)
@@ -1844,7 +1870,7 @@ function buildRoadPopupHtml(props) {
   return `
     <div style="font-size:13px;line-height:1.4;min-width:190px">
       <strong>${escapeHtml(title)}</strong><br/>
-      <span style="color:#475569">${escapeHtml(catLabels[props.c] || "")}${props.v ? ` • ${escapeHtml(props.v)}` : ""}</span>
+      <span style="color:#475569">${escapeHtml(catLabels[props.c] || "")}${villageName ? ` • ${escapeHtml(villageName)}` : ""}</span>
       ${props.z ? `<br/><span>Standard ZUD: <strong>${escapeHtml(props.z)}</strong></span>` : ""}
       ${primaryBlock}
       ${props.id ? `<div style="margin-top:4px;font-size:10.5px;color:#94a3b8">ID: ${escapeHtml(props.id)}</div>` : ""}
@@ -2004,11 +2030,12 @@ function renderGpsLocationBar() {
   }
 
   const props = nearest.feature.properties || {};
-  const locality = props.v || muni || "Powiat Kłodzki";
+  const gpsPoint = { lat, lng };
+  const locality = resolveRoadVillage(props, gpsPoint) || muni || "Powiat Kłodzki";
   const roadLabel = [props.r, props.n].filter(Boolean).join(" — ") || catLabels[props.c] || "Droga";
   const catLabel = catLabels[props.c] || "";
   const mgr = getRoadManagerById(props.m);
-  const solectwo = props.m === "gnr" ? findSolectwoForRoad(props) : null;
+  const solectwo = props.m === "gnr" ? findSolectwoForRoad(props, gpsPoint) : null;
   const mgrLabel = mgr
     ? mgr.name
     : props.c === "internal"
@@ -2170,7 +2197,7 @@ function renderRoadsMap() {
       if (nearest) {
         L.popup()
           .setLatLng(e.latlng)
-          .setContent(buildRoadPopupHtml(nearest.feature.properties || {}))
+          .setContent(buildRoadPopupHtml(nearest.feature.properties || {}, e.latlng))
           .openOn(roadsMap);
       }
     });
@@ -2205,7 +2232,7 @@ function renderRoadsMap() {
   }
 
   const bindRoadFeature = (f, layer) => {
-    layer.bindPopup(buildRoadPopupHtml(f.properties || {}));
+    layer.bindPopup(buildRoadPopupHtml(f.properties || {}, getFeatureMidpointLatLng(f.geometry)));
     layer.on("click", (ev) => L.DomEvent.stopPropagation(ev));
   };
 
@@ -2690,145 +2717,4 @@ function renderInfoChangelog() {
 function renderInfo() {
   const updEl = document.getElementById("infoLastUpdated");
   if (updEl) updEl.textContent = feedData.updatedAt || "brak danych";
-  renderInfoChangelog();
-
-  const listEl = document.getElementById("infoSourcesList");
-  if (!listEl) return;
-
-  if (!feedData.sources.length) {
-    listEl.innerHTML = `<div class="notice">Brak skonfigurowanych źródeł w pliku danych.</div>`;
-    return;
-  }
-
-  listEl.innerHTML = feedData.sources
-    .map((s) => {
-      const jstId = mapCodeToJst(s.code);
-      const jstName = getJstMeta(jstId).name || jstId;
-      const channel = mapChannel({ mode: s.mode, s: s.code });
-      const safeUrl = sanitizeUrl(s.url);
-      return `
-        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;margin-bottom:0">
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-            <span class="badge">${escapeHtml(jstName)}</span>
-            <span class="badge">${escapeHtml(channel)}</span>
-          </div>
-          ${safeUrl ? `<a class="item-link" style="white-space:nowrap;margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Otwórz ↗</a>` : ""}
-        </div>
-      `;
-    })
-    .join("");
-}
-
-function render() {
-  syncViewButtons();
-  renderNews();
-  renderCalendar();
-  renderTouristAlerts();
-  renderTouristPlaces();
-  renderRoads();
-  renderHelp();
-  renderConfig();
-  renderInfo();
-}
-
-function bindEvents() {
-  document.getElementById("viewResident")?.addEventListener("click", () => setView("resident"));
-  document.getElementById("viewTourist")?.addEventListener("click", () => setView("tourist"));
-
-  document.getElementById("btnConfig")?.addEventListener("click", () => {
-    switchTab(currentTab === "config" ? lastMainTab : "config");
-  });
-  document.getElementById("btnQuickJst")?.addEventListener("click", () => switchTab("config"));
-  document.getElementById("btnCloseConfig")?.addEventListener("click", () => switchTab(lastMainTab));
-  document.getElementById("btnInfo")?.addEventListener("click", () => {
-    switchTab(currentTab === "info" ? lastMainTab : "info");
-  });
-
-  document.getElementById("bottomNav")?.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-tab]");
-    if (!btn) return;
-    switchTab(btn.dataset.tab);
-  });
-
-  document.querySelector("main")?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-open-config]")) {
-      switchTab("config");
-      return;
-    }
-    const icsBtn = e.target.closest("[data-ics-key]");
-    if (icsBtn) {
-      const ev = icsEventMap.get(icsBtn.dataset.icsKey);
-      if (ev) addEventToCalendar(ev);
-    }
-  });
-
-  document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
-  document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
-  document.getElementById("btnExportIcs")?.remove();
-
-  document.getElementById("searchInput")?.addEventListener("input", (e) => {
-    searchQuery = e.target.value || "";
-    renderNews();
-  });
-
-  document.getElementById("newsJstChips")?.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-jst-filter]");
-    if (!chip) return;
-    activeNewsJstFilter = chip.dataset.jstFilter || "ALL";
-    renderNews();
-  });
-
-  document.getElementById("calendarTypeChips")?.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-cal-filter]");
-    if (!chip) return;
-    activeCalendarFilter = chip.dataset.calFilter || "ALL";
-    renderCalendar();
-  });
-
-  document.getElementById("placesCatChips")?.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-place-cat]");
-    if (!chip) return;
-    activePlaceCategory = chip.dataset.placeCat || "ALL";
-    renderTouristPlaces();
-  });
-
-  document.getElementById("roadsLayerChips")?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-road-locate]")) {
-      toggleUserLocationOnMap();
-      return;
-    }
-    const chip = e.target.closest("[data-road-layer]");
-    if (!chip) return;
-    const key = chip.dataset.roadLayer;
-    activeRoadLayers[key] = !activeRoadLayers[key];
-    chip.classList.toggle("active", activeRoadLayers[key]);
-    renderRoadsMap();
-  });
-
-  document.getElementById("btnTheme")?.addEventListener("click", toggleTheme);
-
-  document.getElementById("btnRefresh")?.addEventListener("click", forceAppUpdate);
-}
-
-function registerServiceWorker() {
-  if (!("serviceWorker" in navigator)) return;
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
-  });
-}
-
-(async function init() {
-  let savedTheme = "light";
-  try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || "light"; } catch {}
-  applyTheme(savedTheme);
-  bindEvents();
-  registerServiceWorker();
-
-  switchTab(currentTab);
-  render();
-  setStatus(`Gotowe (${APP_VERSION})`);
-
-  await Promise.allSettled([loadConfig(), loadFeed(), loadOptionalDatasets()]);
-  if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
-  render();
-})();
+  renderInfoChan
