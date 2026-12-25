@@ -55,7 +55,7 @@ function isScheduledMeetingTitle(title) {
   if (/\b(wykaz|lista|zestawienie|komplet)\b.*\bw\s+dniu\b.*\broku\b/i.test(s)) {
     return false;
   }
-  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj|[IVXLCDM]+\s+sesj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|(?:wsp[oó]lne\s+)?posiedzeni[ea]\s+(?:wyjazdowe\s+)?komisj|informacj[aą]\s+o\s+posiedzeni|s\s*e\s*s\s*j\s*a\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa|\d{1,2}\.)|\b[IVXLCDM]+\s+(?:nadzwyczajna\s+)?sesj[ai]\b)/i.test(s);
+  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj|[IVXLCDM]+\s+sesj)|zwo[łl]ani[eu]\s+(?:(?:nadzwyczajnej|zwyczajnej|uroczystej|[IVXLCDM]+)\s+)?sesj|porz[aą]dek\s+obrad|termin(?:y|[oó]w)?\s+(sesj|posiedze[ńn]|posiedzeni|komisj)|(?:wsp[oó]lne\s+)?posiedzeni[ae]\s*(?::\s*)?(?:wyjazdowe\s+)?komisj|informacj[aą]\s+o\s+posiedzeni|s\s*e\s*s\s*j\s*a\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa|\d{1,2}\.)|\b[IVXLCDM]+\s+(?:nadzwyczajna\s+)?sesj[ai]\b)/i.test(s);
 }
 
 function isBareIdentifierTitle(title) {
@@ -189,7 +189,9 @@ function parseDateFromText(text) {
   if (!year || month < 1 || month > 12 || day < 1 || day > 31) return null;
 
   let time = "";
-  const tm = s.match(/(?:godz\.?\s*|godzinie\s+|g\.?\s*|o\s+|,\s*|\s)\b([01]?\d|2[0-3]):([0-5]\d)\b/i);
+  const tm =
+    s.match(/(?:godz\.?\s*|godzinie\s+|g\.?\s*|o\s+|,\s*|\s)\b([01]?\d|2[0-3]):([0-5]\d)\b/i) ||
+    s.match(/(?:godz\.?\s*|godzinie\s+|g\.?\s*)\b([01]?\d|2[0-3])\.([0-5]\d)\b/i);
   if (tm) {
     time = `${pad(tm[1])}:${tm[2]}`;
   }
@@ -264,11 +266,32 @@ function extractItemsFromRss(xml, source, baseUrl) {
   return results;
 }
 
-function extractMeetingTerminDate(html) {
+function extractMeetingTerminDate(html, fallbackTitle = "") {
   const plain = stripTags(html);
-  const m = plain.match(/Termin\s*:?\s*([^\n.]{0,60})/i);
+  const m = plain.match(/Termin\s*:?\s*([^\n]{0,70})/i);
   if (m && m[1]) {
-    return parseDateFromText(m[1]);
+    const parsed = parseDateFromText(m[1]);
+    if (parsed) return parsed;
+  }
+  const wDniu = plain.match(/w\s+dniu\s+([^\n]{6,75}?godz(?:\.|inie)?\s*[01]?\d[:.][0-5]\d)/i);
+  if (wDniu && wDniu[1]) {
+    const parsed = parseDateFromText(wDniu[1]);
+    if (parsed) return parsed;
+  }
+  const fromTitle = parseDateFromText(fallbackTitle);
+  if (fromTitle && !fromTitle.time) {
+    const gm = plain.match(/(?:o\s+)?godz(?:\.|inie)?\s*([01]?\d|2[0-3])[:.]([0-5]\d)\b/i);
+    if (gm) {
+      const time = `${pad(gm[1])}:${gm[2]}`;
+      const [y, mo, da] = fromTitle.iso.split("-");
+      return {
+        iso: fromTitle.iso,
+        label: `${da}.${mo}.${y} ${time}`,
+        sortKey: `${fromTitle.iso}T${time}`,
+        time,
+        year: fromTitle.year
+      };
+    }
   }
   return null;
 }
@@ -571,7 +594,10 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
       const titleKey = title.toLowerCase();
       if (!allowHubs && seenTitles.has(titleKey)) continue;
 
-      if (mode === "biuletyn_net") {
+      if (mode === "bip_attachments") {
+        if (!sameHostname(url, baseUrl)) continue;
+        if (!/\/plik\/\d+/i.test(url) && !/\.(pdf|docx?|odt)(\?|$)/i.test(url)) continue;
+      } else if (mode === "biuletyn_net") {
         if (!/[?&](id|aid|cid)=/i.test(url) && !/\.pdf(\?|$)/i.test(url)) continue;
         if (/cid=19&bsc=N$/i.test(url)) continue;
       } else if (mode === "esesja") {
@@ -646,7 +672,7 @@ async function fetchSubUrls(source, baseUrl) {
   const collected = [];
   const seenUrls = new Set();
 
-  for (const rel of subUrls.slice(0, 4)) {
+  for (const rel of subUrls.slice(0, 12)) {
     const target = resolveUrl(rel, baseUrl);
     if (!target || seenUrls.has(target)) continue;
     seenUrls.add(target);
@@ -659,6 +685,218 @@ async function fetchSubUrls(source, baseUrl) {
       if (!collected.some((x) => x.u === it.u)) collected.push(it);
     }
   }
+  return collected;
+}
+
+
+function extractAnchorsInOrder(rawHtml, baseUrl) {
+  const html = stripChromeSections(rawHtml);
+  const anchors = [];
+  const rx = /<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  let m;
+  while ((m = rx.exec(html)) !== null) {
+    const url = resolveUrl(m[1], baseUrl);
+    const title = stripTags(m[2]);
+    if (!url || !title) continue;
+    anchors.push({ url, title });
+  }
+  return anchors;
+}
+
+async function fetchBiuletynNetKadencja(sitemapHtml, source, baseUrl) {
+  const anchors = extractAnchorsInOrder(sitemapHtml, baseUrl);
+  const kadencjaRx = /kadencj[ai]\s+(20\d{2})\s*[-–]\s*(20\d{2})/i;
+
+  let section = "";
+  let bestSession = null;
+  let currentKomisjaKadencjaYear = 0;
+  let currentKomisjaName = "";
+  const komisjeByYear = new Map();
+
+  for (const a of anchors) {
+    const t = a.title;
+    if (/^zawiadomieni[ea]\s+o\s+sesjach/i.test(t)) {
+      section = "sessions";
+      continue;
+    }
+    if (/^komisje\s+rady/i.test(t)) {
+      section = "commissions";
+      currentKomisjaKadencjaYear = 0;
+      currentKomisjaName = "";
+      continue;
+    }
+    if (/^(protoko[łl]y\s+z\s+sesji|prace\s+rady|plan\s+pracy|burmistrz|prawo\s+lokalne|uchwa[łl]y|interpelacje|dy[żz]ury\s+radnych|o[śs]wiadczenia\s+maj[aą]tkowe)/i.test(t)) {
+      section = "";
+      continue;
+    }
+
+    const km = t.match(kadencjaRx);
+    if (km) {
+      const startYear = Number(km[1]);
+      if (section === "sessions") {
+        if (!bestSession || startYear > bestSession.startYear) {
+          bestSession = { startYear, url: a.url, title: t };
+        }
+      } else if (section === "commissions") {
+        currentKomisjaKadencjaYear = startYear;
+        currentKomisjaName = "";
+      }
+      continue;
+    }
+
+    if (section === "commissions" && currentKomisjaKadencjaYear > 0) {
+      if (/^komisj[ae]\s+/i.test(t) && !/zawiadomieni/i.test(t)) {
+        currentKomisjaName = t;
+      } else if (/zawiadomieni[ea]\s+o\s+posiedzeniach\s+komisj/i.test(t)) {
+        const list = komisjeByYear.get(currentKomisjaKadencjaYear) || [];
+        list.push({ url: a.url, komisja: currentKomisjaName });
+        komisjeByYear.set(currentKomisjaKadencjaYear, list);
+      }
+    }
+  }
+
+  const targets = [];
+  if (bestSession) targets.push({ url: bestSession.url, komisja: "" });
+  if (komisjeByYear.size > 0) {
+    const latestYear = Math.max(...komisjeByYear.keys());
+    const komTargets = komisjeByYear.get(latestYear) || [];
+    for (const kt of komTargets.slice(0, 10)) {
+      targets.push(kt);
+    }
+  }
+
+  const collected = [];
+  const seenUrls = new Set();
+  const biuletynSource = { ...source, mode: "biuletyn_net" };
+
+  for (let i = 0; i < targets.length; i += 4) {
+    const batch = targets.slice(i, i + 4);
+    const pages = await Promise.all(batch.map((tgt) => fetchPage(tgt.url, 10000)));
+    batch.forEach((tgt, idx) => {
+      const p = pages[idx];
+      if (!p?.ok || !p.html) return;
+      const items = extractItemsFromHtml(p.html, biuletynSource, { baseUrl: p.finalUrl });
+      for (const it of items) {
+        if (seenUrls.has(it.u)) continue;
+        seenUrls.add(it.u);
+        if (tgt.komisja && !/komisj/i.test(it.t)) {
+          it.t = `${it.t} (${tgt.komisja})`;
+        }
+        collected.push(it);
+      }
+    });
+  }
+
+  return collected;
+}
+
+function extractMiedzylesieMeetingsFromPage(rawHtml, source, pageUrl) {
+  const cleanHtml = stripChromeSections(rawHtml);
+  const withBreaks = cleanHtml
+    .replace(/<\/(p|div|li|tr|h[1-6]|section|article)|<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, " ");
+
+  const lines = withBreaks
+    .split(/\r?\n/)
+    .map((l) => decodeHtml(l))
+    .filter((l) => l.length >= 12 && l.length <= 320);
+
+  const items = [];
+  const dateTimeRx = /(?<!\d)(\d{1,2})\.(\d{1,2})\.(20\d{2})(?:\s*r\.?)?(?:[^\d\n]{0,22}(?:godz\.?|godzinie|o\s+godz\.?)\s*([01]?\d|2[0-3])[:.]([0-5]\d))?/gi;
+
+  for (const rawLine of lines) {
+    if (!/(sesj|komisj|posiedzeni)/i.test(rawLine)) continue;
+    if (/^(powr[oó]t|terminy\s+posiedze[ńn]\s*[-–])/i.test(rawLine)) continue;
+
+    const matches = Array.from(rawLine.matchAll(dateTimeRx));
+    if (!matches.length) continue;
+
+    const baseLine = rawLine.replace(/^\d+\.\s*/, "").trim();
+    const subjectPart = baseLine
+      .replace(/(?:odbywa[ćc]\s+si[ęe]\s+b[ęe]d[ąa]|odb[ęe]dzie\s+si[ęe]\s+w\s+dniu|w\s+dniu)?\s*\d{1,2}\.\d{1,2}\.20\d{2}[\s\S]*$/i, "")
+      .replace(/[\s–-]+$/, "")
+      .trim();
+
+    matches.forEach((m, idx) => {
+      const dd = pad(m[1]);
+      const mm = pad(m[2]);
+      const yyyy = m[3];
+      const time = m[4] && m[5] ? `${pad(m[4])}:${m[5]}` : "";
+      const iso = `${yyyy}-${mm}-${dd}`;
+      const dLabel = time ? `${dd}.${mm}.${yyyy} ${time}` : `${dd}.${mm}.${yyyy}`;
+
+      let title = subjectPart || baseLine;
+      if (!isScheduledMeetingTitle(title)) {
+        title = /^komisj/i.test(title) ? `Posiedzenie: ${title}` : `Posiedzenie — ${title}`;
+      }
+      if (!hasFullYearDate(title)) {
+        title = `${title} (${dLabel})`;
+      }
+
+      const uniqueUrl = `${pageUrl}#${iso}-${idx}-${items.length}`;
+      items.push({
+        id: makeItemId(source.code, `${iso}|${title}`),
+        s: source.code,
+        d: dLabel,
+        iso,
+        t: title,
+        summary: "",
+        u: uniqueUrl
+      });
+    });
+  }
+
+  return items;
+}
+
+async function fetchMiedzylesieTerminy(sitemapHtml, source, baseUrl) {
+  const anchors = extractAnchorsInOrder(sitemapHtml, baseUrl);
+
+  let bestRada = null;
+  let bestKomisje = null;
+  for (const a of anchors) {
+    const mRada = a.title.match(/terminy\s+posiedze[ńn]\s+rady\s+miejskiej\D*(20\d{2})/i);
+    if (mRada) {
+      const yr = Number(mRada[1]);
+      if (!bestRada || yr > bestRada.year) bestRada = { year: yr, url: a.url };
+      continue;
+    }
+    const mKom = a.title.match(/terminy\s+posiedze[ńn]\s+komisji\s+rady\D*(20\d{2})/i);
+    if (mKom) {
+      const yr = Number(mKom[1]);
+      if (!bestKomisje || yr > bestKomisje.year) bestKomisje = { year: yr, url: a.url };
+    }
+  }
+
+  const yearPages = [];
+  if (bestRada) yearPages.push(bestRada.url);
+  if (bestKomisje && (!bestRada || bestKomisje.year >= bestRada.year)) {
+    if (!yearPages.includes(bestKomisje.url)) yearPages.push(bestKomisje.url);
+  }
+
+  const monthUrls = [];
+  const seenMonth = new Set();
+  for (const yp of yearPages) {
+    const p = await fetchPage(yp, 10000);
+    if (!p?.ok || !p.html) continue;
+    const links = extractAnchorsInOrder(p.html, p.finalUrl);
+    for (const l of links) {
+      if (seenMonth.has(l.url) || l.url === p.finalUrl) continue;
+      if (/terminy[-\s]+posiedze[ńn]/i.test(l.title + " " + l.url)) {
+        seenMonth.add(l.url);
+        monthUrls.push(l.url);
+        if (monthUrls.length >= 3) break;
+      }
+    }
+  }
+
+  const collected = [];
+  const pages = await Promise.all(monthUrls.slice(0, 3).map((u) => fetchPage(u, 10000)));
+  pages.forEach((p) => {
+    if (!p?.ok || !p.html) return;
+    collected.push(...extractMiedzylesieMeetingsFromPage(p.html, source, p.finalUrl));
+  });
+
   return collected;
 }
 
@@ -685,7 +923,14 @@ async function fetchSource(source) {
     return null;
   }
 
-  let extracted = extractItemsFromHtml(page.html, source, { baseUrl: page.finalUrl });
+  let extracted;
+  if (mode === "biuletyn_net_kadencja") {
+    extracted = await fetchBiuletynNetKadencja(page.html, source, page.finalUrl);
+  } else if (mode === "miedzylesie_terminy") {
+    extracted = await fetchMiedzylesieTerminy(page.html, source, page.finalUrl);
+  } else {
+    extracted = extractItemsFromHtml(page.html, source, { baseUrl: page.finalUrl });
+  }
 
   if (/bip\.powiat\.klodzko\.pl/i.test(page.finalUrl)) {
     const subItems = await fetchPowiatSubsections(page.html, source);
@@ -768,7 +1013,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
   for (const { it } of candidates) {
     const maxForSource = String(it.s || "").toUpperCase().includes("PKL") ? 45 : DEFAULT_MAX_PER_SOURCE;
     const cnt = perSourceCount.get(it.s) || 0;
-    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && cnt < maxForSource) {
+    if (it.u && !/\.pdf(\?|$)/i.test(it.u) && !/\/plik\/\d+/i.test(it.u) && !/#20\d{2}-/.test(it.u) && cnt < maxForSource) {
       perSourceCount.set(it.s, cnt + 1);
       toFetch.push(it);
     } else if (!hasFullYearDate(it.d)) {
@@ -792,7 +1037,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
             return;
           }
 
-          const terminDate = isScheduledMeetingTitle(it.t) ? extractMeetingTerminDate(html) : null;
+          const terminDate = isScheduledMeetingTitle(it.t) ? extractMeetingTerminDate(html, it.t) : null;
           const mDate = terminDate || extractMetryczkaDate(html);
           if (mDate) {
             it.d = mDate.label;
