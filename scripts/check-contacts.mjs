@@ -29,15 +29,28 @@ function readJson(relName) {
   return JSON.parse(fs.readFileSync(full, "utf8"));
 }
 
+const NAMED_ENTITIES = {
+  nbsp: " ",
+  amp: "&",
+  quot: '"',
+  apos: "'",
+  lt: "<",
+  gt: ">",
+  oacute: "ó",
+  Oacute: "Ó",
+  ndash: "-",
+  mdash: "-",
+  shy: ""
+};
+
 function stripHtml(html) {
   return String(html || "")
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
     .replace(/<[^>]+>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&quot;/gi, '"')
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&([a-zA-Z]+);/g, (m, name) => (name in NAMED_ENTITIES ? NAMED_ENTITIES[name] : m))
     .replace(/\s+/g, " ")
     .trim();
 }
@@ -210,10 +223,15 @@ async function verifyRoadManagers() {
   for (const m of data.managers) {
     const name = m.name || m.id || "Zarządca";
     const phone = String(m.phone || "").trim();
-    const url = String(m.url || "").trim();
+    const url = String(m.verifyUrl || m.url || "").trim();
 
-    if (!phone || !url) {
-      rows.push({ name, phone: phone || "—", status: "ℹ️ POMINIĘTO", detail: "Brak URL lub numeru telefonu" });
+    if (m.skipVerify || !phone || !url) {
+      rows.push({
+        name,
+        phone: phone || "—",
+        status: "ℹ️ POMINIĘTO",
+        detail: m.skipVerify ? "Pominięto zgodnie z konfiguracją (skipVerify)" : "Brak URL lub numeru telefonu"
+      });
       continue;
     }
 
