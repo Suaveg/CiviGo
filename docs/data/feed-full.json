@@ -1,6 +1,6 @@
 {
-  "ts": 1798186893,
-  "updated_label": "25.12.2026 09:21",
+  "ts": 1798187629,
+  "updated_label": "25.12.2026 09:33",
   "sources": [
     {
       "code": "ES-MNR",
@@ -211,6 +211,17 @@
       "u": "https://nowaruda.esesja.pl/posiedzenie/36934a79-f754-4/XXXVI-Sesja-Rady-Miejskiej.html"
     },
     {
+      "id": "SES-RAD-027cf76170ed",
+      "s": "SES-RAD",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A380AAB0Z/Zawiadomienie_Soltysi.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N",
+      "docsLabel": "Druki na sesję"
+    },
+    {
       "id": "SES-GKL-f3c42a144cee",
       "s": "SES-GKL",
       "d": "30.12.2026",
@@ -292,13 +303,13 @@
       "u": "https://bip.szczytna.pl/xl-sesja-rady-miejskiej-w-szczytnej-29-grudnia-2026-r-o-godz-1400-.html"
     },
     {
-      "id": "SES-RAD-5d2f440151fa",
+      "id": "SES-RAD-2328c69a808b",
       "s": "SES-RAD",
       "d": "28.12.2026",
       "iso": "2026-12-28",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A2740BEEZ/Komisja_Rewizyjna.pdf"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A2910699Z/Komsja_Spraw_Gospodarczych.pdf"
     },
     {
       "id": "ES-DUS-636960b30887",
@@ -562,15 +573,6 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=815&bsc=N"
     },
     {
-      "id": "BIP-RAD-2328c69a808b",
-      "s": "BIP-RAD",
-      "d": "22.12.2026 13:08",
-      "iso": "2026-12-22",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
-    },
-    {
       "id": "BIP-RAD-62d0d7794e78",
       "s": "BIP-RAD",
       "d": "22.12.2026 12:58",
@@ -796,15 +798,6 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=248&id=5850"
     },
     {
-      "id": "BIP-RAD-027cf76170ed",
-      "s": "BIP-RAD",
-      "d": "21.12.2026 08:37",
-      "iso": "2026-12-21",
-      "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
-    },
-    {
       "id": "ES-DUS-d9227247c4ca",
       "s": "ES-DUS",
       "d": "21.12.2026 13:30",
@@ -823,8 +816,8 @@
       "u": "https://bip.ugklodzko.nv.pl/a,38158,zawiadomienie-o-xlvi-sesji-rady-gminy-klodzko-w-dniu-21-grudnia-2026-r.html"
     },
     {
-      "id": "BIP-KUD-802f7d4b711c",
-      "s": "BIP-KUD",
+      "id": "SES-KUD-802f7d4b711c",
+      "s": "SES-KUD",
       "d": "21.12.2026 15:21",
       "iso": "2026-12-21",
       "t": "Aktualności",
@@ -1003,15 +996,6 @@
       "u": "https://nowaruda.esesja.pl/posiedzenie/7bb31c8f-b565-4/46-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
     },
     {
-      "id": "BIP-RAD-24185db44ae8",
-      "s": "BIP-RAD",
-      "d": "16.12.2026 13:22",
-      "iso": "2026-12-16",
-      "t": "Projekty uchwał — Sesja 30.12.2026r.",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N"
-    },
-    {
       "id": "ES-POL-afc4ba9c7b42",
       "s": "ES-POL",
       "d": "16.12.2026 14:30",
@@ -1019,15 +1003,6 @@
       "t": "XIV Sesja , Środa, 16 grudnia 2026, godz. 14:30",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/74823703-6b46-4/XIV-Sesja.html"
-    },
-    {
-      "id": "BIP-GNR-f36d22ebd457",
-      "s": "BIP-GNR",
-      "d": "15.12.2026 08:47",
-      "iso": "2026-12-15",
-      "t": "276/XXXVIII/26",
-      "summary": "przyjęcia Rocznego Programu Współpracy Gminy Nowa Ruda z organizacjami pozarządowymi oraz podmiotami prowadzącymi działalność pożytku publicznego na rok 2027",
-      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-276-xxxviii-26"
     },
     {
       "id": "BIP-PKL-b6ff7240eb59",
@@ -1126,7 +1101,7 @@
       "iso": "2026-12-09",
       "t": "Posiedzenie komisji w dn. 09.12.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5802"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66191E475620DZ/35_zawiadomienie_-_09.12.2026.pdf"
     },
     {
       "id": "SES-GKL-4ea828b5193b",
@@ -1311,42 +1286,6 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-278-xxxviii-26"
     },
     {
-      "id": "BIP-GNR-a1a0def678cf",
-      "s": "BIP-GNR",
-      "d": "27.11.2026 10:15",
-      "iso": "2026-11-27",
-      "t": "277/XXXVIII/26",
-      "summary": "zatwierdzenia planu pracy Komisji Rewizyjnej, Komisji Skarg, Wniosków i Petycji oraz planów pracy stałych Komisji Rady Gminy Nowa Ruda na rok 2027",
-      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-277-xxxviii-26"
-    },
-    {
-      "id": "BIP-GNR-a1f87af7b5e2",
-      "s": "BIP-GNR",
-      "d": "27.11.2026 10:10",
-      "iso": "2026-11-27",
-      "t": "275/XXXVIII/26",
-      "summary": "w sprawie budżetu Gminy Nowa Ruda na rok 2026 W sprawie zmiany uchwały nr: 164/XXIV/25",
-      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-275-xxxviii-26"
-    },
-    {
-      "id": "BIP-GNR-38861a3d7289",
-      "s": "BIP-GNR",
-      "d": "27.11.2026 10:04",
-      "iso": "2026-11-27",
-      "t": "274/XXXVIII/26",
-      "summary": "w sprawie Wieloletniej Prognozy Finansowej Gminy Nowa Ruda W sprawie zmiany uchwały nr: 163/XXIV/25",
-      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-274-xxxviii-26"
-    },
-    {
-      "id": "BIP-GNR-8ffc88f7173e",
-      "s": "BIP-GNR",
-      "d": "27.11.2026 09:55",
-      "iso": "2026-11-27",
-      "t": "273/XXXVIII/26",
-      "summary": "pokrycia części kosztów gospodarowania odpadami komunalnymi z dochodów własnych niepochodzących z pobranej opłaty za gospodarowanie odpadami komunalnymi w 2027 roku",
-      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-273-xxxviii-26"
-    },
-    {
       "id": "SES-RAD-eceec17314ca",
       "s": "SES-RAD",
       "d": "27.11.2026",
@@ -1381,6 +1320,51 @@
       "t": "> XXXVI SESJA RADY MIEJSKIEJ W MIĘDZYLESIU (27.11.2026 09:00)",
       "summary": "",
       "u": "https://miedzylesie.pl/21240/terminy-posiedzen-listopad-2026-r.html#2026-11-27-0-5"
+    },
+    {
+      "id": "BIP-GNR-f36d22ebd457",
+      "s": "BIP-GNR",
+      "d": "26.11.2026",
+      "iso": "2026-11-26",
+      "t": "276/XXXVIII/26",
+      "summary": "przyjęcia Rocznego Programu Współpracy Gminy Nowa Ruda z organizacjami pozarządowymi oraz podmiotami prowadzącymi działalność pożytku publicznego na rok 2027",
+      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-276-xxxviii-26"
+    },
+    {
+      "id": "BIP-GNR-a1a0def678cf",
+      "s": "BIP-GNR",
+      "d": "26.11.2026",
+      "iso": "2026-11-26",
+      "t": "277/XXXVIII/26",
+      "summary": "zatwierdzenia planu pracy Komisji Rewizyjnej, Komisji Skarg, Wniosków i Petycji oraz planów pracy stałych Komisji Rady Gminy Nowa Ruda na rok 2027",
+      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-277-xxxviii-26"
+    },
+    {
+      "id": "BIP-GNR-a1f87af7b5e2",
+      "s": "BIP-GNR",
+      "d": "26.11.2026",
+      "iso": "2026-11-26",
+      "t": "275/XXXVIII/26",
+      "summary": "w sprawie budżetu Gminy Nowa Ruda na rok 2026 W sprawie zmiany uchwały nr: 164/XXIV/25",
+      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-275-xxxviii-26"
+    },
+    {
+      "id": "BIP-GNR-38861a3d7289",
+      "s": "BIP-GNR",
+      "d": "26.11.2026",
+      "iso": "2026-11-26",
+      "t": "274/XXXVIII/26",
+      "summary": "w sprawie Wieloletniej Prognozy Finansowej Gminy Nowa Ruda W sprawie zmiany uchwały nr: 163/XXIV/25",
+      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-274-xxxviii-26"
+    },
+    {
+      "id": "BIP-GNR-8ffc88f7173e",
+      "s": "BIP-GNR",
+      "d": "26.11.2026",
+      "iso": "2026-11-26",
+      "t": "273/XXXVIII/26",
+      "summary": "pokrycia części kosztów gospodarowania odpadami komunalnymi z dochodów własnych niepochodzących z pobranej opłaty za gospodarowanie odpadami komunalnymi w 2027 roku",
+      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-273-xxxviii-26"
     },
     {
       "id": "ES-DUS-8af755368997",
@@ -1906,7 +1890,7 @@
       "iso": "2026-09-28",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 28 września 2026 r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF69835990Z/ZAWIADOMIENIE_NA_BIP.pdf",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5705",
       "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1312&bsc=N",
       "docsLabel": "Druki na sesję"
     },
@@ -1935,7 +1919,7 @@
       "iso": "2026-09-23",
       "t": "Posiedzenie komisji w dn. 23.09.2026r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF37C2B535Z/komisja_rewizyjna_-_23.09.2026.pdf"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5698"
     },
     {
       "id": "SES-LAD-fef6405ad937",
@@ -1974,8 +1958,8 @@
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/95"
     },
     {
-      "id": "BIP-KUD-066a6269ea7b",
-      "s": "BIP-KUD",
+      "id": "SES-KUD-066a6269ea7b",
+      "s": "SES-KUD",
       "d": "10.09.2026 14:11",
       "iso": "2026-09-10",
       "t": "2026 r.- PLAN POSTĘPOWAŃ O UDZIELANIE ZAMÓWIEŃ",
@@ -2061,7 +2045,7 @@
       "iso": "2026-08-24",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 24 sierpnia 2026 r.",
       "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6593FA36131F2Z/XXXVI_porzadek_obrad_24_sierpnia_2026r..pdf",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5646",
       "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1309&bsc=N",
       "docsLabel": "Druki na sesję"
     },
@@ -2073,15 +2057,6 @@
       "t": "Posiedzenie komisji w dn. 24.08.2026r.",
       "summary": "",
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5651"
-    },
-    {
-      "id": "SES-RAD-1a87b9fbbb83",
-      "s": "SES-RAD",
-      "d": "21.08.2026",
-      "iso": "2026-08-21",
-      "t": "Posiedzenie komisji w dn. 21.08.2026r.",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6598953D66D93Z/33_zawiadomienie_-_24.08.2026.pdf"
     },
     {
       "id": "SES-GKL-23a8375d897e",
@@ -2210,8 +2185,8 @@
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/84411395-0be4-4/VII-Sesja-Radni-Sesja.html"
     },
     {
-      "id": "BIP-KUD-2b87be599571",
-      "s": "BIP-KUD",
+      "id": "SES-KUD-2b87be599571",
+      "s": "SES-KUD",
       "d": "02.06.2026 07:52",
       "iso": "2026-06-02",
       "t": "Załatwianie spraw",
@@ -2408,15 +2383,6 @@
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5fd6fe01-d4ce-4/IV-Sesja-Radni-Sesja.html"
     },
     {
-      "id": "BIP-GNR-4d4091f1b634",
-      "s": "BIP-GNR",
-      "d": "24.03.2026 08:50",
-      "iso": "2026-03-24",
-      "t": "164/XXIV/25",
-      "summary": "budżetu Gminy Nowa Ruda na rok 2026 Zmieniana przez: 176/XXV/26 , 183/XXVI/26 , 189/XXVII/26 , 205/XXVIII/26 , 210/XXIX/26 , 242/XXXII/26 , 240/XXXI/26 , 258/XXXVI/26 , 265/XXXVII/26 , 275/X",
-      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-164-xxiv-25"
-    },
-    {
       "id": "ES-STR-9c647ca60565",
       "s": "ES-STR",
       "d": "11.03.2026 15:15",
@@ -2489,8 +2455,8 @@
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/b9899339-2ac9-4/II-Sesja-Radni-Sesja.html"
     },
     {
-      "id": "BIP-KUD-ffe48a9882e4",
-      "s": "BIP-KUD",
+      "id": "SES-KUD-ffe48a9882e4",
+      "s": "SES-KUD",
       "d": "12.01.2026 13:16",
       "iso": "2026-01-12",
       "t": "Zamówienia publiczne poniżej 170 tyś. zł",
@@ -2507,8 +2473,8 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/49717983-d886-4/XXXI-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
-      "id": "BIP-KUD-673a2a9d9427",
-      "s": "BIP-KUD",
+      "id": "SES-KUD-673a2a9d9427",
+      "s": "SES-KUD",
       "d": "07.01.2026 12:37",
       "iso": "2026-01-07",
       "t": "Rada Miejska",
@@ -2532,6 +2498,15 @@
       "t": "Dokumenty prześlesz ePUAP-em tylko do końca roku",
       "summary": "",
       "u": "https://bip.gmina.nowaruda.pl/artykul/dokumenty-przeslesz-epuap-em-tylko-do-konca-roku"
+    },
+    {
+      "id": "BIP-GNR-4d4091f1b634",
+      "s": "BIP-GNR",
+      "d": "30.12.2025",
+      "iso": "2025-12-30",
+      "t": "164/XXIV/25",
+      "summary": "budżetu Gminy Nowa Ruda na rok 2026 Zmieniana przez: 176/XXV/26 , 183/XXVI/26 , 189/XXVII/26 , 205/XXVIII/26 , 210/XXIX/26 , 242/XXXII/26 , 240/XXXI/26 , 258/XXXVI/26 , 265/XXXVII/26 , 275/X",
+      "u": "https://bip.gmina.nowaruda.pl/uchwala/u-164-xxiv-25"
     },
     {
       "id": "BIP-GNR-92d02e2115f9",
@@ -2687,8 +2662,8 @@
       "u": "https://bip.ladek.pl/spis-podmiotow/transmisje-sesji-rm/"
     },
     {
-      "id": "BIP-KUD-9073d42ce313",
-      "s": "BIP-KUD",
+      "id": "SES-KUD-9073d42ce313",
+      "s": "SES-KUD",
       "d": "02.07.2025 12:42",
       "iso": "2025-07-02",
       "t": "2025 r.- PLAN POSTĘPOWAŃ O UDZIELANIE ZAMÓWIEŃ",
@@ -2768,8 +2743,8 @@
       "u": "https://bip.szczytna.pl/654-kadencja-2018-2023.html"
     },
     {
-      "id": "BIP-SZC-aa625e7e342b",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-aa625e7e342b",
+      "s": "SES-SZC",
       "d": "14.03.2025 11:35",
       "iso": "2025-03-14",
       "t": "Jednostki organizacyjne",
@@ -2795,8 +2770,8 @@
       "u": "https://bip.szczytna.pl/wystapienia-przewodniczacego-rady-miejskiej-w-szczytnej.html"
     },
     {
-      "id": "BIP-SZC-fefb8c118fef",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-fefb8c118fef",
+      "s": "SES-SZC",
       "d": "20.02.2025 09:33",
       "iso": "2025-02-20",
       "t": "Ogłoszenia",
@@ -2804,8 +2779,8 @@
       "u": "https://bip.szczytna.pl/474-ogloszenia.html"
     },
     {
-      "id": "BIP-SZC-cca961de5c6c",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-cca961de5c6c",
+      "s": "SES-SZC",
       "d": "19.02.2025 12:40",
       "iso": "2025-02-19",
       "t": "Urząd Miasta i Gminy",
@@ -2813,8 +2788,8 @@
       "u": "https://bip.szczytna.pl/urzad.html"
     },
     {
-      "id": "BIP-SZC-2a60688ee66a",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-2a60688ee66a",
+      "s": "SES-SZC",
       "d": "19.02.2025 12:01",
       "iso": "2025-02-19",
       "t": "Druki",
@@ -2840,8 +2815,8 @@
       "u": "https://bip.szczytna.pl/transmisje-obrad-sesji-rady-miejskiej-w-szczytnej.html"
     },
     {
-      "id": "BIP-SZC-01aa13df1b0b",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-01aa13df1b0b",
+      "s": "SES-SZC",
       "d": "13.01.2025 11:05",
       "iso": "2025-01-13",
       "t": "Rada Miejska",
@@ -2849,8 +2824,8 @@
       "u": "https://bip.szczytna.pl/rada-miejska.html"
     },
     {
-      "id": "BIP-SZC-b50ce0875e78",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-b50ce0875e78",
+      "s": "SES-SZC",
       "d": "13.01.2025 11:22",
       "iso": "2025-01-13",
       "t": "Sołectwa",
@@ -2858,8 +2833,8 @@
       "u": "https://bip.szczytna.pl/solectwa.html"
     },
     {
-      "id": "BIP-SZC-b400948d726a",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-b400948d726a",
+      "s": "SES-SZC",
       "d": "13.01.2025 11:40",
       "iso": "2025-01-13",
       "t": "Oświadczenia majątkowe",
@@ -2867,8 +2842,8 @@
       "u": "https://bip.szczytna.pl/352-oswiadczenia-majatkowe.html"
     },
     {
-      "id": "BIP-SZC-632ffab9f183",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-632ffab9f183",
+      "s": "SES-SZC",
       "d": "13.01.2025 11:54",
       "iso": "2025-01-13",
       "t": "Wybory",
@@ -3551,31 +3526,13 @@
       "u": "https://www.gmina.klodzko.pl/epublikacja-65-mamy_ze_soba_wiele_wspolnego.html"
     },
     {
-      "id": "BIP-MKL-4c2e3a85d5a1",
-      "s": "BIP-MKL",
+      "id": "KOM-MKL-4c2e3a85d5a1",
+      "s": "KOM-MKL",
       "d": "",
       "iso": "",
       "t": "Polityka prywatności i wykorzystywania plików Cookies",
       "summary": "",
       "u": "https://um.bip.klodzko.pl/index.php?n=cookies"
-    },
-    {
-      "id": "BIP-KUD-ed9622d52c26",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "Statystyki",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/statystyki.html"
-    },
-    {
-      "id": "BIP-KUD-320833c65449",
-      "s": "BIP-KUD",
-      "d": "",
-      "iso": "",
-      "t": "Rejestr Informacji o Środowisku",
-      "summary": "",
-      "u": "https://bip.kudowa.pl/rios/"
     },
     {
       "id": "BIP-LAD-fee45aae5edd",
@@ -3911,8 +3868,8 @@
       "u": "https://bip.polanica.pl/pages/czytaj/931"
     },
     {
-      "id": "BIP-SZC-efcd574f7a5a",
-      "s": "BIP-SZC",
+      "id": "SES-SZC-efcd574f7a5a",
+      "s": "SES-SZC",
       "d": "",
       "iso": "",
       "t": "Statystyki",
@@ -4372,13 +4329,13 @@
       "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6598953D66D93Z/33_zawiadomienie_-_24.08.2026.pdf"
     },
     {
-      "id": "SES-RAD-69c02a748485",
+      "id": "SES-RAD-42769097d863",
       "s": "SES-RAD",
       "k": "S",
       "d": "24.08.2026",
       "iso": "2026-08-24",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 24 sierpnia 2026 r.",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_08/BIPF6593FA36131F2Z/XXXVI_porzadek_obrad_24_sierpnia_2026r..pdf",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5646",
       "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1309&bsc=N",
       "docsLabel": "Druki na sesję"
     },
@@ -4500,13 +4457,13 @@
       "u": "https://bip.ladek.pl/pliki/9547"
     },
     {
-      "id": "SES-RAD-737fb1676cd4",
+      "id": "SES-RAD-4c69545fcc96",
       "s": "SES-RAD",
       "k": "K",
       "d": "23.09.2026",
       "iso": "2026-09-23",
       "t": "Posiedzenie komisji w dn. 23.09.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF37C2B535Z/komisja_rewizyjna_-_23.09.2026.pdf"
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5698"
     },
     {
       "id": "SES-GKL-a6cc7aaee878",
@@ -4527,13 +4484,13 @@
       "u": "https://bip.ladek.pl/pliki/9533"
     },
     {
-      "id": "SES-RAD-bbdc6000ba43",
+      "id": "SES-RAD-1b170b24331a",
       "s": "SES-RAD",
       "k": "S",
       "d": "28.09.2026",
       "iso": "2026-09-28",
       "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 28 września 2026 r.",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_09/BIPF65BFF69835990Z/ZAWIADOMIENIE_NA_BIP.pdf",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5705",
       "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1312&bsc=N",
       "docsLabel": "Druki na sesję"
     },
@@ -5039,13 +4996,13 @@
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/108"
     },
     {
-      "id": "SES-RAD-bbfbf0f0c7bf",
+      "id": "SES-RAD-3cfb1fb30ad9",
       "s": "SES-RAD",
       "k": "K",
       "d": "09.12.2026",
       "iso": "2026-12-09",
       "t": "Posiedzenie komisji w dn. 09.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5802"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66191E475620DZ/35_zawiadomienie_-_09.12.2026.pdf"
     },
     {
       "id": "ES-MNR-aeee7e0406b9",
@@ -5273,22 +5230,13 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/9153daed-0137-4/XLVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
-      "id": "SES-RAD-dc1508ccb005",
+      "id": "SES-RAD-a109e1ae719f",
       "s": "SES-RAD",
       "k": "K",
       "d": "28.12.2026",
       "iso": "2026-12-28",
       "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A2740BEEZ/Komisja_Rewizyjna.pdf"
-    },
-    {
-      "id": "BIP-RAD-2328c69a808b",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "28.12.2026",
-      "iso": "2026-12-28",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1149&id=5839"
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A2910699Z/Komsja_Spraw_Gospodarczych.pdf"
     },
     {
       "id": "ES-DUS-09a622d4edd9",
@@ -5309,6 +5257,17 @@
       "u": "https://bip.szczytna.pl/xl-sesja-rady-miejskiej-w-szczytnej-29-grudnia-2026-r-o-godz-1400-.html"
     },
     {
+      "id": "SES-RAD-07723ecb01d2",
+      "s": "SES-RAD",
+      "k": "S",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/fls/bip_pliki/2026_12/BIPF66337A380AAB0Z/Zawiadomienie_Soltysi.pdf",
+      "docsUrl": "https://radkowklodzki.biuletyn.net/?bip=1&cid=1328&bsc=N",
+      "docsLabel": "Druki na sesję"
+    },
+    {
       "id": "SES-GKL-eb27a4fddeee",
       "s": "SES-GKL",
       "k": "S",
@@ -5325,15 +5284,6 @@
       "iso": "2026-12-30",
       "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 30.12.2026 r.",
       "u": "https://bip.ladek.pl/pliki/10006"
-    },
-    {
-      "id": "BIP-RAD-027cf76170ed",
-      "s": "BIP-RAD",
-      "k": "S",
-      "d": "30.12.2026",
-      "iso": "2026-12-30",
-      "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
     },
     {
       "id": "BIP-GNR-4be333be9408",
