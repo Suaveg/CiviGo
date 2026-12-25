@@ -239,5 +239,24 @@
       doneBox.classList.remove('hidden');
     });
   </script>
+  <script>
+(function () {
+  const API = "https://localwatch-api.suaveg12.workers.dev/collect";
+  const host = location.hostname || "";
+  const env = (host.includes("pages.dev") || host === "localhost") ? "dev" : "prod";
+  let cid = "";
+  try {
+    cid = localStorage.getItem("lw_cid_v1") || (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2));
+    localStorage.setItem("lw_cid_v1", cid);
+  } catch { cid = "inst-" + Math.random().toString(36).slice(2, 10); }
+
+  function send(e) {
+    const payload = JSON.stringify({ env, cid, v: "install", events: [{ ts: Date.now(), e }] });
+    if (navigator.sendBeacon) navigator.sendBeacon(API, new Blob([payload], { type: "text/plain" }));
+  }
+  send("install_open");
+  window.addEventListener("appinstalled", () => send("pwa_install"));
+})();
+</script>
 </body>
 </html>
