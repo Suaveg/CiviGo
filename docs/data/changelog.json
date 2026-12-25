@@ -4,54 +4,52 @@
     "date": "2026-12-25",
     "highlights": [
       "Osadzona mapa Leaflet w zakładce Miejsca zsynchronizowana z wybranymi gminami i filtrami kategorii (tryb canvas dla płynnego działania przy setkach pinezek).",
-      "Utworzenie wstępnego katalogu miejsc (pozostało ręcznie zweryfikować duplikaty i współrzędne geograficzne)."
+      "Rozbudowa katalogu miejsc o ponad 450 publicznych i przyrodniczych obiektów z OpenStreetMap — łącznie ok. 500 miejsc w 14 gminach powiatu (trwa ręczna weryfikacja duplikatów i współrzędnych)."
     ]
   },
-  "previous": [
-    {
-      "version": "1.4.2",
-      "date": "2026-12-25",
-      "highlights": [
-        "Automatyczna codzienna kontrola świeżości danych i dostępności ponad 110 linków w aplikacji (GitHub Actions).",
-        "Cotygodniowa weryfikacja 17 sołtysów Gminy Nowa Ruda oraz numerów zarządców dróg (GDDKiA, UG Nowa Ruda) + naprawiony link do BIP ZDP Kłodzko.",
-        "Poprawione rozpoznawanie sołectwa Koszyn na mapie dróg i w pasku GPS dla dróg gminnych 120388D, 120389D i 120390D (bezpośredni kontakt do sołtysa Koszyna)."
-      ]
-    }
-  ],
+  "previous": [],
   "done": [
     {
       "title": "Dwa tryby działania i niezależny wybór gmin",
-      "desc": "Osobne widoki „Dla Mieszkańca” i „Dla Turysty” z niezależną listą obserwowanych gmin (15/15 samorządów Powiatu Kłodzkiego) oraz motywem jasnym i ciemnym."
+      "desc": "Osobne widoki „Dla Mieszkańca” i „Dla Turysty” z niezależną listą obserwowanych gmin (15/15 samorządów Powiatu Kłodzkiego), motywem jasnym i ciemnym oraz szybkim odświeżaniem bez utraty ustawień."
     },
     {
-      "title": "Aktualności BIP i kalendarz posiedzeń",
-      "desc": "Bieżące wpisy z 15 samorządów, nadchodzące sesje, posiedzenia komisji i wydarzenia kulturalne z dodawaniem do Kalendarza Google lub Apple."
+      "title": "Aktualności BIP (5 działów) i kalendarz posiedzeń",
+      "desc": "Oczyszczone wpisy z 15 samorządów podzielone na 5 działów (Sesje, Akty, Nieruchomości, Środowisko, Urząd) z możliwością wyboru działów dla każdej gminy w ⚙️ oraz kalendarz sesji, komisji i wydarzeń kulturalnych z dodawaniem do Kalendarza Google lub Apple."
     },
     {
-      "title": "Alerty, jakość powietrza i rzeki",
+      "title": "Alerty, jakość powietrza i stany rzek",
       "desc": "Ostrzeżenia IMGW-PIB, stany rzek (IMGW Hydro), jakość powietrza GIOŚ (PM10/PM2.5 z doborem najbliższej stacji), utrudnienia GDDKiA oraz szybkie źródła GOPR, PNGS, awarii i transportu."
     },
     {
       "title": "Interaktywna mapa dróg, zimowe utrzymanie i GPS",
-      "desc": "Warstwy dróg BDOT10k (krajowe, wojewódzkie, powiatowe, gminne i wewnętrzne), granice gmin, parkingi, automatyczne dopasowanie sołtysów Gminy Nowa Ruda oraz pasek GPS z bezpośrednim numerem telefonu do zarządcy."
+      "desc": "Warstwy dróg BDOT10k (krajowe, wojewódzkie, powiatowe, gminne i wewnętrzne), granice gmin, parkingi, automatyczne dopasowanie sołtysów Gminy Nowa Ruda (w tym sołectwa Koszyn) oraz ciągłe śledzenie GPS z bezpośrednim przyciskiem telefonu do zarządcy."
     },
     {
-      "title": "Miejsca i Pomoc",
-      "desc": "Katalog ok 500 miejsc w 14 gminach powiatu oraz numery alarmowe (112, GOPR), komisariaty, szpitale i baza 37 dzielnicowych KPP Kłodzko."
+      "title": "Mapa miejsc i Pomoc",
+      "desc": "Interaktywna mapa i katalog ok. 500 miejsc w 14 gminach powiatu oraz numery alarmowe (112, GOPR), komisariaty, szpitale i baza 37 dzielnicowych KPP Kłodzko."
+    },
+    {
+      "title": "Automatyczna kontrola jakości danych",
+      "desc": "Codzienne sprawdzanie świeżości źródeł i dostępności linków oraz cotygodniowa weryfikacja numerów sołtysów i zarządców dróg."
     }
   ],
   "planned": [
     {
-      "title": "Personalizowane powiadomienia Web Push",
-      "desc": "Alerty na telefon dla wybranych gmin i kategorii (pogoda, rzeki, smog, awarie, drogi, sesje i wydarzenia) z ustawieniem ciszy nocnej."
+      "title": "Skalowanie na kolejne powiaty i personalizowane powiadomienia Web Push",
+      "desc": "Przygotowanie architektury pod kolejne regiony oraz powiadomienia na telefon dla wybranych gmin i kategorii (pogoda, rzeki, smog, awarie, drogi, sesje i wydarzenia) z ustawieniem ciszy nocnej."
     },
     {
-      "title": "Nowy wygląd i prostszy język (w drodze do v2.0.0)",
-      "desc": "Dolne menu z ikonami, czytelne podstrony zamiast długich list, usunięcie urzędowych skrótów, ujednolicenie wyglądu przycisków i kart, temperatury w regionie (GOPR/PNGS) oraz kopia i przywracanie ustawień bez logowania."
+      "title": "Temperatury w górach i lokalne czujniki powietrza",
+      "desc": "Bieżące temperatury z punktów GOPR/PNGS oraz sieć lokalnych czujników powietrza (Atmoterm, ESA NASK, Sensor.Community) uzupełniająca stacje GIOŚ."
     },
     {
-      "title": "Rozwój po v2.0.0: wielojęzyczność, Kurator AI i kolejne powiaty",
-      "desc": "Tłumaczenie aplikacji na języki obce (m.in. EN, CS, DE, UK, SK, FR, HU, LT), streszczenia dokumentów BIP przez AI, Strefy Płatnego Parkowania z cennikami, kolejne gminy na mapie dróg, skórki kolorystyczne oraz widżet na zegarki Garmin."
+      "title": "Nowy wygląd, pulpity i prostszy język (w drodze do v2.0.0)",
+      "desc": "Dolne menu z ikonami, górny pasek skrótów, wygodne pulpity i podstrony zamiast długich list, usunięcie urzędowych skrótów, ujednolicenie stylów oraz kopia i przywracanie ustawień bez logowania."
+    },
+    {
+      "title": "Rozwój po v2.0.0: wielojęzyczność, Kurator AI i kolejne funkcje",
+      "desc": "Tłumaczenie aplikacji na języki obce (m.in. EN, CS, DE, UK, SK), streszczenia dokumentów BIP przez AI, Strefy Płatnego Parkowania z cennikami, kolejne gminy na mapie dróg, skórki kolorystyczne oraz widżet na zegarki Garmin."
     }
   ]
 }
