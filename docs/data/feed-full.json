@@ -1,6 +1,6 @@
 {
-  "ts": 1798200817,
-  "updated_label": "25.12.2026 13:13",
+  "ts": 1798222973,
+  "updated_label": "25.12.2026 19:22",
   "sources": [
     {
       "code": "ES-MNR",
@@ -3086,16 +3086,6 @@
       "cat": "urzad"
     },
     {
-      "id": "BIP-LAD-7976316eb116",
-      "s": "BIP-LAD",
-      "d": "",
-      "iso": "",
-      "t": "SOŁECTWO KONRADÓW",
-      "summary": "",
-      "u": "https://bip.ladek.pl/spis-podmiotow/gmina/solectwa/solectwo-konradow/",
-      "cat": "urzad"
-    },
-    {
       "id": "BIP-LAD-dbddc57248c7",
       "s": "BIP-LAD",
       "d": "",
@@ -3273,6 +3263,16 @@
       "t": "BILANSE",
       "summary": "",
       "u": "https://bip.ladek.pl/spis-podmiotow/gmina/jednostki-organizacyjne/zsp/bilanse-2/",
+      "cat": "urzad"
+    },
+    {
+      "id": "BIP-LAD-bda92a0ecbfc",
+      "s": "BIP-LAD",
+      "d": "",
+      "iso": "",
+      "t": "OŚWIADCZENIA MAJĄTKOWE ZSP",
+      "summary": "",
+      "u": "https://bip.ladek.pl/spis-podmiotow/oswiadczenia-majatkowe-zsp/",
       "cat": "urzad"
     },
     {
