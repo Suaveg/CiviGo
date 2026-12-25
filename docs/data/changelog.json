@@ -86,7 +86,7 @@
     },
     {
       "title": "Rozbudowa mapy i źródeł danych",
-      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, uzupełnienie terminów sesji i komisji dla Radkowa, Międzylesia i Lądka-Zdroju, ujednolicenie interpelacji oraz automatyczna kontrola aktualności telefonów i linków."
+      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, uzupełnienie terminów sesji i komisji dla Radkowa, Międzylesia i Lądka-Zdroju oraz automatyczna kontrola aktualności telefonów i linków."
     },
     {
       "title": "Strefy Płatnego Parkowania na mapie (po v2.0.0)",
@@ -94,7 +94,7 @@
     },
     {
       "title": "Dodatki na później (po v2.0.0)",
-      "desc": "Kolejne gminy na mapie dróg lokalnych, wybór skórek (motywów kolorystycznych), rozbudowany status jakości sygnału GPS oraz lekki widżet z alertami na zegarki Garmin."
+      "desc": "Kolejne gminy na mapie dróg lokalnych, ujednolicenie interpelacji radnych, wybór skórek (motywów kolorystycznych), rozbudowany status jakości sygnału GPS oraz lekki widżet z alertami na zegarki Garmin."
     }
   ]
 }
