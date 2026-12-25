@@ -23,9 +23,9 @@
       "roads": "DW381, DW384, DW385, DW386, DW387, DW388, DW389, DW390, DW392",
       "desc": "Dolnośląska Służba Dróg i Kolei — zarządca i zimowe utrzymanie dróg wojewódzkich (Obwód Ścinawka 24/7: 74 871 53 95).",
       "phone": "74 848 56 48",
-      "url": "https://dsdik.wroc.pl/"
+      "url": "https://dsdik.wroc.pl/",
+      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem",
       "skipVerify": true
-      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem"
     },
     {
       "id": "zdp-klodzko",
@@ -37,9 +37,9 @@
       "roads": "Drogi powiatowe (m.in. 33xxD)",
       "desc": "Zarząd Dróg Powiatowych w Kłodzku — Obwód Drogowy nr 3 w Nowej Rudzie (ul. Młyńska 10, pon.–pt. 7:00–15:00); centrala ZDP Kłodzko: 74 868 01 80.",
       "phone": "74 872 78 12",
-      "url": "https://zdp.bip.klodzko.pl/"
+      "url": "https://zdp.bip.klodzko.pl/",
+      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem",
       "skipVerify": true
-      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem"
     },
     {
       "id": "um-nowa-ruda",
@@ -51,9 +51,9 @@
       "roads": "Ulice gminne Miasta Nowej Rudy",
       "desc": "Zimowe utrzymanie dróg (ZUD) prowadzi NUK. Właścicielem i zarządcą formalnym jest Gmina Miejska Nowa Ruda.",
       "phone": "74 872 23 88",
-      "url": "https://um.nowaruda.pl/"
+      "url": "https://um.nowaruda.pl/",
+      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem",
       "skipVerify": true
-      "verifyNote": "Numer z komunikatu FB — weryfikacja ręczna przed sezonem"
     },
     {
       "id": "gnr",
@@ -65,7 +65,7 @@
       "roads": "Drogi gminne Gminy Wiejskiej Nowa Ruda",
       "desc": "Odśnieżanie dróg gminnych w pierwszej kolejności zgłasza się sołtysowi danej wsi; reklamacje i kontakt z Referatem ITOŚ: 74 872 09 40 (infrastruktura: 74 872 09 41).",
       "phone": "74 872 09 40",
-      "url": "https://gmina.nowaruda.pl/artykul/odsniezanie-dane-kontaktowe-1"
+      "url": "https://gmina.nowaruda.pl/artykul/odsniezanie-dane-kontaktowe-1",
       "verifyUrl": "[https://gmina.nowaruda.pl/artykul/zarzadcy-drog](https://gmina.nowaruda.pl/artykul/zarzadcy-drog)"
     }
   ],
