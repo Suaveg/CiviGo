@@ -1027,12 +1027,14 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
   for (const it of items) {
     const cached = cachedByUrl.get(it.u);
     if (cached) {
+      const cachedIso = cached.iso || parseDateFromText(cached.d)?.iso || "";
+      const curIso = it.iso || parseDateFromText(it.d)?.iso || "";
       if (!hasFullYearDate(it.d) && hasFullYearDate(cached.d)) {
         it.d = cached.d;
-        it.iso = cached.iso || parseDateFromText(cached.d)?.iso || "";
-      } else if (!hasTimePart(it.d) && hasTimePart(cached.d)) {
+        it.iso = cachedIso;
+      } else if (!hasTimePart(it.d) && hasTimePart(cached.d) && (!curIso || cachedIso === curIso)) {
         it.d = cached.d;
-        it.iso = cached.iso || parseDateFromText(cached.d)?.iso || it.iso;
+        it.iso = cachedIso || it.iso;
       }
       if (!it.summary && cached.summary && !looksLikePersonOnly(cached.summary) && !isJunkSummary(cached.summary)) {
         it.summary = cleanSummaryText(decodeHtml(cached.summary));
@@ -1044,7 +1046,9 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
     }
 
     const mode = sourceModeByCode.get(it.s) || "";
-    const needsPdf = mode === "biuletyn_net_kadencja" && !/\.pdf(\?|$)/i.test(it.u || "");
+    const needsPdf =
+      (mode === "biuletyn_net_kadencja" || (mode === "biuletyn_net" && isScheduledMeetingTitle(it.t))) &&
+      !/\.pdf(\?|$)/i.test(it.u || "");
     const needsTime = isScheduledMeetingTitle(it.t) && !hasTimePart(it.d);
     const needsSummary = isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary));
     const needsDate = !hasFullYearDate(it.d);
@@ -1054,7 +1058,12 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
     }
   }
 
-  candidates.sort((a, b) => a.priority - b.priority);
+  candidates.sort((a, b) => {
+    if (a.priority !== b.priority) return a.priority - b.priority;
+    const da = a.it.iso || parseDateFromText(a.it.d)?.iso || parseDateFromText(a.it.t)?.iso || "";
+    const db = b.it.iso || parseDateFromText(b.it.d)?.iso || parseDateFromText(b.it.t)?.iso || "";
+    return db.localeCompare(da);
+  });
 
   const toFetch = [];
   for (const { it } of candidates) {
@@ -1072,6 +1081,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
     }
   }
 
+  let resolvedPdfs = 0;
   const CONCURRENCY = 8;
   for (let i = 0; i < toFetch.length; i += CONCURRENCY) {
     const batch = toFetch.slice(i, i + CONCURRENCY);
@@ -1088,7 +1098,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
           }
 
           const terminDate = isScheduledMeetingTitle(it.t) ? extractMeetingTerminDate(html, it.t) : null;
-          const mDate = terminDate || extractMetryczkaDate(html);
+          const mDate = terminDate || (!hasFullYearDate(it.d) ? extractMetryczkaDate(html) : null);
           if (mDate) {
             it.d = mDate.label;
             it.iso = mDate.iso;
@@ -1098,9 +1108,15 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
           }
 
           const mode = sourceModeByCode.get(it.s) || "";
-          if (mode === "biuletyn_net_kadencja" && !/\.pdf(\?|$)/i.test(it.u || "")) {
+          if (
+            (mode === "biuletyn_net_kadencja" || (mode === "biuletyn_net" && isScheduledMeetingTitle(it.t))) &&
+            !/\.pdf(\?|$)/i.test(it.u || "")
+          ) {
             const pdfUrl = extractDirectPdfUrl(html, it.u);
-            if (pdfUrl) it.u = pdfUrl;
+            if (pdfUrl) {
+              it.u = pdfUrl;
+              resolvedPdfs++;
+            }
           }
 
           if (isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary))) {
@@ -1117,7 +1133,7 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
     );
   }
 
-  console.log(`[INFO] Sprawdzono metryczki/opisy dla ${toFetch.length} podstron`);
+  console.log(`[INFO] Sprawdzono metryczki/opisy dla ${toFetch.length} podstron (bezpośrednie PDF: ${resolvedPdfs})`);
 }
 
 function getItemYear(it) {
@@ -1138,7 +1154,7 @@ function mergeSessionDocs(items) {
   for (const it of items) {
     if (!isScheduledMeetingTitle(it.t) || /komisj/i.test(it.t)) continue;
     const jst = getJstSuffix(it.s);
-    const iso = it.iso || parseDateFromText(it.t)?.iso || parseDateFromText(it.d)?.iso || "";
+    const iso = parseDateFromText(it.t)?.iso || it.iso || parseDateFromText(it.d)?.iso || "";
     if (!jst || !iso) continue;
     const key = `${jst}|${iso}`;
     if (!noticesByKey.has(key)) noticesByKey.set(key, []);
@@ -1153,7 +1169,7 @@ function mergeSessionDocs(items) {
 
     if (isBareSessionDocs) {
       const jst = getJstSuffix(it.s);
-      const iso = it.iso || parseDateFromText(it.t)?.iso || parseDateFromText(it.d)?.iso || "";
+      const iso = parseDateFromText(it.t)?.iso || it.iso || parseDateFromText(it.d)?.iso || "";
       const key = `${jst}|${iso}`;
       const matchedNotices = noticesByKey.get(key);
       if (matchedNotices && matchedNotices.length > 0) {
@@ -1193,7 +1209,8 @@ function buildEvents(items, existingEvents) {
 
     const isoKey = best ? best.iso : (ev.iso || "");
     const urlKey = ev.u || ev.id || `${ev.s}|${title}`;
-    const tdKey = `${ev.s}|${title.toLowerCase()}|${isoKey}`;
+    const jstKey = (String(ev.s || "").toUpperCase().match(/-([A-Z]{2,4})$/)?.[1]) || String(ev.s || "").toUpperCase();
+    const tdKey = `${jstKey}|${title.toLowerCase()}|${isoKey}`;
     if (seen.has(urlKey) || seenTitleDate.has(tdKey)) return;
     seen.add(urlKey);
     seenTitleDate.add(tdKey);
@@ -1255,13 +1272,24 @@ async function main() {
   }
 
   const combinedItems = [];
-  const seenItemKeys = new Set();
+  const itemIdxByKey = new Map();
+  const isDedicatedSessionSource = (code) => /^(SES|ES|KOM)-/i.test(String(code || ""));
 
   for (const [, list] of fetchedBySource) {
     for (const it of list) {
       const key = it.u || it.id;
-      if (seenItemKeys.has(key)) continue;
-      seenItemKeys.add(key);
+      if (itemIdxByKey.has(key)) {
+        const prevIdx = itemIdxByKey.get(key);
+        const prev = combinedItems[prevIdx];
+        if (isDedicatedSessionSource(it.s) && !isDedicatedSessionSource(prev.s)) {
+          combinedItems[prevIdx] = { ...prev, ...it };
+        } else if (!prev.docsUrl && it.docsUrl) {
+          prev.docsUrl = it.docsUrl;
+          if (it.docsLabel) prev.docsLabel = it.docsLabel;
+        }
+        continue;
+      }
+      itemIdxByKey.set(key, combinedItems.length);
       combinedItems.push(it);
     }
   }
@@ -1270,9 +1298,9 @@ async function main() {
     const key = oldIt.u || oldIt.id;
     if (!activeSourceCodes.has(oldIt.s)) continue;
     if (!hasFullYearDate(oldIt.d)) continue;
-    if (seenItemKeys.has(key) || isJunkTitle(oldIt.t)) continue;
+    if (itemIdxByKey.has(key) || isJunkTitle(oldIt.t)) continue;
     if (!fetchedBySource.has(oldIt.s)) {
-      seenItemKeys.add(key);
+      itemIdxByKey.set(key, combinedItems.length);
       combinedItems.push({
         ...oldIt,
         id: oldIt.u ? makeItemId(oldIt.s, oldIt.u) : oldIt.id,
