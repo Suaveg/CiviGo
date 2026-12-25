@@ -2989,15 +2989,24 @@ function registerServiceWorker() {
     return (window.APP_META && window.APP_META.version) || document.querySelector(".version-badge")?.textContent?.trim() || "";
   }
 
-  function getActiveJst() {
+  function getPrefs() {
     try {
-      const mode = localStorage.getItem("viewMode") || "resident";
-      const key = mode === "tourist" ? "selectedJstTourist" : "selectedJstResident";
-      const arr = JSON.parse(localStorage.getItem(key) || localStorage.getItem("selectedJst") || "[]");
-      return Array.isArray(arr) ? arr.join(",") : "";
+      return JSON.parse(localStorage.getItem("localwatch_prefs_v1") || "{}") || {};
     } catch {
-      return "";
+      return {};
     }
+  }
+
+  function getViewMode() {
+    const prefs = getPrefs();
+    return prefs.activeView === "tourist" ? "tourist" : "resident";
+  }
+
+  function getActiveJst() {
+    const prefs = getPrefs();
+    const mode = getViewMode();
+    const arr = prefs?.[mode]?.jst;
+    return Array.isArray(arr) ? arr.join(",") : "";
   }
 
   function lwTrack(eventName, extra = {}) {
@@ -3005,7 +3014,7 @@ function registerServiceWorker() {
       queue.push({
         ts: Date.now(),
         e: eventName,
-        vm: extra.vm || localStorage.getItem("viewMode") || "resident",
+        vm: extra.vm || getViewMode(),
         tab: extra.tab || null,
         jst: extra.jst !== undefined ? extra.jst : getActiveJst(),
         meta: extra.meta || null
