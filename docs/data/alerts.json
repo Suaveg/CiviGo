@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:06:18.712Z",
+  "updatedAt": "2026-12-25T07:58:52.807Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 10,
-        "pm25": 8,
+        "pm10": 6,
+        "pm25": 5,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-25 01:00:00",
+        "measuredAt": "2026-12-25 08:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 15,
-        "pm25": 13,
-        "index": "Dobry",
-        "measuredAt": "2026-12-25 01:00:00",
+        "pm10": 8,
+        "pm25": 6,
+        "index": "Bardzo dobry",
+        "measuredAt": "2026-12-25 08:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 9,
-        "pm25": 8,
+        "pm10": 6,
+        "pm25": 6,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-25 01:00:00",
+        "measuredAt": "2026-12-25 08:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -49,90 +49,54 @@
         "id": "150160110",
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
-        "waterLevelCm": 131,
-        "measuredAt": "2026-12-25 00:20:00"
+        "waterLevelCm": 132,
+        "measuredAt": "2026-12-25 07:20:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 114,
-        "measuredAt": "2026-12-25 00:20:00"
+        "waterLevelCm": 111,
+        "measuredAt": "2026-12-25 07:20:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
-        "waterLevelCm": 118,
-        "measuredAt": "2026-12-25 00:30:00"
+        "waterLevelCm": 117,
+        "measuredAt": "2026-12-25 07:20:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 126,
-        "measuredAt": "2026-12-25 00:20:00"
+        "waterLevelCm": 125,
+        "measuredAt": "2026-12-25 07:20:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
-        "waterLevelCm": 46,
-        "measuredAt": "2026-12-25 00:20:00"
+        "waterLevelCm": 47,
+        "measuredAt": "2026-12-25 07:20:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
-        "waterLevelCm": 90,
-        "measuredAt": "2026-12-25 00:20:00"
+        "waterLevelCm": 89,
+        "measuredAt": "2026-12-25 07:20:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 73,
-        "measuredAt": "2026-12-25 00:20:00"
+        "waterLevelCm": 69,
+        "measuredAt": "2026-12-25 07:20:00"
       }
     ]
   },
   "alerts": [
-    {
-      "id": "gddkia-dk33-u-roztoki-roboty-drogowe-40-s",
-      "category": "roads",
-      "severity": "warn",
-      "scope": [
-        "ALL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "GDDKiA DK33: utrudnienie na drodze krajowej",
-      "summary": "U • Roztoki • Roboty drogowe • 40 sygnalizacja świetlna ruch wahadłowy • 13.07.2026 godz. 13:30 • 15.09.2027 godz. 15:00 • -->",
-      "source": "GDDKiA",
-      "url": "https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien",
-      "publishedAt": "2026-07-13T12:00:00.000Z",
-      "expiresAt": "2027-09-15T12:00:00.000Z"
-    },
-    {
-      "id": "gddkia-dk8-u-m-mleczna-inne-50-11-08",
-      "category": "roads",
-      "severity": "warn",
-      "scope": [
-        "ALL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "GDDKiA DK8: utrudnienie na drodze krajowej",
-      "summary": "U • m. Mleczna • Inne • 50 • 11.08.2025 godz. 07:00 • 31.12.2026 godz. 15:00 • -->",
-      "source": "GDDKiA",
-      "url": "https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien",
-      "publishedAt": "2025-08-11T12:00:00.000Z",
-      "expiresAt": "2026-12-31T12:00:00.000Z"
-    },
     {
       "id": "wzk-przerwy-w-dostawie-wody",
       "category": "media",
@@ -149,26 +113,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-25T01:06:17.279Z",
-      "expiresAt": "2026-12-26T01:06:17.279Z"
-    },
-    {
-      "id": "kd-d92-za-utrudnienia-przepraszamy-zak-ocenia-ruchu",
-      "category": "transport",
-      "severity": "warn",
-      "scope": [
-        "ALL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (D92): utrudnienia w ruchu",
-      "summary": "Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-25T01:06:18.650Z",
-      "expiresAt": "2026-12-25T05:06:18.650Z"
+      "publishedAt": "2026-12-25T07:58:32.433Z",
+      "expiresAt": "2026-12-26T07:58:32.433Z"
     },
     {
       "id": "gopr-sudety-2026-12-25",
@@ -182,11 +128,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -1,2 °C • Międzygórze: 2,8 °C • Karłów: 1,4 °C • Sokolec: 2 °C",
+      "summary": "Śnieżnik: -1,2 °C • Międzygórze: 2,4 °C • Karłów: 1,4 °C • Sokolec: 0,9 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-25T01:06:14.956Z",
-      "expiresAt": "2026-12-25T07:06:14.956Z"
+      "publishedAt": "2026-12-25T07:58:31.759Z",
+      "expiresAt": "2026-12-25T13:58:31.759Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -203,8 +149,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-25T01:06:14.898Z",
-      "expiresAt": "2026-12-26T01:06:14.900Z"
+      "publishedAt": "2026-12-25T07:58:32.182Z",
+      "expiresAt": "2026-12-26T07:58:32.182Z"
     }
   ],
   "quickLinks": [
