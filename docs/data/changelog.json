@@ -1,15 +1,25 @@
 {
   "updatedAt": "2026-12-25",
   "latest": {
-    "version": "1.3.9",
+    "version": "1.4.0 Beta",
     "date": "25.12.2026",
     "highlights": [
-      "Automatyczne pobieranie sesji i komisji z 6 gmin korzystających z eSesji (Nowa Ruda m. i gm., Bystrzyca Kłodzka, Duszniki-Zdrój, Polanica-Zdrój, Stronie Śląskie).",
-      "Podpięte kanały RSS sesji i komisji dla Gminy Kłodzko oraz kalendarz posiedzeń dla Lewina Kłodzkiego (System Rada) — komplet 15/15 samorządów w powiecie zwraca aktualne dane.",
-      "Poprawione kodowanie polskich znaków i odfiltrowanie technicznych linków nawigacyjnych w aktualnościach z BIP i eSesji."
+      "Dodano automatyczne pobieranie terminów sesji i komisji dla Radkowa, Międzylesia oraz Lądka-Zdroju — komplet 15/15 jednostek Powiatu Kłodzkiego w Kalendarzu.",
+      "Radków: bezpośrednie linki do plików PDF z zawiadomieniami oraz scalenie projektów uchwał w jednej karcie („Zawiadomienie (PDF)” + „Druki na sesję”) — także w eksporcie .ics.",
+      "Odporność na kolejne lata i kadencje: automatyczne wykrywanie najnowszej kadencji w BIP Radków oraz bieżącego roku posiedzeń w Międzylesiu.",
+      "Drobne porządki w aktualnościach BIP (odfiltrowanie linków z paska cookies i usunięcie duplikatów sesji)."
     ]
-  },
+  }
   "previous": [
+    {
+      "version": "1.3.9",
+      "date": "25.12.2026",
+      "highlights": [
+        "Automatyczne pobieranie sesji i komisji z 6 gmin korzystających z eSesji (Nowa Ruda m. i gm., Bystrzyca Kłodzka, Duszniki-Zdrój, Polanica-Zdrój, Stronie Śląskie).",
+        "Podpięte kanały RSS sesji i komisji dla Gminy Kłodzko oraz kalendarz posiedzeń dla Lewina Kłodzkiego (System Rada) — komplet 15/15 samorządów w powiecie zwraca aktualne dane.",
+        "Poprawione kodowanie polskich znaków i odfiltrowanie technicznych linków nawigacyjnych w aktualnościach z BIP i eSesji."
+      ]
+    },
     {
       "version": "1.3.8",
       "date": "24.12.2026",
