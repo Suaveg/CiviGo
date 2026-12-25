@@ -1682,7 +1682,7 @@ function renderPlacesMap(filtered) {
   if (!allowed.length) return;
 
   if (!placesMap) {
-    placesMap = L.map(mapEl, { zoomControl: true }).setView([50.42, 16.56], 10);
+    placesMap = L.map(mapEl, { zoomControl: true, preferCanvas: true }).setView([50.42, 16.56], 10);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: "&copy; OpenStreetMap"
@@ -1700,7 +1700,7 @@ function renderPlacesMap(filtered) {
     if (typeof p.lat !== "number" || typeof p.lng !== "number") continue;
     const color = PLACE_CAT_COLORS[p.category] || "#0284c7";
     const safeMap = sanitizeUrl(p.mapUrl || "");
-    const safeUrl = sanitizeUrl(p.url || "");
+    const safeUrl = p.tier === "basic" ? "" : sanitizeUrl(p.url || "");
     const jstName = getJstMeta(mapCodeToJst(p.jst)).short;
 
     const marker = L.circleMarker([p.lat, p.lng], {
@@ -1774,7 +1774,7 @@ function renderTouristPlaces() {
       listEl.innerHTML = filtered
         .map((p) => {
           const safeMapUrl = sanitizeUrl(p.mapUrl || "");
-          const safeUrl = sanitizeUrl(p.url || "");
+          const safeUrl = p.tier === "basic" ? "" : sanitizeUrl(p.url || "");
           const jstName = getJstMeta(mapCodeToJst(p.jst)).name;
           const links = [
             safeMapUrl
