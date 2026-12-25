@@ -2954,3 +2954,104 @@ function registerServiceWorker() {
   if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
   render();
 })();
+/* === TELEMETRIA PRYWATNOŚCIOWA (#8.4) === */
+(function initLocalWatchTelemetry() {
+  const API_COLLECT = "https://localwatch-api.suaveg12.workers.dev/collect";
+  const host = location.hostname || "";
+  const isDev = host.includes("pages.dev") || host === "localhost" || host === "127.0.0.1";
+  const envName = isDev ? "dev" : "prod";
+
+  // Oznaczenie TEST na środowisku dev
+  if (isDev) {
+    const badge = document.querySelector(".beta-badge, .badge");
+    if (badge) {
+      badge.textContent = "TEST";
+      badge.style.background = "#d97706";
+      badge.style.color = "#fff";
+    }
+  }
+
+  // Anonimowy losowy identyfikator urządzenia w localStorage (bez cookies i danych osobowych)
+  let cid = "";
+  try {
+    cid = localStorage.getItem("lw_cid_v1") || "";
+    if (!cid) {
+      cid = (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36));
+      localStorage.setItem("lw_cid_v1", cid);
+    }
+  } catch {
+    cid = "anon-" + Math.random().toString(36).slice(2, 10);
+  }
+
+  const queue = [];
+
+  function getAppVersion() {
+    return (window.APP_META && window.APP_META.version) || document.querySelector(".version-badge")?.textContent?.trim() || "";
+  }
+
+  function getActiveJst() {
+    try {
+      const mode = localStorage.getItem("viewMode") || "resident";
+      const key = mode === "tourist" ? "selectedJstTourist" : "selectedJstResident";
+      const arr = JSON.parse(localStorage.getItem(key) || localStorage.getItem("selectedJst") || "[]");
+      return Array.isArray(arr) ? arr.join(",") : "";
+    } catch {
+      return "";
+    }
+  }
+
+  function lwTrack(eventName, extra = {}) {
+    try {
+      queue.push({
+        ts: Date.now(),
+        e: eventName,
+        vm: extra.vm || localStorage.getItem("viewMode") || "resident",
+        tab: extra.tab || null,
+        jst: extra.jst !== undefined ? extra.jst : getActiveJst(),
+        meta: extra.meta || null
+      });
+      if (queue.length >= 10) flush();
+    } catch {}
+  }
+
+  function flush() {
+    if (!queue.length) return;
+    const payload = JSON.stringify({
+      env: envName,
+      cid,
+      v: getAppVersion(),
+      events: queue.splice(0, 50)
+    });
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API_COLLECT, new Blob([payload], { type: "text/plain" }));
+      } else {
+        fetch(API_COLLECT, { method: "POST", body: payload, keepalive: true }).catch(() => {});
+      }
+    } catch {}
+  }
+
+  window.lwTrack = lwTrack;
+
+  // Zdarzenie startowe
+  lwTrack("app_open");
+
+  // Automatyczne łapanie kliknięć w dolne zakładki i przełącznik trybu
+  document.addEventListener("click", (ev) => {
+    const tabBtn = ev.target.closest("[data-tab]");
+    if (tabBtn) lwTrack("tab_view", { tab: tabBtn.dataset.tab });
+
+    const modeBtn = ev.target.closest("[data-mode]");
+    if (modeBtn) lwTrack("mode_change", { vm: modeBtn.dataset.mode });
+  });
+
+  window.addEventListener("appinstalled", () => {
+    lwTrack("pwa_install");
+    flush();
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flush();
+  });
+  window.addEventListener("pagehide", flush);
+})();
