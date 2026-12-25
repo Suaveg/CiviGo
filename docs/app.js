@@ -55,6 +55,51 @@ const TABS_BY_VIEW = {
 const TOURIST_KEYWORDS_REGEX =
   /(alarm|syren|przekroczeni|pm10|pm2[.,]5|smog|powietrz|ostrze[żz]en|zagro[żz]en|pow[oó]d[źz]|podtopien|wichur|wiatr|burz|utrudnien|zamkni[eę]t|wy[łl][aą]czon|objazd|remont\s+drog|parking|awari|przerw[ay]?\s+w\s+dostaw|k[aą]pielisk|basen|szlak|tras|turyst|festyn|koncert|imprez|wydarzen|muzeum|zabytek|kolej|poci[aą]g|autobus|komunikacj|feri|wakacj)/i;
 
+const NEWS_CATEGORIES = [
+  { id: "sesje", label: "Sesje i komisje", short: "Sesje" },
+  { id: "akty", label: "Uchwały i zarządzenia", short: "Akty" },
+  { id: "nieruchomosci", label: "Nieruchomości i przetargi", short: "Nieruchomości" },
+  { id: "srodowisko", label: "Środowisko i inwestycje", short: "Środowisko" },
+  { id: "urzad", label: "Urząd, praca i konkursy", short: "Urząd" }
+];
+const ALL_NEWS_CAT_IDS = NEWS_CATEGORIES.map((c) => c.id);
+const NEWS_CAT_BY_ID = Object.fromEntries(NEWS_CATEGORIES.map((c) => [c.id, c]));
+
+function getItemCategory(it) {
+  const existing = String(it?.cat || "").toLowerCase();
+  if (NEWS_CAT_BY_ID[existing]) return existing;
+  const s = String(it?.s || "").toUpperCase();
+  const t = getItemTitle(it);
+  const sum = String(it?.summary || "");
+  const u = getItemUrl(it);
+  const text = `${t} ${sum}`;
+
+  if (isScheduledMeetingTitle(t) || /^(SES|ES|KOM)-/.test(s) || /\b(sesj[ai]|posiedzeni[ae]\s+komisji|porz[aą]dek\s+obrad)\b/i.test(t)) {
+    return "sesje";
+  }
+  if (/\b(nieruchomo[śs][ćc]|dzia[łl]k[ai]|przetarg|dzier[żz]aw|zbyci[ae]|sprzeda[żz]|wynaj[ęe]ci|lokal\s+mieszkaln|warunk[oó]w\s+zabudowy|planu\s+zagospodarowania|mpzp|rokowani|zam[oó]wie[ńn]\s+publicznych)\b/i.test(text)) {
+    return "nieruchomosci";
+  }
+  if (/\b(rdo[śs]|woo[śs]|[śs]rodowisk|wodnoprawn|wody\s+polskie|odpad[oó]w|azbest|powietrz|pm10|przeciwpowodzi|pow[oó]d[źz]|budow[ay]|wiadukt|drog[ai]|fotowoltaicz|konsultacj[ei]\s+spo[łl]eczn|rewitalizacj|taryf[ay].*wod|p[oó]l\s+elektromagnetycznych|k[aą]pielisk)\b/i.test(text)) {
+    return "srodowisko";
+  }
+  if (/\b(uchwa[łl][yaę]|zarz[aą]dzeni[ae]|opinia\s+rio|bud[żz]et|wieloletniej\s+prognozy\s+finansowej|postanowieni[ae]|statut)\b/i.test(text) || /\/(uchwala|zarzadzenie)\//i.test(u)) {
+    return "akty";
+  }
+  return "urzad";
+}
+
+function getEnabledCategoriesForJst(jstId) {
+  const map = state?.resident?.categoriesByJst;
+  if (!map || !Array.isArray(map[jstId])) return ALL_NEWS_CAT_IDS.slice();
+  return map[jstId].filter((id) => Boolean(NEWS_CAT_BY_ID[id]));
+}
+
+function isCategoryEnabledForJst(jstId, catId) {
+  return getEnabledCategoriesForJst(jstId).includes(catId);
+}
+
+
 const DEFAULT_EMERGENCY_CONTACTS = [
   {
     name: "Numer alarmowy 112",
@@ -79,7 +124,7 @@ const DEFAULT_EMERGENCY_CONTACTS = [
 function createDefaultState() {
   return {
     activeView: "resident",
-    resident: { jst: ["MNR", "PKL"] },
+    resident: { jst: ["MNR", "PKL"], categoriesByJst: {} },
     tourist: { jst: ["MNR"] }
   };
 }
@@ -110,9 +155,19 @@ function mergeState(raw) {
     turJst = [turRaw.currentJst];
   }
 
+  const rawCatMap = resRaw.categoriesByJst && typeof resRaw.categoriesByJst === "object"
+    ? resRaw.categoriesByJst
+    : {};
+  const categoriesByJst = {};
+  for (const [k, v] of Object.entries(rawCatMap)) {
+    if (typeof k === "string" && Array.isArray(v)) {
+      categoriesByJst[k] = uniqueIds(v).filter((id) => Boolean(NEWS_CAT_BY_ID[id]));
+    }
+  }
+
   return {
     activeView,
-    resident: { jst: resJst },
+    resident: { jst: resJst, categoriesByJst },
     tourist: { jst: turJst }
   };
 }
@@ -167,6 +222,7 @@ let culturalEventsData = [];
 let changelogData = null;
 
 let activeNewsJstFilter = "ALL";
+let activeNewsCatFilter = "ALL";
 let activeCalendarFilter = "ALL";
 let activePlaceCategory = "ALL";
 let searchQuery = "";
@@ -719,13 +775,16 @@ function getResidentBaseItems() {
   return feedData.items.filter((item) => {
     const jstId = mapSourceToJst(item);
     if (!allowed.includes(jstId)) return false;
+    const catId = getItemCategory(item);
+    if (!isCategoryEnabledForJst(jstId, catId)) return false;
     const jstName = getJstMeta(jstId).name || "";
-    const text = `${getItemTitle(item)} ${item.summary || ""} ${jstName}`.toLowerCase();
+    const catLabel = NEWS_CAT_BY_ID[catId]?.label || "";
+    const text = `${getItemTitle(item)} ${item.summary || ""} ${jstName} ${catLabel}`.toLowerCase();
     return !q || text.includes(q);
   });
 }
 
-function getResidentFilteredItems() {
+function getResidentFilteredByJst() {
   const allowed = getActiveJst();
   if (!allowed.length) return [];
   if (activeNewsJstFilter !== "ALL" && !allowed.includes(activeNewsJstFilter)) {
@@ -734,6 +793,12 @@ function getResidentFilteredItems() {
   const base = getResidentBaseItems();
   if (activeNewsJstFilter === "ALL") return base;
   return base.filter((item) => mapSourceToJst(item) === activeNewsJstFilter);
+}
+
+function getResidentFilteredItems() {
+  const byJst = getResidentFilteredByJst();
+  if (activeNewsCatFilter === "ALL") return byJst;
+  return byJst.filter((item) => getItemCategory(item) === activeNewsCatFilter);
 }
 
 function getTouristKeywordNotices() {
@@ -1272,6 +1337,47 @@ function renderNewsJstChips(allowed, baseItems) {
   ].join("");
 }
 
+function ensureNewsCatChipsContainer() {
+  let wrap = document.getElementById("newsCatChips");
+  if (wrap) return wrap;
+  const jstWrap = document.getElementById("newsJstChips");
+  if (!jstWrap || !jstWrap.parentNode) return null;
+  wrap = document.createElement("div");
+  wrap.id = "newsCatChips";
+  wrap.className = "chip-row news-cat-chips";
+  jstWrap.insertAdjacentElement("afterend", wrap);
+  wrap.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-cat-filter]");
+    if (!chip) return;
+    activeNewsCatFilter = chip.dataset.catFilter || "ALL";
+    renderNews();
+  });
+  return wrap;
+}
+
+function renderNewsCatChips(byJstItems) {
+  const wrap = ensureNewsCatChipsContainer();
+  if (!wrap) return;
+  if (!byJstItems.length && activeNewsCatFilter === "ALL") {
+    wrap.innerHTML = "";
+    return;
+  }
+
+  const counts = {};
+  for (const it of byJstItems) {
+    const c = getItemCategory(it);
+    counts[c] = (counts[c] || 0) + 1;
+  }
+
+  wrap.innerHTML = [
+    `<button type="button" class="chip cat-chip ${activeNewsCatFilter === "ALL" ? "active" : ""}" data-cat-filter="ALL">Wszystkie działy (${byJstItems.length})</button>`,
+    ...NEWS_CATEGORIES.map((c) => {
+      const cnt = counts[c.id] || 0;
+      return `<button type="button" class="chip cat-chip ${activeNewsCatFilter === c.id ? "active" : ""}" data-cat-filter="${escapeHtml(c.id)}">${escapeHtml(c.label)} (${cnt})</button>`;
+    })
+  ].join("");
+}
+
 function renderNews() {
   renderResidentAlertStrip();
   renderNextMeetingCard();
@@ -1283,30 +1389,35 @@ function renderNews() {
 
   if (!allowed.length) {
     renderNewsJstChips([], []);
+    renderNewsCatChips([]);
     if (listEl) listEl.innerHTML = renderNoJstNotice();
     return;
   }
 
   const baseItems = getResidentBaseItems();
   renderNewsJstChips(allowed, baseItems);
+  const byJstItems = getResidentFilteredByJst();
+  renderNewsCatChips(byJstItems);
   if (!listEl) return;
 
   const items = getResidentFilteredItems().slice(0, 60);
   if (!items.length) {
-    listEl.innerHTML = `<div class="notice">Brak wpisów dla wybranych gmin i filtrów.</div>`;
+    listEl.innerHTML = `<div class="notice">Brak wpisów dla wybranych gmin, działów i filtrów. Sprawdź ustawienia działów w ⚙️.</div>`;
     return;
   }
 
   listEl.innerHTML = items
     .map((it) => {
-      const safeUrl = getItemUrl(it);
       const jstName = getJstMeta(mapSourceToJst(it)).name;
+      const catId = getItemCategory(it);
+      const catLabel = NEWS_CAT_BY_ID[catId]?.short || "";
       const pubDate = getItemDate(it);
       const summary = String(it.summary || "").trim();
       return `
         <article class="item-card">
           <div class="item-meta">
             <span class="badge">${escapeHtml(jstName)}</span>
+            ${catLabel ? `<span class="badge badge-cat">${escapeHtml(catLabel)}</span>` : ""}
             ${pubDate ? `<span>${escapeHtml(pubDate)}</span>` : ""}
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(it))}</h3>
@@ -2392,6 +2503,73 @@ function renderConfig() {
     syncViewButtons();
     render();
   });
+
+  if (isResident && selected.length > 0) {
+    const catSection = document.createElement("div");
+    catSection.className = "config-cat-section";
+    catSection.innerHTML = `
+      <details>
+        <summary class="config-cat-summary">
+          Działy Aktualności dla wybranych gmin (${selected.length})
+        </summary>
+        <p class="section-sub" style="margin:8px 0 10px">
+          Wybierz, które działy mają się wyświetlać w Aktualnościach dla każdej zaznaczonej miejscowości. Domyślnie włączone są wszystkie 5 działów.
+        </p>
+        <div class="btn-row" style="margin:0 0 10px">
+          <button type="button" id="btnCatAllReset" class="btn sm secondary">Włącz wszystkie działy</button>
+        </div>
+        <div class="config-cat-list">
+          ${selected
+            .map((jstId) => {
+              const jstName = getJstMeta(jstId).name || jstId;
+              const enabled = getEnabledCategoriesForJst(jstId);
+              return `
+                <div class="config-cat-row">
+                  <div class="config-cat-jst">${escapeHtml(jstName)}</div>
+                  <div class="config-cat-chips">
+                    ${NEWS_CATEGORIES.map((c) => {
+                      const on = enabled.includes(c.id);
+                      return `<button type="button" class="config-cat-chip ${on ? "active" : ""}" data-cfg-jst="${escapeHtml(jstId)}" data-cfg-cat="${escapeHtml(c.id)}" aria-pressed="${on ? "true" : "false"}">${escapeHtml(c.short)}</button>`;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </details>
+    `;
+    wrap.appendChild(catSection);
+
+    catSection.querySelector("#btnCatAllReset")?.addEventListener("click", () => {
+      state.resident.categoriesByJst = {};
+      saveState();
+      render();
+    });
+
+    catSection.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cfg-jst][data-cfg-cat]");
+      if (!btn) return;
+      const jstId = btn.dataset.cfgJst;
+      const catId = btn.dataset.cfgCat;
+      if (!state.resident.categoriesByJst) state.resident.categoriesByJst = {};
+      const current = new Set(getEnabledCategoriesForJst(jstId));
+      if (current.has(catId)) {
+        current.delete(catId);
+      } else {
+        current.add(catId);
+      }
+      if (current.size === ALL_NEWS_CAT_IDS.length) {
+        delete state.resident.categoriesByJst[jstId];
+      } else {
+        state.resident.categoriesByJst[jstId] = Array.from(current);
+      }
+      saveState();
+      btn.classList.toggle("active", current.has(catId));
+      btn.setAttribute("aria-pressed", current.has(catId) ? "true" : "false");
+      renderNews();
+    });
+  }
 }
 
 function renderInfoChangelog() {
@@ -2535,96 +2713,4 @@ function bindEvents() {
     switchTab(currentTab === "config" ? lastMainTab : "config");
   });
   document.getElementById("btnQuickJst")?.addEventListener("click", () => switchTab("config"));
-  document.getElementById("btnCloseConfig")?.addEventListener("click", () => switchTab(lastMainTab));
-  document.getElementById("btnInfo")?.addEventListener("click", () => {
-    switchTab(currentTab === "info" ? lastMainTab : "info");
-  });
-
-  document.getElementById("bottomNav")?.addEventListener("click", (e) => {
-    const btn = e.target.closest("button[data-tab]");
-    if (!btn) return;
-    switchTab(btn.dataset.tab);
-  });
-
-  document.querySelector("main")?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-open-config]")) {
-      switchTab("config");
-      return;
-    }
-    const icsBtn = e.target.closest("[data-ics-key]");
-    if (icsBtn) {
-      const ev = icsEventMap.get(icsBtn.dataset.icsKey);
-      if (ev) addEventToCalendar(ev);
-    }
-  });
-
-  document.getElementById("btnShareInfo")?.addEventListener("click", shareApp);
-  document.getElementById("btnTestAlert")?.addEventListener("click", testLocalAlert);
-  document.getElementById("btnExportIcs")?.remove();
-
-  document.getElementById("searchInput")?.addEventListener("input", (e) => {
-    searchQuery = e.target.value || "";
-    renderNews();
-  });
-
-  document.getElementById("newsJstChips")?.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-jst-filter]");
-    if (!chip) return;
-    activeNewsJstFilter = chip.dataset.jstFilter || "ALL";
-    renderNews();
-  });
-
-  document.getElementById("calendarTypeChips")?.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-cal-filter]");
-    if (!chip) return;
-    activeCalendarFilter = chip.dataset.calFilter || "ALL";
-    renderCalendar();
-  });
-
-  document.getElementById("placesCatChips")?.addEventListener("click", (e) => {
-    const chip = e.target.closest("[data-place-cat]");
-    if (!chip) return;
-    activePlaceCategory = chip.dataset.placeCat || "ALL";
-    renderTouristPlaces();
-  });
-
-  document.getElementById("roadsLayerChips")?.addEventListener("click", (e) => {
-    if (e.target.closest("[data-road-locate]")) {
-      toggleUserLocationOnMap();
-      return;
-    }
-    const chip = e.target.closest("[data-road-layer]");
-    if (!chip) return;
-    const key = chip.dataset.roadLayer;
-    activeRoadLayers[key] = !activeRoadLayers[key];
-    chip.classList.toggle("active", activeRoadLayers[key]);
-    renderRoadsMap();
-  });
-
-  document.getElementById("btnTheme")?.addEventListener("click", toggleTheme);
-
-  document.getElementById("btnRefresh")?.addEventListener("click", forceAppUpdate);
-}
-
-function registerServiceWorker() {
-  if (!("serviceWorker" in navigator)) return;
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
-  });
-}
-
-(async function init() {
-  let savedTheme = "light";
-  try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || "light"; } catch {}
-  applyTheme(savedTheme);
-  bindEvents();
-  registerServiceWorker();
-
-  switchTab(currentTab);
-  render();
-  setStatus(`Gotowe (${APP_VERSION})`);
-
-  await Promise.allSettled([loadConfig(), loadFeed(), loadOptionalDatasets()]);
-  if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
-  render();
-})();
+  document.getElementById("btnCloseConfig")?.addEventListener("click
