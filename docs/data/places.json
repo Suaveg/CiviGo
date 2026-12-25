@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-25",
   "places": [
     {
       "id": "mnr-kopalnia",
@@ -10,7 +10,9 @@
       "desc": "Zabytkowe wyrobiska kopalni węgla kamiennego, Muzeum Górnictwa i przejazd podziemną kolejką.",
       "address": "ul. Obozowa 4, Nowa Ruda",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dawna+Kopalnia+Nowa+Ruda+Obozowa+4",
-      "url": "https://kopalnia-muzeum.pl/"
+      "url": "https://kopalnia-muzeum.pl/",
+      "lat": 50.5736,
+      "lng": 16.5094
     },
     {
       "id": "mnr-gora-anny",
@@ -21,7 +23,9 @@
       "desc": "Kamienna wieża widokowa (647 m n.p.m.) z panoramą Nowej Rudy, Gór Sowich i Gór Stołowych.",
       "address": "Góra Świętej Anny, Nowa Ruda",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wieza+widokowa+Gora+Swietej+Anny+Nowa+Ruda",
-      "url": ""
+      "url": "",
+      "lat": 50.5733,
+      "lng": 16.5264
     },
     {
       "id": "mnr-singletrack",
@@ -32,7 +36,9 @@
       "desc": "Górskie ścieżki rowerowe MTB wokół Góry Świętej Anny i Krępca (część sieci Singletrack Glacensis).",
       "address": "Nowa Ruda / Góra Świętej Anny",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Singletrack+Glacensis+Petla+Nowa+Ruda",
-      "url": "https://singletrackglacensis.com/"
+      "url": "https://singletrackglacensis.com/",
+      "lat": 50.5745,
+      "lng": 16.522
     },
     {
       "id": "mnr-mok",
@@ -43,9 +49,10 @@
       "desc": "Główne centrum wydarzeń kulturalnych, koncertów, spektakli i seansów kinowych w mieście.",
       "address": "ul. Strzelecka 2a, Nowa Ruda",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Miejski+Osrodek+Kultury+Nowa+Ruda+Strzelecka+2a",
-      "url": "https://mok.nowaruda.pl/"
+      "url": "https://mok.nowaruda.pl/",
+      "lat": 50.5788,
+      "lng": 16.5036
     },
-
     {
       "id": "gnr-bozkow",
       "jst": "GNR",
@@ -55,7 +62,9 @@
       "desc": "Rozległy zespół pałacowo-parkowy dawnej rezydencji rodziny von Magnis.",
       "address": "Bożków, gm. Nowa Ruda",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Palac+w+Bozkowie",
-      "url": ""
+      "url": "",
+      "lat": 50.5146,
+      "lng": 16.5718
     },
     {
       "id": "gnr-molke",
@@ -66,7 +75,9 @@
       "desc": "Obiekt historyczny na terenie dawnej fabryki amunicji i kompleksu z okresu II wojny światowej.",
       "address": "ul. Fabryczna, Ludwikowice Kłodzkie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Muzeum+Molke+Ludwikowice+Klodzkie",
-      "url": ""
+      "url": "",
+      "lat": 50.6258,
+      "lng": 16.4735
     },
     {
       "id": "gnr-zygmuntowka",
@@ -77,7 +88,9 @@
       "desc": "Górskie schronisko na Przełęczy Jugowskiej — baza wypadowa na Kalenicę i Wielką Sowę.",
       "address": "Przełęcz Jugowska, Jugów",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schronisko+PTTK+Zygmuntowka+Jugow",
-      "url": ""
+      "url": "",
+      "lat": 50.6544,
+      "lng": 16.5247
     },
     {
       "id": "gnr-orzel",
@@ -88,9 +101,10 @@
       "desc": "Schronisko w Górach Sowich nad Przełęczą Sokolą, przy szlakach pieszych, biegowych i rowerowych.",
       "address": "Sokolec, gm. Nowa Ruda",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schronisko+PTTK+Orzel+Sokolec",
-      "url": ""
+      "url": "",
+      "lat": 50.6632,
+      "lng": 16.4754
     },
-
     {
       "id": "rad-szczeliniec",
       "jst": "RAD",
@@ -100,7 +114,9 @@
       "desc": "Najwyższy szczyt Gór Stołowych (919 m n.p.m.) ze skalnym labiryntem i tarasami widokowymi.",
       "address": "Karłów, gm. Radków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Szczeliniec+Wielki+Karlow",
-      "url": "https://pngs.gov.pl/"
+      "url": "https://pngs.gov.pl/",
+      "lat": 50.4847,
+      "lng": 16.3408
     },
     {
       "id": "rad-wambierzyce",
@@ -111,7 +127,9 @@
       "desc": "Monumentalna barokowa bazylika z kalwarią oraz zabytkową ruchomą szopką.",
       "address": "pl. Najświętszej Marii Panny, Wambierzyce",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bazylika+w+Wambierzycach",
-      "url": ""
+      "url": "",
+      "lat": 50.491,
+      "lng": 16.4534
     },
     {
       "id": "rad-zalew",
@@ -122,7 +140,9 @@
       "desc": "Zbiornik rekreacyjny u podnóża Gór Stołowych z kąpieliskiem, pomostem i zapleczem wypoczynkowym.",
       "address": "ul. Jagiellońska, Radków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Zalew+Radkowski+Radkow",
-      "url": ""
+      "url": "",
+      "lat": 50.5015,
+      "lng": 16.3822
     },
     {
       "id": "rad-schronisko",
@@ -133,9 +153,10 @@
       "desc": "Historyczne schronisko górskie na szczycie Szczelińca Wielkiego z tarasem widokowym.",
       "address": "Karłów, gm. Radków",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schronisko+PTTK+Na+Szczelincu",
-      "url": ""
+      "url": "",
+      "lat": 50.4828,
+      "lng": 16.3436
     },
-
     {
       "id": "mkl-twierdza",
       "jst": "MKL",
@@ -145,7 +166,9 @@
       "desc": "Potężna pruska twierdza z bastionami, chodnikami minerskimi i punktem widokowym na miasto.",
       "address": "ul. Grodzisko 1, Kłodzko",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Twierdza+Klodzko+Grodzisko+1",
-      "url": "https://twierdza.klodzko.pl/"
+      "url": "https://twierdza.klodzko.pl/",
+      "lat": 50.4415,
+      "lng": 16.6528
     },
     {
       "id": "mkl-podziemia",
@@ -156,7 +179,9 @@
       "desc": "Zabytkowe wielopoziomowe piwnice pod kłodzką starówką udostępnione do zwiedzania.",
       "address": "ul. Zawiszy Czarnego 1, Kłodzko",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Podziemna+Trasa+Turystyczna+Klodzko",
-      "url": ""
+      "url": "",
+      "lat": 50.4383,
+      "lng": 16.6547
     },
     {
       "id": "mkl-most",
@@ -167,7 +192,9 @@
       "desc": "XIV-wieczny kamienny most z barokowymi rzeźbami łączący starówkę z wyspą Piasek.",
       "address": "ul. Wita Stwosza, Kłodzko",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Most+gotycki+sw+Jana+Klodzko",
-      "url": ""
+      "url": "",
+      "lat": 50.4366,
+      "lng": 16.6552
     },
     {
       "id": "mkl-muzeum",
@@ -178,9 +205,10 @@
       "desc": "Stałe ekspozycje historii regionu, dawnego szkła artystycznego i zegarów śląskich.",
       "address": "ul. Ignacego Łukasiewicza 4, Kłodzko",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Muzeum+Ziemi+Klodzkiej+Klodzko",
-      "url": "https://muzeum.klodzko.pl/"
+      "url": "https://muzeum.klodzko.pl/",
+      "lat": 50.4371,
+      "lng": 16.6512
     },
-
     {
       "id": "gkl-klodzka-gora",
       "jst": "GKL",
@@ -190,7 +218,9 @@
       "desc": "Nowoczesna 34-metrowa wieża widokowa w Górach Bardzkich z panoramą całej Kotliny Kłodzkiej.",
       "address": "Podzamek / Kłodzka Góra, gm. Kłodzko",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wieza+widokowa+na+Klodzkiej+Gorze",
-      "url": ""
+      "url": "",
+      "lat": 50.4517,
+      "lng": 16.7533
     },
     {
       "id": "gkl-lawica",
@@ -201,7 +231,9 @@
       "desc": "Punkt startowy popularnych spływów Nysą Kłodzką przez malowniczy Przełom Bardzki.",
       "address": "Ławica, gm. Kłodzko",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Przystan+Lawica+splyw+pontonowy+Klodzko",
-      "url": ""
+      "url": "",
+      "lat": 50.4678,
+      "lng": 16.6661
     },
     {
       "id": "gkl-piszkowice",
@@ -212,9 +244,10 @@
       "desc": "Malowniczo położony renesansowo-barokowy zespół pałacowy na skarpie nad potokiem.",
       "address": "Piszkowice, gm. Kłodzko",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Palac+w+Piszkowicach",
-      "url": ""
+      "url": "",
+      "lat": 50.4567,
+      "lng": 16.5917
     },
-
     {
       "id": "dus-papiernictwo",
       "jst": "DUS",
@@ -224,7 +257,9 @@
       "desc": "Unikatowy XVII-wieczny młyn papierniczy — Pomnik Historii z pokazami czerpania papieru.",
       "address": "ul. Kłodzka 42, Duszniki-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Muzeum+Papiernictwa+Duszniki-Zdroj",
-      "url": "https://muzeumpapiernictwa.pl/"
+      "url": "https://muzeumpapiernictwa.pl/",
+      "lat": 50.4048,
+      "lng": 16.3956
     },
     {
       "id": "dus-dworek-chopina",
@@ -235,7 +270,9 @@
       "desc": "Historyczny teatr zdrojowy (miejsce Festiwalu Chopinowskiego) otoczony zabytkowym parkiem.",
       "address": "ul. Zielona, Duszniki-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dworek+Chopina+Duszniki-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.3917,
+      "lng": 16.3878
     },
     {
       "id": "dus-zieleniec",
@@ -246,7 +283,9 @@
       "desc": "Największy ośrodek narciarski w Kotlinie Kłodzkiej, latem baza rowerowa i piesza w Górach Orlickich.",
       "address": "Zieleniec, Duszniki-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Zieleniec+Sport+Arena",
-      "url": "https://zieleniec.pl/"
+      "url": "https://zieleniec.pl/",
+      "lat": 50.3338,
+      "lng": 16.3867
     },
     {
       "id": "dus-muflon",
@@ -257,9 +296,10 @@
       "desc": "Zabytkowe schronisko górskie na stoku Ptasiej Góry z widokiem na Góry Stołowe.",
       "address": "ul. Górska 14, Duszniki-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schronisko+PTTK+Pod+Muflonem+Duszniki-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.3939,
+      "lng": 16.3742
     },
-
     {
       "id": "kud-kaplica",
       "jst": "KUD",
@@ -269,7 +309,9 @@
       "desc": "Barokowa kaplica z XVIII wieku — jeden z najbardziej znanych zabytków sakralnych w Polsce.",
       "address": "ul. Stanisława Moniuszki 8, Kudowa-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kaplica+Czaszek+Czermna+Kudowa-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.4531,
+      "lng": 16.2422
     },
     {
       "id": "kud-bledne-skaly",
@@ -280,7 +322,9 @@
       "desc": "Zespół malowniczych szczelin, korytarzy i formacji skalnych na wysokości 853 m n.p.m.",
       "address": "Bukowina Kłodzka, Kudowa-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bledne+Skaly+Kudowa-Zdroj",
-      "url": "https://pngs.gov.pl/"
+      "url": "https://pngs.gov.pl/",
+      "lat": 50.4783,
+      "lng": 16.2881
     },
     {
       "id": "kud-park",
@@ -291,7 +335,9 @@
       "desc": "Zabytkowy park uzdrowiskowy z halą spacerową, pijalnią wód i muszlą koncertową.",
       "address": "ul. Zdrojowa, Kudowa-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Park+Zdrojowy+Kudowa-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.4453,
+      "lng": 16.2447
     },
     {
       "id": "kud-zabawek",
@@ -302,9 +348,10 @@
       "desc": "Bogata kolekcja dawnych zabawek z XIX i XX wieku, popularna atrakcja rodzinna.",
       "address": "ul. Zdrojowa 46b, Kudowa-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Muzeum+Zabawek+Kudowa-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.4437,
+      "lng": 16.2442
     },
-
     {
       "id": "pol-park",
       "jst": "POL",
@@ -314,7 +361,9 @@
       "desc": "Reprezentacyjny park uzdrowiskowy z kolorową fontanną, alejami i pijalnią wód mineralnych.",
       "address": "ul. Parkowa, Polanica-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Park+Zdrojowy+Wielka+Pieniawa+Polanica-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.4061,
+      "lng": 16.5122
     },
     {
       "id": "pol-teatr",
@@ -325,7 +374,9 @@
       "desc": "Historyczna scena teatralna i koncertowa w sercu Parku Zdrojowego.",
       "address": "ul. Parkowa 2, Polanica-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Teatr+Zdrojowy+Polanica-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.4066,
+      "lng": 16.5128
     },
     {
       "id": "pol-goralka",
@@ -336,9 +387,10 @@
       "desc": "Rynnowy tor saneczkowy na zboczu Góralki, popularna atrakcja rekreacyjna dla rodzin.",
       "address": "ul. Kłodzka, Polanica-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Letni+Tor+Saneczkowy+Goralka+Polanica-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.4027,
+      "lng": 16.5162
     },
-
     {
       "id": "bys-filumenistyczne",
       "jst": "BYS",
@@ -348,7 +400,9 @@
       "desc": "Jedyne w Polsce muzeum poświęcone historii ognia, zapałek i zapalniczek, mieszczące się w dawnym kościele.",
       "address": "Mały Rynek 1, Bystrzyca Kłodzka",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Muzeum+Filumenistyczne+Bystrzyca+Klodzka",
-      "url": ""
+      "url": "",
+      "lat": 50.2968,
+      "lng": 16.6503
     },
     {
       "id": "bys-wilczka",
@@ -359,7 +413,9 @@
       "desc": "Drugi najwyższy wodospad w Sudetach (22 m) z mostkami i tarasami widokowymi w Międzygórzu.",
       "address": "Międzygórze, gm. Bystrzyca Kłodzka",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wodospad+Wilczki+Miedzygorze",
-      "url": ""
+      "url": "",
+      "lat": 50.2275,
+      "lng": 16.7628
     },
     {
       "id": "bys-gorzanow",
@@ -370,7 +426,9 @@
       "desc": "Renesansowo-barokowy zamek z odrestaurowanym teatrem dworskim i ogrodem przypałacowym.",
       "address": "ul. Kłodzka 8, Gorzanów",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Palac+w+Gorzanowie",
-      "url": ""
+      "url": "",
+      "lat": 50.3519,
+      "lng": 16.6253
     },
     {
       "id": "bys-jagodna",
@@ -381,9 +439,10 @@
       "desc": "Schronisko na Przełęczy Spalonej w Górach Bystrzyckich — zimą znane centrum narciarstwa biegowego.",
       "address": "Spalona, gm. Bystrzyca Kłodzka",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schronisko+PTTK+Jagodna+Spalona",
-      "url": ""
+      "url": "",
+      "lat": 50.2564,
+      "lng": 16.5444
     },
-
     {
       "id": "lad-wojciech",
       "jst": "LAD",
@@ -393,7 +452,9 @@
       "desc": "XVII-wieczny barokowy gmach kąpielowy z marmurowym basenem termalnym i pijalnią wód.",
       "address": "pl. Mariański 13, Lądek-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Zaklad+Przyrodoleczniczy+Wojciech+Ladek-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.3434,
+      "lng": 16.8856
     },
     {
       "id": "lad-radochowska",
@@ -404,7 +465,9 @@
       "desc": "Jedna z największych jaskiń krasowych w Sudetach z podziemnym jeziorkiem.",
       "address": "Radochów, gm. Lądek-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jaskinia+Radochowska+Ladek-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.3636,
+      "lng": 16.8267
     },
     {
       "id": "lad-arboretum",
@@ -415,7 +478,9 @@
       "desc": "Najwyżej położony ogród dendrologiczny w Polsce z egzotycznymi gatunkami drzew i krzewów.",
       "address": "ul. Moniuszki, Lądek-Zdrój",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Arboretum+Ladek-Zdroj",
-      "url": ""
+      "url": "",
+      "lat": 50.3408,
+      "lng": 16.8831
     },
     {
       "id": "lad-singletrack",
@@ -426,9 +491,10 @@
       "desc": "Leśne trasy rowerowe MTB w Górach Złotych startujące z części zdrojowej Lądka-Zdroju.",
       "address": "Lądek-Zdrój / Orłowiec",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Singletrack+Glacensis+Ladek-Zdroj",
-      "url": "https://singletrackglacensis.com/"
+      "url": "https://singletrackglacensis.com/",
+      "lat": 50.3455,
+      "lng": 16.891
     },
-
     {
       "id": "str-niedzwiedzia",
       "jst": "STR",
@@ -438,7 +504,9 @@
       "desc": "Najdłuższa jaskinia w Sudetach z bogatą szatą naciekową i śladami fauny epoki lodowcowej.",
       "address": "Kletno 18, gm. Stronie Śląskie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jaskinia+Niedzwiedzia+Kletno",
-      "url": "https://jaskinianiedzwiedzia.pl/"
+      "url": "https://jaskinianiedzwiedzia.pl/",
+      "lat": 50.2369,
+      "lng": 16.8428
     },
     {
       "id": "str-czarna-gora",
@@ -449,7 +517,9 @@
       "desc": "Całoroczny ośrodek górski z koleją linową Luxtorpeda, trasami narciarskimi i bike parkiem.",
       "address": "Sienna, gm. Stronie Śląskie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Czarna+Gora+Resort+Sienna",
-      "url": "https://czarnagora.pl/"
+      "url": "https://czarnagora.pl/",
+      "lat": 50.2581,
+      "lng": 16.8167
     },
     {
       "id": "str-stara-morawa",
@@ -460,7 +530,9 @@
       "desc": "Zbiornik rekreacyjny w Masywie Śnieżnika z plażą, molo i wieżą widokową.",
       "address": "Stara Morawa, gm. Stronie Śląskie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Zalew+Stara+Morawa+Stronie+Slaskie",
-      "url": ""
+      "url": "",
+      "lat": 50.2781,
+      "lng": 16.8886
     },
     {
       "id": "str-snieznik",
@@ -471,9 +543,10 @@
       "desc": "Kultowe górskie schronisko na Hali pod Śnieżnikiem (1218 m n.p.m.), tuż pod szczytem z wieżą widokową.",
       "address": "Masyw Śnieżnika, gm. Stronie Śląskie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Schronisko+PTTK+Na+Sniezniku",
-      "url": ""
+      "url": "",
+      "lat": 50.2117,
+      "lng": 16.8358
     },
-
     {
       "id": "mie-zamek",
       "jst": "MIE",
@@ -483,7 +556,9 @@
       "desc": "Średniowieczno-renesansowy zespół zamkowo-pałacowy z czarną wieżą w centrum miasta.",
       "address": "pl. Wolności 42, Międzylesie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Zamek+w+Miedzylesiu",
-      "url": ""
+      "url": "",
+      "lat": 50.1489,
+      "lng": 16.6664
     },
     {
       "id": "mie-trojmorski",
@@ -494,7 +569,9 @@
       "desc": "Drewniana wieża na jedynym w Polsce szczycie zbiegu zlewisk trzech mórz (Bałtyku, Północnego i Czarnego).",
       "address": "Jodłów, gm. Międzylesie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Trojmorski+Wierch+wieza+widokowa",
-      "url": ""
+      "url": "",
+      "lat": 50.1517,
+      "lng": 16.7836
     },
     {
       "id": "mie-singletrack",
@@ -505,9 +582,10 @@
       "desc": "Górska pętla MTB w południowej części Masywu Śnieżnika.",
       "address": "Jodłów, gm. Międzylesie",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Singletrack+Glacensis+Petla+Jodlow",
-      "url": "https://singletrackglacensis.com/"
+      "url": "https://singletrackglacensis.com/",
+      "lat": 50.165,
+      "lng": 16.753
     },
-
     {
       "id": "szc-lesna-skala",
       "jst": "SZC",
@@ -517,7 +595,9 @@
       "desc": "Neogotycki zamek na skraju urwiska skalnego z punktem widokowym na Góry Stołowe i Bystrzyckie.",
       "address": "ul. Zamkowa, Szczytna",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Zamek+Lesna+Skala+Szczytna",
-      "url": ""
+      "url": "",
+      "lat": 50.4086,
+      "lng": 16.4472
     },
     {
       "id": "szc-skalki",
@@ -528,7 +608,9 @@
       "desc": "Jeden z najbardziej znanych rejonów wspinaczki piaskowcowej na Dolnym Śląsku.",
       "address": "Szczytnik, Szczytna",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Skalki+Szczytnik+Szczytna",
-      "url": ""
+      "url": "",
+      "lat": 50.4092,
+      "lng": 16.4455
     },
     {
       "id": "szc-torfowisko",
@@ -539,9 +621,10 @@
       "desc": "Unikatowe wysokie torfowisko z drewnianą kładką i wieżą obserwacyjną w Górach Bystrzyckich.",
       "address": "gm. Szczytna (przy Drodze Orlickiej)",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rezerwat+Torfowisko+pod+Zielencem",
-      "url": ""
+      "url": "",
+      "lat": 50.3458,
+      "lng": 16.4106
     },
-
     {
       "id": "len-wiadukt",
       "jst": "LEN",
@@ -551,7 +634,9 @@
       "desc": "Imponujący 27-metrowy zabytkowy wiadukt z 1905 r. nad doliną Bystrej i drogą DK8.",
       "address": "Lewin Kłodzki",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Wiadukt+kolejowy+Lewin+Klodzki",
-      "url": ""
+      "url": "",
+      "lat": 50.4075,
+      "lng": 16.2869
     },
     {
       "id": "len-zalew",
@@ -562,7 +647,9 @@
       "desc": "Kameralny zbiornik wodny ze ścieżkami spacerowymi i miejscem do wypoczynku.",
       "address": "Lewin Kłodzki",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Zalew+Lewin+Klodzki",
-      "url": ""
+      "url": "",
+      "lat": 50.4044,
+      "lng": 16.2903
     },
     {
       "id": "len-izba",
@@ -573,7 +660,9 @@
       "desc": "Zabytkowy rynek z podcieniami oraz izba poświęcona artystce związanej z Lewinem Kłodzkim.",
       "address": "pl. Kościuszki, Lewin Kłodzki",
       "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rynek+Lewin+Klodzki",
-      "url": ""
+      "url": "",
+      "lat": 50.4078,
+      "lng": 16.285
     }
   ]
 }
