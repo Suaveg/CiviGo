@@ -113,10 +113,10 @@
     ]
   },
   {
-    "code": "BIP-LEW",
-    "name": "BIP — Lewin Kłodzki",
-    "url": "https://bip.lewin-klodzki.pl/rejestr-zmian",
-    "mode": "auto"
+    "code": "SES-LEW",
+    "name": "System Rada (Sesje i komisje) — Lewin Kłodzki",
+    "url": "https://rada.lewin-klodzki.pl/kalendarz-posiedzen",
+    "mode": "system_rada"
   },
   {
     "code": "BIP-MIE",
