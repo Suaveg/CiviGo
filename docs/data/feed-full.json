@@ -1,6 +1,6 @@
 {
-  "ts": 1798157407,
-  "updated_label": "25.12.2026 01:10",
+  "ts": 1798158538,
+  "updated_label": "25.12.2026 01:28",
   "sources": [
     {
       "code": "ES-MNR",
@@ -76,10 +76,10 @@
     {
       "code": "SES-GKL",
       "name": "BIP (Sesje i komisje) — Gmina Kłodzko",
-      "url": "https://bip.ugklodzko.nv.pl/m,3911,informacja-o-sesjach-rady-gminy.html",
-      "mode": "auto",
+      "url": "https://bip.ugklodzko.nv.pl/api/menu/3911/rss",
+      "mode": "rss",
       "subUrls": [
-        "/m,3913,informacja-o-komisjach-rady-gminy.html"
+        "/api/menu/3913/rss"
       ]
     },
     {
@@ -170,7 +170,7 @@
       "s": "ES-MNR",
       "d": "30.12.2026 08:30",
       "iso": "2026-12-30",
-      "t": "48 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 30 grudnia 2026, godz. 08:30",
+      "t": "48 Posiedzenie Komisji Gospodarczo-Budżetowej , Środa, 30 grudnia 2026, godz. 08:30",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/6235bbf6-b892-4/48-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
@@ -179,7 +179,7 @@
       "s": "ES-MNR",
       "d": "30.12.2026 08:45",
       "iso": "2026-12-30",
-      "t": "53 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 30 grudnia 2026, godz. 08:45",
+      "t": "53 Komisja Spraw Społecznych , Środa, 30 grudnia 2026, godz. 08:45",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/f616e18e-e02f-4/53-Komisja-Spraw-Spolecznych.html"
     },
@@ -188,9 +188,27 @@
       "s": "ES-MNR",
       "d": "30.12.2026 10:00",
       "iso": "2026-12-30",
-      "t": "XXXVI Sesja Rady Miejskiej , &#x15A;roda, 30 grudnia 2026, godz. 10:00",
+      "t": "XXXVI Sesja Rady Miejskiej , Środa, 30 grudnia 2026, godz. 10:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/36934a79-f754-4/XXXVI-Sesja-Rady-Miejskiej.html"
+    },
+    {
+      "id": "SES-GKL-f3c42a144cee",
+      "s": "SES-GKL",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "Zawiadomienie o wspólnym posiedzeniu Komisji w dniu 30 grudnia 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38180,zawiadomienie-o-wspolnym-posiedzeniu-komisji-w-dniu-30-grudnia-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-eb27a4fddeee",
+      "s": "SES-GKL",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "Zawiadomienie o XLVII Sesji Rady Gminy Kłodzko w dniu 30 grudnia 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38179,zawiadomienie-o-xlvii-sesji-rady-gminy-klodzko-w-dniu-30-grudnia-2026-r.html"
     },
     {
       "id": "SES-KUD-b0c7e8070825",
@@ -224,7 +242,7 @@
       "s": "ES-DUS",
       "d": "28.12.2026 14:00",
       "iso": "2026-12-28",
-      "t": "32 Komisja Finans&#xF3;w , Poniedzia&#x142;ek, 28 grudnia 2026, godz. 14:00",
+      "t": "32 Komisja Finansów , Poniedziałek, 28 grudnia 2026, godz. 14:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/0b3a6c12-f91b-4/32-Komisja-Finansow.html"
     },
@@ -710,7 +728,7 @@
       "s": "ES-STR",
       "d": "22.12.2026 14:00",
       "iso": "2026-12-22",
-      "t": "XLVIII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 22 grudnia 2026, godz. 14:00",
+      "t": "XLVIII Sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 22 grudnia 2026, godz. 14:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/9153daed-0137-4/XLVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -818,9 +836,18 @@
       "s": "ES-DUS",
       "d": "21.12.2026 13:30",
       "iso": "2026-12-21",
-      "t": "32 Komisja ds. Spo&#x142;eczno-Kulturalnych, O&#x15B;wiaty, Zdrowia, sportu i Turystyki , Poniedzia&#x142;ek, 21 grudnia 2026, godz. 13:30",
+      "t": "32 Komisja ds. Społeczno-Kulturalnych, Oświaty, Zdrowia, sportu i Turystyki , Poniedziałek, 21 grudnia 2026, godz. 13:30",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/17f53990-5230-4/32-Komisja-ds-Spoleczno-Kulturalnych-Oswiaty-Zdrowia-sportu-i-Turystyki.html"
+    },
+    {
+      "id": "SES-GKL-2b7578005020",
+      "s": "SES-GKL",
+      "d": "21.12.2026",
+      "iso": "2026-12-21",
+      "t": "Zawiadomienie o XLVI Sesji Rady Gminy Kłodzko w dniu 21 grudnia 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38158,zawiadomienie-o-xlvi-sesji-rady-gminy-klodzko-w-dniu-21-grudnia-2026-r.html"
     },
     {
       "id": "BIP-KUD-802f7d4b711c",
@@ -935,7 +962,7 @@
       "s": "ES-MNR",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "XXX Posiedzenie Komisji Skarg, Wniosk&#xF3;w i Petycji , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "XXX Posiedzenie Komisji Skarg, Wniosków i Petycji , Środa, 16 grudnia 2026, godz. 12:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/b834833f-71ac-4/XXX-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji.html"
     },
@@ -944,7 +971,7 @@
       "s": "ES-MNR",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "52 Posiedzenie Komisji Spraw Spo&#x142;ecznych , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "52 Posiedzenie Komisji Spraw Społecznych , Środa, 16 grudnia 2026, godz. 12:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/34b5d88a-562f-4/52-Posiedzenie-Komisji-Spraw-Spolecznych.html"
     },
@@ -953,7 +980,7 @@
       "s": "ES-MNR",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "16 Posiedzenie Komisji Rewizyjnej , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "16 Posiedzenie Komisji Rewizyjnej , Środa, 16 grudnia 2026, godz. 12:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/87c96853-c5a6-4/16-Posiedzenie-Komisji-Rewizyjnej.html"
     },
@@ -962,7 +989,7 @@
       "s": "ES-MNR",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "47 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "47 Posiedzenie Komisji Gospodarczo-Budżetowej , Środa, 16 grudnia 2026, godz. 12:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/710a8462-07db-4/47-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
@@ -971,7 +998,7 @@
       "s": "ES-MNR",
       "d": "16.12.2026 13:00",
       "iso": "2026-12-16",
-      "t": "46 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , &#x15A;roda, 16 grudnia 2026, godz. 13:00",
+      "t": "46 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Środa, 16 grudnia 2026, godz. 13:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/7bb31c8f-b565-4/46-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
     },
@@ -989,7 +1016,7 @@
       "s": "ES-POL",
       "d": "16.12.2026 14:30",
       "iso": "2026-12-16",
-      "t": "XIV Sesja , &#x15A;roda, 16 grudnia 2026, godz. 14:30",
+      "t": "XIV Sesja , Środa, 16 grudnia 2026, godz. 14:30",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/74823703-6b46-4/XIV-Sesja.html"
     },
@@ -1016,7 +1043,7 @@
       "s": "ES-DUS",
       "d": "10.12.2026 15:00",
       "iso": "2026-12-10",
-      "t": "6 Wsp&#xF3;lne posiedzenie komisji , Czwartek, 10 grudnia 2026, godz. 15:00",
+      "t": "6 Wspólne posiedzenie komisji , Czwartek, 10 grudnia 2026, godz. 15:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/26e48d49-2a50-4/6-Wspolne-posiedzenie-komisji.html"
     },
@@ -1025,7 +1052,7 @@
       "s": "ES-MNR",
       "d": "09.12.2026 12:00",
       "iso": "2026-12-09",
-      "t": "51 Posiedzenie Komisji Spraw Spo&#x142;ecznych , &#x15A;roda, 9 grudnia 2026, godz. 12:00",
+      "t": "51 Posiedzenie Komisji Spraw Społecznych , Środa, 9 grudnia 2026, godz. 12:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/66993b2c-0ebb-4/51-Posiedzenie-Komisji-Spraw-Spolecznych.html"
     },
@@ -1034,7 +1061,7 @@
       "s": "ES-MNR",
       "d": "09.12.2026 12:00",
       "iso": "2026-12-09",
-      "t": "15 Posiedzenie Komisji Rewizyjnej , &#x15A;roda, 9 grudnia 2026, godz. 12:00",
+      "t": "15 Posiedzenie Komisji Rewizyjnej , Środa, 9 grudnia 2026, godz. 12:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/91323acd-98b3-4/15-Posiedzenie-Komisji-Rewizyjnej.html"
     },
@@ -1043,9 +1070,18 @@
       "s": "ES-MNR",
       "d": "09.12.2026 13:30",
       "iso": "2026-12-09",
-      "t": "45 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , &#x15A;roda, 9 grudnia 2026, godz. 13:30",
+      "t": "45 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Środa, 9 grudnia 2026, godz. 13:30",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/7b92f8dc-85ef-4/45-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+    },
+    {
+      "id": "SES-GKL-4ea828b5193b",
+      "s": "SES-GKL",
+      "d": "09.12.2026 12:59",
+      "iso": "2026-12-09",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu grudzień 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38149,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-grudzien-2026-r.html"
     },
     {
       "id": "SES-KUD-c5b628864b19",
@@ -1088,7 +1124,7 @@
       "s": "ES-STR",
       "d": "04.12.2026 07:30",
       "iso": "2026-12-04",
-      "t": "XLVII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 4 grudnia 2026, godz. 07:30",
+      "t": "XLVII Sesja Rady Miejskiej Stronia Śląskiego , Piątek, 4 grudnia 2026, godz. 07:30",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/482813e6-30c0-4/XLVII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1124,7 +1160,7 @@
       "s": "ES-STR",
       "d": "30.11.2026 15:00",
       "iso": "2026-11-30",
-      "t": "XLVI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 30 listopada 2026, godz. 15:00",
+      "t": "XLVI Sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 30 listopada 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/63d2a875-3bb0-4/XLVI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1174,6 +1210,15 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-273-xxxviii-26"
     },
     {
+      "id": "SES-GKL-9eccb505a9be",
+      "s": "SES-GKL",
+      "d": "27.11.2026",
+      "iso": "2026-11-27",
+      "t": "Zawiadomienie o XLV Sesji Rady Gminy Kłodzko w dniu 27 listopada 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38109,zawiadomienie-o-xlv-sesji-rady-gminy-klodzko-w-dniu-27-listopada-2026-r.html"
+    },
+    {
       "id": "SES-KUD-7e120efcad91",
       "s": "SES-KUD",
       "d": "27.11.2026 14:00",
@@ -1187,7 +1232,7 @@
       "s": "ES-DUS",
       "d": "26.11.2026 13:00",
       "iso": "2026-11-26",
-      "t": "31 Komisja Finans&#xF3;w , Czwartek, 26 listopada 2026, godz. 13:00",
+      "t": "31 Komisja Finansów , Czwartek, 26 listopada 2026, godz. 13:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/be35de4c-e127-4/31-Komisja-Finansow.html"
     },
@@ -1205,7 +1250,7 @@
       "s": "ES-MNR",
       "d": "25.11.2026 12:00",
       "iso": "2026-11-25",
-      "t": "50 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 25 listopada 2026, godz. 12:00",
+      "t": "50 Komisja Spraw Społecznych , Środa, 25 listopada 2026, godz. 12:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/01e5c183-fc8e-4/50-Komisja-Spraw-Spolecznych.html"
     },
@@ -1214,7 +1259,7 @@
       "s": "ES-MNR",
       "d": "25.11.2026 12:30",
       "iso": "2026-11-25",
-      "t": "46 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 25 listopada 2026, godz. 12:30",
+      "t": "46 Posiedzenie Komisji Gospodarczo-Budżetowej , Środa, 25 listopada 2026, godz. 12:30",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/442519ba-e04f-4/46-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
@@ -1223,7 +1268,7 @@
       "s": "ES-MNR",
       "d": "25.11.2026 14:00",
       "iso": "2026-11-25",
-      "t": "XXXV Sesja Rady Miejskiej , &#x15A;roda, 25 listopada 2026, godz. 14:00",
+      "t": "XXXV Sesja Rady Miejskiej , Środa, 25 listopada 2026, godz. 14:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/377777f0-5080-4/XXXV-Sesja-Rady-Miejskiej.html"
     },
@@ -1232,7 +1277,7 @@
       "s": "ES-MNR",
       "d": "25.11.2026 15:00",
       "iso": "2026-11-25",
-      "t": "44 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji (po sesji) , &#x15A;roda, 25 listopada 2026, godz. 15:00",
+      "t": "44 Posiedzenie Komisji Porządku Publicznego i Komunikacji (po sesji) , Środa, 25 listopada 2026, godz. 15:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/2d0430c8-8d4d-4/44-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji-po-sesji.html"
     },
@@ -1241,7 +1286,7 @@
       "s": "ES-MNR",
       "d": "25.11.2026 15:00",
       "iso": "2026-11-25",
-      "t": "XXIX Posiedzenie Komisji Skarg Wniosk&#xF3;w i Petycji (po sesji) , &#x15A;roda, 25 listopada 2026, godz. 15:00",
+      "t": "XXIX Posiedzenie Komisji Skarg Wniosków i Petycji (po sesji) , Środa, 25 listopada 2026, godz. 15:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/18b8eec1-66c8-4/XXIX-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji-po-sesji.html"
     },
@@ -1259,7 +1304,7 @@
       "s": "ES-POL",
       "d": "25.11.2026 14:00",
       "iso": "2026-11-25",
-      "t": "XIII Sesja , &#x15A;roda, 25 listopada 2026, godz. 14:00",
+      "t": "XIII Sesja , Środa, 25 listopada 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/daf1e6eb-d887-4/XIII-Sesja.html"
     },
@@ -1286,7 +1331,7 @@
       "s": "ES-DUS",
       "d": "23.11.2026 13:00",
       "iso": "2026-11-23",
-      "t": "31 Komisja ds. Spo&#x142;eczno-Kulturalnych, O&#x15B;wiaty, Zdrowia, Sportu i Turystyki , Poniedzia&#x142;ek, 23 listopada 2026, godz. 13:00",
+      "t": "31 Komisja ds. Społeczno-Kulturalnych, Oświaty, Zdrowia, Sportu i Turystyki , Poniedziałek, 23 listopada 2026, godz. 13:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/61733a6b-af4b-4/31-Komisja-ds-Spoleczno-Kulturalnych-Oswiaty-Zdrowia-Sportu-i-Turystyki.html"
     },
@@ -1295,7 +1340,7 @@
       "s": "ES-MNR",
       "d": "20.11.2026 13:00",
       "iso": "2026-11-20",
-      "t": "43 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , Pi&#x105;tek, 20 listopada 2026, godz. 13:00",
+      "t": "43 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Piątek, 20 listopada 2026, godz. 13:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/6edcbd99-7841-4/43-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
     },
@@ -1304,7 +1349,7 @@
       "s": "ES-MNR",
       "d": "19.11.2026 15:00",
       "iso": "2026-11-19",
-      "t": "45 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , Czwartek, 19 listopada 2026, godz. 15:00",
+      "t": "45 Posiedzenie Komisji Gospodarczo-Budżetowej , Czwartek, 19 listopada 2026, godz. 15:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/f773cce4-546a-4/45-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
@@ -1331,16 +1376,25 @@
       "s": "ES-MNR",
       "d": "18.11.2026 13:00",
       "iso": "2026-11-18",
-      "t": "49 Komisja Spraw Spo&#x142;ecznych , &#x15A;roda, 18 listopada 2026, godz. 13:00",
+      "t": "49 Komisja Spraw Społecznych , Środa, 18 listopada 2026, godz. 13:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/2f74942a-69ff-4/49-Komisja-Spraw-Spolecznych.html"
+    },
+    {
+      "id": "SES-GKL-21f5da8b53aa",
+      "s": "SES-GKL",
+      "d": "18.11.2026",
+      "iso": "2026-11-18",
+      "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 18 listopada 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38060,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-18-listopada-2026-r.html"
     },
     {
       "id": "ES-STR-1649cb9f903d",
       "s": "ES-STR",
       "d": "17.11.2026 15:15",
       "iso": "2026-11-17",
-      "t": "XLV Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 17 listopada 2026, godz. 15:15",
+      "t": "XLV Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 17 listopada 2026, godz. 15:15",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/ddfa1e9c-6dbc-4/XLV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1349,9 +1403,18 @@
       "s": "ES-MNR",
       "d": "16.11.2026 14:00",
       "iso": "2026-11-16",
-      "t": "XXVIII Posiedzenie Komisji Skarg, Wniosk&#xF3;w i Petycji , Poniedzia&#x142;ek, 16 listopada 2026, godz. 14:00",
+      "t": "XXVIII Posiedzenie Komisji Skarg, Wniosków i Petycji , Poniedziałek, 16 listopada 2026, godz. 14:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/c674ce91-91d7-4/XXVIII-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji.html"
+    },
+    {
+      "id": "SES-GKL-63f4e4cb0970",
+      "s": "SES-GKL",
+      "d": "16.11.2026 13:18",
+      "iso": "2026-11-16",
+      "t": "Zawiadomienie o posiedzeniach Komisji stałych w listopadzie 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38103,zawiadomienie-o-posiedzeniach-komisji-stalych-w-listopadzie-2026-r.html"
     },
     {
       "id": "SES-KUD-4d1e9d17b801",
@@ -1372,13 +1435,49 @@
       "u": "https://bip.kudowa.pl/posiedzenie-komisji-rewizyjnej-12-listopada-2026-r-godz800-sala-nr-13-urzad-miejski-ul-zdrojowa-24.html?"
     },
     {
+      "id": "SES-GKL-22b81aabbbc1",
+      "s": "SES-GKL",
+      "d": "10.11.2026 15:19",
+      "iso": "2026-11-10",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu listopad 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38065,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-listopad-2026-r.html"
+    },
+    {
       "id": "ES-DUS-d6aad6917d78",
       "s": "ES-DUS",
       "d": "05.11.2026 15:30",
       "iso": "2026-11-05",
-      "t": "Komisja Skarg, Wniosk&#xF3;w i Petycji , Czwartek, 5 listopada 2026, godz. 15:30",
+      "t": "Komisja Skarg, Wniosków i Petycji , Czwartek, 5 listopada 2026, godz. 15:30",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/97d10804-4309-4/Komisja-Skarg-Wnioskow-i-Petycji.html"
+    },
+    {
+      "id": "SES-GKL-244675501a63",
+      "s": "SES-GKL",
+      "d": "05.11.2026",
+      "iso": "2026-11-05",
+      "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 5 listopada 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38046,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-5-listopada-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-52ba9f8ab98e",
+      "s": "SES-GKL",
+      "d": "28.10.2026",
+      "iso": "2026-10-28",
+      "t": "Zawiadomienie o XLIV Sesji Rady Gminy Kłodzko w dniu 28 października 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38038,zawiadomienie-o-xliv-sesji-rady-gminy-klodzko-w-dniu-28-pazdziernika-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-2a8676aa1f27",
+      "s": "SES-GKL",
+      "d": "12.10.2026 13:08",
+      "iso": "2026-10-12",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu październik 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,38024,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-pazdziernik-2026-r.html"
     },
     {
       "id": "BIP-LAD-1685847d0f6c",
@@ -1408,6 +1507,33 @@
       "u": "https://bip.miedzylesie.pl/2360/dokumenty-formularze-i-wnioski-do-pobrania.html"
     },
     {
+      "id": "SES-GKL-4fc10cfa8651",
+      "s": "SES-GKL",
+      "d": "29.09.2026",
+      "iso": "2026-09-29",
+      "t": "Zawiadomienie o XLIII Sesji Rady Gminy Kłodzko w dniu 29 września 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37982,zawiadomienie-o-xliii-sesji-rady-gminy-klodzko-w-dniu-29-wrzesnia-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-a6cc7aaee878",
+      "s": "SES-GKL",
+      "d": "24.09.2026",
+      "iso": "2026-09-24",
+      "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 24 września 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37978,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-24-wrzesnia-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-1ed90b1303aa",
+      "s": "SES-GKL",
+      "d": "16.09.2026 12:14",
+      "iso": "2026-09-16",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu wrzesień 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37977,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-wrzesien-2026-r.html"
+    },
+    {
       "id": "BIP-KUD-066a6269ea7b",
       "s": "BIP-KUD",
       "d": "10.09.2026 14:11",
@@ -1417,22 +1543,67 @@
       "u": "https://bip.kudowa.pl/2026-r-plan-postepowan-o-udzielanie-zamowien.html"
     },
     {
+      "id": "SES-GKL-c81cf19edc81",
+      "s": "SES-GKL",
+      "d": "07.09.2026",
+      "iso": "2026-09-07",
+      "t": "Zawiadomienie o posiedzeniu Komisji Budżetu, Finansów i Działalności gospodarczej w dniu 7 września 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37963,zawiadomienie-o-posiedzeniu-komisji-budzetu-finansow-i-dzialalnosci-gospodarczej-w-dniu-7-wrzesnia-2.html"
+    },
+    {
+      "id": "SES-GKL-ad55720689fe",
+      "s": "SES-GKL",
+      "d": "07.09.2026",
+      "iso": "2026-09-07",
+      "t": "Zawiadomienie o XLII Sesji Rady Gminy Kłodzko w dniu 7 września 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37962,zawiadomienie-o-xlii-sesji-rady-gminy-klodzko-w-dniu-7-wrzesnia-2026-r.html"
+    },
+    {
       "id": "ES-STR-d3d7e7452b90",
       "s": "ES-STR",
       "d": "31.08.2026 15:00",
       "iso": "2026-08-31",
-      "t": "XLI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 31 sierpnia 2026, godz. 15:00",
+      "t": "XLI Sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 31 sierpnia 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/2e71b8b7-c6b0-4/XLI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+    },
+    {
+      "id": "SES-GKL-8d96edf3abae",
+      "s": "SES-GKL",
+      "d": "27.08.2026",
+      "iso": "2026-08-27",
+      "t": "Zawiadomienie o XLI Sesji Rady Gminy Kłodzko w dniu 27 sierpnia 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37929,zawiadomienie-o-xli-sesji-rady-gminy-klodzko-w-dniu-27-sierpnia-2026-r.html"
     },
     {
       "id": "ES-POL-7f7008262cbd",
       "s": "ES-POL",
       "d": "26.08.2026 14:00",
       "iso": "2026-08-26",
-      "t": "X Sesja Radni-Sesja , &#x15A;roda, 26 sierpnia 2026, godz. 14:00",
+      "t": "X Sesja Radni-Sesja , Środa, 26 sierpnia 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d85845a0-9908-4/X-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-GKL-23a8375d897e",
+      "s": "SES-GKL",
+      "d": "07.08.2026",
+      "iso": "2026-08-07",
+      "t": "Zawiadomienie o XL Sesji Rady Gminy Kłodzko w dniu 7 sierpnia 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37892,zawiadomienie-o-xl-sesji-rady-gminy-klodzko-w-dniu-7-sierpnia-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-f13ed73aab58",
+      "s": "SES-GKL",
+      "d": "29.07.2026",
+      "iso": "2026-07-29",
+      "t": "Zawiadomienie o XXXIX Sesji Rady Gminy Kłodzko w dniu 29 lipca 2026 r",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37855,zawiadomienie-o-xxxix-sesji-rady-gminy-klodzko-w-dniu-29-lipca-2026-r.html"
     },
     {
       "id": "BIP-GNR-9110021f6474",
@@ -1448,7 +1619,7 @@
       "s": "ES-POL",
       "d": "08.07.2026 14:00",
       "iso": "2026-07-08",
-      "t": "IX Sesja , &#x15A;roda, 8 lipca 2026, godz. 14:00",
+      "t": "IX Sesja , Środa, 8 lipca 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d1446bf6-db9a-4/IX-Sesja.html"
     },
@@ -1457,7 +1628,7 @@
       "s": "ES-STR",
       "d": "30.06.2026 15:00",
       "iso": "2026-06-30",
-      "t": "XL Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 30 czerwca 2026, godz. 15:00",
+      "t": "XL Sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 30 czerwca 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/72590833-3802-4/XL-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1466,9 +1637,18 @@
       "s": "ES-POL",
       "d": "24.06.2026 14:00",
       "iso": "2026-06-24",
-      "t": "VIII Sesja Radni-Sesja , &#x15A;roda, 24 czerwca 2026, godz. 14:00",
+      "t": "VIII Sesja Radni-Sesja , Środa, 24 czerwca 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/622c788a-560b-4/VIII-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-GKL-2b8d2dd23e20",
+      "s": "SES-GKL",
+      "d": "19.06.2026",
+      "iso": "2026-06-19",
+      "t": "Zawiadomienie o XXXVIII Sesji Rady Gminy Kłodzko w dniu 19 czerwca 2026 r.",
+      "summary": "",
+      "u": "https://bip.ugklodzko.nv.pl/a,37782,zawiadomienie-o-xxxviii-sesji-rady-gminy-klodzko-w-dniu-19-czerwca-2026-r.html"
     },
     {
       "id": "BIP-GNR-94a1803c0b2e",
@@ -1484,7 +1664,7 @@
       "s": "ES-POL",
       "d": "10.06.2026 14:00",
       "iso": "2026-06-10",
-      "t": "VII Sesja Radni-Sesja , &#x15A;roda, 10 czerwca 2026, godz. 14:00",
+      "t": "VII Sesja Radni-Sesja , Środa, 10 czerwca 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/84411395-0be4-4/VII-Sesja-Radni-Sesja.html"
     },
@@ -1502,7 +1682,7 @@
       "s": "ES-STR",
       "d": "27.05.2026 15:00",
       "iso": "2026-05-27",
-      "t": "XXXIX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 27 maja 2026, godz. 15:00",
+      "t": "XXXIX Sesja Rady Miejskiej Stronia Śląskiego , Środa, 27 maja 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/f33309d3-f1a5-4/XXXIX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1547,7 +1727,7 @@
       "s": "ES-POL",
       "d": "29.04.2026 14:00",
       "iso": "2026-04-29",
-      "t": "V Sesja , &#x15A;roda, 29 kwietnia 2026, godz. 14:00",
+      "t": "V Sesja , Środa, 29 kwietnia 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/ea24c681-8f7f-4/V-Sesja.html"
     },
@@ -1556,7 +1736,7 @@
       "s": "ES-STR",
       "d": "29.04.2026 15:00",
       "iso": "2026-04-29",
-      "t": "XXXVIII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 29 kwietnia 2026, godz. 15:00",
+      "t": "XXXVIII Sesja Rady Miejskiej Stronia Śląskiego , Środa, 29 kwietnia 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/701b09c5-92ef-4/XXXVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1574,7 +1754,7 @@
       "s": "ES-STR",
       "d": "13.04.2026 15:00",
       "iso": "2026-04-13",
-      "t": "XXXVII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 13 kwietnia 2026, godz. 15:00",
+      "t": "XXXVII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 13 kwietnia 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/099c25a8-d317-4/XXXVII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1601,7 +1781,7 @@
       "s": "ES-STR",
       "d": "31.03.2026 15:00",
       "iso": "2026-03-31",
-      "t": "XXXVI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 31 marca 2026, godz. 15:00",
+      "t": "XXXVI Sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 31 marca 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/334e14ef-ce07-4/XXXVI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1610,7 +1790,7 @@
       "s": "ES-POL",
       "d": "25.03.2026 14:00",
       "iso": "2026-03-25",
-      "t": "IV Sesja Radni-Sesja , &#x15A;roda, 25 marca 2026, godz. 14:00",
+      "t": "IV Sesja Radni-Sesja , Środa, 25 marca 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5fd6fe01-d4ce-4/IV-Sesja-Radni-Sesja.html"
     },
@@ -1628,7 +1808,7 @@
       "s": "ES-STR",
       "d": "11.03.2026 15:15",
       "iso": "2026-03-11",
-      "t": "XXXV Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 11 marca 2026, godz. 15:15",
+      "t": "XXXV Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Środa, 11 marca 2026, godz. 15:15",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/fd473846-db4e-4/XXXV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1646,7 +1826,7 @@
       "s": "ES-STR",
       "d": "26.02.2026 15:00",
       "iso": "2026-02-26",
-      "t": "XXXIV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 26 lutego 2026, godz. 15:00",
+      "t": "XXXIV Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 26 lutego 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/69e42b77-6bd8-4/XXXIV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1655,7 +1835,7 @@
       "s": "ES-POL",
       "d": "25.02.2026 14:00",
       "iso": "2026-02-25",
-      "t": "III Sesja Radni-Sesja , &#x15A;roda, 25 lutego 2026, godz. 14:00",
+      "t": "III Sesja Radni-Sesja , Środa, 25 lutego 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/0f0ddcfb-7b74-4/III-Sesja-Radni-Sesja.html"
     },
@@ -1664,7 +1844,7 @@
       "s": "ES-STR",
       "d": "06.02.2026 09:00",
       "iso": "2026-02-06",
-      "t": "XXXIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 6 lutego 2026, godz. 09:00",
+      "t": "XXXIII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Piątek, 6 lutego 2026, godz. 09:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/87a93643-e93a-4/XXXIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1673,7 +1853,7 @@
       "s": "ES-STR",
       "d": "29.01.2026 15:00",
       "iso": "2026-01-29",
-      "t": "XXXII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 29 stycznia 2026, godz. 15:00",
+      "t": "XXXII Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 29 stycznia 2026, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/19d64c71-ee9d-4/XXXII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1682,7 +1862,7 @@
       "s": "ES-POL",
       "d": "28.01.2026 14:00",
       "iso": "2026-01-28",
-      "t": "II Sesja Radni-Sesja , &#x15A;roda, 28 stycznia 2026, godz. 14:00",
+      "t": "II Sesja Radni-Sesja , Środa, 28 stycznia 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/b9899339-2ac9-4/II-Sesja-Radni-Sesja.html"
     },
@@ -1700,7 +1880,7 @@
       "s": "ES-STR",
       "d": "08.01.2026 14:00",
       "iso": "2026-01-08",
-      "t": "XXXI Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 8 stycznia 2026, godz. 14:00",
+      "t": "XXXI Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 8 stycznia 2026, godz. 14:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/49717983-d886-4/XXXI-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1718,7 +1898,7 @@
       "s": "ES-POL",
       "d": "07.01.2026 15:15",
       "iso": "2026-01-07",
-      "t": "I Sesja Radni-Sesja , &#x15A;roda, 7 stycznia 2026, godz. 15:15",
+      "t": "I Sesja Radni-Sesja , Środa, 7 stycznia 2026, godz. 15:15",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5c25ee28-0b2d-4/I-Sesja-Radni-Sesja.html"
     },
@@ -1745,7 +1925,7 @@
       "s": "ES-POL",
       "d": "29.12.2025 13:00",
       "iso": "2025-12-29",
-      "t": "XIV Sesja Radni-Sesja , Poniedzia&#x142;ek, 29 grudnia 2025, godz. 13:00",
+      "t": "XIV Sesja Radni-Sesja , Poniedziałek, 29 grudnia 2025, godz. 13:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d3e807a9-763a-4/XIV-Sesja-Radni-Sesja.html"
     },
@@ -1754,7 +1934,7 @@
       "s": "ES-STR",
       "d": "22.12.2025 10:00",
       "iso": "2025-12-22",
-      "t": "XXX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 22 grudnia 2025, godz. 10:00",
+      "t": "XXX Sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 22 grudnia 2025, godz. 10:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/17793789-8944-4/XXX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1763,7 +1943,7 @@
       "s": "ES-POL",
       "d": "03.12.2025 16:00",
       "iso": "2025-12-03",
-      "t": "XIII Sesja Radni-Sesja , &#x15A;roda, 3 grudnia 2025, godz. 16:00",
+      "t": "XIII Sesja Radni-Sesja , Środa, 3 grudnia 2025, godz. 16:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/70189830-1a58-4/XIII-Sesja-Radni-Sesja.html"
     },
@@ -1772,7 +1952,7 @@
       "s": "ES-STR",
       "d": "27.11.2025 14:00",
       "iso": "2025-11-27",
-      "t": "XXIX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 27 listopada 2025, godz. 14:00",
+      "t": "XXIX Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 27 listopada 2025, godz. 14:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/4374c8e8-f30d-4/XXIX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1781,7 +1961,7 @@
       "s": "ES-POL",
       "d": "26.11.2025 14:00",
       "iso": "2025-11-26",
-      "t": "XII Sesja Radni-Sesja , &#x15A;roda, 26 listopada 2025, godz. 14:00",
+      "t": "XII Sesja Radni-Sesja , Środa, 26 listopada 2025, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/e09f4f99-96d5-4/XII-Sesja-Radni-Sesja.html"
     },
@@ -1799,7 +1979,7 @@
       "s": "ES-STR",
       "d": "14.11.2025 15:00",
       "iso": "2025-11-14",
-      "t": "XXVIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 14 listopada 2025, godz. 15:00",
+      "t": "XXVIII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Piątek, 14 listopada 2025, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/b5ec82ea-da7c-4/XXVIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1826,7 +2006,7 @@
       "s": "ES-STR",
       "d": "28.08.2025 15:00",
       "iso": "2025-08-28",
-      "t": "XXIV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 28 sierpnia 2025, godz. 15:00",
+      "t": "XXIV Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 28 sierpnia 2025, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/b752c27d-3239-4/XXIV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1835,7 +2015,7 @@
       "s": "ES-POL",
       "d": "27.08.2025 14:00",
       "iso": "2025-08-27",
-      "t": "IX Sesja Radni-Sesja , &#x15A;roda, 27 sierpnia 2025, godz. 14:00",
+      "t": "IX Sesja Radni-Sesja , Środa, 27 sierpnia 2025, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5b060ed3-ab34-4/IX-Sesja-Radni-Sesja.html"
     },
@@ -1844,7 +2024,7 @@
       "s": "ES-STR",
       "d": "13.08.2025 15:00",
       "iso": "2025-08-13",
-      "t": "XXIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 13 sierpnia 2025, godz. 15:00",
+      "t": "XXIII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Środa, 13 sierpnia 2025, godz. 15:00",
       "summary": "",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/c4b5abb4-08e6-4/XXIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
@@ -1898,7 +2078,7 @@
       "s": "ES-POL",
       "d": "25.06.2025 14:00",
       "iso": "2025-06-25",
-      "t": "VIII Sesja Radni-Sesja , &#x15A;roda, 25 czerwca 2025, godz. 14:00",
+      "t": "VIII Sesja Radni-Sesja , Środa, 25 czerwca 2025, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/f3dec509-5526-4/VIII-Sesja-Radni-Sesja.html"
     },
@@ -1907,7 +2087,7 @@
       "s": "ES-POL",
       "d": "13.06.2025 12:00",
       "iso": "2025-06-13",
-      "t": "VII Sesja Radni-Sesja , Pi&#x105;tek, 13 czerwca 2025, godz. 12:00",
+      "t": "VII Sesja Radni-Sesja , Piątek, 13 czerwca 2025, godz. 12:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/46271cab-37e6-4/VII-Sesja-Radni-Sesja.html"
     },
@@ -1925,7 +2105,7 @@
       "s": "ES-POL",
       "d": "28.05.2025 14:00",
       "iso": "2025-05-28",
-      "t": "VI Sesja Radni-Sesja , &#x15A;roda, 28 maja 2025, godz. 14:00",
+      "t": "VI Sesja Radni-Sesja , Środa, 28 maja 2025, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/fb322db5-2f30-4/VI-Sesja-Radni-Sesja.html"
     },
@@ -1934,7 +2114,7 @@
       "s": "ES-POL",
       "d": "21.05.2025 14:00",
       "iso": "2025-05-21",
-      "t": "V Sesja Radni-Sesja , &#x15A;roda, 21 maja 2025, godz. 14:00",
+      "t": "V Sesja Radni-Sesja , Środa, 21 maja 2025, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/8615ef20-d90b-4/V-Sesja-Radni-Sesja.html"
     },
@@ -2083,24 +2263,6 @@
       "u": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/ogloszenia-o-zwolaniu-sesji/"
     },
     {
-      "id": "ES-GNR-04a1d9345701",
-      "s": "ES-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Rada Gminy Nowa Ruda Portal mieszkańca .",
-      "summary": "",
-      "u": "https://gminanowaruda.esesja.pl/"
-    },
-    {
-      "id": "ES-GNR-831e9218a548",
-      "s": "ES-GNR",
-      "d": "",
-      "iso": "",
-      "t": "Rejestracja / Logowanie Konto",
-      "summary": "",
-      "u": "https://gminanowaruda.esesja.pl/konto"
-    },
-    {
       "id": "ES-GNR-674e20691f59",
       "s": "ES-GNR",
       "d": "",
@@ -2132,7 +2294,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Marek Bidzi&#x144;ski Radny",
+      "t": "Marek Bidziński Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158213/Marek-Bidzinski.html"
     },
@@ -2141,7 +2303,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Pawe&#x142; Gargol Radny",
+      "t": "Paweł Gargol Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158214/Pawel-Gargol.html"
     },
@@ -2150,7 +2312,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Micha&#x142; Gro&#x144; Radny",
+      "t": "Michał Groń Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158215/Michal-Gron.html"
     },
@@ -2159,7 +2321,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Ryszard Grze&#x15B;kowiak Radny",
+      "t": "Ryszard Grześkowiak Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158216/Ryszard-Grzeskowiak.html"
     },
@@ -2168,7 +2330,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Marcin Jali&#x144;ski Radny",
+      "t": "Marcin Jaliński Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158217/Marcin-Jalinski.html"
     },
@@ -2186,7 +2348,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Agnieszka O&#x17C;&#xF3;g Radna",
+      "t": "Agnieszka Ożóg Radna",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158219/Agnieszka-Ozog.html"
     },
@@ -2204,7 +2366,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Jacek Podg&#xF3;rski Radny",
+      "t": "Jacek Podgórski Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158221/Jacek-Podgorski.html"
     },
@@ -2213,7 +2375,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Urszula Po&#x17A;niak Radna",
+      "t": "Urszula Poźniak Radna",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158222/Urszula-Pozniak.html"
     },
@@ -2231,7 +2393,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Bartosz S&#x142;oninka Radny",
+      "t": "Bartosz Słoninka Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158224/Bartosz-Sloninka.html"
     },
@@ -2240,7 +2402,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Bo&#x17C;ena So&#x142;ek-Muzyka Radna",
+      "t": "Bożena Sołek-Muzyka Radna",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158225/Bozena-Solek-Muzyka.html"
     },
@@ -2249,7 +2411,7 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Joanna Sypie&#x144; Radna",
+      "t": "Joanna Sypień Radna",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158226/Joanna-Sypien.html"
     },
@@ -2258,27 +2420,27 @@
       "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Stanis&#x142;aw Was&#x142;owicz Radny",
+      "t": "Stanisław Wasłowicz Radny",
       "summary": "",
       "u": "https://gminanowaruda.esesja.pl/radny/158227/Stanislaw-Waslowicz.html"
     },
     {
-      "id": "ES-BYS-b793b5dacaed",
-      "s": "ES-BYS",
+      "id": "ES-GNR-4835da1ea9ce",
+      "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Rada Miejska Bystrzycy K&#x142;odzkiej Portal mieszkańca .",
+      "t": "Komisja Budżetu i Finansów",
       "summary": "",
-      "u": "https://bystrzycaklodzka.esesja.pl/"
+      "u": "https://gminanowaruda.esesja.pl/grupa/35704/Komisja-Budzetu-i-Finansow.html"
     },
     {
-      "id": "ES-BYS-260ca4984310",
-      "s": "ES-BYS",
+      "id": "ES-GNR-2bb1d9df0d68",
+      "s": "ES-GNR",
       "d": "",
       "iso": "",
-      "t": "Rejestracja / Logowanie Konto",
+      "t": "Komisja Oświaty, Kultury, Sportu i Zdrowia",
       "summary": "",
-      "u": "https://bystrzycaklodzka.esesja.pl/konto"
+      "u": "https://gminanowaruda.esesja.pl/grupa/35705/Komisja-Oswiaty-Kultury-Sportu-i-Zdrowia.html"
     },
     {
       "id": "ES-BYS-109e617dba16",
@@ -2321,7 +2483,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Konrad Boczo&#x144; Radny",
+      "t": "Konrad Boczoń Radny",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157457/Konrad-Boczon.html"
     },
@@ -2330,7 +2492,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Piotr Budnik Przewodnicz&#x105;cy Rady Miejskiej",
+      "t": "Piotr Budnik Przewodniczący Rady Miejskiej",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157458/Piotr-Budnik.html"
     },
@@ -2339,7 +2501,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Przemys&#x142;aw Capaja Radny",
+      "t": "Przemysław Capaja Radny",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157456/Przemyslaw-Capaja.html"
     },
@@ -2357,7 +2519,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Dawid Jarosz Przewodnicz&#x105;cy Komisji Edukacji, Kultury i Sportu",
+      "t": "Dawid Jarosz Przewodniczący Komisji Edukacji, Kultury i Sportu",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157460/Dawid-Jarosz.html"
     },
@@ -2366,7 +2528,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Mariusz Lis Przewodnicz&#x105;cy Komisji Bud&#x17C;etu i Finans&#xF3;w",
+      "t": "Mariusz Lis Przewodniczący Komisji Budżetu i Finansów",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157461/Mariusz-Lis.html"
     },
@@ -2375,7 +2537,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Ewa Matys Wiceprzewodnicz&#x105;ca Rady Miejskiej",
+      "t": "Ewa Matys Wiceprzewodnicząca Rady Miejskiej",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157462/Ewa-Matys.html"
     },
@@ -2402,7 +2564,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Marzena Serafin Przewodnicz&#x105;ca Komisji Rolnictwa i Zagospodarowania Gminy",
+      "t": "Marzena Serafin Przewodnicząca Komisji Rolnictwa i Zagospodarowania Gminy",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157465/Marzena-Serafin.html"
     },
@@ -2411,7 +2573,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Ireneusz Staniszewski Przewodnicz&#x105;cy Komisji Uzdrowiskowej, Zdrowia i Spraw Spo&#x142;ecznych",
+      "t": "Ireneusz Staniszewski Przewodniczący Komisji Uzdrowiskowej, Zdrowia i Spraw Społecznych",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157466/Ireneusz-Staniszewski.html"
     },
@@ -2420,7 +2582,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Leszek Str&#xF3;&#x17C; Wiceprzewodnicz&#x105;cy Rady Miejskiej",
+      "t": "Leszek Stróż Wiceprzewodniczący Rady Miejskiej",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157467/Leszek-Stroz.html"
     },
@@ -2429,7 +2591,7 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Piotr Szyma&#x144;ski Przewodnicz&#x105;cy Komisji Rewizyjnej",
+      "t": "Piotr Szymański Przewodniczący Komisji Rewizyjnej",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157468/Piotr-Szymanski.html"
     },
@@ -2438,18 +2600,27 @@
       "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Pawe&#x142; Wdowiak Przewodnicz&#x105;cy Komisji Skarg, Wniosk&#xF3;w i Petycji",
+      "t": "Paweł Wdowiak Przewodniczący Komisji Skarg, Wniosków i Petycji",
       "summary": "",
       "u": "https://bystrzycaklodzka.esesja.pl/radny/157469/Pawel-Wdowiak.html"
     },
     {
-      "id": "BIP-DUS-9e5ce5cda9b7",
-      "s": "BIP-DUS",
+      "id": "ES-BYS-29cfa935aeb2",
+      "s": "ES-BYS",
       "d": "",
       "iso": "",
-      "t": "Powrót do strony głównej",
+      "t": "Komisja Budżetu i Finansów",
       "summary": "",
-      "u": "https://bip.duszniki.pl/"
+      "u": "https://bystrzycaklodzka.esesja.pl/grupa/35555/Komisja-Budzetu-i-Finansow.html"
+    },
+    {
+      "id": "ES-BYS-38411cdb5304",
+      "s": "ES-BYS",
+      "d": "",
+      "iso": "",
+      "t": "Komisja Edukacji, Kultury i Sportu",
+      "summary": "",
+      "u": "https://bystrzycaklodzka.esesja.pl/grupa/35556/Komisja-Edukacji-Kultury-i-Sportu.html"
     },
     {
       "id": "BIP-DUS-bc6edeff0604",
@@ -2596,22 +2767,13 @@
       "u": "https://bip.duszniki.pl/aktualnosci-146a/10919a-Obwieszczenia-o-wydaniu-decyzji-%C5%9Brodowiskowej-i-Decyzja-o-%C5%9Brodowiskowych-uwarunkowaniach-dla-przedsi%C4%99wzi%C4%99cia-pn.:-Rozbudowa-drogi-krajowej-nr-8-na-odcinku-granica-pa%C5%84stwa-(Kudowa-Zdr%C3%B3j)---Duszniki-Zdr%C3%B3j"
     },
     {
-      "id": "ES-DUS-a577a58ad354",
-      "s": "ES-DUS",
+      "id": "BIP-DUS-96b294228f6e",
+      "s": "BIP-DUS",
       "d": "",
       "iso": "",
-      "t": "Rada Miejska w Dusznikach-Zdroju Portal mieszkańca .",
+      "t": "Zawiadomienie - PGW Wody Polskie",
       "summary": "",
-      "u": "https://dusznikizdroj.esesja.pl/"
-    },
-    {
-      "id": "ES-DUS-b88fdf36472d",
-      "s": "ES-DUS",
-      "d": "",
-      "iso": "",
-      "t": "Rejestracja / Logowanie Konto",
-      "summary": "",
-      "u": "https://dusznikizdroj.esesja.pl/konto"
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/10913a-Zawiadomienie---PGW-Wody-Polskie"
     },
     {
       "id": "ES-DUS-ed6cdfb0038b",
@@ -2627,7 +2789,7 @@
       "s": "ES-DUS",
       "d": "",
       "iso": "",
-      "t": "XXXVII Sesja Rady Miejskiej , Czwartek, 29 pa&#x17A;dziernika 2026, godz. 14:00",
+      "t": "XXXVII Sesja Rady Miejskiej , Czwartek, 29 października 2026, godz. 14:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/ff100d6b-0645-4/XXXVII-Sesja-Rady-Miejskiej.html"
     },
@@ -2636,7 +2798,7 @@
       "s": "ES-DUS",
       "d": "",
       "iso": "",
-      "t": "30 Komisja Finans&#xF3;w , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 14:00",
+      "t": "30 Komisja Finansów , Środa, 28 października 2026, godz. 14:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/04444b86-7d36-4/30-Komisja-Finansow.html"
     },
@@ -2645,7 +2807,7 @@
       "s": "ES-DUS",
       "d": "",
       "iso": "",
-      "t": "Komisja Skarg, Wniosk&#xF3;w i Petycji , &#x15A;roda, 28 pa&#x17A;dziernika 2026, godz. 15:00",
+      "t": "Komisja Skarg, Wniosków i Petycji , Środa, 28 października 2026, godz. 15:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/d84602df-d1fe-4/Komisja-Skarg-Wnioskow-i-Petycji.html"
     },
@@ -2654,7 +2816,7 @@
       "s": "ES-DUS",
       "d": "",
       "iso": "",
-      "t": "Komisja ds. Spo&#x142;eczno-Kulturalnych, O&#x15B;wiaty, Zdrowia, Sportu i Turystyki",
+      "t": "Komisja ds. Społeczno-Kulturalnych, Oświaty, Zdrowia, Sportu i Turystyki",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/grupa/27953/Komisja-ds-Spoleczno-Kulturalnych-Oswiaty-Zdrowia-Sportu-i-Turystyki.html"
     },
@@ -2663,7 +2825,7 @@
       "s": "ES-DUS",
       "d": "",
       "iso": "",
-      "t": "Komisja Finans&#xF3;w",
+      "t": "Komisja Finansów",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/grupa/27954/Komisja-Finansow.html"
     },
@@ -2675,6 +2837,24 @@
       "t": "Komisja Rewizyjna",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/grupa/27955/Komisja-Rewizyjna.html"
+    },
+    {
+      "id": "ES-DUS-81233f3f9cc1",
+      "s": "ES-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Komisja Skarg, wiosków i petycji",
+      "summary": "",
+      "u": "https://dusznikizdroj.esesja.pl/grupa/27956/Komisja-Skarg-wioskow-i-petycji.html"
+    },
+    {
+      "id": "ES-DUS-5966f5b35ed0",
+      "s": "ES-DUS",
+      "d": "",
+      "iso": "",
+      "t": "Komisja Uzdrowiskowa i Spraw Gospodarczo-Technicznych",
+      "summary": "",
+      "u": "https://dusznikizdroj.esesja.pl/grupa/27957/Komisja-Uzdrowiskowa-i-Spraw-Gospodarczo-Technicznych.html"
     },
     {
       "id": "BIP-GKL-cbfab09e48a5",
@@ -3134,7 +3314,7 @@
       "k": "S",
       "d": "21.05.2025 14:00",
       "iso": "2025-05-21",
-      "t": "V Sesja Radni-Sesja , &#x15A;roda, 21 maja 2025, godz. 14:00",
+      "t": "V Sesja Radni-Sesja , Środa, 21 maja 2025, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/8615ef20-d90b-4/V-Sesja-Radni-Sesja.html"
     },
     {
@@ -3143,7 +3323,7 @@
       "k": "S",
       "d": "28.05.2025 14:00",
       "iso": "2025-05-28",
-      "t": "VI Sesja Radni-Sesja , &#x15A;roda, 28 maja 2025, godz. 14:00",
+      "t": "VI Sesja Radni-Sesja , Środa, 28 maja 2025, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/fb322db5-2f30-4/VI-Sesja-Radni-Sesja.html"
     },
     {
@@ -3152,7 +3332,7 @@
       "k": "S",
       "d": "13.06.2025 12:00",
       "iso": "2025-06-13",
-      "t": "VII Sesja Radni-Sesja , Pi&#x105;tek, 13 czerwca 2025, godz. 12:00",
+      "t": "VII Sesja Radni-Sesja , Piątek, 13 czerwca 2025, godz. 12:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/46271cab-37e6-4/VII-Sesja-Radni-Sesja.html"
     },
     {
@@ -3161,7 +3341,7 @@
       "k": "S",
       "d": "25.06.2025 14:00",
       "iso": "2025-06-25",
-      "t": "VIII Sesja Radni-Sesja , &#x15A;roda, 25 czerwca 2025, godz. 14:00",
+      "t": "VIII Sesja Radni-Sesja , Środa, 25 czerwca 2025, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/f3dec509-5526-4/VIII-Sesja-Radni-Sesja.html"
     },
     {
@@ -3170,7 +3350,7 @@
       "k": "S",
       "d": "13.08.2025 15:00",
       "iso": "2025-08-13",
-      "t": "XXIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 13 sierpnia 2025, godz. 15:00",
+      "t": "XXIII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Środa, 13 sierpnia 2025, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/c4b5abb4-08e6-4/XXIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3179,7 +3359,7 @@
       "k": "S",
       "d": "27.08.2025 14:00",
       "iso": "2025-08-27",
-      "t": "IX Sesja Radni-Sesja , &#x15A;roda, 27 sierpnia 2025, godz. 14:00",
+      "t": "IX Sesja Radni-Sesja , Środa, 27 sierpnia 2025, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5b060ed3-ab34-4/IX-Sesja-Radni-Sesja.html"
     },
     {
@@ -3188,7 +3368,7 @@
       "k": "S",
       "d": "28.08.2025 15:00",
       "iso": "2025-08-28",
-      "t": "XXIV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 28 sierpnia 2025, godz. 15:00",
+      "t": "XXIV Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 28 sierpnia 2025, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/b752c27d-3239-4/XXIV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3197,7 +3377,7 @@
       "k": "S",
       "d": "14.11.2025 15:00",
       "iso": "2025-11-14",
-      "t": "XXVIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 14 listopada 2025, godz. 15:00",
+      "t": "XXVIII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Piątek, 14 listopada 2025, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/b5ec82ea-da7c-4/XXVIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3206,7 +3386,7 @@
       "k": "S",
       "d": "26.11.2025 14:00",
       "iso": "2025-11-26",
-      "t": "XII Sesja Radni-Sesja , &#x15A;roda, 26 listopada 2025, godz. 14:00",
+      "t": "XII Sesja Radni-Sesja , Środa, 26 listopada 2025, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/e09f4f99-96d5-4/XII-Sesja-Radni-Sesja.html"
     },
     {
@@ -3215,7 +3395,7 @@
       "k": "S",
       "d": "27.11.2025 14:00",
       "iso": "2025-11-27",
-      "t": "XXIX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 27 listopada 2025, godz. 14:00",
+      "t": "XXIX Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 27 listopada 2025, godz. 14:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/4374c8e8-f30d-4/XXIX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3224,7 +3404,7 @@
       "k": "S",
       "d": "03.12.2025 16:00",
       "iso": "2025-12-03",
-      "t": "XIII Sesja Radni-Sesja , &#x15A;roda, 3 grudnia 2025, godz. 16:00",
+      "t": "XIII Sesja Radni-Sesja , Środa, 3 grudnia 2025, godz. 16:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/70189830-1a58-4/XIII-Sesja-Radni-Sesja.html"
     },
     {
@@ -3233,7 +3413,7 @@
       "k": "S",
       "d": "22.12.2025 10:00",
       "iso": "2025-12-22",
-      "t": "XXX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 22 grudnia 2025, godz. 10:00",
+      "t": "XXX Sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 22 grudnia 2025, godz. 10:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/17793789-8944-4/XXX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3242,7 +3422,7 @@
       "k": "S",
       "d": "29.12.2025 13:00",
       "iso": "2025-12-29",
-      "t": "XIV Sesja Radni-Sesja , Poniedzia&#x142;ek, 29 grudnia 2025, godz. 13:00",
+      "t": "XIV Sesja Radni-Sesja , Poniedziałek, 29 grudnia 2025, godz. 13:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d3e807a9-763a-4/XIV-Sesja-Radni-Sesja.html"
     },
     {
@@ -3251,7 +3431,7 @@
       "k": "S",
       "d": "07.01.2026 15:15",
       "iso": "2026-01-07",
-      "t": "I Sesja Radni-Sesja , &#x15A;roda, 7 stycznia 2026, godz. 15:15",
+      "t": "I Sesja Radni-Sesja , Środa, 7 stycznia 2026, godz. 15:15",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5c25ee28-0b2d-4/I-Sesja-Radni-Sesja.html"
     },
     {
@@ -3260,7 +3440,7 @@
       "k": "S",
       "d": "08.01.2026 14:00",
       "iso": "2026-01-08",
-      "t": "XXXI Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 8 stycznia 2026, godz. 14:00",
+      "t": "XXXI Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 8 stycznia 2026, godz. 14:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/49717983-d886-4/XXXI-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3269,7 +3449,7 @@
       "k": "S",
       "d": "28.01.2026 14:00",
       "iso": "2026-01-28",
-      "t": "II Sesja Radni-Sesja , &#x15A;roda, 28 stycznia 2026, godz. 14:00",
+      "t": "II Sesja Radni-Sesja , Środa, 28 stycznia 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/b9899339-2ac9-4/II-Sesja-Radni-Sesja.html"
     },
     {
@@ -3278,7 +3458,7 @@
       "k": "S",
       "d": "29.01.2026 15:00",
       "iso": "2026-01-29",
-      "t": "XXXII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 29 stycznia 2026, godz. 15:00",
+      "t": "XXXII Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 29 stycznia 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/19d64c71-ee9d-4/XXXII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3287,7 +3467,7 @@
       "k": "S",
       "d": "06.02.2026 09:00",
       "iso": "2026-02-06",
-      "t": "XXXIII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 6 lutego 2026, godz. 09:00",
+      "t": "XXXIII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Piątek, 6 lutego 2026, godz. 09:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/87a93643-e93a-4/XXXIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3296,7 +3476,7 @@
       "k": "S",
       "d": "25.02.2026 14:00",
       "iso": "2026-02-25",
-      "t": "III Sesja Radni-Sesja , &#x15A;roda, 25 lutego 2026, godz. 14:00",
+      "t": "III Sesja Radni-Sesja , Środa, 25 lutego 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/0f0ddcfb-7b74-4/III-Sesja-Radni-Sesja.html"
     },
     {
@@ -3305,7 +3485,7 @@
       "k": "S",
       "d": "26.02.2026 15:00",
       "iso": "2026-02-26",
-      "t": "XXXIV Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Czwartek, 26 lutego 2026, godz. 15:00",
+      "t": "XXXIV Sesja Rady Miejskiej Stronia Śląskiego , Czwartek, 26 lutego 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/69e42b77-6bd8-4/XXXIV-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3314,7 +3494,7 @@
       "k": "S",
       "d": "11.03.2026 15:15",
       "iso": "2026-03-11",
-      "t": "XXXV Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 11 marca 2026, godz. 15:15",
+      "t": "XXXV Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Środa, 11 marca 2026, godz. 15:15",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/fd473846-db4e-4/XXXV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3323,7 +3503,7 @@
       "k": "S",
       "d": "25.03.2026 14:00",
       "iso": "2026-03-25",
-      "t": "IV Sesja Radni-Sesja , &#x15A;roda, 25 marca 2026, godz. 14:00",
+      "t": "IV Sesja Radni-Sesja , Środa, 25 marca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5fd6fe01-d4ce-4/IV-Sesja-Radni-Sesja.html"
     },
     {
@@ -3332,7 +3512,7 @@
       "k": "S",
       "d": "31.03.2026 15:00",
       "iso": "2026-03-31",
-      "t": "XXXVI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 31 marca 2026, godz. 15:00",
+      "t": "XXXVI Sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 31 marca 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/334e14ef-ce07-4/XXXVI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3341,7 +3521,7 @@
       "k": "S",
       "d": "13.04.2026 15:00",
       "iso": "2026-04-13",
-      "t": "XXXVII Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 13 kwietnia 2026, godz. 15:00",
+      "t": "XXXVII Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 13 kwietnia 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/099c25a8-d317-4/XXXVII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3350,7 +3530,7 @@
       "k": "S",
       "d": "29.04.2026 14:00",
       "iso": "2026-04-29",
-      "t": "V Sesja , &#x15A;roda, 29 kwietnia 2026, godz. 14:00",
+      "t": "V Sesja , Środa, 29 kwietnia 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/ea24c681-8f7f-4/V-Sesja.html"
     },
     {
@@ -3359,7 +3539,7 @@
       "k": "S",
       "d": "29.04.2026 15:00",
       "iso": "2026-04-29",
-      "t": "XXXVIII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 29 kwietnia 2026, godz. 15:00",
+      "t": "XXXVIII Sesja Rady Miejskiej Stronia Śląskiego , Środa, 29 kwietnia 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/701b09c5-92ef-4/XXXVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3386,7 +3566,7 @@
       "k": "S",
       "d": "27.05.2026 15:00",
       "iso": "2026-05-27",
-      "t": "XXXIX Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , &#x15A;roda, 27 maja 2026, godz. 15:00",
+      "t": "XXXIX Sesja Rady Miejskiej Stronia Śląskiego , Środa, 27 maja 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/f33309d3-f1a5-4/XXXIX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3395,8 +3575,17 @@
       "k": "S",
       "d": "10.06.2026 14:00",
       "iso": "2026-06-10",
-      "t": "VII Sesja Radni-Sesja , &#x15A;roda, 10 czerwca 2026, godz. 14:00",
+      "t": "VII Sesja Radni-Sesja , Środa, 10 czerwca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/84411395-0be4-4/VII-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-GKL-2b8d2dd23e20",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "19.06.2026",
+      "iso": "2026-06-19",
+      "t": "Zawiadomienie o XXXVIII Sesji Rady Gminy Kłodzko w dniu 19 czerwca 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37782,zawiadomienie-o-xxxviii-sesji-rady-gminy-klodzko-w-dniu-19-czerwca-2026-r.html"
     },
     {
       "id": "ES-POL-4ee6a71e3f51",
@@ -3404,7 +3593,7 @@
       "k": "S",
       "d": "24.06.2026 14:00",
       "iso": "2026-06-24",
-      "t": "VIII Sesja Radni-Sesja , &#x15A;roda, 24 czerwca 2026, godz. 14:00",
+      "t": "VIII Sesja Radni-Sesja , Środa, 24 czerwca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/622c788a-560b-4/VIII-Sesja-Radni-Sesja.html"
     },
     {
@@ -3413,7 +3602,7 @@
       "k": "S",
       "d": "30.06.2026 15:00",
       "iso": "2026-06-30",
-      "t": "XL Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 30 czerwca 2026, godz. 15:00",
+      "t": "XL Sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 30 czerwca 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/72590833-3802-4/XL-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3422,8 +3611,26 @@
       "k": "S",
       "d": "08.07.2026 14:00",
       "iso": "2026-07-08",
-      "t": "IX Sesja , &#x15A;roda, 8 lipca 2026, godz. 14:00",
+      "t": "IX Sesja , Środa, 8 lipca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d1446bf6-db9a-4/IX-Sesja.html"
+    },
+    {
+      "id": "SES-GKL-f13ed73aab58",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "29.07.2026",
+      "iso": "2026-07-29",
+      "t": "Zawiadomienie o XXXIX Sesji Rady Gminy Kłodzko w dniu 29 lipca 2026 r",
+      "u": "https://bip.ugklodzko.nv.pl/a,37855,zawiadomienie-o-xxxix-sesji-rady-gminy-klodzko-w-dniu-29-lipca-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-23a8375d897e",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "07.08.2026",
+      "iso": "2026-08-07",
+      "t": "Zawiadomienie o XL Sesji Rady Gminy Kłodzko w dniu 7 sierpnia 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37892,zawiadomienie-o-xl-sesji-rady-gminy-klodzko-w-dniu-7-sierpnia-2026-r.html"
     },
     {
       "id": "ES-POL-7f7008262cbd",
@@ -3431,8 +3638,17 @@
       "k": "S",
       "d": "26.08.2026 14:00",
       "iso": "2026-08-26",
-      "t": "X Sesja Radni-Sesja , &#x15A;roda, 26 sierpnia 2026, godz. 14:00",
+      "t": "X Sesja Radni-Sesja , Środa, 26 sierpnia 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d85845a0-9908-4/X-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-GKL-8d96edf3abae",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "27.08.2026",
+      "iso": "2026-08-27",
+      "t": "Zawiadomienie o XLI Sesji Rady Gminy Kłodzko w dniu 27 sierpnia 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37929,zawiadomienie-o-xli-sesji-rady-gminy-klodzko-w-dniu-27-sierpnia-2026-r.html"
     },
     {
       "id": "ES-STR-d3d7e7452b90",
@@ -3440,8 +3656,98 @@
       "k": "S",
       "d": "31.08.2026 15:00",
       "iso": "2026-08-31",
-      "t": "XLI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 31 sierpnia 2026, godz. 15:00",
+      "t": "XLI Sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 31 sierpnia 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/2e71b8b7-c6b0-4/XLI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+    },
+    {
+      "id": "SES-GKL-c81cf19edc81",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "07.09.2026",
+      "iso": "2026-09-07",
+      "t": "Zawiadomienie o posiedzeniu Komisji Budżetu, Finansów i Działalności gospodarczej w dniu 7 września 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37963,zawiadomienie-o-posiedzeniu-komisji-budzetu-finansow-i-dzialalnosci-gospodarczej-w-dniu-7-wrzesnia-2.html"
+    },
+    {
+      "id": "SES-GKL-ad55720689fe",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "07.09.2026",
+      "iso": "2026-09-07",
+      "t": "Zawiadomienie o XLII Sesji Rady Gminy Kłodzko w dniu 7 września 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37962,zawiadomienie-o-xlii-sesji-rady-gminy-klodzko-w-dniu-7-wrzesnia-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-1ed90b1303aa",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "16.09.2026 12:14",
+      "iso": "2026-09-16",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu wrzesień 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37977,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-wrzesien-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-a6cc7aaee878",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "24.09.2026",
+      "iso": "2026-09-24",
+      "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 24 września 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37978,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-24-wrzesnia-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-4fc10cfa8651",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "29.09.2026",
+      "iso": "2026-09-29",
+      "t": "Zawiadomienie o XLIII Sesji Rady Gminy Kłodzko w dniu 29 września 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,37982,zawiadomienie-o-xliii-sesji-rady-gminy-klodzko-w-dniu-29-wrzesnia-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-2a8676aa1f27",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "12.10.2026 13:08",
+      "iso": "2026-10-12",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu październik 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38024,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-pazdziernik-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-52ba9f8ab98e",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "28.10.2026",
+      "iso": "2026-10-28",
+      "t": "Zawiadomienie o XLIV Sesji Rady Gminy Kłodzko w dniu 28 października 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38038,zawiadomienie-o-xliv-sesji-rady-gminy-klodzko-w-dniu-28-pazdziernika-2026-r.html"
+    },
+    {
+      "id": "ES-DUS-978598686d62",
+      "s": "ES-DUS",
+      "k": "S",
+      "d": "29.10.2026 14:00",
+      "iso": "2026-10-29",
+      "t": "XXXVII Sesja Rady Miejskiej , Czwartek, 29 października 2026, godz. 14:00",
+      "u": "https://dusznikizdroj.esesja.pl/posiedzenie/ff100d6b-0645-4/XXXVII-Sesja-Rady-Miejskiej.html"
+    },
+    {
+      "id": "SES-GKL-244675501a63",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "05.11.2026",
+      "iso": "2026-11-05",
+      "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 5 listopada 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38046,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-5-listopada-2026-r.html"
+    },
+    {
+      "id": "SES-GKL-22b81aabbbc1",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "10.11.2026 15:19",
+      "iso": "2026-11-10",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu listopad 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38065,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-listopad-2026-r.html"
     },
     {
       "id": "SES-KUD-5608252bb0b8",
@@ -3462,12 +3768,21 @@
       "u": "https://bip.kudowa.pl/wspolne-posiedzenie-komisji-rady-miejskiej-kudowy-zdroju-w-dniu-16-listopada-2026-r-o-godz-1300-w-sali-nr-13-urzedu-miejskiego.html?"
     },
     {
+      "id": "SES-GKL-63f4e4cb0970",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "16.11.2026 13:18",
+      "iso": "2026-11-16",
+      "t": "Zawiadomienie o posiedzeniach Komisji stałych w listopadzie 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38103,zawiadomienie-o-posiedzeniach-komisji-stalych-w-listopadzie-2026-r.html"
+    },
+    {
       "id": "ES-MNR-7d15b506916e",
       "s": "ES-MNR",
       "k": "K",
       "d": "16.11.2026 14:00",
       "iso": "2026-11-16",
-      "t": "XXVIII Posiedzenie Komisji Skarg, Wniosk&#xF3;w i Petycji , Poniedzia&#x142;ek, 16 listopada 2026, godz. 14:00",
+      "t": "XXVIII Posiedzenie Komisji Skarg, Wniosków i Petycji , Poniedziałek, 16 listopada 2026, godz. 14:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/c674ce91-91d7-4/XXVIII-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji.html"
     },
     {
@@ -3476,8 +3791,17 @@
       "k": "S",
       "d": "17.11.2026 15:15",
       "iso": "2026-11-17",
-      "t": "XLV Nadzwyczajna sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 17 listopada 2026, godz. 15:15",
+      "t": "XLV Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 17 listopada 2026, godz. 15:15",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/ddfa1e9c-6dbc-4/XLV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+    },
+    {
+      "id": "SES-GKL-21f5da8b53aa",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "18.11.2026",
+      "iso": "2026-11-18",
+      "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 18 listopada 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38060,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-18-listopada-2026-r.html"
     },
     {
       "id": "SES-KUD-934efd6a6e22",
@@ -3494,7 +3818,7 @@
       "k": "K",
       "d": "19.11.2026 15:00",
       "iso": "2026-11-19",
-      "t": "45 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , Czwartek, 19 listopada 2026, godz. 15:00",
+      "t": "45 Posiedzenie Komisji Gospodarczo-Budżetowej , Czwartek, 19 listopada 2026, godz. 15:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/f773cce4-546a-4/45-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
     {
@@ -3503,7 +3827,7 @@
       "k": "K",
       "d": "20.11.2026 13:00",
       "iso": "2026-11-20",
-      "t": "43 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , Pi&#x105;tek, 20 listopada 2026, godz. 13:00",
+      "t": "43 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Piątek, 20 listopada 2026, godz. 13:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/6edcbd99-7841-4/43-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
     },
     {
@@ -3512,7 +3836,7 @@
       "k": "K",
       "d": "25.11.2026 12:30",
       "iso": "2026-11-25",
-      "t": "46 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 25 listopada 2026, godz. 12:30",
+      "t": "46 Posiedzenie Komisji Gospodarczo-Budżetowej , Środa, 25 listopada 2026, godz. 12:30",
       "u": "https://nowaruda.esesja.pl/posiedzenie/442519ba-e04f-4/46-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
     {
@@ -3530,7 +3854,7 @@
       "k": "S",
       "d": "25.11.2026 14:00",
       "iso": "2026-11-25",
-      "t": "XXXV Sesja Rady Miejskiej , &#x15A;roda, 25 listopada 2026, godz. 14:00",
+      "t": "XXXV Sesja Rady Miejskiej , Środa, 25 listopada 2026, godz. 14:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/377777f0-5080-4/XXXV-Sesja-Rady-Miejskiej.html"
     },
     {
@@ -3539,7 +3863,7 @@
       "k": "S",
       "d": "25.11.2026 14:00",
       "iso": "2026-11-25",
-      "t": "XIII Sesja , &#x15A;roda, 25 listopada 2026, godz. 14:00",
+      "t": "XIII Sesja , Środa, 25 listopada 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/daf1e6eb-d887-4/XIII-Sesja.html"
     },
     {
@@ -3548,7 +3872,7 @@
       "k": "K",
       "d": "25.11.2026 15:00",
       "iso": "2026-11-25",
-      "t": "44 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji (po sesji) , &#x15A;roda, 25 listopada 2026, godz. 15:00",
+      "t": "44 Posiedzenie Komisji Porządku Publicznego i Komunikacji (po sesji) , Środa, 25 listopada 2026, godz. 15:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/2d0430c8-8d4d-4/44-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji-po-sesji.html"
     },
     {
@@ -3557,7 +3881,7 @@
       "k": "K",
       "d": "25.11.2026 15:00",
       "iso": "2026-11-25",
-      "t": "XXIX Posiedzenie Komisji Skarg Wniosk&#xF3;w i Petycji (po sesji) , &#x15A;roda, 25 listopada 2026, godz. 15:00",
+      "t": "XXIX Posiedzenie Komisji Skarg Wniosków i Petycji (po sesji) , Środa, 25 listopada 2026, godz. 15:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/18b8eec1-66c8-4/XXIX-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji-po-sesji.html"
     },
     {
@@ -3568,6 +3892,15 @@
       "iso": "2026-11-26",
       "t": "XXXVIII Sesja Rady Miejskiej , Czwartek, 26 listopada 2026, godz. 14:00",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/edef1013-0b80-4/XXXVIII-Sesja-Rady-Miejskiej.html"
+    },
+    {
+      "id": "SES-GKL-9eccb505a9be",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "27.11.2026",
+      "iso": "2026-11-27",
+      "t": "Zawiadomienie o XLV Sesji Rady Gminy Kłodzko w dniu 27 listopada 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38109,zawiadomienie-o-xlv-sesji-rady-gminy-klodzko-w-dniu-27-listopada-2026-r.html"
     },
     {
       "id": "SES-KUD-7e120efcad91",
@@ -3593,7 +3926,7 @@
       "k": "S",
       "d": "30.11.2026 15:00",
       "iso": "2026-11-30",
-      "t": "XLVI Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Poniedzia&#x142;ek, 30 listopada 2026, godz. 15:00",
+      "t": "XLVI Sesja Rady Miejskiej Stronia Śląskiego , Poniedziałek, 30 listopada 2026, godz. 15:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/63d2a875-3bb0-4/XLVI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3611,7 +3944,7 @@
       "k": "S",
       "d": "04.12.2026 07:30",
       "iso": "2026-12-04",
-      "t": "XLVII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Pi&#x105;tek, 4 grudnia 2026, godz. 07:30",
+      "t": "XLVII Sesja Rady Miejskiej Stronia Śląskiego , Piątek, 4 grudnia 2026, godz. 07:30",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/482813e6-30c0-4/XLVII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3629,7 +3962,7 @@
       "k": "K",
       "d": "09.12.2026 12:00",
       "iso": "2026-12-09",
-      "t": "51 Posiedzenie Komisji Spraw Spo&#x142;ecznych , &#x15A;roda, 9 grudnia 2026, godz. 12:00",
+      "t": "51 Posiedzenie Komisji Spraw Społecznych , Środa, 9 grudnia 2026, godz. 12:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/66993b2c-0ebb-4/51-Posiedzenie-Komisji-Spraw-Spolecznych.html"
     },
     {
@@ -3638,8 +3971,17 @@
       "k": "K",
       "d": "09.12.2026 12:00",
       "iso": "2026-12-09",
-      "t": "15 Posiedzenie Komisji Rewizyjnej , &#x15A;roda, 9 grudnia 2026, godz. 12:00",
+      "t": "15 Posiedzenie Komisji Rewizyjnej , Środa, 9 grudnia 2026, godz. 12:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/91323acd-98b3-4/15-Posiedzenie-Komisji-Rewizyjnej.html"
+    },
+    {
+      "id": "SES-GKL-4ea828b5193b",
+      "s": "SES-GKL",
+      "k": "K",
+      "d": "09.12.2026 12:59",
+      "iso": "2026-12-09",
+      "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu grudzień 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38149,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-grudzien-2026-r.html"
     },
     {
       "id": "SES-KUD-c5b628864b19",
@@ -3656,7 +3998,7 @@
       "k": "K",
       "d": "09.12.2026 13:30",
       "iso": "2026-12-09",
-      "t": "45 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , &#x15A;roda, 9 grudnia 2026, godz. 13:30",
+      "t": "45 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Środa, 9 grudnia 2026, godz. 13:30",
       "u": "https://nowaruda.esesja.pl/posiedzenie/7b92f8dc-85ef-4/45-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
     },
     {
@@ -3665,7 +4007,7 @@
       "k": "K",
       "d": "10.12.2026 15:00",
       "iso": "2026-12-10",
-      "t": "6 Wsp&#xF3;lne posiedzenie komisji , Czwartek, 10 grudnia 2026, godz. 15:00",
+      "t": "6 Wspólne posiedzenie komisji , Czwartek, 10 grudnia 2026, godz. 15:00",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/26e48d49-2a50-4/6-Wspolne-posiedzenie-komisji.html"
     },
     {
@@ -3674,7 +4016,7 @@
       "k": "K",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "XXX Posiedzenie Komisji Skarg, Wniosk&#xF3;w i Petycji , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "XXX Posiedzenie Komisji Skarg, Wniosków i Petycji , Środa, 16 grudnia 2026, godz. 12:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/b834833f-71ac-4/XXX-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji.html"
     },
     {
@@ -3683,7 +4025,7 @@
       "k": "K",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "52 Posiedzenie Komisji Spraw Spo&#x142;ecznych , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "52 Posiedzenie Komisji Spraw Społecznych , Środa, 16 grudnia 2026, godz. 12:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/34b5d88a-562f-4/52-Posiedzenie-Komisji-Spraw-Spolecznych.html"
     },
     {
@@ -3692,7 +4034,7 @@
       "k": "K",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "16 Posiedzenie Komisji Rewizyjnej , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "16 Posiedzenie Komisji Rewizyjnej , Środa, 16 grudnia 2026, godz. 12:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/87c96853-c5a6-4/16-Posiedzenie-Komisji-Rewizyjnej.html"
     },
     {
@@ -3701,7 +4043,7 @@
       "k": "K",
       "d": "16.12.2026 12:00",
       "iso": "2026-12-16",
-      "t": "47 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 16 grudnia 2026, godz. 12:00",
+      "t": "47 Posiedzenie Komisji Gospodarczo-Budżetowej , Środa, 16 grudnia 2026, godz. 12:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/710a8462-07db-4/47-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
     {
@@ -3710,7 +4052,7 @@
       "k": "K",
       "d": "16.12.2026 13:00",
       "iso": "2026-12-16",
-      "t": "46 Posiedzenie Komisji Porz&#x105;dku Publicznego i Komunikacji , &#x15A;roda, 16 grudnia 2026, godz. 13:00",
+      "t": "46 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Środa, 16 grudnia 2026, godz. 13:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/7bb31c8f-b565-4/46-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
     },
     {
@@ -3719,7 +4061,7 @@
       "k": "S",
       "d": "16.12.2026 14:30",
       "iso": "2026-12-16",
-      "t": "XIV Sesja , &#x15A;roda, 16 grudnia 2026, godz. 14:30",
+      "t": "XIV Sesja , Środa, 16 grudnia 2026, godz. 14:30",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/74823703-6b46-4/XIV-Sesja.html"
     },
     {
@@ -3748,6 +4090,15 @@
       "iso": "2026-12-18",
       "t": "Wspólne posiedzenie Komisji Rady Miejskiej Kudowy-Zdroju w dniu 18 grudnia 2026 r. o godz. 13:00 w sali nr 13 Urzędu Miejskiego",
       "u": "https://bip.kudowa.pl/wspolne-posiedzenie-komisji-rady-miejskiej-kudowy-zdroju-w-dniu-18-grudnia-2026-r-o-godz-1300-w-sali-nr-13-urzedu-miejskiego.html?"
+    },
+    {
+      "id": "SES-GKL-2b7578005020",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "21.12.2026",
+      "iso": "2026-12-21",
+      "t": "Zawiadomienie o XLVI Sesji Rady Gminy Kłodzko w dniu 21 grudnia 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38158,zawiadomienie-o-xlvi-sesji-rady-gminy-klodzko-w-dniu-21-grudnia-2026-r.html"
     },
     {
       "id": "BIP-STR-4af5c848445d",
@@ -3782,7 +4133,7 @@
       "k": "S",
       "d": "22.12.2026 14:00",
       "iso": "2026-12-22",
-      "t": "XLVIII Sesja Rady Miejskiej Stronia &#x15A;l&#x105;skiego , Wtorek, 22 grudnia 2026, godz. 14:00",
+      "t": "XLVIII Sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 22 grudnia 2026, godz. 14:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/9153daed-0137-4/XLVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
@@ -3867,6 +4218,24 @@
       "u": "https://bip.szczytna.pl/xl-sesja-rady-miejskiej-w-szczytnej-29-grudnia-2026-r-o-godz-1400-.html"
     },
     {
+      "id": "SES-GKL-eb27a4fddeee",
+      "s": "SES-GKL",
+      "k": "S",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "Zawiadomienie o XLVII Sesji Rady Gminy Kłodzko w dniu 30 grudnia 2026 r.",
+      "u": "https://bip.ugklodzko.nv.pl/a,38179,zawiadomienie-o-xlvii-sesji-rady-gminy-klodzko-w-dniu-30-grudnia-2026-r.html"
+    },
+    {
+      "id": "BIP-RAD-027cf76170ed",
+      "s": "BIP-RAD",
+      "k": "S",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "Zawiadomienie o XLI sesji Rady Miejskiej w Radkowie w dn. 30.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5840"
+    },
+    {
       "id": "BIP-RAD-24185db44ae8",
       "s": "BIP-RAD",
       "k": "S",
@@ -3935,7 +4304,7 @@
       "k": "K",
       "d": "30.12.2026 08:30",
       "iso": "2026-12-30",
-      "t": "48 Posiedzenie Komisji Gospodarczo-Bud&#x17C;etowej , &#x15A;roda, 30 grudnia 2026, godz. 08:30",
+      "t": "48 Posiedzenie Komisji Gospodarczo-Budżetowej , Środa, 30 grudnia 2026, godz. 08:30",
       "u": "https://nowaruda.esesja.pl/posiedzenie/6235bbf6-b892-4/48-Posiedzenie-Komisji-Gospodarczo-Budzetowej.html"
     },
     {
@@ -3944,7 +4313,7 @@
       "k": "S",
       "d": "30.12.2026 10:00",
       "iso": "2026-12-30",
-      "t": "XXXVI Sesja Rady Miejskiej , &#x15A;roda, 30 grudnia 2026, godz. 10:00",
+      "t": "XXXVI Sesja Rady Miejskiej , Środa, 30 grudnia 2026, godz. 10:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/36934a79-f754-4/XXXVI-Sesja-Rady-Miejskiej.html"
     },
     {
@@ -3955,15 +4324,6 @@
       "iso": "2026-12-30",
       "t": "S E S J A RADY MIEJSKIEJ KUDOWY-ZDROJU odbędzie się 30 grudnia 2026 r. o godz. 13:00 w sali narad przy ul. Zdrojowej 27",
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-30-grudnia-2026-r-o-godz-1300-w-sali-narad-przy-ul-zdrojowej-27.html?"
-    },
-    {
-      "id": "ES-DUS-978598686d62",
-      "s": "ES-DUS",
-      "k": "S",
-      "d": "",
-      "iso": "",
-      "t": "XXXVII Sesja Rady Miejskiej , Czwartek, 29 pa&#x17A;dziernika 2026, godz. 14:00",
-      "u": "https://dusznikizdroj.esesja.pl/posiedzenie/ff100d6b-0645-4/XXXVII-Sesja-Rady-Miejskiej.html"
     }
   ]
 }

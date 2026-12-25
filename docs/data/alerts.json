@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T00:10:11.662Z",
+  "updatedAt": "2026-12-25T00:29:04.557Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 11,
-        "pm25": 9,
+        "pm10": 10,
+        "pm25": 8,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-25 00:00:00",
+        "measuredAt": "2026-12-25 01:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 25,
-        "pm25": 23,
+        "pm10": 15,
+        "pm25": 13,
         "index": "Dobry",
-        "measuredAt": "2026-12-25 00:00:00",
+        "measuredAt": "2026-12-25 01:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -38,9 +38,9 @@
           "GNR"
         ],
         "pm10": 9,
-        "pm25": 7,
+        "pm25": 8,
         "index": "Bardzo dobry",
-        "measuredAt": "2026-12-25 00:00:00",
+        "measuredAt": "2026-12-25 01:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -149,8 +149,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-25T00:10:10.072Z",
-      "expiresAt": "2026-12-26T00:10:10.072Z"
+      "publishedAt": "2026-12-25T00:29:01.846Z",
+      "expiresAt": "2026-12-26T00:29:01.846Z"
     },
     {
       "id": "kd-d92-za-utrudnienia-przepraszamy-zak-ocenia-ruchu",
@@ -167,8 +167,8 @@
       "summary": "Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-25T00:10:09.830Z",
-      "expiresAt": "2026-12-25T04:10:09.830Z"
+      "publishedAt": "2026-12-25T00:29:02.069Z",
+      "expiresAt": "2026-12-25T04:29:02.069Z"
     },
     {
       "id": "gopr-sudety-2026-12-25",
@@ -182,11 +182,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -1,1 °C • Międzygórze: 3,1 °C • Karłów: 1,4 °C • Sokolec: 2 °C",
+      "summary": "Śnieżnik: -1,2 °C • Międzygórze: 2,6 °C • Karłów: 1,5 °C • Sokolec: 2,1 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-25T00:10:08.491Z",
-      "expiresAt": "2026-12-25T06:10:08.491Z"
+      "publishedAt": "2026-12-25T00:29:00.451Z",
+      "expiresAt": "2026-12-25T06:29:00.451Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -203,8 +203,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-25T00:10:09.398Z",
-      "expiresAt": "2026-12-26T00:10:09.398Z"
+      "publishedAt": "2026-12-25T00:29:01.114Z",
+      "expiresAt": "2026-12-26T00:29:01.114Z"
     }
   ],
   "quickLinks": [
