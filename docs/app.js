@@ -16,7 +16,7 @@ const FALLBACK_JST = [
   { id: "MNR", name: "Miasto Nowa Ruda", short: "M. Nowa Ruda", kind: "miasto" },
   { id: "GNR", name: "Gmina Nowa Ruda", short: "Gm. Nowa Ruda", kind: "gmina" },
   { id: "RAD", name: "Radków", short: "Radków", kind: "gmina" },
-  { id: "PKL", name: "Powiat Kłodzki", short: "Pow. Kłodzki", kind: "powiat" }
+  { id: "PKL", name: "Starostwo Powiatowe", short: "Starostwo Pow.", kind: "powiat" }
 ];
 
 const NEAREST_AIR_STATION_BY_JST = {
@@ -509,7 +509,14 @@ async function fetchJsonOptional(relPath) {
 async function loadConfig() {
   const json = await fetchJsonOptional("./data/config.json");
   if (json && Array.isArray(json.jst) && json.jst.length) {
-    config = json;
+    config = {
+      ...json,
+      jst: json.jst.map((j) =>
+        j.id === "PKL"
+          ? { ...j, name: "Starostwo Powiatowe", short: "Starostwo Pow." }
+          : j
+      )
+    };
     return;
   }
   config = { jst: FALLBACK_JST.slice() };
@@ -2222,6 +2229,8 @@ function renderConfig() {
 
   const isResident = state.activeView === "resident";
   const selected = getActiveJst();
+  const allIds = config.jst.map((j) => j.id);
+  const isAllSelected = allIds.length > 0 && allIds.every((id) => selected.includes(id));
 
   if (title) title.textContent = isResident ? "Gminy — Dla Mieszkańca" : "Gminy — Dla Turysty";
   if (desc) {
@@ -2232,6 +2241,10 @@ function renderConfig() {
 
   wrap.innerHTML = `
     <div class="jst-grid">
+      <label class="jst-option ${isAllSelected ? "selected" : ""}">
+        <input type="checkbox" id="cbJstAllCounty" ${isAllSelected ? "checked" : ""} />
+        <span><strong>Cały powiat</strong> (wszystkie gminy i Starostwo)</span>
+      </label>
       ${config.jst
         .map((j) => {
           const checked = selected.includes(j.id);
@@ -2246,9 +2259,17 @@ function renderConfig() {
     </div>
     <div class="btn-row">
       <button type="button" id="btnJstAll" class="btn sm secondary">Zaznacz wszystkie</button>
-      <button type="button" id="btnJstReset" class="btn sm secondary">Domyślne</button>
+      <button type="button" id="btnJstClear" class="btn sm secondary">Odznacz wszystkie</button>
     </div>
   `;
+
+  wrap.querySelector("#cbJstAllCounty")?.addEventListener("change", (e) => {
+    const target = isResident ? state.resident : state.tourist;
+    target.jst = e.target.checked ? allIds.slice() : [];
+    saveState();
+    syncViewButtons();
+    render();
+  });
 
   wrap.querySelectorAll("[data-jst-toggle]").forEach((cb) => {
     cb.addEventListener("change", () => {
@@ -2265,16 +2286,15 @@ function renderConfig() {
 
   wrap.querySelector("#btnJstAll")?.addEventListener("click", () => {
     const target = isResident ? state.resident : state.tourist;
-    target.jst = config.jst.map((j) => j.id);
+    target.jst = allIds.slice();
     saveState();
     syncViewButtons();
     render();
   });
 
-  wrap.querySelector("#btnJstReset")?.addEventListener("click", () => {
-    const defaults = createDefaultState();
-    if (isResident) state.resident.jst = defaults.resident.jst.slice();
-    else state.tourist.jst = defaults.tourist.jst.slice();
+  wrap.querySelector("#btnJstClear")?.addEventListener("click", () => {
+    const target = isResident ? state.resident : state.tourist;
+    target.jst = [];
     saveState();
     syncViewButtons();
     render();
