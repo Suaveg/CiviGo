@@ -1,5 +1,15 @@
 {
   "latest": {
+    "version": "1.4.2",
+    "date": "2026-12-25",
+    "highlights": [
+      "Automatyczna codzienna kontrola świeżości danych i dostępności ponad 110 linków w aplikacji (GitHub Actions).",
+      "Cotygodniowa weryfikacja 17 sołtysów Gminy Nowa Ruda oraz numerów zarządców dróg (GDDKiA, UG Nowa Ruda) + naprawiony link do BIP ZDP Kłodzko.",
+      "Poprawione rozpoznawanie sołectwa Koszyn na mapie dróg i w pasku GPS dla dróg gminnych 120388D, 120389D i 120390D (bezpośredni kontakt do sołtysa Koszyna)."
+    ]
+  },
+  "previous": [
+    {
     "version": "1.4.1",
     "date": "2026-12-25",
     "highlights": [
@@ -9,7 +19,6 @@
       "Pełny audyt i oczyszczenie źródeł wszystkich 15 samorządów: usunięcie śmieci z menu BIP i list radnych z eSesji, uzupełnienie brakujących posiedzeń komisji w Kalendarzu oraz czytelniejsze tytuły zarządzeń i uchwał."
     ]
   },
-  "previous": [
     {
       "version": "1.4.0",
       "date": "2026-12-25",
