@@ -6,7 +6,7 @@
       "Osadzona mapa Leaflet w zakładce Miejsca zsynchronizowana z wybranymi gminami i filtrami kategorii (tryb canvas dla płynnego działania przy setkach pinezek).",
       "Utworzenie wstępnego katalogu miejsc (pozostało ręcznie zweryikować duplikaty i współrzędne geograiczne)."
     ]
-  }
+  },
   "previous": [
     {
     "version": "1.4.2",
