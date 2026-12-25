@@ -302,7 +302,7 @@ async function forceAppUpdate() {
       await Promise.all(regs.map((r) => r.unregister()));
     }
   } catch {}
-  window.location.reload();
+  window.location.replace(nextUrl.toString());
 }
 
 // --- Mapowanie i parsowanie danych ---
