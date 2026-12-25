@@ -1,10 +1,10 @@
 {
   "latest": {
-    "version": "1.4.3",
-    "date": "2026-12-25",
+    "version": "1.4.4",
+    "date": "2026-12-26",
     "highlights": [
-      "Osadzona mapa Leaflet w zakładce Miejsca zsynchronizowana z wybranymi gminami i filtrami kategorii (tryb canvas dla płynnego działania przy setkach pinezek).",
-      "Rozbudowa katalogu miejsc o ponad 450 publicznych i przyrodniczych obiektów z OpenStreetMap — łącznie ok. 500 miejsc w 14 gminach powiatu (trwa ręczna weryfikacja duplikatów i współrzędnych)."
+      "Dodano w pełni anonimowe, zbiorcze statystyki użycia aplikacji (bez plików cookies, reklam i śledzenia między stronami), które pomagają rozwijać najczęściej używane funkcje.",
+      "Zaktualizowano opis w sekcji „Prywatność i pamięć aplikacji” (zakładka O aplikacji)."
     ]
   },
   "previous": [],
