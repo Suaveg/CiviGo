@@ -1,14 +1,23 @@
 {
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "latest": {
-    "version": "1.3.8",
-    "date": "24.12.2026",
+    "version": "1.3.9",
+    "date": "25.12.2026",
     "highlights": [
-      "Scalony przycisk odświeżania w nagłówku: kliknięcie ikony odświeżania u góry ekranu czyści pamięć podręczną i pobiera najnowszą wersję aplikacji oraz danych jednym ruchem (bez utraty wybranych gmin i motywu).",
-      "Uporządkowana sekcja „Prywatność i pamięć aplikacji” w zakładce „O aplikacji” (usunięto zdublowany przycisk wymuszania aktualizacji)."
+      "Automatyczne pobieranie sesji i komisji z 6 gmin korzystających z eSesji (Nowa Ruda m. i gm., Bystrzyca Kłodzka, Duszniki-Zdrój, Polanica-Zdrój, Stronie Śląskie).",
+      "Podpięte kanały RSS sesji i komisji dla Gminy Kłodzko oraz kalendarz posiedzeń dla Lewina Kłodzkiego (System Rada) — komplet 15/15 samorządów w powiecie zwraca aktualne dane.",
+      "Poprawione kodowanie polskich znaków i odfiltrowanie technicznych linków nawigacyjnych w aktualnościach z BIP i eSesji."
     ]
   },
   "previous": [
+    {
+      "version": "1.3.8",
+      "date": "24.12.2026",
+      "highlights": [
+        "Scalony przycisk odświeżania w nagłówku: kliknięcie ikony odświeżania u góry ekranu czyści pamięć podręczną i pobiera najnowszą wersję aplikacji oraz danych jednym ruchem (bez utraty wybranych gmin i motywu).",
+        "Uporządkowana sekcja „Prywatność i pamięć aplikacji” w zakładce „O aplikacji” (usunięto zdublowany przycisk wymuszania aktualizacji)."
+      ]
+    },
     {
       "version": "1.3.7",
       "date": "24.12.2026",
@@ -51,7 +60,7 @@
     },
     {
       "title": "Aktualności urzędowe i kalendarz",
-      "desc": "Wiadomości z urzędów w Powiecie Kłodzkim, nadchodzące posiedzenia oraz wydarzenia kulturalne i sportowe z możliwością zapisania w kalendarzu telefonu."
+      "desc": "Wiadomości z 15/15 samorządów Powiatu Kłodzkiego (BIP, eSesja, RSS, System Rada), nadchodzące posiedzenia oraz wydarzenia kulturalne i sportowe z możliwością zapisania w kalendarzu telefonu."
     },
     {
       "title": "Alerty i bieżące warunki",
@@ -77,7 +86,7 @@
     },
     {
       "title": "Rozbudowa mapy i źródeł danych",
-      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, pełniejsze dane z sesji rad (eSesja), naprawa Lewina Kłodzkiego oraz automatyczna kontrola aktualności telefonów i linków."
+      "desc": "Podgląd atrakcji turystycznych bezpośrednio na mapie w aplikacji, uzupełnienie terminów sesji i komisji dla Radkowa, Międzylesia i Lądka-Zdroju, ujednolicenie interpelacji oraz automatyczna kontrola aktualności telefonów i linków."
     },
     {
       "title": "Strefy Płatnego Parkowania na mapie (po v2.0.0)",
