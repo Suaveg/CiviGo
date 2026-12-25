@@ -1,5 +1,14 @@
 {
   "latest": {
+    "version": "1.4.3",
+    "date": "2026-12-25",
+    "highlights": [
+      "Osadzona mapa Leaflet w zakładce Miejsca zsynchronizowana z wybranymi gminami i filtrami kategorii (tryb canvas dla płynnego działania przy setkach pinezek).",
+      "Utworzenie wstępnego katalogu miejsc (pozostało ręcznie zweryikować duplikaty i współrzędne geograiczne).",
+    ]
+  }
+  "previous": [
+    {
     "version": "1.4.2",
     "date": "2026-12-25",
     "highlights": [
@@ -8,7 +17,6 @@
       "Poprawione rozpoznawanie sołectwa Koszyn na mapie dróg i w pasku GPS dla dróg gminnych 120388D, 120389D i 120390D (bezpośredni kontakt do sołtysa Koszyna)."
     ]
   },
-  "previous": [
     {
     "version": "1.4.1",
     "date": "2026-12-25",
