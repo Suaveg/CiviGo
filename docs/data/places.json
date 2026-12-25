@@ -37,10 +37,10 @@
       "name": "Singletrack Glacensis — Pętla Nowa Ruda",
       "desc": "Górskie ścieżki rowerowe MTB wokół Góry Świętej Anny i Krępca (część sieci Singletrack Glacensis).",
       "address": "Nowa Ruda / Góra Świętej Anny",
-      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Singletrack+Glacensis+Petla+Nowa+Ruda",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=50.56805,16.49798",
       "url": "https://singletrackglacensis.com/",
-      "lat": 50.5745,
-      "lng": 16.522,
+      "lat": 50.56805,,
+      "lng": 16.49798,
       "tier": "public"
     },
     {
