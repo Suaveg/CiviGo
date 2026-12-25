@@ -1361,8 +1361,8 @@ function renderCalendar() {
           </div>
           <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
           ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
-            ${renderItemLinksHtml(ev, "Otwórz źródło", true) || `<span></span>`}
+          <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px">
+            ${renderItemLinksHtml(ev, "Otwórz źródło", true)}
             <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">${escapeHtml(getAddToCalendarLabel())}</button>
           </div>
         </article>
@@ -1592,8 +1592,8 @@ function renderTouristPlaces() {
               </div>
               <h3 class="item-title">${escapeHtml(getItemTitle(ev))}</h3>
               ${ev.place ? `<p class="item-summary">${escapeHtml(ev.place)}</p>` : ""}
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px">
-                ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : `<span></span>`}
+              <div style="display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:8px">
+                ${safeUrl ? `<a class="item-link" style="margin:0" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener">Szczegóły ↗</a>` : ""}
                 <button type="button" class="btn sm secondary" data-ics-key="${escapeHtml(icsKey)}">${escapeHtml(getAddToCalendarLabel())}</button>
               </div>
             </article>
