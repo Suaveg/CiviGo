@@ -491,6 +491,52 @@ function isJunkTitle(title) {
   return false;
 }
 
+
+function extractItemsFromSystemRada(html, source, baseUrl) {
+  const results = [];
+  const seenUrls = new Set();
+  const itemRegex = /<li\b[^>]*class=["'][^"']*timeline-item[^"']*["'][^>]*>([\s\S]*?)<\/li>/gi;
+  let liMatch;
+
+  while ((liMatch = itemRegex.exec(String(html || ""))) !== null) {
+    const liHtml = liMatch[1];
+    const dateSub = liHtml.match(/<div\b[^>]*class=["'][^"']*card-subtitle[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] || "";
+    const dateStr = stripTags(dateSub);
+
+    const cardRegex = /<div\b[^>]*class=["'][^"']*border-start[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi;
+    let cardMatch;
+    while ((cardMatch = cardRegex.exec(liHtml)) !== null) {
+      const cardHtml = cardMatch[1];
+      const timeStr = stripTags(cardHtml.match(/<small\b[^>]*>([\s\S]*?)<\/small>/i)?.[1] || "");
+      const heading = stripTags(cardHtml.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i)?.[1] || "");
+      const href = cardHtml.match(/<a\b[^>]*href=["']([^"']+)["']/i)?.[1] || "";
+      const url = resolveUrl(href, baseUrl);
+      if (!heading || !url || seenUrls.has(url)) continue;
+
+      const betweenH2AndP = cardHtml.match(/<\/h2>([\s\S]*?)<p\b/i)?.[1] || "";
+      const extra = stripTags(betweenH2AndP).replace(/^Komisj[ae]\s*:\s*/i, "").trim();
+      const title = extra ? `${heading} — ${extra}` : heading;
+      if (isJunkTitle(title)) continue;
+
+      const parsedDate = parseDateFromText(`${dateStr} ${timeStr}`) || parseDateFromText(dateStr);
+      seenUrls.add(url);
+      results.push({
+        id: makeItemId(source.code, url),
+        s: source.code,
+        d: parsedDate ? parsedDate.label : "",
+        iso: parsedDate ? parsedDate.iso : "",
+        t: title,
+        summary: "",
+        u: url
+      });
+
+      if (results.length >= 35) return results;
+    }
+  }
+
+  return results;
+}
+
 function extractItemsFromHtml(rawHtml, source, options = {}) {
   const allowHubs = Boolean(options.allowHubs);
   const baseUrl = options.baseUrl || source.url;
@@ -498,6 +544,10 @@ function extractItemsFromHtml(rawHtml, source, options = {}) {
 
   if (mode === "rss" || /<rss\b/i.test(String(rawHtml || "").slice(0, 600))) {
     return extractItemsFromRss(rawHtml, source, baseUrl);
+  }
+
+  if (mode === "system_rada") {
+    return extractItemsFromSystemRada(rawHtml, source, baseUrl);
   }
 
   const runExtract = (html) => {
