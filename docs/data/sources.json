@@ -30,6 +30,12 @@
     "mode": "biuletyn_net"
   },
   {
+    "code": "SES-RAD",
+    "name": "BIP (Sesje i komisje) — Miasto i Gmina Radków",
+    "url": "https://radkowklodzki.biuletyn.net/?bip=1&cid=10&bsc=N",
+    "mode": "biuletyn_net_kadencja"
+  },
+  {
     "code": "BIP-PKL",
     "name": "BIP — Powiat Kłodzki",
     "url": "https://bip.powiat.klodzko.pl/642/rejestr-zmian-stron.html",
@@ -107,7 +113,13 @@
     "code": "BIP-LAD",
     "name": "BIP — Lądek-Zdrój",
     "url": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/uchwaly/",
-    "mode": "auto",
+    "mode": "auto"
+  },
+  {
+    "code": "SES-LAD",
+    "name": "BIP (Sesje i komisje) — Lądek-Zdrój",
+    "url": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/ogloszenia-o-zwolaniu-sesji/",
+    "mode": "bip_attachments",
     "subUrls": [
       "/spis-podmiotow/rada-miejska/komisje-rady-miejskiej/"
     ]
@@ -123,6 +135,12 @@
     "name": "BIP — Międzylesie",
     "url": "https://bip.miedzylesie.pl/4087/rejestr-zmian-stron.html",
     "mode": "bip_rejestr"
+  },
+  {
+    "code": "SES-MIE",
+    "name": "BIP (Sesje i komisje) — Międzylesie",
+    "url": "https://bip.miedzylesie.pl/13/mapa-biuletynu.html",
+    "mode": "miedzylesie_terminy"
   },
   {
     "code": "BIP-POL",
