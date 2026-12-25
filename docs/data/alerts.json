@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T07:58:52.807Z",
+  "updatedAt": "2026-12-25T08:05:24.038Z",
   "conditions": {
     "air": [
       {
@@ -113,8 +113,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-25T07:58:32.433Z",
-      "expiresAt": "2026-12-26T07:58:32.433Z"
+      "publishedAt": "2026-12-25T08:05:02.935Z",
+      "expiresAt": "2026-12-26T08:05:02.935Z"
     },
     {
       "id": "gopr-sudety-2026-12-25",
@@ -128,11 +128,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -1,2 °C • Międzygórze: 2,4 °C • Karłów: 1,4 °C • Sokolec: 0,9 °C",
+      "summary": "Śnieżnik: -1,2 °C • Międzygórze: 2,5 °C • Zieleniec: 0 °C • Karłów: 1,5 °C • Sokolec: 0,7 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-25T07:58:31.759Z",
-      "expiresAt": "2026-12-25T13:58:31.759Z"
+      "publishedAt": "2026-12-25T08:05:02.227Z",
+      "expiresAt": "2026-12-25T14:05:02.227Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -149,8 +149,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-25T07:58:32.182Z",
-      "expiresAt": "2026-12-26T07:58:32.182Z"
+      "publishedAt": "2026-12-25T08:05:02.575Z",
+      "expiresAt": "2026-12-26T08:05:02.575Z"
     }
   ],
   "quickLinks": [

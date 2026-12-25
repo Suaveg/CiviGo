@@ -1,6 +1,6 @@
 {
-  "ts": 1798185509,
-  "updated_label": "25.12.2026 08:58",
+  "ts": 1798185899,
+  "updated_label": "25.12.2026 09:04",
   "sources": [
     {
       "code": "ES-MNR",
@@ -238,6 +238,15 @@
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-30-grudnia-2026-r-o-godz-1300-w-sali-narad-przy-ul-zdrojowej-27.html?"
     },
     {
+      "id": "SES-LAD-071c0e595e33",
+      "s": "SES-LAD",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 30.12.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/10006"
+    },
+    {
       "id": "SES-LEW-4c10b624d97c",
       "s": "SES-LEW",
       "d": "30.12.2026 08:00",
@@ -281,6 +290,15 @@
       "t": "XL sesja Rady Miejskiej w Szczytnej (29 grudnia 2026 r. o godz. 14:00 )",
       "summary": "",
       "u": "https://bip.szczytna.pl/xl-sesja-rady-miejskiej-w-szczytnej-29-grudnia-2026-r-o-godz-1400-.html"
+    },
+    {
+      "id": "SES-RAD-5d2f440151fa",
+      "s": "SES-RAD",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
     },
     {
       "id": "ES-DUS-636960b30887",
@@ -452,105 +470,6 @@
       "t": "Wyniki naborów na stanowiska urzędnicze",
       "summary": "",
       "u": "https://bip.bystrzycaklodzka.pl/193/wyniki-naborow-na-stanowiska-urzednicze.html"
-    },
-    {
-      "id": "BIP-MKL-e1a7cce04842",
-      "s": "BIP-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "wypisz aktualne informacje",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;menu=327&amp;arch=0#tresc_main"
-    },
-    {
-      "id": "BIP-MKL-14f5535d3f87",
-      "s": "BIP-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Informacja o debacie nad raportem o stanie Gminy Miejskiej Kłodzko za 2025 rok",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=17386&amp;akcja=info&amp;menu=327#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-083fdebdc83c",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "wypisz aktualne informacje",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;menu=324&amp;arch=0#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-a4532556b89e",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja Rewizyjna",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=8431&amp;akcja=info&amp;menu=324#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-010824e43b47",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja Budżetu, Finansów i Polityki Gospodarczej",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=8426&amp;akcja=info&amp;menu=324#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-6535a66703fa",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja Zdrowia, Pomocy Społecznej, Sportu i Turystyki",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=8428&amp;akcja=info&amp;menu=324#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-9b96422425af",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja Spraw Obywatelskich i Porządku Publicznego",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=8430&amp;akcja=info&amp;menu=324#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-8660bcb1b423",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja Gospodarki Komunalnej, Ochrony Środowiska i Ładu Przestrzennego",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=8427&amp;akcja=info&amp;menu=324#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-879848175549",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja Edukacji i Kultury",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=8429&amp;akcja=info&amp;menu=324#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-2fdcabeb2c97",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja ds. Lokalowych",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=9821&amp;akcja=info&amp;menu=324#tresc_main"
-    },
-    {
-      "id": "KOM-MKL-0964813c699b",
-      "s": "KOM-MKL",
-      "d": "23.12.2026 08:29",
-      "iso": "2026-12-23",
-      "t": "Komisja Skarg, Wniosków i Petycji",
-      "summary": "",
-      "u": "https://um.bip.klodzko.pl/index.php?n=i&amp;id=9822&amp;akcja=info&amp;menu=324#tresc_main"
     },
     {
       "id": "BIP-KUD-2222670ced76",
@@ -731,6 +650,15 @@
       "t": "S E S J A RADY MIEJSKIEJ KUDOWY-ZDROJU odbędzie się 22 grudnia 2026 r. o godz. 8:00 w sali narad przy ul. Zdrojowej 27",
       "summary": "",
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-22-grudnia-2026-r-o-godz-800-w-sali-narad-przy-ul-zdrojowej-27.html?"
+    },
+    {
+      "id": "SES-LAD-c7d6af6c2222",
+      "s": "SES-LAD",
+      "d": "22.12.2026",
+      "iso": "2026-12-22",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 22.12.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9940"
     },
     {
       "id": "BIP-STR-1bc134d475bb",
@@ -1012,6 +940,15 @@
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/fec9f135-bce7-4/XXXIX-Sesja-Nadzwyczajna.html"
     },
     {
+      "id": "KOM-MKL-af1edbc9b3f2",
+      "s": "KOM-MKL",
+      "d": "17.12.2026 08:01",
+      "iso": "2026-12-17",
+      "t": "Komisja Skarg, Wniosków i Petycji",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=9822&akcja=info&menu=324#tresc_main"
+    },
+    {
       "id": "SES-MIE-55b92d24efdf",
       "s": "SES-MIE",
       "d": "17.12.2026 09:00",
@@ -1102,6 +1039,15 @@
       "u": "https://bip.powiat.klodzko.pl/13696/uchwaly-zarzadu-powiatu-klodzkiego-vii-kadencji-z-dnia-15-grudnia-2026-roku.html"
     },
     {
+      "id": "KOM-MKL-d57c9cfa1661",
+      "s": "KOM-MKL",
+      "d": "15.12.2026 14:04",
+      "iso": "2026-12-15",
+      "t": "Komisja ds. Lokalowych",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=9821&akcja=info&menu=324#tresc_main"
+    },
+    {
       "id": "SES-MIE-3adea367bb86",
       "s": "SES-MIE",
       "d": "15.12.2026 09:00",
@@ -1118,6 +1064,33 @@
       "t": "6 Wspólne posiedzenie komisji , Czwartek, 10 grudnia 2026, godz. 15:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/26e48d49-2a50-4/6-Wspolne-posiedzenie-komisji.html"
+    },
+    {
+      "id": "KOM-MKL-305865336470",
+      "s": "KOM-MKL",
+      "d": "10.12.2026 14:05",
+      "iso": "2026-12-10",
+      "t": "Komisja Spraw Obywatelskich i Porządku Publicznego",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=8430&akcja=info&menu=324#tresc_main"
+    },
+    {
+      "id": "KOM-MKL-78efd685b505",
+      "s": "KOM-MKL",
+      "d": "10.12.2026 14:05",
+      "iso": "2026-12-10",
+      "t": "Komisja Gospodarki Komunalnej, Ochrony Środowiska i Ładu Przestrzennego",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=8427&akcja=info&menu=324#tresc_main"
+    },
+    {
+      "id": "SES-LAD-cb38065a15c7",
+      "s": "SES-LAD",
+      "d": "10.12.2026",
+      "iso": "2026-12-10",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 10.12.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9915"
     },
     {
       "id": "ES-MNR-aeee7e0406b9",
@@ -1145,6 +1118,15 @@
       "t": "45 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Środa, 9 grudnia 2026, godz. 13:30",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/7b92f8dc-85ef-4/45-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+    },
+    {
+      "id": "SES-RAD-bbfbf0f0c7bf",
+      "s": "SES-RAD",
+      "d": "09.12.2026",
+      "iso": "2026-12-09",
+      "t": "Posiedzenie komisji w dn. 09.12.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5802"
     },
     {
       "id": "SES-GKL-4ea828b5193b",
@@ -1201,6 +1183,51 @@
       "u": "https://um.bip.klodzko.pl/index.php?n=i&menu=324#tresc_main"
     },
     {
+      "id": "KOM-MKL-5b1abd14bc6a",
+      "s": "KOM-MKL",
+      "d": "07.12.2026 08:58",
+      "iso": "2026-12-07",
+      "t": "wypisz aktualne informacje",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&menu=324&arch=0#tresc_main"
+    },
+    {
+      "id": "KOM-MKL-f0404ca1d3bd",
+      "s": "KOM-MKL",
+      "d": "07.12.2026 08:58",
+      "iso": "2026-12-07",
+      "t": "Komisja Rewizyjna",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=8431&akcja=info&menu=324#tresc_main"
+    },
+    {
+      "id": "KOM-MKL-94826b680d90",
+      "s": "KOM-MKL",
+      "d": "07.12.2026 08:59",
+      "iso": "2026-12-07",
+      "t": "Komisja Budżetu, Finansów i Polityki Gospodarczej",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=8426&akcja=info&menu=324#tresc_main"
+    },
+    {
+      "id": "KOM-MKL-5c584746291c",
+      "s": "KOM-MKL",
+      "d": "07.12.2026 08:59",
+      "iso": "2026-12-07",
+      "t": "Komisja Zdrowia, Pomocy Społecznej, Sportu i Turystyki",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=8428&akcja=info&menu=324#tresc_main"
+    },
+    {
+      "id": "KOM-MKL-a7c5c68553ce",
+      "s": "KOM-MKL",
+      "d": "07.12.2026 09:01",
+      "iso": "2026-12-07",
+      "t": "Komisja Edukacji i Kultury",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=8429&akcja=info&menu=324#tresc_main"
+    },
+    {
       "id": "SES-KUD-1a49d940ff04",
       "s": "SES-KUD",
       "d": "07.12.2026 14:00",
@@ -1235,6 +1262,15 @@
       "t": "Kadencja 2024-2029",
       "summary": "",
       "u": "https://bip.szczytna.pl/494-kadencja-2024-2029.html"
+    },
+    {
+      "id": "SES-RAD-d73c7620fa9a",
+      "s": "SES-RAD",
+      "d": "30.11.2026",
+      "iso": "2026-11-30",
+      "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 30 listopada 2026 r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5786"
     },
     {
       "id": "SES-KUD-3fde6d89a9f6",
@@ -1309,6 +1345,15 @@
       "u": "https://bip.gmina.nowaruda.pl/uchwala/u-273-xxxviii-26"
     },
     {
+      "id": "SES-RAD-eceec17314ca",
+      "s": "SES-RAD",
+      "d": "27.11.2026",
+      "iso": "2026-11-27",
+      "t": "Posiedzenie komisji w dn. 27.11.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5788"
+    },
+    {
       "id": "SES-GKL-9eccb505a9be",
       "s": "SES-GKL",
       "d": "27.11.2026",
@@ -1352,6 +1397,15 @@
       "t": "XXXVIII Sesja Rady Miejskiej , Czwartek, 26 listopada 2026, godz. 14:00",
       "summary": "",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/edef1013-0b80-4/XXXVIII-Sesja-Rady-Miejskiej.html"
+    },
+    {
+      "id": "SES-LAD-775d01276639",
+      "s": "SES-LAD",
+      "d": "26.11.2026",
+      "iso": "2026-11-26",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 26.11.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9790"
     },
     {
       "id": "SES-MIE-781068c5014e",
@@ -1471,6 +1525,15 @@
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/61733a6b-af4b-4/31-Komisja-ds-Spoleczno-Kulturalnych-Oswiaty-Zdrowia-Sportu-i-Turystyki.html"
     },
     {
+      "id": "SES-LAD-22306ecc17a9",
+      "s": "SES-LAD",
+      "d": "23.11.2026",
+      "iso": "2026-11-23",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 23.11.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9807"
+    },
+    {
       "id": "SES-MIE-566e47dcad89",
       "s": "SES-MIE",
       "d": "23.11.2026 13:00",
@@ -1543,6 +1606,15 @@
       "u": "https://nowaruda.esesja.pl/posiedzenie/2f74942a-69ff-4/49-Komisja-Spraw-Spolecznych.html"
     },
     {
+      "id": "SES-RAD-572fecc20700",
+      "s": "SES-RAD",
+      "d": "18.11.2026",
+      "iso": "2026-11-18",
+      "t": "Posiedzenie komisji w dn. 18.11.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5780"
+    },
+    {
       "id": "SES-GKL-21f5da8b53aa",
       "s": "SES-GKL",
       "d": "18.11.2026",
@@ -1568,6 +1640,15 @@
       "t": "XXVIII Posiedzenie Komisji Skarg, Wniosków i Petycji , Poniedziałek, 16 listopada 2026, godz. 14:00",
       "summary": "",
       "u": "https://nowaruda.esesja.pl/posiedzenie/c674ce91-91d7-4/XXVIII-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji.html"
+    },
+    {
+      "id": "SES-RAD-96b5af073bb8",
+      "s": "SES-RAD",
+      "d": "16.11.2026",
+      "iso": "2026-11-16",
+      "t": "Posiedzenie komisji w dn. 16.11.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5777"
     },
     {
       "id": "SES-GKL-63f4e4cb0970",
@@ -1615,6 +1696,33 @@
       "u": "https://bip.ugklodzko.nv.pl/a,38065,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-listopad-2026-r.html"
     },
     {
+      "id": "SES-RAD-cda7dff12f0b",
+      "s": "SES-RAD",
+      "d": "09.11.2026",
+      "iso": "2026-11-09",
+      "t": "Posiedzenie komisji w dn. 09.11.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5766"
+    },
+    {
+      "id": "SES-RAD-176e5b608ecf",
+      "s": "SES-RAD",
+      "d": "05.11.2026",
+      "iso": "2026-11-05",
+      "t": "Zawiadomienie o sesji nadzwyczajnej Rady Miejskiej w Radkowie w dniu 5 listopada 2026 r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5753"
+    },
+    {
+      "id": "SES-RAD-85df4bcfc35d",
+      "s": "SES-RAD",
+      "d": "05.11.2026",
+      "iso": "2026-11-05",
+      "t": "Posiedzenie komisji w dn. 05.11.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5755"
+    },
+    {
       "id": "ES-DUS-d6aad6917d78",
       "s": "ES-DUS",
       "d": "05.11.2026 15:30",
@@ -1631,6 +1739,15 @@
       "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 5 listopada 2026 r.",
       "summary": "",
       "u": "https://bip.ugklodzko.nv.pl/a,38046,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-5-listopada-2026-r.html"
+    },
+    {
+      "id": "SES-RAD-15cbff395878",
+      "s": "SES-RAD",
+      "d": "29.10.2026",
+      "iso": "2026-10-29",
+      "t": "Zawiadomienie o XXXVIII sesji Rady Miejskiej w Radkowie w dn. 29.10.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5741"
     },
     {
       "id": "SES-LEW-057d833e0313",
@@ -1651,6 +1768,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,38038,zawiadomienie-o-xliv-sesji-rady-gminy-klodzko-w-dniu-28-pazdziernika-2026-r.html"
     },
     {
+      "id": "SES-LAD-b5f9d9ca124d",
+      "s": "SES-LAD",
+      "d": "28.10.2026",
+      "iso": "2026-10-28",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 28.10.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9670"
+    },
+    {
       "id": "SES-MIE-441feb9841f8",
       "s": "SES-MIE",
       "d": "28.10.2026 09:30",
@@ -1658,6 +1784,33 @@
       "t": "> 1/ Wspólne Posiedzenie Komisji Rady Miejskiej (28.10.2026 09:30)",
       "summary": "",
       "u": "https://miedzylesie.pl/21125/terminy-posiedzen-pazdziernik-2026-r.html#2026-10-28-0-1"
+    },
+    {
+      "id": "SES-LAD-0426750453bf",
+      "s": "SES-LAD",
+      "d": "27.10.2026",
+      "iso": "2026-10-27",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 27.10.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9697"
+    },
+    {
+      "id": "SES-RAD-6ad0f2f924ed",
+      "s": "SES-RAD",
+      "d": "26.10.2026",
+      "iso": "2026-10-26",
+      "t": "Posiedzenie komisji w dn. 26.10.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5734"
+    },
+    {
+      "id": "SES-RAD-7e28cbb416a2",
+      "s": "SES-RAD",
+      "d": "21.10.2026",
+      "iso": "2026-10-21",
+      "t": "Posiedzenie komisji w dn. 21.10.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5728"
     },
     {
       "id": "SES-MIE-282ed5939e34",
@@ -1687,6 +1840,15 @@
       "u": "https://bip.ladek.pl/spis-podmiotow/rada-miejska/petycje-do-rady-miejskiej/"
     },
     {
+      "id": "SES-RAD-7eb111bd767a",
+      "s": "SES-RAD",
+      "d": "08.10.2026",
+      "iso": "2026-10-08",
+      "t": "Posiedzenie komisji w dn. 08.10.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5718"
+    },
+    {
       "id": "BIP-MIE-6422287d8346",
       "s": "BIP-MIE",
       "d": "06.10.2026 08:07",
@@ -1703,6 +1865,15 @@
       "t": "Dokumenty, formularze i wnioski do pobrania",
       "summary": "",
       "u": "https://bip.miedzylesie.pl/2360/dokumenty-formularze-i-wnioski-do-pobrania.html"
+    },
+    {
+      "id": "SES-RAD-72e0f9e4def6",
+      "s": "SES-RAD",
+      "d": "30.09.2026",
+      "iso": "2026-09-30",
+      "t": "Posiedzenie komisji w dn. 30.09.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5710"
     },
     {
       "id": "SES-LEW-1e2d5dd9a50a",
@@ -1723,6 +1894,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37982,zawiadomienie-o-xliii-sesji-rady-gminy-klodzko-w-dniu-29-wrzesnia-2026-r.html"
     },
     {
+      "id": "SES-RAD-1b170b24331a",
+      "s": "SES-RAD",
+      "d": "28.09.2026",
+      "iso": "2026-09-28",
+      "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 28 września 2026 r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5705"
+    },
+    {
       "id": "SES-GKL-a6cc7aaee878",
       "s": "SES-GKL",
       "d": "24.09.2026",
@@ -1732,6 +1912,33 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37978,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-24-wrzesnia-2026-r.html"
     },
     {
+      "id": "SES-LAD-41bd8c720746",
+      "s": "SES-LAD",
+      "d": "24.09.2026",
+      "iso": "2026-09-24",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 24.09.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9533"
+    },
+    {
+      "id": "SES-RAD-4c69545fcc96",
+      "s": "SES-RAD",
+      "d": "23.09.2026",
+      "iso": "2026-09-23",
+      "t": "Posiedzenie komisji w dn. 23.09.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5698"
+    },
+    {
+      "id": "SES-LAD-fef6405ad937",
+      "s": "SES-LAD",
+      "d": "22.09.2026",
+      "iso": "2026-09-22",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 22.09.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9547"
+    },
+    {
       "id": "SES-GKL-1ed90b1303aa",
       "s": "SES-GKL",
       "d": "16.09.2026 12:14",
@@ -1739,6 +1946,15 @@
       "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu wrzesień 2026 r.",
       "summary": "",
       "u": "https://bip.ugklodzko.nv.pl/a,37977,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-wrzesien-2026-r.html"
+    },
+    {
+      "id": "SES-LAD-528427703ceb",
+      "s": "SES-LAD",
+      "d": "15.09.2026",
+      "iso": "2026-09-15",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 15.09.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9480"
     },
     {
       "id": "SES-LEW-c5c5bfafa9c6",
@@ -1795,6 +2011,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37929,zawiadomienie-o-xli-sesji-rady-gminy-klodzko-w-dniu-27-sierpnia-2026-r.html"
     },
     {
+      "id": "SES-LAD-6dff950c6ec5",
+      "s": "SES-LAD",
+      "d": "27.08.2026",
+      "iso": "2026-08-27",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 27.08.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9303"
+    },
+    {
       "id": "ES-POL-7f7008262cbd",
       "s": "ES-POL",
       "d": "26.08.2026 14:00",
@@ -1804,6 +2029,51 @@
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/d85845a0-9908-4/X-Sesja-Radni-Sesja.html"
     },
     {
+      "id": "SES-RAD-9adf2a366fca",
+      "s": "SES-RAD",
+      "d": "25.08.2026",
+      "iso": "2026-08-25",
+      "t": "Posiedzenie komisji w dn. 25.08.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5660"
+    },
+    {
+      "id": "SES-LAD-55eddbbec48a",
+      "s": "SES-LAD",
+      "d": "25.08.2026",
+      "iso": "2026-08-25",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 25.08.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9549"
+    },
+    {
+      "id": "SES-RAD-42769097d863",
+      "s": "SES-RAD",
+      "d": "24.08.2026",
+      "iso": "2026-08-24",
+      "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 24 sierpnia 2026 r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5646"
+    },
+    {
+      "id": "SES-RAD-d44f41b55091",
+      "s": "SES-RAD",
+      "d": "24.08.2026",
+      "iso": "2026-08-24",
+      "t": "Posiedzenie komisji w dn. 24.08.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5651"
+    },
+    {
+      "id": "SES-RAD-1a87b9fbbb83",
+      "s": "SES-RAD",
+      "d": "21.08.2026",
+      "iso": "2026-08-21",
+      "t": "Posiedzenie komisji w dn. 21.08.2026r.",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5648"
+    },
+    {
       "id": "SES-GKL-23a8375d897e",
       "s": "SES-GKL",
       "d": "07.08.2026",
@@ -1811,6 +2081,15 @@
       "t": "Zawiadomienie o XL Sesji Rady Gminy Kłodzko w dniu 7 sierpnia 2026 r.",
       "summary": "",
       "u": "https://bip.ugklodzko.nv.pl/a,37892,zawiadomienie-o-xl-sesji-rady-gminy-klodzko-w-dniu-7-sierpnia-2026-r.html"
+    },
+    {
+      "id": "SES-LAD-b384544c99eb",
+      "s": "SES-LAD",
+      "d": "07.08.2026",
+      "iso": "2026-08-07",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 07.08.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9211"
     },
     {
       "id": "SES-GKL-f13ed73aab58",
@@ -1849,6 +2128,15 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/72590833-3802-4/XL-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
+      "id": "SES-LAD-fa242f1f990c",
+      "s": "SES-LAD",
+      "d": "25.06.2026",
+      "iso": "2026-06-25",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 25.06.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9003"
+    },
+    {
       "id": "ES-POL-4ee6a71e3f51",
       "s": "ES-POL",
       "d": "24.06.2026 14:00",
@@ -1856,6 +2144,15 @@
       "t": "VIII Sesja Radni-Sesja , Środa, 24 czerwca 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/622c788a-560b-4/VIII-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-LAD-3a58647112cd",
+      "s": "SES-LAD",
+      "d": "23.06.2026",
+      "iso": "2026-06-23",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 23.06.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/9548"
     },
     {
       "id": "SES-GKL-2b8d2dd23e20",
@@ -1874,6 +2171,15 @@
       "t": "XXIX Sesja Rady Gminy Lewin Kłodzki",
       "summary": "",
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/87"
+    },
+    {
+      "id": "SES-LAD-db985846e541",
+      "s": "SES-LAD",
+      "d": "16.06.2026",
+      "iso": "2026-06-16",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 16.06.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/8971"
     },
     {
       "id": "BIP-GNR-94a1803c0b2e",
@@ -1903,6 +2209,15 @@
       "u": "https://bip.kudowa.pl/zalatwianie-spraw.html"
     },
     {
+      "id": "SES-LAD-66aa34bde399",
+      "s": "SES-LAD",
+      "d": "28.05.2026",
+      "iso": "2026-05-28",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 28.05.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/8849"
+    },
+    {
       "id": "ES-STR-5aa65b8dd25e",
       "s": "ES-STR",
       "d": "27.05.2026 15:00",
@@ -1919,6 +2234,33 @@
       "t": "Proponowany porządek obrad sesji Rady Miejskiej",
       "summary": "",
       "u": "https://um.bip.klodzko.pl/index.php?n=i&menu=327#tresc_main"
+    },
+    {
+      "id": "BIP-MKL-dda0686617d6",
+      "s": "BIP-MKL",
+      "d": "26.05.2026 10:35",
+      "iso": "2026-05-26",
+      "t": "wypisz aktualne informacje",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&menu=327&arch=0#tresc_main"
+    },
+    {
+      "id": "BIP-MKL-d7d80dcbebba",
+      "s": "BIP-MKL",
+      "d": "26.05.2026 10:35",
+      "iso": "2026-05-26",
+      "t": "Informacja o debacie nad raportem o stanie Gminy Miejskiej Kłodzko za 2025 rok",
+      "summary": "",
+      "u": "https://um.bip.klodzko.pl/index.php?n=i&id=17386&akcja=info&menu=327#tresc_main"
+    },
+    {
+      "id": "SES-LAD-5fea8709f038",
+      "s": "SES-LAD",
+      "d": "26.05.2026",
+      "iso": "2026-05-26",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 26.05.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/8861"
     },
     {
       "id": "ES-POL-847a8e142fc4",
@@ -1939,6 +2281,15 @@
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/85"
     },
     {
+      "id": "SES-LAD-9b6438df115d",
+      "s": "SES-LAD",
+      "d": "12.05.2026",
+      "iso": "2026-05-12",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 12.05.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/8755"
+    },
+    {
       "id": "BIP-MIE-7085b0e50630",
       "s": "BIP-MIE",
       "d": "08.05.2026 09:06",
@@ -1946,6 +2297,15 @@
       "t": "Publiczny dostępny wykaz danych o dokumentach zawierających informację o środowisku i jego ochronie",
       "summary": "",
       "u": "https://bip.miedzylesie.pl/3654/publiczny-dostepny-wykaz-danych-o-dokumentach-zawierajacych-informacje-o-srodowisku-i-jego-ochronie.html"
+    },
+    {
+      "id": "SES-LAD-154badcd3473",
+      "s": "SES-LAD",
+      "d": "05.05.2026",
+      "iso": "2026-05-05",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 05.05.2026 r.",
+      "summary": "",
+      "u": "https://bip.ladek.pl/pliki/8723"
     },
     {
       "id": "BIP-MIE-27e477bed000",
@@ -2695,6 +3055,24 @@
       "u": "https://gminanowaruda.esesja.pl/grupa/35705/Komisja-Oswiaty-Kultury-Sportu-i-Zdrowia.html"
     },
     {
+      "id": "BIP-MNR-4f9127c35483",
+      "s": "BIP-MNR",
+      "d": "",
+      "iso": "",
+      "t": "Polityce prywatności",
+      "summary": "",
+      "u": "https://nowaruda.biuletyn.net/?bip=1&cid=258&bsc=N"
+    },
+    {
+      "id": "BIP-RAD-f927078f6154",
+      "s": "BIP-RAD",
+      "d": "",
+      "iso": "",
+      "t": "Polityce prywatności",
+      "summary": "",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=1&cid=22&bsc=N"
+    },
+    {
       "id": "ES-BYS-109e617dba16",
       "s": "ES-BYS",
       "d": "",
@@ -2938,13 +3316,13 @@
       "u": "https://bip.duszniki.pl/aktualnosci-146a/11276a-OBWIESZCZENIE--WOJEWODY-DOLNO%C5%9AL%C4%84SKIEGO--O-WYDANIU-DECYZJI-O-POZWOLENIU-NA-REALIZACJ%C4%98-INWESTYCJI-W-ZAKRESIE-BUDOWALI-PRZECIWPOWODZIOWYCH"
     },
     {
-      "id": "BIP-DUS-0d080251e3cd",
+      "id": "BIP-DUS-c1a3cc4e572a",
       "s": "BIP-DUS",
       "d": "",
       "iso": "",
       "t": "Coroczny obowiązek składania ,,Informacji o wyrobach zawierających azbest\"",
       "summary": "",
-      "u": "https://bip.duszniki.pl/aktualnosci-146a/11272a-Coroczny-obowi%C4%85zek-sk%C5%82adania-,,Informacji-o-wyrobach-zawieraj%C4%85cych-azbest&quot;"
+      "u": "https://bip.duszniki.pl/aktualnosci-146a/11272a-Coroczny-obowi%C4%85zek-sk%C5%82adania-,,Informacji-o-wyrobach-zawieraj%C4%85cych-azbest%22"
     },
     {
       "id": "BIP-DUS-2591cb9387bc",
@@ -3442,22 +3820,22 @@
       "u": "https://bip.polanica.pl/pages/czytaj/484"
     },
     {
-      "id": "BIP-POL-6326369c1edd",
+      "id": "BIP-POL-31c79f9f5c6a",
       "s": "BIP-POL",
       "d": "",
       "iso": "",
       "t": "Burmistrz Miasta",
       "summary": "",
-      "u": "https://bip.polanica.pl/modules.php?name=Content&amp;pa=showpage&amp;pid=1011"
+      "u": "https://bip.polanica.pl/modules.php?name=Content&pa=showpage&pid=1011"
     },
     {
-      "id": "BIP-POL-bd9547002196",
+      "id": "BIP-POL-28b36b691a9e",
       "s": "BIP-POL",
       "d": "",
       "iso": "",
       "t": "Jednostki organizacyjne",
       "summary": "",
-      "u": "https://bip.polanica.pl/modules.php?name=Content&amp;pa=showpage&amp;pid=1054"
+      "u": "https://bip.polanica.pl/modules.php?name=Content&pa=showpage&pid=1054"
     },
     {
       "id": "BIP-POL-24ad14580ab3",
@@ -3505,13 +3883,13 @@
       "u": "https://bip.polanica.pl/pages/czytaj/819"
     },
     {
-      "id": "BIP-POL-27c25a187d03",
+      "id": "BIP-POL-9f3913f3457b",
       "s": "BIP-POL",
       "d": "",
       "iso": "",
       "t": "Przyjmowanie Interesantów",
       "summary": "",
-      "u": "https://bip.polanica.pl/modules.php?name=Content&amp;pa=showpage&amp;pid=1032"
+      "u": "https://bip.polanica.pl/modules.php?name=Content&pa=showpage&pid=1032"
     },
     {
       "id": "BIP-POL-38a878db998a",
@@ -3813,6 +4191,24 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/701b09c5-92ef-4/XXXVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
+      "id": "SES-LAD-154badcd3473",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "05.05.2026",
+      "iso": "2026-05-05",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 05.05.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/8723"
+    },
+    {
+      "id": "SES-LAD-9b6438df115d",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "12.05.2026",
+      "iso": "2026-05-12",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 12.05.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/8755"
+    },
+    {
       "id": "SES-LEW-f4bc77454eb9",
       "s": "SES-LEW",
       "k": "S",
@@ -3820,6 +4216,15 @@
       "iso": "2026-05-13",
       "t": "XXVIII Sesja Rady Gminy Lewin Kłodzki",
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/85"
+    },
+    {
+      "id": "SES-LAD-5fea8709f038",
+      "s": "SES-LAD",
+      "k": "K",
+      "d": "26.05.2026",
+      "iso": "2026-05-26",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 26.05.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/8861"
     },
     {
       "id": "BIP-MKL-4257b53076c0",
@@ -3849,6 +4254,15 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/f33309d3-f1a5-4/XXXIX-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
+      "id": "SES-LAD-66aa34bde399",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "28.05.2026",
+      "iso": "2026-05-28",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 28.05.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/8849"
+    },
+    {
       "id": "ES-POL-235e7e4deb39",
       "s": "ES-POL",
       "k": "S",
@@ -3856,6 +4270,15 @@
       "iso": "2026-06-10",
       "t": "VII Sesja Radni-Sesja , Środa, 10 czerwca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/84411395-0be4-4/VII-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-LAD-db985846e541",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "16.06.2026",
+      "iso": "2026-06-16",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 16.06.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/8971"
     },
     {
       "id": "SES-LEW-48ba3f8855ba",
@@ -3876,6 +4299,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37782,zawiadomienie-o-xxxviii-sesji-rady-gminy-klodzko-w-dniu-19-czerwca-2026-r.html"
     },
     {
+      "id": "SES-LAD-3a58647112cd",
+      "s": "SES-LAD",
+      "k": "K",
+      "d": "23.06.2026",
+      "iso": "2026-06-23",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 23.06.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9548"
+    },
+    {
       "id": "ES-POL-4ee6a71e3f51",
       "s": "ES-POL",
       "k": "S",
@@ -3883,6 +4315,15 @@
       "iso": "2026-06-24",
       "t": "VIII Sesja Radni-Sesja , Środa, 24 czerwca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/622c788a-560b-4/VIII-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-LAD-fa242f1f990c",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "25.06.2026",
+      "iso": "2026-06-25",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 25.06.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9003"
     },
     {
       "id": "ES-STR-04bff295f378",
@@ -3921,6 +4362,60 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37892,zawiadomienie-o-xl-sesji-rady-gminy-klodzko-w-dniu-7-sierpnia-2026-r.html"
     },
     {
+      "id": "SES-LAD-b384544c99eb",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "07.08.2026",
+      "iso": "2026-08-07",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 07.08.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9211"
+    },
+    {
+      "id": "SES-RAD-1a87b9fbbb83",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "21.08.2026",
+      "iso": "2026-08-21",
+      "t": "Posiedzenie komisji w dn. 21.08.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5648"
+    },
+    {
+      "id": "SES-RAD-42769097d863",
+      "s": "SES-RAD",
+      "k": "S",
+      "d": "24.08.2026",
+      "iso": "2026-08-24",
+      "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 24 sierpnia 2026 r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5646"
+    },
+    {
+      "id": "SES-RAD-d44f41b55091",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "24.08.2026",
+      "iso": "2026-08-24",
+      "t": "Posiedzenie komisji w dn. 24.08.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5651"
+    },
+    {
+      "id": "SES-RAD-9adf2a366fca",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "25.08.2026",
+      "iso": "2026-08-25",
+      "t": "Posiedzenie komisji w dn. 25.08.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1143&id=5660"
+    },
+    {
+      "id": "SES-LAD-55eddbbec48a",
+      "s": "SES-LAD",
+      "k": "K",
+      "d": "25.08.2026",
+      "iso": "2026-08-25",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 25.08.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9549"
+    },
+    {
       "id": "ES-POL-7f7008262cbd",
       "s": "ES-POL",
       "k": "S",
@@ -3937,6 +4432,15 @@
       "iso": "2026-08-27",
       "t": "Zawiadomienie o XLI Sesji Rady Gminy Kłodzko w dniu 27 sierpnia 2026 r.",
       "u": "https://bip.ugklodzko.nv.pl/a,37929,zawiadomienie-o-xli-sesji-rady-gminy-klodzko-w-dniu-27-sierpnia-2026-r.html"
+    },
+    {
+      "id": "SES-LAD-6dff950c6ec5",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "27.08.2026",
+      "iso": "2026-08-27",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 27.08.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9303"
     },
     {
       "id": "ES-STR-d3d7e7452b90",
@@ -3975,6 +4479,15 @@
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/95"
     },
     {
+      "id": "SES-LAD-528427703ceb",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "15.09.2026",
+      "iso": "2026-09-15",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 15.09.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9480"
+    },
+    {
       "id": "SES-GKL-1ed90b1303aa",
       "s": "SES-GKL",
       "k": "K",
@@ -3982,6 +4495,24 @@
       "iso": "2026-09-16",
       "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu wrzesień 2026 r.",
       "u": "https://bip.ugklodzko.nv.pl/a,37977,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-wrzesien-2026-r.html"
+    },
+    {
+      "id": "SES-LAD-fef6405ad937",
+      "s": "SES-LAD",
+      "k": "K",
+      "d": "22.09.2026",
+      "iso": "2026-09-22",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 22.09.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9547"
+    },
+    {
+      "id": "SES-RAD-4c69545fcc96",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "23.09.2026",
+      "iso": "2026-09-23",
+      "t": "Posiedzenie komisji w dn. 23.09.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5698"
     },
     {
       "id": "SES-GKL-a6cc7aaee878",
@@ -3993,6 +4524,24 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37978,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-24-wrzesnia-2026-r.html"
     },
     {
+      "id": "SES-LAD-41bd8c720746",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "24.09.2026",
+      "iso": "2026-09-24",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 24.09.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9533"
+    },
+    {
+      "id": "SES-RAD-1b170b24331a",
+      "s": "SES-RAD",
+      "k": "S",
+      "d": "28.09.2026",
+      "iso": "2026-09-28",
+      "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 28 września 2026 r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5705"
+    },
+    {
       "id": "SES-GKL-4fc10cfa8651",
       "s": "SES-GKL",
       "k": "S",
@@ -4002,6 +4551,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37982,zawiadomienie-o-xliii-sesji-rady-gminy-klodzko-w-dniu-29-wrzesnia-2026-r.html"
     },
     {
+      "id": "SES-RAD-72e0f9e4def6",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "30.09.2026",
+      "iso": "2026-09-30",
+      "t": "Posiedzenie komisji w dn. 30.09.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5710"
+    },
+    {
       "id": "SES-LEW-1e2d5dd9a50a",
       "s": "SES-LEW",
       "k": "S",
@@ -4009,6 +4567,15 @@
       "iso": "2026-09-30",
       "t": "XXXI Sesja Rady Gminy Lewin Kłodzki",
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/97"
+    },
+    {
+      "id": "SES-RAD-7eb111bd767a",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "08.10.2026",
+      "iso": "2026-10-08",
+      "t": "Posiedzenie komisji w dn. 08.10.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1145&id=5718"
     },
     {
       "id": "SES-GKL-2a8676aa1f27",
@@ -4029,6 +4596,33 @@
       "u": "https://miedzylesie.pl/21125/terminy-posiedzen-pazdziernik-2026-r.html#2026-10-14-0-0"
     },
     {
+      "id": "SES-RAD-7e28cbb416a2",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "21.10.2026",
+      "iso": "2026-10-21",
+      "t": "Posiedzenie komisji w dn. 21.10.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5728"
+    },
+    {
+      "id": "SES-RAD-6ad0f2f924ed",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "26.10.2026",
+      "iso": "2026-10-26",
+      "t": "Posiedzenie komisji w dn. 26.10.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5734"
+    },
+    {
+      "id": "SES-LAD-0426750453bf",
+      "s": "SES-LAD",
+      "k": "K",
+      "d": "27.10.2026",
+      "iso": "2026-10-27",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 27.10.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9697"
+    },
+    {
       "id": "SES-GKL-52ba9f8ab98e",
       "s": "SES-GKL",
       "k": "S",
@@ -4038,6 +4632,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,38038,zawiadomienie-o-xliv-sesji-rady-gminy-klodzko-w-dniu-28-pazdziernika-2026-r.html"
     },
     {
+      "id": "SES-LAD-b5f9d9ca124d",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "28.10.2026",
+      "iso": "2026-10-28",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 28.10.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9670"
+    },
+    {
       "id": "SES-MIE-a596e580c887",
       "s": "SES-MIE",
       "k": "K",
@@ -4045,6 +4648,15 @@
       "iso": "2026-10-28",
       "t": "> 1/ Wspólne Posiedzenie Komisji Rady Miejskiej (28.10.2026 09:30)",
       "u": "https://miedzylesie.pl/21125/terminy-posiedzen-pazdziernik-2026-r.html#2026-10-28-0-1"
+    },
+    {
+      "id": "SES-RAD-15cbff395878",
+      "s": "SES-RAD",
+      "k": "S",
+      "d": "29.10.2026",
+      "iso": "2026-10-29",
+      "t": "Zawiadomienie o XXXVIII sesji Rady Miejskiej w Radkowie w dn. 29.10.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5741"
     },
     {
       "id": "SES-LEW-057d833e0313",
@@ -4065,6 +4677,24 @@
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/ff100d6b-0645-4/XXXVII-Sesja-Rady-Miejskiej.html"
     },
     {
+      "id": "SES-RAD-176e5b608ecf",
+      "s": "SES-RAD",
+      "k": "S",
+      "d": "05.11.2026",
+      "iso": "2026-11-05",
+      "t": "Zawiadomienie o sesji nadzwyczajnej Rady Miejskiej w Radkowie w dniu 5 listopada 2026 r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5753"
+    },
+    {
+      "id": "SES-RAD-85df4bcfc35d",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "05.11.2026",
+      "iso": "2026-11-05",
+      "t": "Posiedzenie komisji w dn. 05.11.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5755"
+    },
+    {
       "id": "SES-GKL-244675501a63",
       "s": "SES-GKL",
       "k": "K",
@@ -4072,6 +4702,15 @@
       "iso": "2026-11-05",
       "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 5 listopada 2026 r.",
       "u": "https://bip.ugklodzko.nv.pl/a,38046,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-5-listopada-2026-r.html"
+    },
+    {
+      "id": "SES-RAD-cda7dff12f0b",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "09.11.2026",
+      "iso": "2026-11-09",
+      "t": "Posiedzenie komisji w dn. 09.11.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5766"
     },
     {
       "id": "SES-GKL-22b81aabbbc1",
@@ -4099,6 +4738,15 @@
       "iso": "2026-11-13",
       "t": "Posiedzenie komisji — Komisja Rewizyjna",
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/102"
+    },
+    {
+      "id": "SES-RAD-96b5af073bb8",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "16.11.2026",
+      "iso": "2026-11-16",
+      "t": "Posiedzenie komisji w dn. 16.11.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5777"
     },
     {
       "id": "SES-KUD-4d1e9d17b801",
@@ -4135,6 +4783,15 @@
       "iso": "2026-11-17",
       "t": "XLV Nadzwyczajna sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 17 listopada 2026, godz. 15:15",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/ddfa1e9c-6dbc-4/XLV-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+    },
+    {
+      "id": "SES-RAD-572fecc20700",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "18.11.2026",
+      "iso": "2026-11-18",
+      "t": "Posiedzenie komisji w dn. 18.11.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5780"
     },
     {
       "id": "SES-GKL-21f5da8b53aa",
@@ -4191,6 +4848,15 @@
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/103"
     },
     {
+      "id": "SES-LAD-22306ecc17a9",
+      "s": "SES-LAD",
+      "k": "K",
+      "d": "23.11.2026",
+      "iso": "2026-11-23",
+      "t": "Terminy posiedzeń Komisji Rady Miejskiej Lądka-Zdroju - 23.11.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9807"
+    },
+    {
       "id": "ES-MNR-0b0fd09bb569",
       "s": "ES-MNR",
       "k": "K",
@@ -4245,6 +4911,15 @@
       "u": "https://nowaruda.esesja.pl/posiedzenie/18b8eec1-66c8-4/XXIX-Posiedzenie-Komisji-Skarg-Wnioskow-i-Petycji-po-sesji.html"
     },
     {
+      "id": "SES-LAD-775d01276639",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "26.11.2026",
+      "iso": "2026-11-26",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 26.11.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9790"
+    },
+    {
       "id": "ES-DUS-b7d9638c593a",
       "s": "ES-DUS",
       "k": "S",
@@ -4252,6 +4927,15 @@
       "iso": "2026-11-26",
       "t": "XXXVIII Sesja Rady Miejskiej , Czwartek, 26 listopada 2026, godz. 14:00",
       "u": "https://dusznikizdroj.esesja.pl/posiedzenie/edef1013-0b80-4/XXXVIII-Sesja-Rady-Miejskiej.html"
+    },
+    {
+      "id": "SES-RAD-eceec17314ca",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "27.11.2026",
+      "iso": "2026-11-27",
+      "t": "Posiedzenie komisji w dn. 27.11.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5788"
     },
     {
       "id": "SES-GKL-9eccb505a9be",
@@ -4279,6 +4963,15 @@
       "iso": "2026-11-27",
       "t": "Posiedzenie Komisji Skarg, Wniosków i Petycji - 27 listopada 2026 r. o godz. 14:00 - sala nr 13 Urząd Miejski",
       "u": "https://bip.kudowa.pl/posiedzenie-komisji-skarg-wnioskow-i-petycji-27-listopada-2026-r-o-godz-1400-sala-nr-13-urzad-miejski.html?"
+    },
+    {
+      "id": "SES-RAD-d73c7620fa9a",
+      "s": "SES-RAD",
+      "k": "S",
+      "d": "30.11.2026",
+      "iso": "2026-11-30",
+      "t": "Zawiadomienie o sesji Rady Miejskiej w Radkowie w dniu 30 listopada 2026 r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1129&id=5786"
     },
     {
       "id": "SES-LEW-b1ff22410f36",
@@ -4344,6 +5037,15 @@
       "u": "https://rada.lewin-klodzki.pl/posiedzenie/108"
     },
     {
+      "id": "SES-RAD-bbfbf0f0c7bf",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "09.12.2026",
+      "iso": "2026-12-09",
+      "t": "Posiedzenie komisji w dn. 09.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1141&id=5802"
+    },
+    {
       "id": "ES-MNR-aeee7e0406b9",
       "s": "ES-MNR",
       "k": "K",
@@ -4387,6 +5089,15 @@
       "iso": "2026-12-09",
       "t": "45 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Środa, 9 grudnia 2026, godz. 13:30",
       "u": "https://nowaruda.esesja.pl/posiedzenie/7b92f8dc-85ef-4/45-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+    },
+    {
+      "id": "SES-LAD-cb38065a15c7",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "10.12.2026",
+      "iso": "2026-12-10",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 10.12.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9915"
     },
     {
       "id": "ES-DUS-b3a23510124f",
@@ -4524,6 +5235,15 @@
       "u": "https://bip.stronie.pl/1556/zawiadomienia-o-posiedzeniach-komisji-2026-r.html"
     },
     {
+      "id": "SES-LAD-c7d6af6c2222",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "22.12.2026",
+      "iso": "2026-12-22",
+      "t": "OGŁOSZENIE O ZWOŁANIU NADZWYCZAJNEJ SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 22.12.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/9940"
+    },
+    {
       "id": "BIP-PKL-12b9b057f572",
       "s": "BIP-PKL",
       "k": "S",
@@ -4549,6 +5269,15 @@
       "iso": "2026-12-22",
       "t": "XLVIII Sesja Rady Miejskiej Stronia Śląskiego , Wtorek, 22 grudnia 2026, godz. 14:00",
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/9153daed-0137-4/XLVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
+    },
+    {
+      "id": "SES-RAD-5d2f440151fa",
+      "s": "SES-RAD",
+      "k": "K",
+      "d": "28.12.2026",
+      "iso": "2026-12-28",
+      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
+      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
     },
     {
       "id": "BIP-RAD-2328c69a808b",
@@ -4605,15 +5334,6 @@
       "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1139&id=5834"
     },
     {
-      "id": "BIP-RAD-5d2f440151fa",
-      "s": "BIP-RAD",
-      "k": "K",
-      "d": "28.12.2026",
-      "iso": "2026-12-28",
-      "t": "Posiedzenie komisji w dn. 28.12.2026r.",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=1137&id=5833"
-    },
-    {
       "id": "ES-DUS-09a622d4edd9",
       "s": "ES-DUS",
       "k": "S",
@@ -4639,6 +5359,15 @@
       "iso": "2026-12-30",
       "t": "Zawiadomienie o XLVII Sesji Rady Gminy Kłodzko w dniu 30 grudnia 2026 r.",
       "u": "https://bip.ugklodzko.nv.pl/a,38179,zawiadomienie-o-xlvii-sesji-rady-gminy-klodzko-w-dniu-30-grudnia-2026-r.html"
+    },
+    {
+      "id": "SES-LAD-071c0e595e33",
+      "s": "SES-LAD",
+      "k": "S",
+      "d": "30.12.2026",
+      "iso": "2026-12-30",
+      "t": "OGŁOSZENIE O ZWOŁANIU SESJI RADY MIEJSKIEJ LĄDKA-ZDROJU w dniu 30.12.2026 r.",
+      "u": "https://bip.ladek.pl/pliki/10006"
     },
     {
       "id": "BIP-RAD-027cf76170ed",
