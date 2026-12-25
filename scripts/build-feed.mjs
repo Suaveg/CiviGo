@@ -35,7 +35,7 @@ const MAX_TOTAL_ITEMS = 600;
 
 const SECTION_HUB_REGEX = /^(sesje rady powiatu kłodzkiego|komisje rady powiatu kłodzkiego|interpelacje oraz zapytania radnych wraz z odpowiedziami|uchwały zarządu|rejestr uchwał zarządu|informacje z posiedzeń)$/i;
 
-const IGNORE_TITLE_REGEX = /^(strona główna|powrót do strony głównej|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityka prywatności|bip|esesja|zaloguj|logowanie|rejestracja|rejestracja\s*\/\s*logowanie.*|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|wykaz telefonów|pracownicy wydziału|wykaz pracowników|do góry|wersja do wydruku|drukuj|włącz wersję kontrastową.*|na skróty|prawo lokalne|szczegóły|pokaż więcej.*|.*portal mieszkańca.*|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
+const IGNORE_TITLE_REGEX = /^(strona główna|powrót do strony głównej|menu|kontakt|szukaj|wyszukaj|więcej|zobacz wszystkie|czytaj więcej.*|przejdź do.*|archiwum|mapa strony|mapa serwisu|mapa biuletynu|deklaracja dostępności|polityk[aię]\s+prywatno[śs]ci|polityce\s+prywatno[śs]ci|bip|esesja|zaloguj|logowanie|rejestracja|rejestracja\s*\/\s*logowanie.*|powrót|dalej|poprzednia|następna|klauzula informacyjna.*|regulamin organizacyjny|zintegrowany system zarządzania|rejestry, ewidencje i archiwa|badanie satysfakcji klientów|statut .*|zarządzenia starosty|redakcja bip|instrukcja korzystania.*|dane kontaktowe|kierownictwo urzędu|godziny pracy urzędu|biuletyn informacji publicznej.*|dostępny urząd|plany działań na rzecz poprawy zapewnienia dostępności|odznaki honorowe .*|doroczna nagroda starosty .*|wydziały starostwa|ogłoszenia wydziałów starostwa|karty opisu usług|wyniki wyborów|uchwały powiatowej komisji wyborczej|okręgi wyborcze i liczba mandatów|powiatowa komisja wyborcza|listy kandydatów .*|komunikaty i informacje|witamy na nowej stronie biuletynu informacji publicznej|wykaz telefonów|pracownicy wydziału|wykaz pracowników|do góry|wersja do wydruku|drukuj|włącz wersję kontrastową.*|na skróty|prawo lokalne|szczegóły|pokaż więcej.*|.*portal mieszkańca.*|\(?\+?\d[\d\s()-]{6,}\)?|\d+)$/i;
 
 function makeItemId(sourceCode, keyText) {
   const hash = crypto
@@ -55,7 +55,7 @@ function isScheduledMeetingTitle(title) {
   if (/\b(wykaz|lista|zestawienie|komplet)\b.*\bw\s+dniu\b.*\broku\b/i.test(s)) {
     return false;
   }
-  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj|[IVXLCDM]+\s+sesj)|zwo[łl]ani[eu]\s+(?:(?:nadzwyczajnej|zwyczajnej|uroczystej|[IVXLCDM]+)\s+)?sesj|porz[aą]dek\s+obrad|termin(?:y|[oó]w)?\s+(sesj|posiedze[ńn]|posiedzeni|komisj)|(?:wsp[oó]lne\s+)?posiedzeni[ae]\s*(?::\s*)?(?:wyjazdowe\s+)?komisj|informacj[aą]\s+o\s+posiedzeni|s\s*e\s*s\s*j\s*a\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa|\d{1,2}\.)|\b[IVXLCDM]+\s+(?:nadzwyczajna\s+)?sesj[ai]\b)/i.test(s);
+  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj|[IVXLCDM]+\s+sesj)|zwo[łl]ani[eu]\s+(?:(?:nadzwyczajnej|zwyczajnej|uroczystej|[IVXLCDM]+)\s+)?sesj|porz[aą]dek\s+obrad|termin(?:y|[oó]w)?\s+(sesj|posiedze[ńn]|posiedzeni|komisj)|(?:wsp[oó]lne\s+)?posiedzeni[ae]\s*(?::\s*)?(?:wyjazdowe\s+)?komisj|informacj[aą]\s+o\s+posiedzeni|s\s*e\s*s\s*j\s*a\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa)|\b[IVXLCDM]+\s+(?:nadzwyczajna\s+)?sesj[ai]\b)/i.test(s);
 }
 
 function isBareIdentifierTitle(title) {
@@ -264,6 +264,23 @@ function extractItemsFromRss(xml, source, baseUrl) {
   }
 
   return results;
+}
+
+
+function extractDirectPdfUrl(html, baseUrl) {
+  const cleanHtml = stripChromeSections(html);
+  const rx = /<a\b[^>]*href=["']([^"']+\.pdf(?:\?[^"']*)?)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  const pdfs = [];
+  let m;
+  while ((m = rx.exec(cleanHtml)) !== null) {
+    const url = resolveUrl(m[1], baseUrl);
+    if (!url || !sameHostname(url, baseUrl)) continue;
+    const text = stripTags(m[2]);
+    pdfs.push({ url, text });
+  }
+  if (pdfs.length === 1) return pdfs[0].url;
+  const preferred = pdfs.find((p) => /zawiadomieni|porz[aą]dek|sesj|posiedzeni/i.test(p.text + " " + p.url));
+  return preferred ? preferred.url : "";
 }
 
 function extractMeetingTerminDate(html, fallbackTitle = "") {
@@ -714,6 +731,7 @@ async function fetchBiuletynNetKadencja(sitemapHtml, source, baseUrl) {
   let currentKomisjaKadencjaYear = 0;
   let currentKomisjaName = "";
   const komisjeByYear = new Map();
+  const projektyByIso = new Map();
 
   for (const a of anchors) {
     const t = a.title.replace(/^[>»›•\-–\s]+/, "").trim();
@@ -727,8 +745,20 @@ async function fetchBiuletynNetKadencja(sitemapHtml, source, baseUrl) {
       currentKomisjaName = "";
       continue;
     }
-    if (/^(protoko[łl]y\s+z\s+sesji|prace\s+rady|plan\s+pracy|burmistrz|prawo\s+lokalne|uchwa[łl]y|interpelacje|dy[żz]ury\s+radnych|o[śs]wiadczenia\s+maj[aą]tkowe)/i.test(t)) {
+    if (/^projekty\s+uchwa[łl]/i.test(t)) {
+      section = "projekty";
+      continue;
+    }
+    if (/^(protoko[łl]y\s+z\s+sesji|prace\s+rady|plan\s+pracy|burmistrz|prawo\s+lokalne|statut\s+gminy|uchwa[łl]y\s+rady|zarz[aą]dzenia|interpelacje|dy[żz]ury\s+radnych|o[śs]wiadczenia\s+maj[aą]tkowe|urz[aą]d\s+miasta)/i.test(t)) {
       section = "";
+      continue;
+    }
+
+    if (section === "projekty") {
+      if (/^sesj[ai]\b/i.test(t)) {
+        const pd = parseDateFromText(t);
+        if (pd?.iso) projektyByIso.set(pd.iso, a.url);
+      }
       continue;
     }
 
@@ -767,7 +797,7 @@ async function fetchBiuletynNetKadencja(sitemapHtml, source, baseUrl) {
     }
   }
 
-  console.log(`[INFO] ${source.code}: wykryto cele kadencji -> sesje=${bestSession ? bestSession.url : "brak"}, komisje=${Math.max(0, targets.length - (bestSession ? 1 : 0))}`);
+  console.log(`[INFO] ${source.code}: wykryto cele kadencji -> sesje=${bestSession ? bestSession.url : "brak"}, komisje=${Math.max(0, targets.length - (bestSession ? 1 : 0))}, projektyUchwal=${projektyByIso.size}`);
 
   const collected = [];
   const seenUrls = new Set();
@@ -785,6 +815,13 @@ async function fetchBiuletynNetKadencja(sitemapHtml, source, baseUrl) {
         seenUrls.add(it.u);
         if (tgt.komisja && !/komisj/i.test(it.t)) {
           it.t = `${it.t} (${tgt.komisja})`;
+        }
+        if (!tgt.komisja && !/komisj/i.test(it.t)) {
+          const sesIso = it.iso || parseDateFromText(it.t)?.iso || "";
+          if (sesIso && projektyByIso.has(sesIso)) {
+            it.docsUrl = projektyByIso.get(sesIso);
+            it.docsLabel = "Druki na sesję";
+          }
         }
         collected.push(it);
       }
@@ -1000,13 +1037,19 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
       if (!it.summary && cached.summary && !looksLikePersonOnly(cached.summary) && !isJunkSummary(cached.summary)) {
         it.summary = cleanSummaryText(decodeHtml(cached.summary));
       }
+      if (!it.docsUrl && cached.docsUrl) {
+        it.docsUrl = cached.docsUrl;
+        if (cached.docsLabel) it.docsLabel = cached.docsLabel;
+      }
     }
 
+    const mode = sourceModeByCode.get(it.s) || "";
+    const needsPdf = mode === "biuletyn_net_kadencja" && !/\.pdf(\?|$)/i.test(it.u || "");
     const needsTime = isScheduledMeetingTitle(it.t) && !hasTimePart(it.d);
     const needsSummary = isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary));
     const needsDate = !hasFullYearDate(it.d);
 
-    if (needsDate || needsTime || needsSummary) {
+    if (needsDate || needsTime || needsSummary || needsPdf) {
       candidates.push({ it, priority: needsSummary ? 0 : 1 });
     }
   }
@@ -1015,7 +1058,10 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
 
   const toFetch = [];
   for (const { it } of candidates) {
-    const maxForSource = String(it.s || "").toUpperCase().includes("PKL") ? 45 : DEFAULT_MAX_PER_SOURCE;
+    const srcMode = sourceModeByCode.get(it.s) || "";
+    const maxForSource = String(it.s || "").toUpperCase().includes("PKL")
+      ? 45
+      : (srcMode === "biuletyn_net_kadencja" ? 25 : DEFAULT_MAX_PER_SOURCE);
     const cnt = perSourceCount.get(it.s) || 0;
     if (it.u && !/\.pdf(\?|$)/i.test(it.u) && !/\/pliki?\/\d+/i.test(it.u) && !/#20\d{2}-/.test(it.u) && cnt < maxForSource) {
       perSourceCount.set(it.s, cnt + 1);
@@ -1051,8 +1097,13 @@ async function enrichMissingDatesAndSummaries(items, cachedByUrl, sourceModeByCo
             it.iso = "";
           }
 
+          const mode = sourceModeByCode.get(it.s) || "";
+          if (mode === "biuletyn_net_kadencja" && !/\.pdf(\?|$)/i.test(it.u || "")) {
+            const pdfUrl = extractDirectPdfUrl(html, it.u);
+            if (pdfUrl) it.u = pdfUrl;
+          }
+
           if (isBareIdentifierTitle(it.t) && (!it.summary || looksLikePersonOnly(it.summary))) {
-            const mode = sourceModeByCode.get(it.s) || "";
             const summary = extractSummaryFromHtml(html, it.t, mode);
             if (summary) it.summary = summary;
           }
@@ -1073,6 +1124,55 @@ function getItemYear(it) {
   const iso = it.iso || parseDateFromText(it.d)?.iso || "";
   const m = iso.match(/^(\d{4})-/);
   return m ? Number(m[1]) : 0;
+}
+
+
+function mergeSessionDocs(items) {
+  const getJstSuffix = (code) => {
+    const m = String(code || "").toUpperCase().match(/-([A-Z]{2,4})$/);
+    return m ? m[1] : "";
+  };
+
+  // Indeksuj zawiadomienia o sesjach (nie komisjach) po (jst, iso)
+  const noticesByKey = new Map();
+  for (const it of items) {
+    if (!isScheduledMeetingTitle(it.t) || /komisj/i.test(it.t)) continue;
+    const jst = getJstSuffix(it.s);
+    const iso = it.iso || parseDateFromText(it.t)?.iso || parseDateFromText(it.d)?.iso || "";
+    if (!jst || !iso) continue;
+    const key = `${jst}|${iso}`;
+    if (!noticesByKey.has(key)) noticesByKey.set(key, []);
+    noticesByKey.get(key).push(it);
+  }
+
+  const out = [];
+  for (const it of items) {
+    const isBareSessionDocs =
+      /^BIP-/i.test(String(it.s || "")) &&
+      /^(?:projekty\s+uchwa[łl]\s*[—-]\s*)?sesja\s+\d{1,2}\.\d{1,2}\.20\d{2}r?\.?$/i.test(String(it.t || "").trim());
+
+    if (isBareSessionDocs) {
+      const jst = getJstSuffix(it.s);
+      const iso = it.iso || parseDateFromText(it.t)?.iso || parseDateFromText(it.d)?.iso || "";
+      const key = `${jst}|${iso}`;
+      const matchedNotices = noticesByKey.get(key);
+      if (matchedNotices && matchedNotices.length > 0) {
+        for (const notice of matchedNotices) {
+          if (!notice.docsUrl && it.u) {
+            notice.docsUrl = it.u;
+            notice.docsLabel = "Druki na sesję";
+          }
+        }
+        // Pomijamy zdublowany osobny kafelek z BIP — link do druków jest już podpięty do zawiadomienia
+        continue;
+      }
+      if (!/^projekty\s+uchwa[łl]/i.test(it.t)) {
+        it.t = `Projekty uchwał — ${it.t}`;
+      }
+    }
+    out.push(it);
+  }
+  return out;
 }
 
 function buildEvents(items, existingEvents) {
@@ -1098,7 +1198,7 @@ function buildEvents(items, existingEvents) {
     seen.add(urlKey);
     seenTitleDate.add(tdKey);
 
-    merged.push({
+    const evObj = {
       id: ev.u ? makeItemId(ev.s, ev.u) : (ev.id || makeItemId(ev.s, title)),
       s: ev.s,
       k: /komisj/i.test(title) ? "K" : "S",
@@ -1107,7 +1207,12 @@ function buildEvents(items, existingEvents) {
       sortKey: best ? best.sortKey : "9999-12-31T00:00",
       t: title,
       u: ev.u || ""
-    });
+    };
+    if (ev.docsUrl) {
+      evObj.docsUrl = ev.docsUrl;
+      if (ev.docsLabel) evObj.docsLabel = ev.docsLabel;
+    }
+    merged.push(evObj);
   };
 
   for (const it of items) {
@@ -1179,7 +1284,9 @@ async function main() {
 
   await enrichMissingDatesAndSummaries(combinedItems, cachedByUrl, sourceModeByCode);
 
-  const cleanedItems = combinedItems.filter((it) => {
+  const mergedItems = mergeSessionDocs(combinedItems);
+
+  const cleanedItems = mergedItems.filter((it) => {
     if (isJunkTitle(it.t)) return false;
     const yr = getItemYear(it);
     if (yr > 0 && yr < MIN_FRESH_YEAR && !isScheduledMeetingTitle(it.t)) {
