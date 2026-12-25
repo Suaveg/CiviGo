@@ -1,6 +1,6 @@
 {
-  "ts": 1798158538,
-  "updated_label": "25.12.2026 01:28",
+  "ts": 1798159704,
+  "updated_label": "25.12.2026 01:48",
   "sources": [
     {
       "code": "ES-MNR",
@@ -116,10 +116,10 @@
       ]
     },
     {
-      "code": "BIP-LEW",
-      "name": "BIP — Lewin Kłodzki",
-      "url": "https://bip.lewin-klodzki.pl/rejestr-zmian",
-      "mode": "auto"
+      "code": "SES-LEW",
+      "name": "System Rada (Sesje i komisje) — Lewin Kłodzki",
+      "url": "https://rada.lewin-klodzki.pl/kalendarz-posiedzen",
+      "mode": "system_rada"
     },
     {
       "code": "BIP-MIE",
@@ -218,6 +218,33 @@
       "t": "S E S J A RADY MIEJSKIEJ KUDOWY-ZDROJU odbędzie się 30 grudnia 2026 r. o godz. 13:00 w sali narad przy ul. Zdrojowej 27",
       "summary": "",
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-30-grudnia-2026-r-o-godz-1300-w-sali-narad-przy-ul-zdrojowej-27.html?"
+    },
+    {
+      "id": "SES-LEW-4c10b624d97c",
+      "s": "SES-LEW",
+      "d": "30.12.2026 08:00",
+      "iso": "2026-12-30",
+      "t": "Posiedzenie komisji — Komisja ds. Społecznych",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/110"
+    },
+    {
+      "id": "SES-LEW-b6a97440a324",
+      "s": "SES-LEW",
+      "d": "30.12.2026 08:00",
+      "iso": "2026-12-30",
+      "t": "Posiedzenie komisji — Komisja Ekonomiczna",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/111"
+    },
+    {
+      "id": "SES-LEW-c5ce365512b3",
+      "s": "SES-LEW",
+      "d": "30.12.2026 10:00",
+      "iso": "2026-12-30",
+      "t": "XXXIV Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/109"
     },
     {
       "id": "ES-DUS-09a622d4edd9",
@@ -1093,6 +1120,24 @@
       "u": "https://bip.kudowa.pl/wspolne-posiedzenie-komisji-rady-miejskiej-9122026-r-sroda-o-godz-1300-oraz-w-dniu-11122026-r-piatek-o-godz-1400-.html?"
     },
     {
+      "id": "SES-LEW-47a0cbdba3ce",
+      "s": "SES-LEW",
+      "d": "08.12.2026 13:00",
+      "iso": "2026-12-08",
+      "t": "Posiedzenie wspólne komisji — Komisja ds. Społecznych; Komisja Ekonomiczna",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/107"
+    },
+    {
+      "id": "SES-LEW-8b219836878f",
+      "s": "SES-LEW",
+      "d": "08.12.2026 14:00",
+      "iso": "2026-12-08",
+      "t": "Posiedzenie komisji — Komisja Budżetowa",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/108"
+    },
+    {
       "id": "BIP-STR-a25de8f35e8b",
       "s": "BIP-STR",
       "d": "08.12.2026",
@@ -1154,6 +1199,15 @@
       "t": "S E S J A RADY MIEJSKIEJ KUDOWY-ZDROJU odbędzie się 30 listopada 2026 r. o godz. 11:00 w Hotelu Verde Montana w Kudowie-Zdroju przy ul. 1 Maja 25A",
       "summary": "",
       "u": "https://bip.kudowa.pl/s-e-s-j-a-rady-miejskiej-kudowy-zdroju-odbedzie-sie-30-listopada-2026-r-o-godz-1100-w-hotelu-verde-montana-w-kudowie-zdroju-przy-ul-1-maja-25a.html?"
+    },
+    {
+      "id": "SES-LEW-b1ff22410f36",
+      "s": "SES-LEW",
+      "d": "30.11.2026 08:00",
+      "iso": "2026-11-30",
+      "t": "XXXIII Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/104"
     },
     {
       "id": "ES-STR-5a6d4a402d7b",
@@ -1345,6 +1399,15 @@
       "u": "https://nowaruda.esesja.pl/posiedzenie/6edcbd99-7841-4/43-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
     },
     {
+      "id": "SES-LEW-80324379a8bb",
+      "s": "SES-LEW",
+      "d": "20.11.2026 14:00",
+      "iso": "2026-11-20",
+      "t": "Posiedzenie komisji — Komisja Skarg, Wniosków i Petycji",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/103"
+    },
+    {
       "id": "ES-MNR-f87f61f4ea02",
       "s": "ES-MNR",
       "d": "19.11.2026 15:00",
@@ -1426,6 +1489,15 @@
       "u": "https://bip.kudowa.pl/wspolne-posiedzenie-komisji-rady-miejskiej-kudowy-zdroju-w-dniu-16-listopada-2026-r-o-godz-1300-w-sali-nr-13-urzedu-miejskiego.html?"
     },
     {
+      "id": "SES-LEW-b9d99167922f",
+      "s": "SES-LEW",
+      "d": "13.11.2026 08:00",
+      "iso": "2026-11-13",
+      "t": "Posiedzenie komisji — Komisja Rewizyjna",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/102"
+    },
+    {
       "id": "SES-KUD-5608252bb0b8",
       "s": "SES-KUD",
       "d": "12.11.2026 08:00",
@@ -1460,6 +1532,15 @@
       "t": "Zawiadomienie o posiedzeniu Komisji Skarg, Wniosków i Petycji w dniu 5 listopada 2026 r.",
       "summary": "",
       "u": "https://bip.ugklodzko.nv.pl/a,38046,zawiadomienie-o-posiedzeniu-komisji-skarg-wnioskow-i-petycji-w-dniu-5-listopada-2026-r.html"
+    },
+    {
+      "id": "SES-LEW-057d833e0313",
+      "s": "SES-LEW",
+      "d": "29.10.2026 09:00",
+      "iso": "2026-10-29",
+      "t": "XXXII Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/100"
     },
     {
       "id": "SES-GKL-52ba9f8ab98e",
@@ -1507,6 +1588,15 @@
       "u": "https://bip.miedzylesie.pl/2360/dokumenty-formularze-i-wnioski-do-pobrania.html"
     },
     {
+      "id": "SES-LEW-1e2d5dd9a50a",
+      "s": "SES-LEW",
+      "d": "30.09.2026 10:00",
+      "iso": "2026-09-30",
+      "t": "XXXI Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/97"
+    },
+    {
       "id": "SES-GKL-4fc10cfa8651",
       "s": "SES-GKL",
       "d": "29.09.2026",
@@ -1532,6 +1622,15 @@
       "t": "Zawiadomienie o posiedzeniach stałych Komisji Rady Gminy Kłodzko w miesiącu wrzesień 2026 r.",
       "summary": "",
       "u": "https://bip.ugklodzko.nv.pl/a,37977,zawiadomienie-o-posiedzeniach-stalych-komisji-rady-gminy-klodzko-w-miesiacu-wrzesien-2026-r.html"
+    },
+    {
+      "id": "SES-LEW-c5c5bfafa9c6",
+      "s": "SES-LEW",
+      "d": "14.09.2026 10:00",
+      "iso": "2026-09-14",
+      "t": "XXX Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/95"
     },
     {
       "id": "BIP-KUD-066a6269ea7b",
@@ -1651,6 +1750,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37782,zawiadomienie-o-xxxviii-sesji-rady-gminy-klodzko-w-dniu-19-czerwca-2026-r.html"
     },
     {
+      "id": "SES-LEW-48ba3f8855ba",
+      "s": "SES-LEW",
+      "d": "18.06.2026 09:00",
+      "iso": "2026-06-18",
+      "t": "XXIX Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/87"
+    },
+    {
       "id": "BIP-GNR-94a1803c0b2e",
       "s": "BIP-GNR",
       "d": "12.06.2026 08:22",
@@ -1703,6 +1811,15 @@
       "t": "VI Sesja Radni-Sesja , Wtorek, 26 maja 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/a5d19689-0807-4/VI-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-LEW-f4bc77454eb9",
+      "s": "SES-LEW",
+      "d": "13.05.2026 10:00",
+      "iso": "2026-05-13",
+      "t": "XXVIII Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/85"
     },
     {
       "id": "BIP-MIE-7085b0e50630",
@@ -1786,6 +1903,15 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/334e14ef-ce07-4/XXXVI-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
+      "id": "SES-LEW-8f25213eb026",
+      "s": "SES-LEW",
+      "d": "27.03.2026 10:00",
+      "iso": "2026-03-27",
+      "t": "XXVII Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/79"
+    },
+    {
       "id": "ES-POL-1309bc33501f",
       "s": "ES-POL",
       "d": "25.03.2026 14:00",
@@ -1838,6 +1964,15 @@
       "t": "III Sesja Radni-Sesja , Środa, 25 lutego 2026, godz. 14:00",
       "summary": "",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/0f0ddcfb-7b74-4/III-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-LEW-7b8e87b9ed5f",
+      "s": "SES-LEW",
+      "d": "12.02.2026 09:00",
+      "iso": "2026-02-12",
+      "t": "XXVI Sesja Rady Gminy Lewin Kłodzki",
+      "summary": "",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/76"
     },
     {
       "id": "ES-STR-3b8d5d15a061",
@@ -3471,6 +3606,15 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/87a93643-e93a-4/XXXIII-Nadzwyczajna-sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
+      "id": "SES-LEW-7b8e87b9ed5f",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "12.02.2026 09:00",
+      "iso": "2026-02-12",
+      "t": "XXVI Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/76"
+    },
+    {
       "id": "ES-POL-bfa8a6797154",
       "s": "ES-POL",
       "k": "S",
@@ -3505,6 +3649,15 @@
       "iso": "2026-03-25",
       "t": "IV Sesja Radni-Sesja , Środa, 25 marca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/5fd6fe01-d4ce-4/IV-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-LEW-8f25213eb026",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "27.03.2026 10:00",
+      "iso": "2026-03-27",
+      "t": "XXVII Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/79"
     },
     {
       "id": "ES-STR-7bef13b69bbf",
@@ -3543,6 +3696,15 @@
       "u": "https://stronieslaskie.esesja.pl/posiedzenie/701b09c5-92ef-4/XXXVIII-Sesja-Rady-Miejskiej-Stronia-Slaskiego.html"
     },
     {
+      "id": "SES-LEW-f4bc77454eb9",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "13.05.2026 10:00",
+      "iso": "2026-05-13",
+      "t": "XXVIII Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/85"
+    },
+    {
       "id": "BIP-MKL-4257b53076c0",
       "s": "BIP-MKL",
       "k": "S",
@@ -3577,6 +3739,15 @@
       "iso": "2026-06-10",
       "t": "VII Sesja Radni-Sesja , Środa, 10 czerwca 2026, godz. 14:00",
       "u": "https://polanica-zdroj.esesja.pl/posiedzenie/84411395-0be4-4/VII-Sesja-Radni-Sesja.html"
+    },
+    {
+      "id": "SES-LEW-48ba3f8855ba",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "18.06.2026 09:00",
+      "iso": "2026-06-18",
+      "t": "XXIX Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/87"
     },
     {
       "id": "SES-GKL-2b8d2dd23e20",
@@ -3678,6 +3849,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37962,zawiadomienie-o-xlii-sesji-rady-gminy-klodzko-w-dniu-7-wrzesnia-2026-r.html"
     },
     {
+      "id": "SES-LEW-c5c5bfafa9c6",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "14.09.2026 10:00",
+      "iso": "2026-09-14",
+      "t": "XXX Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/95"
+    },
+    {
       "id": "SES-GKL-1ed90b1303aa",
       "s": "SES-GKL",
       "k": "K",
@@ -3705,6 +3885,15 @@
       "u": "https://bip.ugklodzko.nv.pl/a,37982,zawiadomienie-o-xliii-sesji-rady-gminy-klodzko-w-dniu-29-wrzesnia-2026-r.html"
     },
     {
+      "id": "SES-LEW-1e2d5dd9a50a",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "30.09.2026 10:00",
+      "iso": "2026-09-30",
+      "t": "XXXI Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/97"
+    },
+    {
       "id": "SES-GKL-2a8676aa1f27",
       "s": "SES-GKL",
       "k": "K",
@@ -3721,6 +3910,15 @@
       "iso": "2026-10-28",
       "t": "Zawiadomienie o XLIV Sesji Rady Gminy Kłodzko w dniu 28 października 2026 r.",
       "u": "https://bip.ugklodzko.nv.pl/a,38038,zawiadomienie-o-xliv-sesji-rady-gminy-klodzko-w-dniu-28-pazdziernika-2026-r.html"
+    },
+    {
+      "id": "SES-LEW-057d833e0313",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "29.10.2026 09:00",
+      "iso": "2026-10-29",
+      "t": "XXXII Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/100"
     },
     {
       "id": "ES-DUS-978598686d62",
@@ -3757,6 +3955,15 @@
       "iso": "2026-11-12",
       "t": "Posiedzenie Komisji Rewizyjnej - 12 listopada 2026 r. godz.8:00 - sala nr 13 Urząd Miejski ul. Zdrojowa 24",
       "u": "https://bip.kudowa.pl/posiedzenie-komisji-rewizyjnej-12-listopada-2026-r-godz800-sala-nr-13-urzad-miejski-ul-zdrojowa-24.html?"
+    },
+    {
+      "id": "SES-LEW-b9d99167922f",
+      "s": "SES-LEW",
+      "k": "K",
+      "d": "13.11.2026 08:00",
+      "iso": "2026-11-13",
+      "t": "Posiedzenie komisji — Komisja Rewizyjna",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/102"
     },
     {
       "id": "SES-KUD-4d1e9d17b801",
@@ -3829,6 +4036,15 @@
       "iso": "2026-11-20",
       "t": "43 Posiedzenie Komisji Porządku Publicznego i Komunikacji , Piątek, 20 listopada 2026, godz. 13:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/6edcbd99-7841-4/43-Posiedzenie-Komisji-Porzadku-Publicznego-i-Komunikacji.html"
+    },
+    {
+      "id": "SES-LEW-80324379a8bb",
+      "s": "SES-LEW",
+      "k": "K",
+      "d": "20.11.2026 14:00",
+      "iso": "2026-11-20",
+      "t": "Posiedzenie komisji — Komisja Skarg, Wniosków i Petycji",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/103"
     },
     {
       "id": "ES-MNR-0b0fd09bb569",
@@ -3912,6 +4128,15 @@
       "u": "https://bip.kudowa.pl/posiedzenie-komisji-skarg-wnioskow-i-petycji-27-listopada-2026-r-o-godz-1400-sala-nr-13-urzad-miejski.html?"
     },
     {
+      "id": "SES-LEW-b1ff22410f36",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "30.11.2026 08:00",
+      "iso": "2026-11-30",
+      "t": "XXXIII Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/104"
+    },
+    {
       "id": "SES-KUD-3fde6d89a9f6",
       "s": "SES-KUD",
       "k": "S",
@@ -3955,6 +4180,15 @@
       "iso": "2026-12-07",
       "t": "Posiedzenie Komisji Oświaty i Spraw Społecznych Rady Miejskiej 7 grudnia 2026 r. o godz. 14:00 w sali nr 13 Urzędu Miejskiego",
       "u": "https://bip.kudowa.pl/posiedzenie-komisji-oswiaty-i-spraw-spolecznych-rady-miejskiej-7-grudnia-2026-r-o-godz-1400-w-sali-nr-13-urzedu-miejskiego.html?"
+    },
+    {
+      "id": "SES-LEW-8b219836878f",
+      "s": "SES-LEW",
+      "k": "K",
+      "d": "08.12.2026 14:00",
+      "iso": "2026-12-08",
+      "t": "Posiedzenie komisji — Komisja Budżetowa",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/108"
     },
     {
       "id": "ES-MNR-aeee7e0406b9",
@@ -4299,6 +4533,24 @@
       "u": "https://bip.gmina.nowaruda.pl/artykul/informacja-o-posiedzeniu-komisji-budzetu-i-finansow-w-dniu-30-grudnia-2026-r-w-sali-remizy-ochotniczej-strazy-pozarnej-w-bozkowie-57-441-bozkow-89g"
     },
     {
+      "id": "SES-LEW-4c10b624d97c",
+      "s": "SES-LEW",
+      "k": "K",
+      "d": "30.12.2026 08:00",
+      "iso": "2026-12-30",
+      "t": "Posiedzenie komisji — Komisja ds. Społecznych",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/110"
+    },
+    {
+      "id": "SES-LEW-b6a97440a324",
+      "s": "SES-LEW",
+      "k": "K",
+      "d": "30.12.2026 08:00",
+      "iso": "2026-12-30",
+      "t": "Posiedzenie komisji — Komisja Ekonomiczna",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/111"
+    },
+    {
       "id": "ES-MNR-5836881856e6",
       "s": "ES-MNR",
       "k": "K",
@@ -4315,6 +4567,15 @@
       "iso": "2026-12-30",
       "t": "XXXVI Sesja Rady Miejskiej , Środa, 30 grudnia 2026, godz. 10:00",
       "u": "https://nowaruda.esesja.pl/posiedzenie/36934a79-f754-4/XXXVI-Sesja-Rady-Miejskiej.html"
+    },
+    {
+      "id": "SES-LEW-c5ce365512b3",
+      "s": "SES-LEW",
+      "k": "S",
+      "d": "30.12.2026 10:00",
+      "iso": "2026-12-30",
+      "t": "XXXIV Sesja Rady Gminy Lewin Kłodzki",
+      "u": "https://rada.lewin-klodzki.pl/posiedzenie/109"
     },
     {
       "id": "SES-KUD-b0c7e8070825",
