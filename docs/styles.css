@@ -380,10 +380,13 @@ main { padding: 16px; }
   flex-wrap: nowrap;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   gap: 6px;
   margin-bottom: 0;
-  padding-bottom: 3px;
+  padding-bottom: 2px;
+}
+.chip-row.chip-strip::-webkit-scrollbar {
+  display: none;
 }
 .chip-row.chip-strip .chip {
   flex: 0 0 auto;
@@ -391,9 +394,10 @@ main { padding: 16px; }
   padding: 5px 10px;
   font-size: 12px;
 }
+.news-jst-chips .chip.active,
 :root[data-theme="dark"] .news-jst-chips .chip.active {
-  background: #1e3a5f;
-  border-color: #60a5fa;
+  background: var(--accent);
+  border-color: var(--accent);
   color: #ffffff;
 }
 .chip.cat-chip {
@@ -404,6 +408,14 @@ main { padding: 16px; }
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
+}
+
+@media (min-width: 768px) {
+  .chip-row.chip-strip {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-bottom: 0;
+  }
 }
 
 .badge.badge-cat { background: rgba(200, 16, 46, .12); color: var(--accent); }
