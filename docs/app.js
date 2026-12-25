@@ -361,7 +361,7 @@ function isScheduledMeetingTitle(title) {
   if (/\b(wykaz|lista|zestawienie|komplet)\b.*\bw\s+dniu\b.*\broku\b/i.test(s)) {
     return false;
   }
-  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj)|zwo[łl]ani[eu]\s+sesj|porz[aą]dek\s+obrad|termin\s+(sesj|posiedzeni|komisj)|posiedzeni[ea]\s+komisj|informacj[aą]\s+o\s+posiedzeni|sesja\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa))/i.test(s);
+  return /(zawiadomieni[ea]\s+o\s+(sesj|posiedzeni|komisj|[IVXLCDM]+\s+sesj)|zwo[łl]ani[eu]\s+(?:(?:nadzwyczajnej|zwyczajnej|uroczystej|[IVXLCDM]+)\s+)?sesj|porz[aą]dek\s+obrad|termin(?:y|[oó]w)?\s+(sesj|posiedze[ńn]|posiedzeni|komisj)|(?:wsp[oó]lne\s+)?posiedzeni[ae]\s*(?::\s*)?(?:wyjazdowe\s+)?komisj|informacj[aą]\s+o\s+posiedzeni|s\s*e\s*s\s*j\s*a\s+(rady|nadzwyczajna|zwyczajna|absolutoryjna|bud[żz]etowa|\d{1,2}\.)|\b[IVXLCDM]+\s+(?:nadzwyczajna\s+)?sesj[ai]\b)/i.test(s);
 }
 
 function parseEventDateObj(ev) {
