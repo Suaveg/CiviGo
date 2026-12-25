@@ -1,9 +1,9 @@
 window.APP_META = {
   "name": "LocalWatch",
   "subtitle": "",
-  "version": "1.3.8",
+  "version": "1.3.9",
   "stage": "Beta",
-  "fullVersion": "1.3.8 Beta",
-  "shortLabel": "v1.3.8 Beta",
-  "cacheId": "1.3.8-beta"
+  "fullVersion": "1.3.9 Beta",
+  "shortLabel": "v1.3.9 Beta",
+  "cacheId": "1.3.9-beta"
 };
