@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T23:57:46.930Z",
+  "updatedAt": "2026-12-25T00:10:11.662Z",
   "conditions": {
     "air": [
       {
@@ -50,49 +50,49 @@
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
         "waterLevelCm": 131,
-        "measuredAt": "2026-12-24 23:20:00"
+        "measuredAt": "2026-12-24 23:50:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 114,
-        "measuredAt": "2026-12-24 23:20:00"
+        "measuredAt": "2026-12-24 23:50:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
         "waterLevelCm": 118,
-        "measuredAt": "2026-12-24 23:20:00"
+        "measuredAt": "2026-12-24 23:50:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 125,
-        "measuredAt": "2026-12-24 23:20:00"
+        "measuredAt": "2026-12-24 23:50:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
-        "waterLevelCm": 47,
-        "measuredAt": "2026-12-24 23:20:00"
+        "waterLevelCm": 46,
+        "measuredAt": "2026-12-24 23:50:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
         "waterLevelCm": 91,
-        "measuredAt": "2026-12-24 23:20:00"
+        "measuredAt": "2026-12-24 23:50:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 73,
-        "measuredAt": "2026-12-24 23:20:00"
+        "waterLevelCm": 72,
+        "measuredAt": "2026-12-24 23:50:00"
       }
     ]
   },
@@ -149,8 +149,8 @@
       "summary": "Przerwy w dostawie wody",
       "source": "Wodociągi Kłodzkie",
       "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-24T23:57:37.467Z",
-      "expiresAt": "2026-12-25T23:57:37.467Z"
+      "publishedAt": "2026-12-25T00:10:10.072Z",
+      "expiresAt": "2026-12-26T00:10:10.072Z"
     },
     {
       "id": "kd-d92-za-utrudnienia-przepraszamy-zak-ocenia-ruchu",
@@ -167,11 +167,11 @@
       "summary": "Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-24T23:57:37.440Z",
-      "expiresAt": "2026-12-25T03:57:37.440Z"
+      "publishedAt": "2026-12-25T00:10:09.830Z",
+      "expiresAt": "2026-12-25T04:10:09.830Z"
     },
     {
-      "id": "gopr-sudety-2026-12-24",
+      "id": "gopr-sudety-2026-12-25",
       "category": "mountain",
       "severity": "info",
       "scope": [
@@ -182,11 +182,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -1,1 °C • Międzygórze: 3,4 °C • Karłów: 1,4 °C • Sokolec: 2,1 °C",
+      "summary": "Śnieżnik: -1,1 °C • Międzygórze: 3,1 °C • Karłów: 1,4 °C • Sokolec: 2 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-24T23:57:36.009Z",
-      "expiresAt": "2026-12-25T05:57:36.009Z"
+      "publishedAt": "2026-12-25T00:10:08.491Z",
+      "expiresAt": "2026-12-25T06:10:08.491Z"
     },
     {
       "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
@@ -203,8 +203,8 @@
       "summary": "Szlaki turystyczne - propozycje wycieczek",
       "source": "PNGS",
       "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-24T23:57:36.430Z",
-      "expiresAt": "2026-12-25T23:57:36.430Z"
+      "publishedAt": "2026-12-25T00:10:09.398Z",
+      "expiresAt": "2026-12-26T00:10:09.398Z"
     }
   ],
   "quickLinks": [

@@ -1,6 +1,6 @@
 {
-  "ts": 1798156652,
-  "updated_label": "25.12.2026 00:57",
+  "ts": 1798157407,
+  "updated_label": "25.12.2026 01:10",
   "sources": [
     {
       "code": "ES-MNR",
@@ -75,9 +75,12 @@
     },
     {
       "code": "SES-GKL",
-      "name": "BIP (Rada Gminy) — Gmina Kłodzko",
-      "url": "https://bip.ugklodzko.ovh.pl/m,3904,rada-gminy.html",
-      "mode": "auto"
+      "name": "BIP (Sesje i komisje) — Gmina Kłodzko",
+      "url": "https://bip.ugklodzko.nv.pl/m,3911,informacja-o-sesjach-rady-gminy.html",
+      "mode": "auto",
+      "subUrls": [
+        "/m,3913,informacja-o-komisjach-rady-gminy.html"
+      ]
     },
     {
       "code": "BIP-MKL",
