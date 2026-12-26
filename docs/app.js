@@ -3033,6 +3033,8 @@ function registerServiceWorker() {
 /* === POWIADOMIENIA WEB PUSH (#8.5) === */
 const PUSH_API_BASE = "https://localwatch-api.suaveg12.workers.dev";
 const PUSH_PREFS_KEY = "localwatch_push_prefs_v1";
+const PUSH_SYNC_HASH_KEY = "localwatch_push_sync_hash_v1";
+const PUSH_SYNC_DEBOUNCE_MS = 20000;
 const PUSH_CATEGORIES = [
   { id: "meteo", label: "Pogoda (IMGW)" },
   { id: "hydro", label: "Rzeki (Hydro)" },
@@ -3047,11 +3049,17 @@ const ALL_PUSH_CAT_IDS = PUSH_CATEGORIES.map((c) => c.id);
 
 let pushPrefs = loadPushPrefs();
 let pushSyncTimer = null;
+let pushSyncPending = false;
 let pushCachedSub = null;
 let pushStatusMessage = "";
+let lastSyncedPushHash = (() => {
+  try { return localStorage.getItem(PUSH_SYNC_HASH_KEY) || ""; } catch { return ""; }
+})();
 
 function createDefaultPushPrefs() {
   return {
+    jst: null, // null = przy pierwszym włączeniu skopiuje bieżące gminy
+    dynamicPreview: true,
     categories: ALL_PUSH_CAT_IDS.slice(),
     quietEnabled: true,
     quietStart: 22,
@@ -3067,6 +3075,8 @@ function loadPushPrefs() {
     const raw = JSON.parse(localStorage.getItem(PUSH_PREFS_KEY) || "null");
     if (!raw || typeof raw !== "object") return base;
     return {
+      jst: Array.isArray(raw.jst) ? uniqueIds(raw.jst) : null,
+      dynamicPreview: raw.dynamicPreview !== false,
       categories: Array.isArray(raw.categories)
         ? raw.categories.filter((id) => ALL_PUSH_CAT_IDS.includes(id))
         : base.categories,
@@ -3087,6 +3097,16 @@ function savePushPrefs() {
   } catch {}
 }
 
+function getBasePushJst() {
+  return Array.isArray(pushPrefs.jst) ? pushPrefs.jst : getActiveJst();
+}
+
+function getEffectivePushJst() {
+  const base = getBasePushJst();
+  if (!pushPrefs.dynamicPreview) return uniqueIds(base).sort();
+  return uniqueIds([...base, ...getActiveJst()]).sort();
+}
+
 function getPushEnvName() {
   const host = location.hostname || "";
   return (host.includes("pages.dev") || host === "localhost" || host === "127.0.0.1") ? "dev" : "prod";
@@ -3096,6 +3116,14 @@ function isWebPushSupported() {
   return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
 }
 
+function requestPersistentStorage() {
+  try {
+    if (navigator.storage?.persist) {
+      navigator.storage.persist().catch(() => {});
+    }
+  } catch {}
+}
+
 function urlBase64ToUint8Array(base64String) {
   const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
   const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
@@ -3103,6 +3131,39 @@ function urlBase64ToUint8Array(base64String) {
   const out = new Uint8Array(rawData.length);
   for (let i = 0; i < rawData.length; i++) out[i] = rawData.charCodeAt(i);
   return out;
+}
+
+function buildPushSyncPayload(sub) {
+  const jst = getEffectivePushJst();
+  const categories = pushPrefs.categories.slice().sort();
+  const payload = {
+    subscription: sub.toJSON(),
+    env: getPushEnvName(),
+    regionId: activeRegion?.id || "klodzki",
+    jst,
+    categories,
+    quietStart: pushPrefs.quietEnabled ? pushPrefs.quietStart : null,
+    quietEnd: pushPrefs.quietEnabled ? pushPrefs.quietEnd : null,
+    urgentBypass: pushPrefs.urgentBypass,
+    sessionLeadHours: pushPrefs.sessionLeadHours
+  };
+  const hashInput = JSON.stringify({
+    e: payload.env,
+    r: payload.regionId,
+    j: payload.jst,
+    c: payload.categories,
+    qs: payload.quietStart,
+    qe: payload.quietEnd,
+    u: payload.urgentBypass,
+    sl: payload.sessionLeadHours,
+    ep: payload.subscription?.endpoint || ""
+  });
+  return { payload, hash: hashInput };
+}
+
+function saveSyncedHash(hash) {
+  lastSyncedPushHash = hash;
+  try { localStorage.setItem(PUSH_SYNC_HASH_KEY, hash); } catch {}
 }
 
 async function getCurrentPushSubscription() {
@@ -3117,38 +3178,76 @@ async function getCurrentPushSubscription() {
   }
 }
 
-async function syncPushSubscriptionToServer(sub) {
+async function syncPushSubscriptionToServer(sub, { force = false } = {}) {
   if (!sub) return false;
-  const payload = {
-    subscription: sub.toJSON(),
-    env: getPushEnvName(),
-    regionId: activeRegion?.id || "klodzki",
-    jst: getActiveJst(),
-    categories: pushPrefs.categories,
-    quietStart: pushPrefs.quietEnabled ? pushPrefs.quietStart : null,
-    quietEnd: pushPrefs.quietEnabled ? pushPrefs.quietEnd : null,
-    urgentBypass: pushPrefs.urgentBypass,
-    sessionLeadHours: pushPrefs.sessionLeadHours
-  };
+  const { payload, hash } = buildPushSyncPayload(sub);
+  if (!force && hash === lastSyncedPushHash) {
+    pushSyncPending = false;
+    return true;
+  }
 
   const res = await fetch(`${PUSH_API_BASE}/push/subscribe`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
+  if (res.ok) {
+    saveSyncedHash(hash);
+    pushSyncPending = false;
+  }
   return res.ok;
 }
 
-function schedulePushSync() {
+function flushPushSyncBeacon() {
+  if (!pushSyncPending || !pushCachedSub) return;
+  clearTimeout(pushSyncTimer);
+  const { payload, hash } = buildPushSyncPayload(pushCachedSub);
+  if (hash === lastSyncedPushHash) {
+    pushSyncPending = false;
+    return;
+  }
+  const body = JSON.stringify(payload);
+  try {
+    if (navigator.sendBeacon) {
+      const ok = navigator.sendBeacon(
+        `${PUSH_API_BASE}/push/subscribe`,
+        new Blob([body], { type: "text/plain" })
+      );
+      if (ok) {
+        saveSyncedHash(hash);
+        pushSyncPending = false;
+      }
+    } else {
+      fetch(`${PUSH_API_BASE}/push/subscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body,
+        keepalive: true
+      }).catch(() => {});
+      pushSyncPending = false;
+    }
+  } catch {}
+}
+
+function schedulePushSync(immediate = false) {
   if (!pushCachedSub) return;
+  const { hash } = buildPushSyncPayload(pushCachedSub);
+  if (hash === lastSyncedPushHash) return;
+
+  pushSyncPending = true;
   clearTimeout(pushSyncTimer);
   pushSyncTimer = setTimeout(async () => {
     try {
       const sub = await getCurrentPushSubscription();
       if (sub) await syncPushSubscriptionToServer(sub);
     } catch {}
-  }, 600);
+  }, immediate ? 400 : PUSH_SYNC_DEBOUNCE_MS);
 }
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") flushPushSyncBeacon();
+});
+window.addEventListener("pagehide", flushPushSyncBeacon);
 
 async function enableWebPush() {
   if (!isWebPushSupported()) {
@@ -3183,7 +3282,12 @@ async function enableWebPush() {
     });
   }
   pushCachedSub = sub;
-  const saved = await syncPushSubscriptionToServer(sub);
+  if (!Array.isArray(pushPrefs.jst)) {
+    pushPrefs.jst = getActiveJst().slice();
+    savePushPrefs();
+  }
+  requestPersistentStorage();
+  const saved = await syncPushSubscriptionToServer(sub, { force: true });
   pushStatusMessage = saved
     ? "Powiadomienia włączone i zsynchronizowane z Twoimi gminami."
     : "Nie udało się zapisać ustawień na serwerze.";
@@ -3192,6 +3296,8 @@ async function enableWebPush() {
 
 async function disableWebPush() {
   try {
+    clearTimeout(pushSyncTimer);
+    pushSyncPending = false;
     const sub = await getCurrentPushSubscription();
     if (sub) {
       const endpoint = sub.endpoint;
@@ -3203,6 +3309,7 @@ async function disableWebPush() {
       }).catch(() => {});
     }
     pushCachedSub = null;
+    saveSyncedHash("");
     pushStatusMessage = "Powiadomienia zostały wyłączone na tym urządzeniu.";
     return true;
   } catch {
@@ -3227,6 +3334,8 @@ function renderPushConfigSection(parentWrap) {
 
   const supported = isWebPushSupported();
   const isSubscribed = Boolean(pushCachedSub);
+  const baseJst = getBasePushJst();
+  const effectiveJst = getEffectivePushJst();
 
   section.innerHTML = `
     <details ${isSubscribed ? "open" : ""}>
@@ -3235,7 +3344,8 @@ function renderPushConfigSection(parentWrap) {
       </summary>
       <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
         <p class="section-sub" style="margin:0">
-          Otrzymuj powiadomienia dla wybranych wyżej gmin (${escapeHtml(formatJstList(getActiveJst()))}).
+          <strong>Stałe gminy Push:</strong> ${escapeHtml(formatJstList(baseJst))}<br/>
+          <strong>Aktywny zakres:</strong> ${escapeHtml(formatJstList(effectiveJst))}
           ${!supported ? "<br/><strong>Uwaga:</strong> przeglądarka nie obsługuje Web Push (na iPhone/iPad otwórz aplikację z ekranu głównego)." : ""}
         </p>
 
@@ -3243,10 +3353,18 @@ function renderPushConfigSection(parentWrap) {
           <button type="button" id="btnToggleWebPush" class="btn sm ${isSubscribed ? "" : "secondary"}" ${!supported ? "disabled" : ""}>
             ${isSubscribed ? "✓ Powiadomienia włączone" : "Włącz powiadomienia"}
           </button>
+          <button type="button" id="btnPinPushJst" class="btn sm secondary">
+            Zapisz bieżące gminy jako stałe
+          </button>
           <span id="pushStatusText" style="font-size:12.5px;color:var(--muted)">
             ${escapeHtml(pushStatusMessage || (isSubscribed ? "Aktywne na tym urządzeniu" : "Nieaktywne"))}
           </span>
         </div>
+
+        <label style="display:flex;align-items:flex-start;gap:8px;font-size:13px;cursor:pointer">
+          <input type="checkbox" id="cbPushDynamicPreview" ${pushPrefs.dynamicPreview ? "checked" : ""} style="margin-top:2px" />
+          <span><strong>Dynamiczny podgląd:</strong> tymczasowo dodawaj oglądane gminy do alertów bez nadpisywania stałych preferencji</span>
+        </label>
 
         <div>
           <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
@@ -3287,6 +3405,15 @@ function renderPushConfigSection(parentWrap) {
             ${[6, 12, 24, 48].map((h) => `<option value="${h}" ${Number(pushPrefs.sessionLeadHours) === h ? "selected" : ""}>${h} godz. wcześniej</option>`).join("")}
           </select>
         </div>
+
+        <details style="padding-top:8px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)">
+          <summary style="cursor:pointer;font-weight:600;color:var(--text)">Powiadomienia nie przychodzą na Androidzie? (Pomoc)</summary>
+          <ul style="margin:6px 0 0;padding-left:18px;line-height:1.5">
+            <li>Zainstaluj aplikację na ekranie głównym (przycisk w menu przeglądarki).</li>
+            <li>W <strong>Ustawieniach telefonu → Aplikacje → Chrome / LocalWatch → Bateria</strong> wybierz <strong>Bez ograniczeń</strong>.</li>
+            <li>Upewnij się, że powiadomienia dla strony nie są wyciszone w ustawieniach systemowych i trybie <em>Nie przeszkadzać</em>.</li>
+          </ul>
+        </details>
       </div>
     </details>
   `;
@@ -3314,6 +3441,18 @@ function renderPushConfigSection(parentWrap) {
     } else {
       await enableWebPush();
     }
+    renderConfig();
+  });
+
+  section.querySelector("#btnPinPushJst")?.addEventListener("click", async () => {
+    pushPrefs.jst = getActiveJst().slice();
+    await persistAndSync();
+    renderConfig();
+  });
+
+  section.querySelector("#cbPushDynamicPreview")?.addEventListener("change", async (e) => {
+    pushPrefs.dynamicPreview = e.target.checked;
+    await persistAndSync();
     renderConfig();
   });
 
@@ -3362,7 +3501,10 @@ function renderPushConfigSection(parentWrap) {
 
 // Odczytaj stan subskrypcji przy starcie aplikacji
 getCurrentPushSubscription().then((sub) => {
-  if (sub && currentTab === "config") renderConfig();
+  if (sub) {
+    requestPersistentStorage();
+    if (currentTab === "config") renderConfig();
+  }
 });
 
 
