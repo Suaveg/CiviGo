@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-25T15:00:01.730Z",
+  "updatedAt": "2026-12-26T00:20:28.890Z",
   "stats": {
     "total": 6,
-    "ok": 0,
-    "cachedFallback": 6,
+    "ok": 6,
+    "cachedFallback": 0,
     "failed": 0
   },
   "bySource": {
     "ES-MNR": {
-      "ok": false,
+      "ok": true,
       "method": "curl",
       "count": 35,
-      "updatedAt": "2026-12-24T23:44:12.307Z",
+      "updatedAt": "2026-12-26T00:20:26.060Z",
       "items": [
         {
           "id": "ES-MNR-92f6c7a1ffab",
@@ -328,15 +328,13 @@
           "summary": "",
           "u": "https://nowaruda.esesja.pl/posiedzenie/08e50510-31c8-4/13-Komisja-Rewizyjna.html"
         }
-      ],
-      "lastError": "Command failed: curl -sSL --compressed --max-time 15 -H User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 -H Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8 -H Accept-Language: pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7 -H Upgrade-Insecure-Requests: 1 -w \n__HTTP_CODE__:%{http_code} https://nowaruda.esesja.pl/\ncurl: (6) Could not resolve host: nowaruda.esesja.pl\r\n",
-      "lastAttemptAt": "2026-12-25T15:00:01.541Z"
+      ]
     },
     "ES-GNR": {
-      "ok": false,
+      "ok": true,
       "method": "curl",
       "count": 27,
-      "updatedAt": "2026-12-24T23:44:13.309Z",
+      "updatedAt": "2026-12-26T00:20:26.704Z",
       "items": [
         {
           "id": "ES-GNR-04a1d9345701",
@@ -581,15 +579,13 @@
           "summary": "",
           "u": "https://gminanowaruda.esesja.pl/grupa/35709/Komisja-Spraw-Spolecznych-Bezpieczenstwa-i-Porzadku-Publicznego.html"
         }
-      ],
-      "lastError": "Command failed: curl -sSL --compressed --max-time 15 -H User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 -H Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8 -H Accept-Language: pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7 -H Upgrade-Insecure-Requests: 1 -w \n__HTTP_CODE__:%{http_code} https://gminanowaruda.esesja.pl/\ncurl: (6) Could not resolve host: gminanowaruda.esesja.pl\r\n",
-      "lastAttemptAt": "2026-12-25T15:00:01.605Z"
+      ]
     },
     "ES-BYS": {
-      "ok": false,
+      "ok": true,
       "method": "curl",
       "count": 27,
-      "updatedAt": "2026-12-24T23:44:13.622Z",
+      "updatedAt": "2026-12-26T00:20:27.236Z",
       "items": [
         {
           "id": "ES-BYS-b793b5dacaed",
@@ -834,15 +830,13 @@
           "summary": "",
           "u": "https://bystrzycaklodzka.esesja.pl/grupa/35560/Komisja-Uzdrowiskowa-Zdrowia-i-Spraw-Spolecznych.html"
         }
-      ],
-      "lastError": "Command failed: curl -sSL --compressed --max-time 15 -H User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 -H Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8 -H Accept-Language: pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7 -H Upgrade-Insecure-Requests: 1 -w \n__HTTP_CODE__:%{http_code} https://bystrzycaklodzka.esesja.pl/\ncurl: (6) Could not resolve host: bystrzycaklodzka.esesja.pl\r\n",
-      "lastAttemptAt": "2026-12-25T15:00:01.629Z"
+      ]
     },
     "ES-DUS": {
-      "ok": false,
+      "ok": true,
       "method": "curl",
       "count": 25,
-      "updatedAt": "2026-12-24T23:44:14.041Z",
+      "updatedAt": "2026-12-26T00:20:27.662Z",
       "items": [
         {
           "id": "ES-DUS-a577a58ad354",
@@ -1069,15 +1063,13 @@
           "summary": "",
           "u": "https://dusznikizdroj.esesja.pl/grupa/27964/Radni-Sesja.html"
         }
-      ],
-      "lastError": "Command failed: curl -sSL --compressed --max-time 15 -H User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 -H Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8 -H Accept-Language: pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7 -H Upgrade-Insecure-Requests: 1 -w \n__HTTP_CODE__:%{http_code} https://dusznikizdroj.esesja.pl/posiedzenia\ncurl: (6) Could not resolve host: dusznikizdroj.esesja.pl\r\n",
-      "lastAttemptAt": "2026-12-25T15:00:01.654Z"
+      ]
     },
     "ES-POL": {
-      "ok": false,
+      "ok": true,
       "method": "curl",
       "count": 35,
-      "updatedAt": "2026-12-24T23:44:14.336Z",
+      "updatedAt": "2026-12-26T00:20:28.006Z",
       "items": [
         {
           "id": "ES-POL-8b3811813126",
@@ -1394,15 +1386,13 @@
           "summary": "",
           "u": "https://polanica-zdroj.esesja.pl/posiedzenie/ac81ff41-3583-4/XIV-Sesja-Radni-Sesja.html"
         }
-      ],
-      "lastError": "Command failed: curl -sSL --compressed --max-time 15 -H User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 -H Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8 -H Accept-Language: pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7 -H Upgrade-Insecure-Requests: 1 -w \n__HTTP_CODE__:%{http_code} https://polanica-zdroj.esesja.pl/\ncurl: (6) Could not resolve host: polanica-zdroj.esesja.pl\r\n",
-      "lastAttemptAt": "2026-12-25T15:00:01.679Z"
+      ]
     },
     "ES-STR": {
-      "ok": false,
+      "ok": true,
       "method": "curl",
       "count": 35,
-      "updatedAt": "2026-12-24T23:44:14.713Z",
+      "updatedAt": "2026-12-26T00:20:28.506Z",
       "items": [
         {
           "id": "ES-STR-19f46be0356d",
@@ -1719,9 +1709,7 @@
           "summary": "",
           "u": "https://stronieslaskie.esesja.pl/posiedzenie/a228c19f-9e6e-4/XIX-Sesja-Nadzwyczajna-Rady-Miejskiej-Stronia-Slaskiego.html"
         }
-      ],
-      "lastError": "Command failed: curl -sSL --compressed --max-time 15 -H User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 -H Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8 -H Accept-Language: pl-PL,pl;q=0.9,en-US;q=0.8,en;q=0.7 -H Upgrade-Insecure-Requests: 1 -w \n__HTTP_CODE__:%{http_code} https://stronieslaskie.esesja.pl/\ncurl: (6) Could not resolve host: stronieslaskie.esesja.pl\r\n",
-      "lastAttemptAt": "2026-12-25T15:00:01.705Z"
+      ]
     }
   }
 }
