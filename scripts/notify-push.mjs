@@ -69,12 +69,7 @@ for (const st of alertsData.conditions?.air || []) {
   });
 }
 
-// 2. Alerty płaskie (alerts.json) — z odfiltrowaniem stałych linków i zwykłych komunikatów
-const IGNORED_ALERT_IDS = new Set([
-  "wzk-przerwy-w-dostawie-wody",
-  "pngs-szlaki-turystyczne-propozycje-wycieczek",
-]);
-
+// 2. Alerty płaskie (alerts.json) — bez twardej czarnej listy ID
 const MOUNTAIN_WARNING_RE = /(ostrzeż|zagroż|lawin|zamknięt|nieczyn|oblodz|gołoled|wichur|burz|trudne warunki|ekstremal)/i;
 
 for (const a of alertsData.alerts || []) {
@@ -83,8 +78,7 @@ for (const a of alertsData.alerts || []) {
   const title = String(a.title || "").trim();
   const summary = String(a.summary || a.description || "").trim();
 
-  // Pomijaj stałe linki i wpisy czysto informacyjne
-  if (IGNORED_ALERT_IDS.has(rawId)) continue;
+  // Pomijaj wyłącznie wpisy czysto informacyjne / puste linki
   if (level === "info" || level === "none" || level === "ok") continue;
   if (title && summary && title.toLowerCase() === summary.toLowerCase()) continue;
 
@@ -98,7 +92,9 @@ for (const a of alertsData.alerts || []) {
   }
 
   const regionId = a.regionId || a.region || "";
-  const id = `alert:${category}:${rawId || hashItem({ t: title, l: level, r: regionId })}`;
+  const contentHash = hashItem({ t: title, s: summary, l: level, r: regionId });
+  const id = `alert:${category}:${rawId ? `${rawId}:${contentHash}` : contentHash}`;
+
   candidates.push({
     id,
     env: ENV_NAME,
