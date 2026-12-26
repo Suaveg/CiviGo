@@ -1,0 +1,45 @@
+name: Push Alerts (LocalWatch)
+
+on:
+  schedule:
+    - cron: "*/30 5-21 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Tryb testowy bez wysyłki do API"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Restore push deduplication state
+        uses: actions/cache@v4
+        with:
+          path: .cache/push-state.json
+          key: push-state-${{ github.run_id }}
+          restore-keys: |
+            push-state-
+
+      - name: Send new alerts & session reminders
+        env:
+          LOCALWATCH_API_URL: ${{ vars.LOCALWATCH_API_URL }}
+          LOCALWATCH_ADMIN_KEY: ${{ secrets.LOCALWATCH_ADMIN_KEY }}
+          PUSH_ENV: prod
+          SESSION_LEAD_HOURS: "24"
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node scripts/notify-push.mjs --dry-run
+          else
+            node scripts/notify-push.mjs
+          fi
