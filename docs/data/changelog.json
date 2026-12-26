@@ -1,17 +1,32 @@
 {
   "latest": {
-    "version": "1.4.5",
+    "version": "1.5.0",
     "date": "2026-12-26",
     "highlights": [
-      "Przygotowano architekturę aplikacji i skryptów pod obsługę kolejnych powiatów (centralny rejestr regionów regions.json).",
-      "Uproszczono panel wyboru gmin w ustawieniach (⚙️) — usunięto zdublowany kafelek „Cały powiat” (pozostaje przycisk „Zaznacz wszystkie”)."
+      "Wdrożono personalizowane powiadomienia Web Push na telefon (8 kategorii: pogoda IMGW, rzeki, smog GIOŚ, drogi, awarie, góry GOPR, sesje i wydarzenia) z ciszą nocną i pilnym przebiciem.",
+      "Dodano stałe preferencje gmin Push oraz opcjonalny tryb „Dynamiczny podgląd” (tymczasowe dodawanie przeglądanych gmin bez nadpisywania stałych ustawień).",
+      "Dodano czystą, monochromatyczną ikonę powiadomień (badge-72.png), obsługę renotify oraz kartę pomocy dla Androida w ustawieniach (⚙️).",
+      "Poprawiono przycisk odświeżania aplikacji — aktualizacja nie wyrejestrowuje już Service Workera i nie resetuje aktywnej subskrypcji powiadomień."
     ]
   },
-  "previous": [],
+  "previous": [
+    {
+      "version": "1.4.5",
+      "date": "2026-12-26",
+      "highlights": [
+        "Przygotowano architekturę aplikacji i skryptów pod obsługę kolejnych powiatów (centralny rejestr regionów regions.json).",
+        "Uproszczono panel wyboru gmin w ustawieniach (⚙️) — usunięto zdublowany kafelek „Cały powiat” (pozostaje przycisk „Zaznacz wszystkie”)."
+      ]
+    }
+  ],
   "done": [
     {
       "title": "Dwa tryby działania i niezależny wybór gmin",
       "desc": "Osobne widoki „Dla Mieszkańca” i „Dla Turysty” z niezależną listą obserwowanych gmin (15/15 samorządów Powiatu Kłodzkiego), motywem jasnym i ciemnym oraz szybkim odświeżaniem bez utraty ustawień."
+    },
+    {
+      "title": "Personalizowane powiadomienia Web Push",
+      "desc": "Powiadomienia na telefon dla wybranych gmin i 8 kategorii (pogoda, rzeki, smog, drogi, awarie, góry, sesje i wydarzenia) z ciszą nocną, pilnym przebiciem, dynamicznym podglądem oraz automatyczną wysyłką po aktualizacji danych."
     },
     {
       "title": "Aktualności BIP (5 działów) i kalendarz posiedzeń",
@@ -35,10 +50,6 @@
     }
   ],
   "planned": [
-    {
-      "title": "Personalizowane powiadomienia Web Push",
-      "desc": "Powiadomienia na telefon dla wybranych gmin i kategorii (pogoda, rzeki, smog, awarie, drogi, sesje i wydarzenia) z ustawieniem ciszy nocnej."
-    },
     {
       "title": "Temperatury w górach i lokalne czujniki powietrza",
       "desc": "Bieżące temperatury z punktów GOPR/PNGS oraz sieć lokalnych czujników powietrza (Atmoterm, ESA NASK, Sensor.Community) uzupełniająca stacje GIOŚ."
