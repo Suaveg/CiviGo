@@ -3353,7 +3353,7 @@ function renderPushConfigSection(parentWrap) {
   const effectiveJst = getEffectivePushJst();
 
   section.innerHTML = `
-    <details ${isSubscribed ? "open" : ""}>
+    <details ${isSubscribed || pushStatusMessage ? "open" : ""}>
       <summary class="config-cat-summary">
         Powiadomienia na telefon (Web Push) — ${isSubscribed ? "włączone" : "wyłączone"}
       </summary>
