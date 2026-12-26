@@ -108,7 +108,6 @@ for (const ev of eventsData.events || []) {
   }
 }
 
-const toSend = candidates.filter((c) => !state.sentIds[c.id]);
 const toSend = ENV_NAME === "dev"
   ? candidates
   : candidates.filter((c) => !state.sentIds[c.id]);
