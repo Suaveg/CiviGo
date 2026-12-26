@@ -3250,48 +3250,63 @@ document.addEventListener("visibilitychange", () => {
 window.addEventListener("pagehide", flushPushSyncBeacon);
 
 async function enableWebPush() {
-  if (!isWebPushSupported()) {
-    pushStatusMessage = "Ta przeglądarka nie obsługuje powiadomień Web Push (na iOS dodaj najpierw aplikację do ekranu głównego).";
-    return false;
-  }
-  const perm = Notification.permission === "granted"
-    ? "granted"
-    : await Notification.requestPermission();
-  if (perm !== "granted") {
-    pushStatusMessage = "Brak zgody na powiadomienia w ustawieniach przeglądarki.";
-    return false;
-  }
+  try {
+    if (!isWebPushSupported()) {
+      pushStatusMessage = "Ta przeglądarka nie obsługuje powiadomień Web Push (na iOS dodaj najpierw aplikację do ekranu głównego).";
+      return false;
+    }
+    const perm = Notification.permission === "granted"
+      ? "granted"
+      : await Notification.requestPermission();
+    if (perm !== "granted") {
+      pushStatusMessage = "Brak zgody na powiadomienia w ustawieniach przeglądarki.";
+      return false;
+    }
 
-  const keyRes = await fetch(`${PUSH_API_BASE}/push/vapid-public-key`);
-  if (!keyRes.ok) {
-    pushStatusMessage = "Serwer powiadomień nie jest jeszcze gotowy.";
-    return false;
-  }
-  const { publicKey } = await keyRes.json();
-  if (!publicKey) {
-    pushStatusMessage = "Brak klucza publicznego VAPID na serwerze.";
-    return false;
-  }
+    const keyRes = await fetch(`${PUSH_API_BASE}/push/vapid-public-key`);
+    if (!keyRes.ok) {
+      pushStatusMessage = `Serwer powiadomień zwrócił błąd (${keyRes.status}).`;
+      return false;
+    }
+    const { publicKey } = await keyRes.json();
+    if (!publicKey) {
+      pushStatusMessage = "Brak klucza publicznego VAPID na serwerze.";
+      return false;
+    }
 
-  const reg = await navigator.serviceWorker.ready;
-  let sub = await reg.pushManager.getSubscription();
-  if (!sub) {
-    sub = await reg.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlBase64ToUint8Array(publicKey)
-    });
+    let reg = await navigator.serviceWorker.getRegistration();
+    if (!reg) {
+      reg = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
+    }
+    reg = await Promise.race([
+      navigator.serviceWorker.ready,
+      new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Service Worker nie odpowiada (sprawdź sw.js).")), 8000)
+      )
+    ]);
+
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(publicKey)
+      });
+    }
+    pushCachedSub = sub;
+    if (!Array.isArray(pushPrefs.jst)) {
+      pushPrefs.jst = getActiveJst().slice();
+      savePushPrefs();
+    }
+    requestPersistentStorage();
+    const saved = await syncPushSubscriptionToServer(sub, { force: true });
+    pushStatusMessage = saved
+      ? "Powiadomienia włączone i zsynchronizowane z Twoimi gminami."
+      : "Nie udało się zapisać ustawień na serwerze.";
+    return saved;
+  } catch (err) {
+    pushStatusMessage = `Błąd włączania: ${err?.message || err}`;
+    return false;
   }
-  pushCachedSub = sub;
-  if (!Array.isArray(pushPrefs.jst)) {
-    pushPrefs.jst = getActiveJst().slice();
-    savePushPrefs();
-  }
-  requestPersistentStorage();
-  const saved = await syncPushSubscriptionToServer(sub, { force: true });
-  pushStatusMessage = saved
-    ? "Powiadomienia włączone i zsynchronizowane z Twoimi gminami."
-    : "Nie udało się zapisać ustawień na serwerze.";
-  return saved;
 }
 
 async function disableWebPush() {
