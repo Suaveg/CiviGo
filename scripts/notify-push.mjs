@@ -128,11 +128,14 @@ for (const item of toSend) {
     continue;
   }
 
+  const cleanKey = String(ADMIN_KEY || "").trim();
+
   const res = await fetch(`${API_URL.replace(/\/+$/, "")}/push/send`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "Authorization": `Bearer ${ADMIN_KEY}`,
+      "Authorization": `Bearer ${cleanKey}`,
+      "X-Admin-Key": cleanKey,
     },
     body: JSON.stringify(payload),
   });
