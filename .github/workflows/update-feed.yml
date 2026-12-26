@@ -48,7 +48,7 @@ jobs:
 
       - name: Send Web Push alerts
         env:
-          LOCALWATCH_API_URL: ${{ secrets.LOCALWATCH_API_URL }}
+          LOCALWATCH_API_URL: https://localwatch-api.suaveg12.workers.dev
           LOCALWATCH_ADMIN_KEY: ${{ secrets.LOCALWATCH_ADMIN_KEY }}
           PUSH_ENV: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
           PUSH_STATE_PATH: .cache/push-state.json
