@@ -1210,6 +1210,14 @@ function syncViewButtons() {
   }
 }
 
+function scrollViewToTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  const main = document.querySelector("main");
+  if (main) main.scrollTop = 0;
+}
+
 function switchTab(tab) {
   const mainTabs = getAllowedTabsForView(state.activeView);
   if (mainTabs.includes(tab)) {
@@ -1223,6 +1231,9 @@ function switchTab(tab) {
   document.querySelectorAll(".tab-panel").forEach((panel) => {
     panel.classList.toggle("active", panel.id === `tab-${tab}`);
   });
+
+  scrollViewToTop();
+
   if (tab === "roads") {
     ensureRoadsGeoLoaded().then(() => {
       renderRoadsMap();
