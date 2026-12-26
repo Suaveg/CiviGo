@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T00:56:30.655Z",
+  "updatedAt": "2026-12-26T19:21:19.567Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 19,
-        "pm25": 16,
+        "pm10": 21,
+        "pm25": 18,
         "index": "Dobry",
-        "measuredAt": "2026-12-26 01:00:00",
+        "measuredAt": "2026-12-26 20:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 27,
-        "pm25": 26,
-        "index": "Dobry",
-        "measuredAt": "2026-12-26 01:00:00",
+        "pm10": 54,
+        "pm25": 53,
+        "index": "Umiarkowany",
+        "measuredAt": "2026-12-26 20:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 24,
-        "pm25": 21,
-        "index": "Dobry",
-        "measuredAt": "2026-12-26 01:00:00",
+        "pm10": 53,
+        "pm25": 46,
+        "index": "Umiarkowany",
+        "measuredAt": "2026-12-26 20:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -49,91 +49,54 @@
         "id": "150160110",
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
-        "waterLevelCm": 129,
-        "measuredAt": "2026-12-26 00:20:00"
+        "waterLevelCm": 124,
+        "measuredAt": "2026-12-26 18:50:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 107,
-        "measuredAt": "2026-12-26 00:20:00"
+        "waterLevelCm": 105,
+        "measuredAt": "2026-12-26 18:50:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
-        "waterLevelCm": 115,
-        "measuredAt": "2026-12-26 00:20:00"
+        "waterLevelCm": 114,
+        "measuredAt": "2026-12-26 18:50:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 123,
-        "measuredAt": "2026-12-26 00:20:00"
+        "waterLevelCm": 119,
+        "measuredAt": "2026-12-26 18:50:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
-        "waterLevelCm": 47,
-        "measuredAt": "2026-12-26 00:20:00"
+        "waterLevelCm": 46,
+        "measuredAt": "2026-12-26 18:50:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
-        "waterLevelCm": 86,
-        "measuredAt": "2026-12-26 00:20:00"
+        "waterLevelCm": 83,
+        "measuredAt": "2026-12-26 18:50:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 64,
-        "measuredAt": "2026-12-26 00:20:00"
+        "waterLevelCm": 60,
+        "measuredAt": "2026-12-26 18:50:00"
       }
     ]
   },
   "alerts": [
-    {
-      "id": "imgw-meteo-Sk20261225111033190",
-      "category": "meteo",
-      "severity": "warn",
-      "scope": [
-        "ALL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "IMGW: Gęsta mgła (st. 1)",
-      "summary": "Miejscami prognozuje się gęste mgły, w zasięgu których widzialność okresami wynosić będzie poniżej 200 m.",
-      "source": "IMGW-PIB",
-      "url": "https://meteo.imgw.pl/",
-      "publishedAt": "2026-12-25T12:10:00.000Z",
-      "expiresAt": "2026-12-26T09:00:00.000Z"
-    },
-    {
-      "id": "wzk-przerwy-w-dostawie-wody",
-      "category": "media",
-      "severity": "warn",
-      "scope": [
-        "MKL",
-        "GKL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Wodociągi Kłodzkie: Przerwy w dostawie wody",
-      "summary": "Przerwy w dostawie wody",
-      "source": "Wodociągi Kłodzkie",
-      "url": "https://wodociagi-klodzkie.pl/category/przerwy/",
-      "publishedAt": "2026-12-26T00:56:28.726Z",
-      "expiresAt": "2026-12-27T00:56:28.726Z"
-    },
     {
       "id": "gopr-sudety-2026-12-26",
       "category": "mountain",
@@ -146,29 +109,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: -2,5 °C • Czarna Góra: 1 °C • Międzygórze: 0,4 °C • Zieleniec: 0 °C • Karłów: -0,4 °C • Sokolec: -0,3 °C",
+      "summary": "Śnieżnik: 1,7 °C • Czarna Góra: 0 °C • Międzygórze: 3,3 °C • Karłów: 4,5 °C • Sokolec: 4,2 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-26T00:56:27.357Z",
-      "expiresAt": "2026-12-26T06:56:27.357Z"
-    },
-    {
-      "id": "pngs-szlaki-turystyczne-propozycje-wycieczek",
-      "category": "mountain",
-      "severity": "info",
-      "scope": [
-        "ALL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "PNGS: Szlaki turystyczne - propozycje wycieczek",
-      "summary": "Szlaki turystyczne - propozycje wycieczek",
-      "source": "PNGS",
-      "url": "https://pngs.gov.pl/komunikat-turystyczny",
-      "publishedAt": "2026-12-26T00:56:28.776Z",
-      "expiresAt": "2026-12-27T00:56:28.776Z"
+      "publishedAt": "2026-12-26T19:21:13.637Z",
+      "expiresAt": "2026-12-27T01:21:13.637Z"
     }
   ],
   "quickLinks": [
