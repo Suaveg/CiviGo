@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T19:52:24.261Z",
+  "updatedAt": "2026-12-26T20:02:26.084Z",
   "conditions": {
     "air": [
       {
@@ -114,28 +114,8 @@
       "summary": "Pociąg nr 60127 relacji Wrocław Główny (godz. 15:50) – Kudowa Zdrój (godz. 17:48) jest odwołany na odcinku Kłodzko Miasto – Kudowa Zdrój. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Za utrudnienia przepraszamy. Zakłóceni",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-26T19:52:22.288Z",
-      "expiresAt": "2026-12-26T23:52:22.288Z"
-    },
-    {
-      "id": "kd-kd-pociag-nr-66112-relacji-kudowa-zdroj-godz-1",
-      "category": "transport",
-      "severity": "danger",
-      "scope": [
-        "MKL",
-        "GKL",
-        "KUD"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
-      "summary": "Pociąg nr 66112 relacji Kudowa Zdrój (godz. 18:02) – Wrocław Główny (godz. 20:01) jest odwołany na odcinku Kudowa Zdrój – Kłodzko Miasto. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Pociąg od stacji Kłodzko Miasto jest o",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-26T19:52:22.288Z",
-      "expiresAt": "2026-12-26T23:52:22.288Z"
+      "publishedAt": "2026-12-26T20:02:13.457Z",
+      "expiresAt": "2026-12-27T00:02:13.457Z"
     },
     {
       "id": "kd-d91-pociag-nr-66112-relacji-kudowa-zdroj-godz-1",
@@ -154,8 +134,8 @@
       "summary": "Pociąg nr 66112 relacji Kudowa Zdrój (godz. 18:02) – Wrocław Główny (godz. 20:01) jest odwołany na odcinku Kudowa Zdrój – Kłodzko Miasto. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Pociąg od stacji Kłodzko Miasto jest o",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-26T19:52:22.288Z",
-      "expiresAt": "2026-12-26T23:52:22.288Z"
+      "publishedAt": "2026-12-26T20:02:13.457Z",
+      "expiresAt": "2026-12-27T00:02:13.457Z"
     },
     {
       "id": "gddkia-dk33-u-roztoki-roboty-drogowe-40-s",
@@ -208,8 +188,8 @@
       "summary": "Pociąg nr 69923 relacji Trzebnica (godz. 15:46) – Jawor (godz. 18:43) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
       "source": "Koleje Dolnośląskie",
       "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-26T19:52:22.288Z",
-      "expiresAt": "2026-12-26T23:52:22.288Z"
+      "publishedAt": "2026-12-26T20:02:13.458Z",
+      "expiresAt": "2026-12-27T00:02:13.458Z"
     },
     {
       "id": "gopr-sudety-2026-12-26",
@@ -223,11 +203,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: 1,7 °C • Czarna Góra: 0 °C • Międzygórze: 3,6 °C • Karłów: 4,2 °C • Sokolec: 4,4 °C",
+      "summary": "Śnieżnik: 1,6 °C • Czarna Góra: 0 °C • Międzygórze: 3,6 °C • Karłów: 4,3 °C • Sokolec: 4,5 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-26T19:52:19.876Z",
-      "expiresAt": "2026-12-27T01:52:19.876Z"
+      "publishedAt": "2026-12-26T20:02:12.021Z",
+      "expiresAt": "2026-12-27T02:02:12.021Z"
     }
   ],
   "quickLinks": [
