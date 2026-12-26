@@ -391,7 +391,7 @@ async function forceAppUpdate() {
     }
     if ("serviceWorker" in navigator) {
       const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map((r) => r.unregister()));
+      await Promise.all(regs.map((r) => r.update().catch(() => {})));
     }
   } catch {}
   const nextUrl = new URL(window.location.href);
