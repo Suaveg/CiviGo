@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T19:21:19.567Z",
+  "updatedAt": "2026-12-26T19:52:24.261Z",
   "conditions": {
     "air": [
       {
@@ -50,53 +50,167 @@
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
         "waterLevelCm": 124,
-        "measuredAt": "2026-12-26 18:50:00"
+        "measuredAt": "2026-12-26 19:20:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 105,
-        "measuredAt": "2026-12-26 18:50:00"
+        "waterLevelCm": 104,
+        "measuredAt": "2026-12-26 19:20:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
         "waterLevelCm": 114,
-        "measuredAt": "2026-12-26 18:50:00"
+        "measuredAt": "2026-12-26 19:20:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 119,
-        "measuredAt": "2026-12-26 18:50:00"
+        "measuredAt": "2026-12-26 19:20:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
         "waterLevelCm": 46,
-        "measuredAt": "2026-12-26 18:50:00"
+        "measuredAt": "2026-12-26 19:20:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
-        "waterLevelCm": 83,
-        "measuredAt": "2026-12-26 18:50:00"
+        "waterLevelCm": 82,
+        "measuredAt": "2026-12-26 19:20:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 60,
-        "measuredAt": "2026-12-26 18:50:00"
+        "measuredAt": "2026-12-26 19:20:00"
       }
     ]
   },
   "alerts": [
+    {
+      "id": "kd-kd-pociag-nr-60127-relacji-wroc-aw-g-owny-godz",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 60127 relacji Wrocław Główny (godz. 15:50) – Kudowa Zdrój (godz. 17:48) jest odwołany na odcinku Kłodzko Miasto – Kudowa Zdrój. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Za utrudnienia przepraszamy. Zakłóceni",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-26T19:52:22.288Z",
+      "expiresAt": "2026-12-26T23:52:22.288Z"
+    },
+    {
+      "id": "kd-kd-pociag-nr-66112-relacji-kudowa-zdroj-godz-1",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66112 relacji Kudowa Zdrój (godz. 18:02) – Wrocław Główny (godz. 20:01) jest odwołany na odcinku Kudowa Zdrój – Kłodzko Miasto. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Pociąg od stacji Kłodzko Miasto jest o",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-26T19:52:22.288Z",
+      "expiresAt": "2026-12-26T23:52:22.288Z"
+    },
+    {
+      "id": "kd-d91-pociag-nr-66112-relacji-kudowa-zdroj-godz-1",
+      "category": "transport",
+      "severity": "danger",
+      "scope": [
+        "MKL",
+        "GKL",
+        "KUD"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (D91): utrudnienia w ruchu",
+      "summary": "Pociąg nr 66112 relacji Kudowa Zdrój (godz. 18:02) – Wrocław Główny (godz. 20:01) jest odwołany na odcinku Kudowa Zdrój – Kłodzko Miasto. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Pociąg od stacji Kłodzko Miasto jest o",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-26T19:52:22.288Z",
+      "expiresAt": "2026-12-26T23:52:22.288Z"
+    },
+    {
+      "id": "gddkia-dk33-u-roztoki-roboty-drogowe-40-s",
+      "category": "roads",
+      "severity": "warn",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "GDDKiA DK33: utrudnienie na drodze krajowej",
+      "summary": "U • Roztoki • Roboty drogowe • 40 sygnalizacja świetlna ruch wahadłowy • 13.07.2026 godz. 13:30 • 15.09.2027 godz. 15:00 • -->",
+      "source": "GDDKiA",
+      "url": "https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien",
+      "publishedAt": "2026-07-13T12:00:00.000Z",
+      "expiresAt": "2027-09-15T12:00:00.000Z"
+    },
+    {
+      "id": "gddkia-dk8-u-m-mleczna-inne-50-11-08",
+      "category": "roads",
+      "severity": "warn",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "GDDKiA DK8: utrudnienie na drodze krajowej",
+      "summary": "U • m. Mleczna • Inne • 50 • 11.08.2025 godz. 07:00 • 31.12.2026 godz. 15:00 • -->",
+      "source": "GDDKiA",
+      "url": "https://drogi.gddkia.gov.pl/informacje-drogowe/lista-utrudnien",
+      "publishedAt": "2025-08-11T12:00:00.000Z",
+      "expiresAt": "2026-12-31T12:00:00.000Z"
+    },
+    {
+      "id": "kd-d92-pociag-nr-69923-relacji-trzebnica-godz-15-4",
+      "category": "transport",
+      "severity": "warn",
+      "scope": [
+        "ALL"
+      ],
+      "audience": [
+        "resident",
+        "tourist"
+      ],
+      "title": "Koleje Dolnośląskie (D92): utrudnienia w ruchu",
+      "summary": "Pociąg nr 69923 relacji Trzebnica (godz. 15:46) – Jawor (godz. 18:43) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
+      "source": "Koleje Dolnośląskie",
+      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
+      "publishedAt": "2026-12-26T19:52:22.288Z",
+      "expiresAt": "2026-12-26T23:52:22.288Z"
+    },
     {
       "id": "gopr-sudety-2026-12-26",
       "category": "mountain",
@@ -109,11 +223,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: 1,7 °C • Czarna Góra: 0 °C • Międzygórze: 3,3 °C • Karłów: 4,5 °C • Sokolec: 4,2 °C",
+      "summary": "Śnieżnik: 1,7 °C • Czarna Góra: 0 °C • Międzygórze: 3,6 °C • Karłów: 4,2 °C • Sokolec: 4,4 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-26T19:21:13.637Z",
-      "expiresAt": "2026-12-27T01:21:13.637Z"
+      "publishedAt": "2026-12-26T19:52:19.876Z",
+      "expiresAt": "2026-12-27T01:52:19.876Z"
     }
   ],
   "quickLinks": [
