@@ -15,9 +15,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { resolveRegion } from "./lib/regions.mjs";
 
-const ROOT = process.cwd();
-const DATA_DIR = path.join(ROOT, "docs", "data");
+const REGION = resolveRegion();
+const DATA_DIR = REGION.dataDir;
 
 const TIMEOUT_MS = 15000;
 const USER_AGENT =
@@ -144,7 +145,8 @@ async function fetchPage(url) {
 }
 
 async function verifySolectwa() {
-  const data = readJson("solectwa-gnr.json");
+  const solectwaFile = REGION.roadsGeo?.solectwa || "solectwa-gnr.json";
+  const data = readJson(solectwaFile);
   if (!data || !Array.isArray(data.villages)) {
     return { status: "SKIP", note: "Brak pliku docs/data/solectwa-gnr.json", rows: [], mismatches: 0 };
   }
@@ -288,7 +290,7 @@ async function main() {
   const mgr = await verifyRoadManagers();
 
   const lines = [];
-  lines.push("## LocalWatch — Weryfikacja sołtysów i zarządców dróg (#8.2)");
+  lines.push(`## LocalWatch — Weryfikacja sołtysów i zarządców dróg (${REGION.name}, #8.2)`);
   lines.push("");
 
   // 1. Sołtysi

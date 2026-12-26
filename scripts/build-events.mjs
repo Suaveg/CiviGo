@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { resolveRegion } from "./lib/regions.mjs";
 
-const EVENTS_FILE = path.resolve("docs/data/events.json");
+const REGION = resolveRegion();
+const EVENTS_FILE = REGION.dataPath("events.json");
 const MAX_DAYS_AHEAD = 120;
 const MAX_PER_SOURCE = 15;
 const MAX_TOTAL_EVENTS = 150;

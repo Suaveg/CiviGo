@@ -1,10 +1,10 @@
 {
   "latest": {
-    "version": "1.4.4",
+    "version": "1.4.5",
     "date": "2026-12-26",
     "highlights": [
-      "Dodano w pełni anonimowe, zbiorcze statystyki użycia aplikacji (bez plików cookies, reklam i śledzenia między stronami), które pomagają rozwijać najczęściej używane funkcje.",
-      "Zaktualizowano opis w sekcji „Prywatność i pamięć aplikacji” (zakładka O aplikacji)."
+      "Przygotowano architekturę aplikacji i skryptów pod obsługę kolejnych powiatów (centralny rejestr regionów regions.json).",
+      "Uproszczono panel wyboru gmin w ustawieniach (⚙️) — usunięto zdublowany kafelek „Cały powiat” (pozostaje przycisk „Zaznacz wszystkie”)."
     ]
   },
   "previous": [],
@@ -30,14 +30,14 @@
       "desc": "Interaktywna mapa i katalog ok. 500 miejsc w 14 gminach powiatu oraz numery alarmowe (112, GOPR), komisariaty, szpitale i baza 37 dzielnicowych KPP Kłodzko."
     },
     {
-      "title": "Automatyczna kontrola jakości danych",
-      "desc": "Codzienne sprawdzanie świeżości źródeł i dostępności linków oraz cotygodniowa weryfikacja numerów sołtysów i zarządców dróg."
+      "title": "Automatyczna kontrola jakości danych i architektura multi-powiat",
+      "desc": "Codzienne sprawdzanie świeżości źródeł i dostępności linków, cotygodniowa weryfikacja numerów sołtysów i zarządców dróg oraz modułowa konfiguracja regionów gotowa pod kolejne powiaty."
     }
   ],
   "planned": [
     {
-      "title": "Skalowanie na kolejne powiaty i personalizowane powiadomienia Web Push",
-      "desc": "Przygotowanie architektury pod kolejne regiony oraz powiadomienia na telefon dla wybranych gmin i kategorii (pogoda, rzeki, smog, awarie, drogi, sesje i wydarzenia) z ustawieniem ciszy nocnej."
+      "title": "Personalizowane powiadomienia Web Push",
+      "desc": "Powiadomienia na telefon dla wybranych gmin i kategorii (pogoda, rzeki, smog, awarie, drogi, sesje i wydarzenia) z ustawieniem ciszy nocnej."
     },
     {
       "title": "Temperatury w górach i lokalne czujniki powietrza",

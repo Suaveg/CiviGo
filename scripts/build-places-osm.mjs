@@ -18,19 +18,23 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { resolveRegion } from "./lib/regions.mjs";
 
-const ROOT = process.cwd();
-const DATA_DIR = path.join(ROOT, "docs", "data");
-const PLACES_PATH = path.join(DATA_DIR, "places.json");
-const BOUNDARIES_PATH = path.join(DATA_DIR, "boundaries-klodzko.geojson");
+const REGION = resolveRegion();
+const DATA_DIR = REGION.dataDir;
+const PLACES_PATH = REGION.dataPath("places.json");
+const BOUNDARIES_PATH = REGION.dataPath(REGION.roadsGeo?.boundaries || "boundaries-klodzko.geojson");
 
 const OVERPASS_ENDPOINTS = [
   "https://overpass-api.de/api/interpreter",
   "https://overpass.kumi.systems/api/interpreter"
 ];
 
-// Powiat Kłodzki bbox: south, west, north, east
-const BBOX = "50.08,16.18,50.70,17.05";
+// Bbox regionu (south, west, north, east) z regions.json
+const _b = REGION.map?.bounds;
+const BBOX = Array.isArray(_b) && _b.length === 2
+  ? `${_b[0][0]},${_b[0][1]},${_b[1][0]},${_b[1][1]}`
+  : "50.08,16.18,50.70,17.05";
 
 const MUNI_NAME_TO_JST = {
   "nowa ruda": "MNR",
