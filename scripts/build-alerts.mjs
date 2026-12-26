@@ -678,6 +678,7 @@ async function fetchWaterUtility({ code, sourceName, feedUrl, pageUrl, scope }) 
     for (const m of anchorMatches) {
       const title = cleanText(m[2]);
       const href = m[1];
+      if (/\/category\//i.test(href)) continue;
       if (title.length < 12 || title.length > 180) continue;
       if (!waterKw.test(title)) continue;
       let link = pageUrl;
