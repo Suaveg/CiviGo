@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T20:02:26.084Z",
+  "updatedAt": "2026-12-26T21:26:42.660Z",
   "conditions": {
     "air": [
       {
@@ -9,10 +9,10 @@
         "scope": [
           "DUS"
         ],
-        "pm10": 21,
-        "pm25": 18,
-        "index": "Dobry",
-        "measuredAt": "2026-12-26 20:00:00",
+        "pm10": 7,
+        "pm25": 7,
+        "index": "Bardzo dobry",
+        "measuredAt": "2026-12-26 22:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -23,10 +23,10 @@
           "MKL",
           "GKL"
         ],
-        "pm10": 54,
-        "pm25": 53,
+        "pm10": 47,
+        "pm25": 44,
         "index": "Umiarkowany",
-        "measuredAt": "2026-12-26 20:00:00",
+        "measuredAt": "2026-12-26 22:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       },
       {
@@ -37,10 +37,10 @@
           "MNR",
           "GNR"
         ],
-        "pm10": 53,
-        "pm25": 46,
-        "index": "Umiarkowany",
-        "measuredAt": "2026-12-26 20:00:00",
+        "pm10": 115,
+        "pm25": 99,
+        "index": "Zły",
+        "measuredAt": "2026-12-26 22:00:00",
         "sourceUrl": "https://powietrze.gios.gov.pl/"
       }
     ],
@@ -50,92 +50,71 @@
         "station": "Szalejów Dolny",
         "river": "Bystrzyca Dusznicka",
         "waterLevelCm": 124,
-        "measuredAt": "2026-12-26 19:20:00"
+        "measuredAt": "2026-12-26 20:50:00"
       },
       {
         "id": "150160190",
         "station": "Międzylesie",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 104,
-        "measuredAt": "2026-12-26 19:20:00"
+        "measuredAt": "2026-12-26 20:50:00"
       },
       {
         "id": "150160080",
         "station": "Tłumaczów",
         "river": "Ścinawka",
         "waterLevelCm": 114,
-        "measuredAt": "2026-12-26 19:20:00"
+        "measuredAt": "2026-12-26 20:50:00"
       },
       {
         "id": "150160180",
         "station": "Kłodzko",
         "river": "Nysa Kłodzka",
-        "waterLevelCm": 119,
-        "measuredAt": "2026-12-26 19:20:00"
+        "waterLevelCm": 118,
+        "measuredAt": "2026-12-26 20:50:00"
       },
       {
         "id": "150160200",
         "station": "Żelazno",
         "river": "Biała Lądecka",
         "waterLevelCm": 46,
-        "measuredAt": "2026-12-26 19:20:00"
+        "measuredAt": "2026-12-26 20:50:00"
       },
       {
         "id": "150160100",
         "station": "Gorzuchów",
         "river": "Ścinawka",
-        "waterLevelCm": 82,
-        "measuredAt": "2026-12-26 19:20:00"
+        "waterLevelCm": 81,
+        "measuredAt": "2026-12-26 20:50:00"
       },
       {
         "id": "150160170",
         "station": "Bystrzyca Kłodzka",
         "river": "Nysa Kłodzka",
         "waterLevelCm": 60,
-        "measuredAt": "2026-12-26 19:20:00"
+        "measuredAt": "2026-12-26 20:50:00"
       }
     ]
   },
   "alerts": [
     {
-      "id": "kd-kd-pociag-nr-60127-relacji-wroc-aw-g-owny-godz",
-      "category": "transport",
-      "severity": "danger",
+      "id": "gios-air-11254-2026-12-26 22",
+      "category": "air",
+      "severity": "warn",
       "scope": [
-        "MKL",
-        "GKL",
-        "KUD"
+        "MNR",
+        "GNR"
       ],
       "audience": [
         "resident",
         "tourist"
       ],
-      "title": "Koleje Dolnośląskie (KD): utrudnienia w ruchu",
-      "summary": "Pociąg nr 60127 relacji Wrocław Główny (godz. 15:50) – Kudowa Zdrój (godz. 17:48) jest odwołany na odcinku Kłodzko Miasto – Kudowa Zdrój. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Za utrudnienia przepraszamy. Zakłóceni",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-26T20:02:13.457Z",
-      "expiresAt": "2026-12-27T00:02:13.457Z"
-    },
-    {
-      "id": "kd-d91-pociag-nr-66112-relacji-kudowa-zdroj-godz-1",
-      "category": "transport",
-      "severity": "danger",
-      "scope": [
-        "MKL",
-        "GKL",
-        "KUD"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (D91): utrudnienia w ruchu",
-      "summary": "Pociąg nr 66112 relacji Kudowa Zdrój (godz. 18:02) – Wrocław Główny (godz. 20:01) jest odwołany na odcinku Kudowa Zdrój – Kłodzko Miasto. W zamian za odwołany pociąg uruchomiono zastępczą komunikację autobusową. Pociąg od stacji Kłodzko Miasto jest o",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-26T20:02:13.457Z",
-      "expiresAt": "2026-12-27T00:02:13.457Z"
+      "title": "Jakość powietrza (Nowa Ruda): Zły",
+      "summary": "PM10: 115 µg/m³, PM2.5: 99 µg/m³.",
+      "source": "GIOŚ",
+      "url": "https://powietrze.gios.gov.pl/",
+      "publishedAt": "2026-12-26T22:00:00.000Z",
+      "expiresAt": "2026-12-27T00:26:42.660Z"
     },
     {
       "id": "gddkia-dk33-u-roztoki-roboty-drogowe-40-s",
@@ -174,24 +153,6 @@
       "expiresAt": "2026-12-31T12:00:00.000Z"
     },
     {
-      "id": "kd-d92-pociag-nr-69923-relacji-trzebnica-godz-15-4",
-      "category": "transport",
-      "severity": "warn",
-      "scope": [
-        "ALL"
-      ],
-      "audience": [
-        "resident",
-        "tourist"
-      ],
-      "title": "Koleje Dolnośląskie (D92): utrudnienia w ruchu",
-      "summary": "Pociąg nr 69923 relacji Trzebnica (godz. 15:46) – Jawor (godz. 18:43) jest opóźniony o około 20 minut. Wielkość opóźnienia może ulec zmianie. Za utrudnienia przepraszamy. Zakłócenia ruchu D92",
-      "source": "Koleje Dolnośląskie",
-      "url": "https://kolejedolnoslaskie.pl/stan-linii/",
-      "publishedAt": "2026-12-26T20:02:13.458Z",
-      "expiresAt": "2026-12-27T00:02:13.458Z"
-    },
-    {
       "id": "gopr-sudety-2026-12-26",
       "category": "mountain",
       "severity": "info",
@@ -203,11 +164,11 @@
         "tourist"
       ],
       "title": "GOPR Sudety: temperatury w górach (mróz na szczytach)",
-      "summary": "Śnieżnik: 1,6 °C • Czarna Góra: 0 °C • Międzygórze: 3,6 °C • Karłów: 4,3 °C • Sokolec: 4,5 °C",
+      "summary": "Śnieżnik: 1,6 °C • Czarna Góra: 0 °C • Międzygórze: 4,5 °C • Karłów: 4,7 °C • Sokolec: 4,4 °C",
       "source": "Grupa Sudecka GOPR",
       "url": "https://sudety.gopr.pl/#wx-conditions",
-      "publishedAt": "2026-12-26T20:02:12.021Z",
-      "expiresAt": "2026-12-27T02:02:12.021Z"
+      "publishedAt": "2026-12-26T21:26:40.067Z",
+      "expiresAt": "2026-12-27T03:26:40.067Z"
     }
   ],
   "quickLinks": [
