@@ -109,42 +109,51 @@ for (const ev of eventsData.events || []) {
 }
 
 const toSend = candidates.filter((c) => !state.sentIds[c.id]);
+const toSend = ENV_NAME === "dev"
+  ? candidates
+  : candidates.filter((c) => !state.sentIds[c.id]);
+
 console.log(`Kandydatów: ${candidates.length}, do wysyłki: ${toSend.length}`);
 
-for (const item of toSend) {
+if (toSend.length > 0) {
   const payload = {
-    env: item.env,
-    category: item.category,
-    regionId: item.regionId || undefined,
-    title: item.title,
-    body: item.body,
-    url: item.url,
-    renotify: item.urgent,
+    env: ENV_NAME,
+    regionId: "klodzki",
     force: false,
+    alerts: toSend.slice(0, 20).map((item) => ({
+      key: item.id,
+      category: item.category,
+      jst: item.regionId ? [item.regionId] : ["ALL"],
+      title: item.title,
+      body: item.body,
+      url: item.url,
+      urgent: item.urgent,
+    })),
   };
 
   if (DRY_RUN) {
-    console.log("[DRY-RUN]", JSON.stringify(payload));
-    continue;
-  }
+    console.log("[DRY-RUN]", JSON.stringify(payload, null, 2));
+  } else {
+    const cleanKey = String(ADMIN_KEY || "").trim();
+    const res = await fetch(`${API_URL.replace(/\/+$/, "")}/push/send`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${cleanKey}`,
+        "X-Admin-Key": cleanKey,
+      },
+      body: JSON.stringify(payload),
+    });
 
-  const cleanKey = String(ADMIN_KEY || "").trim();
+    const text = await res.text();
+    console.log(`POST /push/send -> ${res.status}: ${text}`);
 
-  const res = await fetch(`${API_URL.replace(/\/+$/, "")}/push/send`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      "Authorization": `Bearer ${cleanKey}`,
-      "X-Admin-Key": cleanKey,
-    },
-    body: JSON.stringify(payload),
-  });
-
-  const text = await res.text();
-  console.log(`POST /push/send [${item.id}] -> ${res.status}: ${text}`);
-
-  if (res.ok) {
-    state.sentIds[item.id] = new Date().toISOString();
+    if (res.ok) {
+      const nowIso = new Date().toISOString();
+      for (const item of toSend.slice(0, 20)) {
+        state.sentIds[item.id] = nowIso;
+      }
+    }
   }
 }
 
