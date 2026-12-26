@@ -10,6 +10,7 @@ const CORE_ASSETS = [
   "./icon.svg",
   "./icon-192.png",
   "./icon-512.png"
+  "./badge-72.png"
 ];
 
 self.addEventListener("install", (event) => {
