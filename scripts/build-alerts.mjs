@@ -567,7 +567,7 @@ async function fetchPngsNotices() {
     l.length >= 18 &&
     l.length <= 220 &&
     /(zamknięt|szlak|szczeliniec|błędne skały|parking|sezon|wariant zimowy|obejście|ostrzeż)/i.test(l) &&
-    !/komunikaty turystyczne dla turystów/i.test(l)
+    !/komunikaty turystyczne dla turystów|propozycje wycieczek/i.test(l)
   );
 
   console.log(`[ALERTS][INFO] PNGS: trafienia=${highlights.length}, data=${dateLine || "brak"}`);
