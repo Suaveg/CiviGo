@@ -10,9 +10,10 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { resolveRegion } from "./lib/regions.mjs";
 
-const ROOT = process.cwd();
-const DATA_DIR = path.join(ROOT, "docs", "data");
+const REGION = resolveRegion();
+const DATA_DIR = REGION.dataDir;
 const STRICT = process.argv.includes("--strict");
 
 const CONCURRENCY = 6;
@@ -306,7 +307,7 @@ async function main() {
 
   // 4. Raport w konsoli i w GitHub Actions Step Summary
   const lines = [];
-  lines.push("## LocalWatch — Raport świeżości danych i linków (#8.1)");
+  lines.push(`## LocalWatch — Raport świeżości danych i linków (${REGION.name}, #8.1)`);
   lines.push("");
   lines.push("### 1. Świeżość plików danych");
   lines.push("| Plik | Status | Szczegóły |");

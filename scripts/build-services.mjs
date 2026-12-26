@@ -1,8 +1,10 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { resolveRegion } from "./lib/regions.mjs";
 
-const SERVICES_FILE = path.resolve("docs/data/services.json");
-const BASE_ORIGIN = "https://klodzko.policja.gov.pl";
+const REGION = resolveRegion();
+const SERVICES_FILE = REGION.dataPath("services.json");
+const BASE_ORIGIN = String(REGION.policeUrl || "https://klodzko.policja.gov.pl").replace(/\/+$/, "");
 
 const ENTRY_URLS = [
   `${BASE_ORIGIN}/dkl/kontakt/twoj-dzielnicowy`

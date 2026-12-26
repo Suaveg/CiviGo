@@ -2,10 +2,12 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import https from "node:https";
 import path from "node:path";
+import { resolveRegion } from "./lib/regions.mjs";
 
-const FEED_PATH = path.resolve("docs/data/feed-full.json");
-const SOURCES_PATH = path.resolve("docs/data/sources.json");
-const ESESJA_CACHE_PATH = path.resolve("docs/data/esesja-cache.json");
+const REGION = resolveRegion();
+const FEED_PATH = REGION.dataPath("feed-full.json");
+const SOURCES_PATH = REGION.dataPath("sources.json");
+const ESESJA_CACHE_PATH = REGION.dataPath("esesja-cache.json");
 
 const esesjaCache = fs.existsSync(ESESJA_CACHE_PATH)
   ? JSON.parse(fs.readFileSync(ESESJA_CACHE_PATH, "utf8"))

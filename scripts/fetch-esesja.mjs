@@ -6,8 +6,11 @@ import { promisify } from "node:util";
 
 const execFileAsync = promisify(execFile);
 
-const SOURCES_PATH = path.resolve("docs/data/sources.json");
-const CACHE_PATH = path.resolve("docs/data/esesja-cache.json");
+import { resolveRegion } from "./lib/regions.mjs";
+
+const REGION = resolveRegion();
+const SOURCES_PATH = REGION.dataPath("sources.json");
+const CACHE_PATH = REGION.dataPath("esesja-cache.json");
 
 const TARGET_MODES = new Set(["esesja"]);
 

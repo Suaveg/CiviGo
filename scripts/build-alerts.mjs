@@ -1,10 +1,12 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { resolveRegion } from "./lib/regions.mjs";
 
-const OUT_FILE = path.resolve("docs/data/alerts.json");
-const MANUAL_FILE = path.resolve("docs/data/alerts-manual.json");
+const REGION = resolveRegion();
+const OUT_FILE = REGION.dataPath("alerts.json");
+const MANUAL_FILE = REGION.dataPath("alerts-manual.json");
 
-const KLODZKO_TERYT = "0208";
+const KLODZKO_TERYT = String(REGION.teryt || "0208");
 const HYDRO_STATIONS = [
   "KŁODZKO",
   "BYSTRZYCA KŁODZKA",
