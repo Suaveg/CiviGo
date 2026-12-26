@@ -2665,7 +2665,6 @@ function renderConfig() {
   const isResident = state.activeView === "resident";
   const selected = getActiveJst();
   const allIds = config.jst.map((j) => j.id);
-  const isAllSelected = allIds.length > 0 && allIds.every((id) => selected.includes(id));
 
   if (title) title.textContent = isResident ? "Gminy — Dla Mieszkańca" : "Gminy — Dla Turysty";
   if (desc) {
@@ -2689,10 +2688,6 @@ function renderConfig() {
   wrap.innerHTML = `
     ${regionSelectorHtml}
     <div class="jst-grid">
-      <label class="jst-option ${isAllSelected ? "selected" : ""}">
-        <input type="checkbox" id="cbJstAllCounty" ${isAllSelected ? "checked" : ""} />
-        <span><strong>Cały powiat</strong> (wszystkie gminy i Starostwo)</span>
-      </label>
       ${config.jst
         .map((j) => {
           const checked = selected.includes(j.id);
@@ -2713,14 +2708,6 @@ function renderConfig() {
 
   wrap.querySelector("#regionSelect")?.addEventListener("change", (e) => {
     switchRegion(e.target.value);
-  });
-
-  wrap.querySelector("#cbJstAllCounty")?.addEventListener("change", (e) => {
-    const target = isResident ? state.resident : state.tourist;
-    target.jst = e.target.checked ? allIds.slice() : [];
-    saveState();
-    syncViewButtons();
-    render();
   });
 
   wrap.querySelectorAll("[data-jst-toggle]").forEach((cb) => {
