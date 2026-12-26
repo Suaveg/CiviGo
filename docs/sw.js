@@ -9,7 +9,7 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
   "./icon.svg",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
   "./badge-72.png"
 ];
 
