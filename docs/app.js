@@ -3239,8 +3239,8 @@ function renderPushConfigSection(parentWrap) {
         </p>
 
         <div class="btn-row" style="margin:0;align-items:center">
-          <button type="button" id="btnToggleWebPush" class="btn sm ${isSubscribed ? "secondary" : ""}" ${!supported ? "disabled" : ""}>
-            ${isSubscribed ? "Wyłącz powiadomienia" : "Włącz powiadomienia"}
+          <button type="button" id="btnToggleWebPush" class="btn sm ${isSubscribed ? "" : "secondary"}" ${!supported ? "disabled" : ""}>
+            ${isSubscribed ? "✓ Powiadomienia włączone" : "Włącz powiadomienia"}
           </button>
           <span id="pushStatusText" style="font-size:12.5px;color:var(--muted)">
             ${escapeHtml(pushStatusMessage || (isSubscribed ? "Aktywne na tym urządzeniu" : "Nieaktywne"))}
