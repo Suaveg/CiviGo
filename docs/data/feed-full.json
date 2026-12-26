@@ -1,6 +1,6 @@
 {
-  "ts": 1798222973,
-  "updated_label": "25.12.2026 19:22",
+  "ts": 1798246585,
+  "updated_label": "26.12.2026 01:56",
   "sources": [
     {
       "code": "ES-MNR",
@@ -576,16 +576,6 @@
       "cat": "urzad"
     },
     {
-      "id": "BIP-RAD-62d0d7794e78",
-      "s": "BIP-RAD",
-      "d": "22.12.2026 12:58",
-      "iso": "2026-12-22",
-      "t": "Obwieszczenie o wystąpieniu o wydanie opinii w postępowaniu pod nazwą: „Budowa wiaduktu kolejowego w ciągu linii kolejowej nr 327 na odcinku Ścinawka Średnia – Radków”",
-      "summary": "",
-      "u": "https://radkowklodzki.biuletyn.net/?bip=2&cid=248&id=5832",
-      "cat": "srodowisko"
-    },
-    {
       "id": "BIP-PKL-e42bb44e7b1a",
       "s": "BIP-PKL",
       "d": "22.12.2026 15:39",
@@ -756,16 +746,6 @@
       "cat": "srodowisko"
     },
     {
-      "id": "BIP-MNR-eb96dfaa6b74",
-      "s": "BIP-MNR",
-      "d": "21.12.2026 10:11",
-      "iso": "2026-12-21",
-      "t": "Harmonogramy odbioru odpadów komunalnych na rok 2027",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=276&id=11964",
-      "cat": "srodowisko"
-    },
-    {
       "id": "BIP-GNR-3a1c7ec20e8e",
       "s": "BIP-GNR",
       "d": "21.12.2026 15:03",
@@ -828,32 +808,12 @@
     {
       "id": "BIP-MNR-d64885a0903a",
       "s": "BIP-MNR",
-      "d": "18.12.2026 14:54",
-      "iso": "2026-12-18",
+      "d": "19.12.2026 14:54",
+      "iso": "2026-12-19",
       "t": "OBWIESZCZENIE Wójta Gminy Nowa Ruda - ITOŚ.6220.4.75.2025.AG",
       "summary": "",
       "u": "https://nowaruda.biuletyn.net/?bip=2&cid=197&id=11976",
       "cat": "urzad"
-    },
-    {
-      "id": "BIP-MNR-9c69871b625d",
-      "s": "BIP-MNR",
-      "d": "18.12.2026 11:56",
-      "iso": "2026-12-18",
-      "t": "OGŁOSZENIE w sprawie przystąpienia do sporządzenia miejscowego planu zagospodarowania przestrzennego dla strefy gospodarczej przy ul. Słupieckiej w Nowej Rudzie wraz z prognozą oddziaływania na środowisko",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=194&id=11963",
-      "cat": "nieruchomosci"
-    },
-    {
-      "id": "BIP-MNR-c424b8f0e99b",
-      "s": "BIP-MNR",
-      "d": "18.12.2026 08:11",
-      "iso": "2026-12-18",
-      "t": "Informacja o wyniku przetargu - os. Wojska POlskiego (działka budowlana)",
-      "summary": "",
-      "u": "https://nowaruda.biuletyn.net/?bip=2&cid=190&id=11962",
-      "cat": "nieruchomosci"
     },
     {
       "id": "BIP-GNR-33b78deeb87a",
