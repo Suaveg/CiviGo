@@ -49,7 +49,7 @@ jobs:
       - name: Send Web Push alerts
         env:
           LOCALWATCH_API_URL: ${{ secrets.LOCALWATCH_API_URL }}
-          LOCALWATCH_ADMIN_KEY: ${{ t1ndyUhkA9clMr23H7igm2OSBtfbLqLkUasntQQQ }}
+          LOCALWATCH_ADMIN_KEY: ${{ secrets.LOCALWATCH_ADMIN_KEY }}
           PUSH_ENV: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
           PUSH_STATE_PATH: .cache/push-state.json
         run: node scripts/notify-push.mjs
