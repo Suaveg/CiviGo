@@ -19,23 +19,50 @@ const FALLBACK_JST = [
   { id: "PKL", name: "Starostwo Powiatowe", short: "Starostwo Pow.", kind: "powiat" }
 ];
 
-const NEAREST_AIR_STATION_BY_JST = {
-  MNR: "MNR",
-  GNR: "MNR",
-  RAD: "MNR",
-  DUS: "DUS",
-  SZC: "DUS",
-  LEN: "DUS",
-  KUD: "DUS",
-  POL: "DUS",
-  MKL: "MKL",
-  GKL: "MKL",
-  BYS: "MKL",
-  LAD: "MKL",
-  STR: "MKL",
-  MIE: "MKL",
-  PKL: "MKL"
+const DEFAULT_REGION = {
+  id: "klodzki",
+  name: "Powiat Kłodzki",
+  countyCode: "PKL",
+  dataBase: "./data",
+  policeUrl: "https://klodzko.policja.gov.pl/",
+  map: { center: [50.435, 16.652], zoom: 10 },
+  defaults: { resident: ["MNR", "PKL"], tourist: ["MNR"] },
+  defaultAirStation: "MKL",
+  airStationMap: {
+    MNR: "MNR", GNR: "MNR", RAD: "MNR",
+    DUS: "DUS", SZC: "DUS", LEW: "DUS", LEN: "DUS", KUD: "DUS", POL: "DUS",
+    MKL: "MKL", GKL: "MKL", BYS: "MKL", LAD: "MKL", STR: "MKL", MIE: "MKL", PKL: "MKL"
+  },
+  roadsGeo: {
+    dkdw: "roads-dk-dw.geojson",
+    mnr: "roads-mnr.geojson",
+    gnr: "roads-gnr.geojson",
+    boundaries: "boundaries-klodzko.geojson",
+    solectwa: "solectwa-gnr.json"
+  }
 };
+
+let regionsRegistry = { defaultRegion: DEFAULT_REGION.id, regions: [DEFAULT_REGION] };
+let activeRegion = DEFAULT_REGION;
+
+function regionDataPath(filename) {
+  const base = String(activeRegion?.dataBase || "./data").replace(/\/+$/, "");
+  return `${base}/${String(filename || "").replace(/^\/+/, "")}`;
+}
+
+function getCountyCode() {
+  return activeRegion?.countyCode || "PKL";
+}
+
+function getRegionMapCenter() {
+  const c = activeRegion?.map?.center;
+  return Array.isArray(c) && c.length === 2 ? c : [50.435, 16.652];
+}
+
+function getRegionMapZoom() {
+  const z = Number(activeRegion?.map?.zoom);
+  return Number.isFinite(z) && z > 0 ? z : 10;
+}
 
 const TABS_BY_VIEW = {
   resident: [
@@ -122,10 +149,13 @@ const DEFAULT_EMERGENCY_CONTACTS = [
 ];
 
 function createDefaultState() {
+  const resDef = activeRegion?.defaults?.resident || ["MNR", "PKL"];
+  const turDef = activeRegion?.defaults?.tourist || ["MNR"];
   return {
+    regionId: activeRegion?.id || DEFAULT_REGION.id,
     activeView: "resident",
-    resident: { jst: ["MNR", "PKL"], categoriesByJst: {} },
-    tourist: { jst: ["MNR"] }
+    resident: { jst: resDef.slice(), categoriesByJst: {} },
+    tourist: { jst: turDef.slice() }
   };
 }
 
@@ -165,7 +195,10 @@ function mergeState(raw) {
     }
   }
 
+  const regionId = typeof raw.regionId === "string" && raw.regionId ? raw.regionId : base.regionId;
+
   return {
+    regionId,
     activeView,
     resident: { jst: resJst, categoriesByJst },
     tourist: { jst: turJst }
@@ -370,11 +403,9 @@ function mapCodeToJst(code) {
   const s = String(code || "").toUpperCase();
   const exact = config.jst.find((j) => j.id === s || s.endsWith(`-${j.id}`));
   if (exact) return exact.id;
-  if (s.includes("MNR") || s.includes("MIASTO")) return "MNR";
-  if (s.includes("GNR") || s.includes("GMINA")) return "GNR";
-  if (s.includes("RAD")) return "RAD";
-  if (s.includes("PKL") || s.includes("POW")) return "PKL";
-  return s || "MNR";
+  const county = getCountyCode();
+  if (s.includes(county) || s.includes("POW")) return county;
+  return s || config.jst[0]?.id || "MNR";
 }
 
 function mapSourceToJst(item) {
@@ -595,13 +626,41 @@ async function fetchJsonOptional(relPath) {
   }
 }
 
+function applyActiveRegion(regionObj) {
+  activeRegion = { ...DEFAULT_REGION, ...(regionObj || {}) };
+  if (Array.isArray(activeRegion.jst) && activeRegion.jst.length) {
+    config = {
+      jst: activeRegion.jst.map((j) => ({
+        id: j.code || j.id,
+        name: j.name || j.code || j.id,
+        short: j.shortName || j.short || j.name || j.code || j.id,
+        kind: j.type || j.kind || "gmina"
+      }))
+    };
+  }
+}
+
 async function loadConfig() {
+  const regJson = await fetchJsonOptional("./data/regions.json");
+  if (regJson && Array.isArray(regJson.regions) && regJson.regions.length) {
+    regionsRegistry = regJson;
+    const enabled = regJson.regions.filter((r) => r && r.enabled !== false);
+    const chosen =
+      enabled.find((r) => r.id === state.regionId) ||
+      enabled.find((r) => r.id === regJson.defaultRegion) ||
+      enabled[0] ||
+      DEFAULT_REGION;
+    applyActiveRegion(chosen);
+    state.regionId = activeRegion.id;
+    return;
+  }
+
   const json = await fetchJsonOptional("./data/config.json");
   if (json && Array.isArray(json.jst) && json.jst.length) {
     config = {
       ...json,
       jst: json.jst.map((j) =>
-        j.id === "PKL"
+        j.id === getCountyCode()
           ? { ...j, name: "Starostwo Powiatowe", short: "Starostwo Pow." }
           : j
       )
@@ -611,8 +670,29 @@ async function loadConfig() {
   config = { jst: FALLBACK_JST.slice() };
 }
 
+async function switchRegion(nextRegionId) {
+  const target = (regionsRegistry.regions || []).find((r) => r.id === nextRegionId && r.enabled !== false);
+  if (!target || target.id === activeRegion.id) return;
+  applyActiveRegion(target);
+  state.regionId = activeRegion.id;
+  state.resident.jst = (activeRegion.defaults?.resident || config.jst.slice(0, 2).map((j) => j.id)).slice();
+  state.resident.categoriesByJst = {};
+  state.tourist.jst = (activeRegion.defaults?.tourist || config.jst.map((j) => j.id)).slice();
+  saveState();
+
+  activeNewsJstFilter = "ALL";
+  activeNewsCatFilter = "ALL";
+  roadsGeoLoaded = false;
+  roadsDkDwGeo = roadsMnrGeo = roadsGnrGeo = boundariesGeo = solectwaGnrData = null;
+
+  await Promise.allSettled([loadFeed(), loadOptionalDatasets()]);
+  if (roadsMap) roadsMap.setView(getRegionMapCenter(), getRegionMapZoom());
+  if (placesMap) placesMap.setView(getRegionMapCenter(), getRegionMapZoom());
+  render();
+}
+
 async function loadFeed() {
-  const json = await fetchJsonOptional("./data/feed-full.json");
+  const json = await fetchJsonOptional(regionDataPath("feed-full.json"));
   if (!json) return;
   feedData = normalizeFeedCollection(json);
   if (feedData.updatedAt) {
@@ -622,11 +702,11 @@ async function loadFeed() {
 
 async function loadOptionalDatasets() {
   const [alertsJson, servicesJson, placesJson, eventsJson, roadsJson, changelogJson] = await Promise.all([
-    fetchJsonOptional("./data/alerts.json"),
-    fetchJsonOptional("./data/services.json"),
-    fetchJsonOptional("./data/places.json"),
-    fetchJsonOptional("./data/events.json"),
-    fetchJsonOptional("./data/roads.json"),
+    fetchJsonOptional(regionDataPath("alerts.json")),
+    fetchJsonOptional(regionDataPath("services.json")),
+    fetchJsonOptional(regionDataPath("places.json")),
+    fetchJsonOptional(regionDataPath("events.json")),
+    fetchJsonOptional(regionDataPath("roads.json")),
     fetchJsonOptional("./data/changelog.json")
   ]);
 
@@ -708,9 +788,12 @@ function getAirForSelectedJst(allowed) {
   const stations = alertsBundle.conditions?.air || [];
   if (!stations.length || !allowed.length) return [];
 
-  const municipal = allowed.filter((id) => id !== "PKL");
+  const countyCode = getCountyCode();
+  const airMap = activeRegion?.airStationMap || {};
+  const defaultAir = activeRegion?.defaultAirStation || "";
+  const municipal = allowed.filter((id) => id !== countyCode);
   if (!municipal.length) {
-    // Wybrano wyłącznie Powiat Kłodzki — pokaż wszystkie stacje powiatu
+    // Wybrano wyłącznie powiat — pokaż wszystkie stacje powiatu
     return stations.map((st) => ({ station: st, isNearest: false }));
   }
 
@@ -724,7 +807,7 @@ function getAirForSelectedJst(allowed) {
       continue;
     }
 
-    const nearestCode = NEAREST_AIR_STATION_BY_JST[jstId] || "MKL";
+    const nearestCode = airMap[jstId] || defaultAir;
     const nearest =
       stations.find((st) => Array.isArray(st.scope) && st.scope.includes(nearestCode)) ||
       stations[0];
@@ -1196,7 +1279,7 @@ function renderAlertCard(a) {
   let scopeLabel = "";
   if (Array.isArray(rawScope)) {
     const clean = rawScope.filter((x) => x && String(x).toUpperCase() !== "ALL");
-    scopeLabel = clean.length ? formatJstList(clean.map(mapCodeToJst)) : "Powiat Kłodzki";
+    scopeLabel = clean.length ? formatJstList(clean.map(mapCodeToJst)) : (activeRegion.name || "Powiat");
   } else if (rawScope && String(rawScope).toUpperCase() !== "ALL") {
     scopeLabel = getJstMeta(mapCodeToJst(rawScope)).short;
   }
@@ -1553,7 +1636,7 @@ function renderTouristAlerts() {
         <div class="card" style="padding:12px;margin-top:12px;margin-bottom:12px">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
             <div style="font-size:12px;font-weight:700;letter-spacing:0.4px;color:var(--muted);text-transform:uppercase">
-              Powietrze w Powiecie Kłodzkim (GIOŚ)
+              Powietrze — ${escapeHtml(activeRegion.name || "Powiat")} (GIOŚ)
             </div>
             <a class="item-link" style="margin:0;font-size:12px" href="https://powietrze.gios.gov.pl/" target="_blank" rel="noopener">Mapa GIOŚ ↗</a>
           </div>
@@ -1682,7 +1765,7 @@ function renderPlacesMap(filtered) {
   if (!allowed.length) return;
 
   if (!placesMap) {
-    placesMap = L.map(mapEl, { zoomControl: true, preferCanvas: true }).setView([50.42, 16.56], 10);
+    placesMap = L.map(mapEl, { zoomControl: true, preferCanvas: true }).setView(getRegionMapCenter(), getRegionMapZoom());
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: "&copy; OpenStreetMap"
@@ -1735,7 +1818,7 @@ function renderPlacesMap(filtered) {
   } else if (bounds.length > 1) {
     placesMap.fitBounds(bounds, { padding: [24, 24], maxZoom: 14 });
   } else {
-    placesMap.setView([50.42, 16.56], 10);
+    placesMap.setView(getRegionMapCenter(), getRegionMapZoom());
   }
 }
 
@@ -1838,12 +1921,13 @@ function renderTouristPlaces() {
 async function ensureRoadsGeoLoaded() {
   if (roadsGeoLoaded) return;
   roadsGeoLoaded = true;
+  const geoCfg = activeRegion?.roadsGeo || {};
   const [dkdw, mnr, gnr, bounds, solectwa] = await Promise.all([
-    fetchJsonOptional("./data/roads-dk-dw.geojson"),
-    fetchJsonOptional("./data/roads-mnr.geojson"),
-    fetchJsonOptional("./data/roads-gnr.geojson"),
-    fetchJsonOptional("./data/boundaries-klodzko.geojson"),
-    fetchJsonOptional("./data/solectwa-gnr.json")
+    geoCfg.dkdw ? fetchJsonOptional(regionDataPath(geoCfg.dkdw)) : Promise.resolve(null),
+    geoCfg.mnr ? fetchJsonOptional(regionDataPath(geoCfg.mnr)) : Promise.resolve(null),
+    geoCfg.gnr ? fetchJsonOptional(regionDataPath(geoCfg.gnr)) : Promise.resolve(null),
+    geoCfg.boundaries ? fetchJsonOptional(regionDataPath(geoCfg.boundaries)) : Promise.resolve(null),
+    geoCfg.solectwa ? fetchJsonOptional(regionDataPath(geoCfg.solectwa)) : Promise.resolve(null)
   ]);
   roadsDkDwGeo = dkdw;
   roadsMnrGeo = mnr;
@@ -2116,7 +2200,7 @@ function renderGpsLocationBar() {
           Twoja lokalizacja GPS (±${Math.round(accuracy || 0)} m)
         </div>
         ${(accuracy || 0) > 40 ? `<div style="margin:0 0 5px;padding:4px 8px;border-radius:6px;background:rgba(217,119,6,0.16);border:1px solid rgba(217,119,6,0.45);color:#fbbf24;font-size:12px;font-weight:600">⚠ Słaby sygnał GPS — przybliżona lokalizacja (np. wewnątrz budynku).</div>` : ""}
-        <div><strong>Miejscowość / gmina:</strong> ${escapeHtml(muni || "Poza granicami Powiatu Kłodzkiego")}</div>
+        <div><strong>Miejscowość / gmina:</strong> ${escapeHtml(muni || `Poza granicami: ${activeRegion.name || "regionu"}`)}</div>
         <div style="color:var(--muted);margin-top:2px">W promieniu 250 m nie znaleziono wczytanej drogi z bazy BDOT10k.</div>
       </div>
     `;
@@ -2125,7 +2209,7 @@ function renderGpsLocationBar() {
 
   const props = nearest.feature.properties || {};
   const gpsPoint = { lat, lng };
-  const locality = resolveRoadVillage(props, gpsPoint) || muni || "Powiat Kłodzki";
+  const locality = resolveRoadVillage(props, gpsPoint) || muni || (activeRegion.name || "Powiat");
   const roadLabel = [props.r, props.n].filter(Boolean).join(" — ") || catLabels[props.c] || "Droga";
   const catLabel = catLabels[props.c] || "";
   const mgr = getRoadManagerById(props.m);
@@ -2275,7 +2359,7 @@ function renderRoadsMap() {
   if (!mapEl || typeof window.L === "undefined") return;
 
   if (!roadsMap) {
-    roadsMap = L.map(mapEl, { zoomControl: true }).setView([50.47, 16.56], 10);
+    roadsMap = L.map(mapEl, { zoomControl: true }).setView(getRegionMapCenter(), getRegionMapZoom());
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: "&copy; OpenStreetMap"
@@ -2530,7 +2614,7 @@ function renderHelp() {
     } else {
       officersCard.classList.remove("hidden");
       const officers = [];
-      let fallbackKppUrl = "https://klodzko.policja.gov.pl/";
+      let fallbackKppUrl = activeRegion.policeUrl || "https://klodzko.policja.gov.pl/";
 
       if (servicesData && Array.isArray(servicesData.units)) {
         for (const u of servicesData.units) {
@@ -2581,7 +2665,6 @@ function renderConfig() {
   const isResident = state.activeView === "resident";
   const selected = getActiveJst();
   const allIds = config.jst.map((j) => j.id);
-  const isAllSelected = allIds.length > 0 && allIds.every((id) => selected.includes(id));
 
   if (title) title.textContent = isResident ? "Gminy — Dla Mieszkańca" : "Gminy — Dla Turysty";
   if (desc) {
@@ -2590,12 +2673,21 @@ function renderConfig() {
       : "Wybierz gminy, które odwiedzasz — dla alertów, katalogu miejsc, dróg i numerów pomocowych. Nie zmienia to ustawień trybu Dla Mieszkańca.";
   }
 
+  const enabledRegions = (regionsRegistry.regions || []).filter((r) => r && r.enabled !== false);
+  const regionSelectorHtml = enabledRegions.length > 1
+    ? `
+      <div style="margin-bottom:12px">
+        <label for="regionSelect" style="display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:4px">Powiat / region</label>
+        <select id="regionSelect" style="width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:14px">
+          ${enabledRegions.map((r) => `<option value="${escapeHtml(r.id)}" ${r.id === activeRegion.id ? "selected" : ""}>${escapeHtml(r.name)}</option>`).join("")}
+        </select>
+      </div>
+    `
+    : "";
+
   wrap.innerHTML = `
+    ${regionSelectorHtml}
     <div class="jst-grid">
-      <label class="jst-option ${isAllSelected ? "selected" : ""}">
-        <input type="checkbox" id="cbJstAllCounty" ${isAllSelected ? "checked" : ""} />
-        <span><strong>Cały powiat</strong> (wszystkie gminy i Starostwo)</span>
-      </label>
       ${config.jst
         .map((j) => {
           const checked = selected.includes(j.id);
@@ -2614,12 +2706,8 @@ function renderConfig() {
     </div>
   `;
 
-  wrap.querySelector("#cbJstAllCounty")?.addEventListener("change", (e) => {
-    const target = isResident ? state.resident : state.tourist;
-    target.jst = e.target.checked ? allIds.slice() : [];
-    saveState();
-    syncViewButtons();
-    render();
+  wrap.querySelector("#regionSelect")?.addEventListener("change", (e) => {
+    switchRegion(e.target.value);
   });
 
   wrap.querySelectorAll("[data-jst-toggle]").forEach((cb) => {
@@ -2950,7 +3038,8 @@ function registerServiceWorker() {
   render();
   setStatus(`Gotowe (${APP_VERSION})`);
 
-  await Promise.allSettled([loadConfig(), loadFeed(), loadOptionalDatasets()]);
+  await loadConfig();
+  await Promise.allSettled([loadFeed(), loadOptionalDatasets()]);
   if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
   render();
 })();
