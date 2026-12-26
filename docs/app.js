@@ -219,6 +219,7 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {}
+  schedulePushSync();
 }
 
 let config = { jst: FALLBACK_JST.slice() };
@@ -2805,6 +2806,8 @@ function renderConfig() {
       renderNews();
     });
   }
+
+  renderPushConfigSection(wrap);
 }
 
 function renderInfoChangelog() {
@@ -3027,6 +3030,341 @@ function registerServiceWorker() {
   });
 }
 
+/* === POWIADOMIENIA WEB PUSH (#8.5) === */
+const PUSH_API_BASE = "https://localwatch-api.suaveg12.workers.dev";
+const PUSH_PREFS_KEY = "localwatch_push_prefs_v1";
+const PUSH_CATEGORIES = [
+  { id: "meteo", label: "Pogoda (IMGW)" },
+  { id: "hydro", label: "Rzeki (Hydro)" },
+  { id: "air", label: "Smog (GIOŚ)" },
+  { id: "roads", label: "Drogi (GDDKiA)" },
+  { id: "media", label: "Awarie i transport" },
+  { id: "sesje", label: "Sesje i komisje" },
+  { id: "events", label: "Kultura i sport" }
+];
+const ALL_PUSH_CAT_IDS = PUSH_CATEGORIES.map((c) => c.id);
+
+let pushPrefs = loadPushPrefs();
+let pushSyncTimer = null;
+let pushCachedSub = null;
+let pushStatusMessage = "";
+
+function createDefaultPushPrefs() {
+  return {
+    categories: ALL_PUSH_CAT_IDS.slice(),
+    quietEnabled: true,
+    quietStart: 22,
+    quietEnd: 7,
+    urgentBypass: true,
+    sessionLeadHours: 24
+  };
+}
+
+function loadPushPrefs() {
+  const base = createDefaultPushPrefs();
+  try {
+    const raw = JSON.parse(localStorage.getItem(PUSH_PREFS_KEY) || "null");
+    if (!raw || typeof raw !== "object") return base;
+    return {
+      categories: Array.isArray(raw.categories)
+        ? raw.categories.filter((id) => ALL_PUSH_CAT_IDS.includes(id))
+        : base.categories,
+      quietEnabled: raw.quietEnabled !== false,
+      quietStart: Number.isFinite(Number(raw.quietStart)) ? Number(raw.quietStart) : 22,
+      quietEnd: Number.isFinite(Number(raw.quietEnd)) ? Number(raw.quietEnd) : 7,
+      urgentBypass: raw.urgentBypass !== false,
+      sessionLeadHours: Number.isFinite(Number(raw.sessionLeadHours)) ? Number(raw.sessionLeadHours) : 24
+    };
+  } catch {
+    return base;
+  }
+}
+
+function savePushPrefs() {
+  try {
+    localStorage.setItem(PUSH_PREFS_KEY, JSON.stringify(pushPrefs));
+  } catch {}
+}
+
+function getPushEnvName() {
+  const host = location.hostname || "";
+  return (host.includes("pages.dev") || host === "localhost" || host === "127.0.0.1") ? "dev" : "prod";
+}
+
+function isWebPushSupported() {
+  return ("serviceWorker" in navigator) && ("PushManager" in window) && ("Notification" in window);
+}
+
+function urlBase64ToUint8Array(base64String) {
+  const padding = "=".repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, "+").replace(/_/g, "/");
+  const rawData = atob(base64);
+  const out = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; i++) out[i] = rawData.charCodeAt(i);
+  return out;
+}
+
+async function getCurrentPushSubscription() {
+  if (!isWebPushSupported()) return null;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    pushCachedSub = sub || null;
+    return pushCachedSub;
+  } catch {
+    return null;
+  }
+}
+
+async function syncPushSubscriptionToServer(sub) {
+  if (!sub) return false;
+  const payload = {
+    subscription: sub.toJSON(),
+    env: getPushEnvName(),
+    regionId: activeRegion?.id || "klodzki",
+    jst: getActiveJst(),
+    categories: pushPrefs.categories,
+    quietStart: pushPrefs.quietEnabled ? pushPrefs.quietStart : null,
+    quietEnd: pushPrefs.quietEnabled ? pushPrefs.quietEnd : null,
+    urgentBypass: pushPrefs.urgentBypass,
+    sessionLeadHours: pushPrefs.sessionLeadHours
+  };
+
+  const res = await fetch(`${PUSH_API_BASE}/push/subscribe`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return res.ok;
+}
+
+function schedulePushSync() {
+  if (!pushCachedSub) return;
+  clearTimeout(pushSyncTimer);
+  pushSyncTimer = setTimeout(async () => {
+    try {
+      const sub = await getCurrentPushSubscription();
+      if (sub) await syncPushSubscriptionToServer(sub);
+    } catch {}
+  }, 600);
+}
+
+async function enableWebPush() {
+  if (!isWebPushSupported()) {
+    pushStatusMessage = "Ta przeglądarka nie obsługuje powiadomień Web Push (na iOS dodaj najpierw aplikację do ekranu głównego).";
+    return false;
+  }
+  const perm = Notification.permission === "granted"
+    ? "granted"
+    : await Notification.requestPermission();
+  if (perm !== "granted") {
+    pushStatusMessage = "Brak zgody na powiadomienia w ustawieniach przeglądarki.";
+    return false;
+  }
+
+  const keyRes = await fetch(`${PUSH_API_BASE}/push/vapid-public-key`);
+  if (!keyRes.ok) {
+    pushStatusMessage = "Serwer powiadomień nie jest jeszcze gotowy.";
+    return false;
+  }
+  const { publicKey } = await keyRes.json();
+  if (!publicKey) {
+    pushStatusMessage = "Brak klucza publicznego VAPID na serwerze.";
+    return false;
+  }
+
+  const reg = await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if (!sub) {
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: urlBase64ToUint8Array(publicKey)
+    });
+  }
+  pushCachedSub = sub;
+  const saved = await syncPushSubscriptionToServer(sub);
+  pushStatusMessage = saved
+    ? "Powiadomienia włączone i zsynchronizowane z Twoimi gminami."
+    : "Nie udało się zapisać ustawień na serwerze.";
+  return saved;
+}
+
+async function disableWebPush() {
+  try {
+    const sub = await getCurrentPushSubscription();
+    if (sub) {
+      const endpoint = sub.endpoint;
+      await sub.unsubscribe().catch(() => {});
+      await fetch(`${PUSH_API_BASE}/push/unsubscribe`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ endpoint })
+      }).catch(() => {});
+    }
+    pushCachedSub = null;
+    pushStatusMessage = "Powiadomienia zostały wyłączone na tym urządzeniu.";
+    return true;
+  } catch {
+    pushStatusMessage = "Nie udało się wyłączyć powiadomień.";
+    return false;
+  }
+}
+
+function buildHourOptionsHtml(selectedHour) {
+  return Array.from({ length: 24 }, (_, h) => {
+    const label = `${String(h).padStart(2, "0")}:00`;
+    return `<option value="${h}" ${Number(selectedHour) === h ? "selected" : ""}>${label}</option>`;
+  }).join("");
+}
+
+function renderPushConfigSection(parentWrap) {
+  if (!parentWrap) return;
+
+  const section = document.createElement("div");
+  section.className = "config-cat-section";
+  section.style.marginTop = "12px";
+
+  const supported = isWebPushSupported();
+  const isSubscribed = Boolean(pushCachedSub);
+
+  section.innerHTML = `
+    <details ${isSubscribed ? "open" : ""}>
+      <summary class="config-cat-summary">
+        Powiadomienia na telefon (Web Push) — ${isSubscribed ? "włączone" : "wyłączone"}
+      </summary>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+        <p class="section-sub" style="margin:0">
+          Otrzymuj powiadomienia dla wybranych wyżej gmin (${escapeHtml(formatJstList(getActiveJst()))}).
+          ${!supported ? "<br/><strong>Uwaga:</strong> przeglądarka nie obsługuje Web Push (na iPhone/iPad otwórz aplikację z ekranu głównego)." : ""}
+        </p>
+
+        <div class="btn-row" style="margin:0;align-items:center">
+          <button type="button" id="btnToggleWebPush" class="btn sm ${isSubscribed ? "secondary" : ""}" ${!supported ? "disabled" : ""}>
+            ${isSubscribed ? "Wyłącz powiadomienia" : "Włącz powiadomienia"}
+          </button>
+          <span id="pushStatusText" style="font-size:12.5px;color:var(--muted)">
+            ${escapeHtml(pushStatusMessage || (isSubscribed ? "Aktywne na tym urządzeniu" : "Nieaktywne"))}
+          </span>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;margin-bottom:6px">
+            Kategorie powiadomień
+          </div>
+          <div class="config-cat-chips" id="pushCatChips">
+            ${PUSH_CATEGORIES.map((c) => {
+              const on = pushPrefs.categories.includes(c.id);
+              return `<button type="button" class="config-cat-chip ${on ? "active" : ""}" data-push-cat="${escapeHtml(c.id)}" aria-pressed="${on ? "true" : "false"}">${escapeHtml(c.label)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div style="padding-top:8px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
+            <input type="checkbox" id="cbPushQuiet" ${pushPrefs.quietEnabled ? "checked" : ""} />
+            <span><strong>Cisza nocna</strong></span>
+          </label>
+          <div id="pushQuietControls" style="display:${pushPrefs.quietEnabled ? "flex" : "none"};align-items:center;gap:8px;flex-wrap:wrap;font-size:13px">
+            <span>Od:</span>
+            <select id="selPushQuietStart" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text)">
+              ${buildHourOptionsHtml(pushPrefs.quietStart)}
+            </select>
+            <span>Do:</span>
+            <select id="selPushQuietEnd" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text)">
+              ${buildHourOptionsHtml(pushPrefs.quietEnd)}
+            </select>
+          </div>
+          <label style="display:${pushPrefs.quietEnabled ? "flex" : "none"};align-items:center;gap:8px;font-size:13px;cursor:pointer" id="lblPushUrgentBypass">
+            <input type="checkbox" id="cbPushUrgentBypass" ${pushPrefs.urgentBypass ? "checked" : ""} />
+            <span>Przebijaj ciszę nocną dla pilnych alertów (IMGW / rzeki / awarie)</span>
+          </label>
+        </div>
+
+        <div style="padding-top:8px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px">
+          <label for="selPushSessionLead"><strong>Przypomnienie przed sesją:</strong></label>
+          <select id="selPushSessionLead" style="padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--card);color:var(--text)">
+            ${[6, 12, 24, 48].map((h) => `<option value="${h}" ${Number(pushPrefs.sessionLeadHours) === h ? "selected" : ""}>${h} godz. wcześniej</option>`).join("")}
+          </select>
+        </div>
+      </div>
+    </details>
+  `;
+
+  parentWrap.appendChild(section);
+
+  const statusEl = section.querySelector("#pushStatusText");
+
+  const persistAndSync = async () => {
+    savePushPrefs();
+    if (pushCachedSub) {
+      if (statusEl) statusEl.textContent = "Zapisuję ustawienia…";
+      const ok = await syncPushSubscriptionToServer(pushCachedSub).catch(() => false);
+      pushStatusMessage = ok ? "Zapisano ustawienia powiadomień." : "Błąd zapisu na serwerze.";
+      if (statusEl) statusEl.textContent = pushStatusMessage;
+    }
+  };
+
+  section.querySelector("#btnToggleWebPush")?.addEventListener("click", async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    if (statusEl) statusEl.textContent = pushCachedSub ? "Wyłączanie…" : "Włączanie…";
+    if (pushCachedSub) {
+      await disableWebPush();
+    } else {
+      await enableWebPush();
+    }
+    renderConfig();
+  });
+
+  section.querySelector("#pushCatChips")?.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-push-cat]");
+    if (!btn) return;
+    const catId = btn.dataset.pushCat;
+    const set = new Set(pushPrefs.categories);
+    if (set.has(catId)) set.delete(catId);
+    else set.add(catId);
+    pushPrefs.categories = Array.from(set);
+    btn.classList.toggle("active", set.has(catId));
+    btn.setAttribute("aria-pressed", set.has(catId) ? "true" : "false");
+    persistAndSync();
+  });
+
+  section.querySelector("#cbPushQuiet")?.addEventListener("change", (e) => {
+    pushPrefs.quietEnabled = e.target.checked;
+    const ctrls = section.querySelector("#pushQuietControls");
+    const bypass = section.querySelector("#lblPushUrgentBypass");
+    if (ctrls) ctrls.style.display = pushPrefs.quietEnabled ? "flex" : "none";
+    if (bypass) bypass.style.display = pushPrefs.quietEnabled ? "flex" : "none";
+    persistAndSync();
+  });
+
+  section.querySelector("#selPushQuietStart")?.addEventListener("change", (e) => {
+    pushPrefs.quietStart = Number(e.target.value);
+    persistAndSync();
+  });
+
+  section.querySelector("#selPushQuietEnd")?.addEventListener("change", (e) => {
+    pushPrefs.quietEnd = Number(e.target.value);
+    persistAndSync();
+  });
+
+  section.querySelector("#cbPushUrgentBypass")?.addEventListener("change", (e) => {
+    pushPrefs.urgentBypass = e.target.checked;
+    persistAndSync();
+  });
+
+  section.querySelector("#selPushSessionLead")?.addEventListener("change", (e) => {
+    pushPrefs.sessionLeadHours = Number(e.target.value);
+    persistAndSync();
+  });
+}
+
+// Odczytaj stan subskrypcji przy starcie aplikacji
+getCurrentPushSubscription().then((sub) => {
+  if (sub && currentTab === "config") renderConfig();
+});
+
+
 (async function init() {
   let savedTheme = "light";
   try { savedTheme = localStorage.getItem(THEME_KEY) || localStorage.getItem(LEGACY_THEME_KEY) || "light"; } catch {}
@@ -3043,6 +3381,7 @@ function registerServiceWorker() {
   if (feedData.updatedAt) setStatus(`Aktualizacja: ${feedData.updatedAt}`);
   render();
 })();
+
 /* === TELEMETRIA PRYWATNOŚCIOWA (#8.4) === */
 (function initLocalWatchTelemetry() {
   const API_COLLECT = "https://localwatch-api.suaveg12.workers.dev/collect";
