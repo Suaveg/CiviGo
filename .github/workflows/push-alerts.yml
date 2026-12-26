@@ -41,4 +41,4 @@ jobs:
           PUSH_ENV: dev
           SESSION_LEAD_HOURS: "24"
         run: |
-          node scripts/notify-push.mjs --dry-run
+          node scripts/notify-push.mjs
