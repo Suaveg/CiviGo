@@ -11,29 +11,18 @@ concurrency:
   group: main-bot-push
   cancel-in-progress: false
 
-jobs:
-  update:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+- name: Restore push state cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/push-state.json
+          key: push-state-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            push-state-${{ github.ref_name }}-
 
-      - name: Fetch and normalize feed
-        run: |
-          node scripts/build-feed.mjs
-          node scripts/build-alerts.mjs
-          node scripts/build-services.mjs
-          node scripts/build-events.mjs
-
-      - name: Commit updated feed if changed
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/data/feed-full.json docs/data/alerts.json docs/data/services.json docs/data/events.json 2>/dev/null || true
-          if ! git diff --staged --quiet; then
-            git commit -m "Update LocalWatch feed"
-            git pull --rebase origin "${{ github.ref_name }}"
-            git push origin "HEAD:${{ github.ref_name }}"
-          else
-            echo "Brak zmian w plikach danych"
-          fi
+      - name: Send Web Push alerts
+        env:
+          LOCALWATCH_API_URL: ${{ secrets.LOCALWATCH_API_URL }}
+          LOCALWATCH_ADMIN_KEY: ${{ secrets.LOCALWATCH_ADMIN_KEY }}
+          PUSH_ENV: ${{ github.ref_name == 'main' && 'prod' || 'dev' }}
+          PUSH_STATE_PATH: .cache/push-state.json
+        run: node scripts/notify-push.mjs
