@@ -1,14 +1,17 @@
 name: Push Alerts (LocalWatch)
 
 on:
-  schedule:
-    - cron: "*/30 5-21 * * *"
+  push:
+    branches: [dev]
+    paths:
+      - "scripts/notify-push.mjs"
+      - ".github/workflows/push-alerts.yml"
   workflow_dispatch:
     inputs:
       dry_run:
         description: "Tryb testowy bez wysyłki do API"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: read
@@ -31,15 +34,11 @@ jobs:
           restore-keys: |
             push-state-
 
-      - name: Send new alerts & session reminders
+      - name: Send new alerts & session reminders (DEV TEST)
         env:
           LOCALWATCH_API_URL: ${{ vars.LOCALWATCH_API_URL }}
           LOCALWATCH_ADMIN_KEY: ${{ secrets.LOCALWATCH_ADMIN_KEY }}
-          PUSH_ENV: prod
+          PUSH_ENV: dev
           SESSION_LEAD_HOURS: "24"
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
-            node scripts/notify-push.mjs --dry-run
-          else
-            node scripts/notify-push.mjs
-          fi
+          node scripts/notify-push.mjs --dry-run
