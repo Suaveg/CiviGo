@@ -3039,6 +3039,7 @@ const PUSH_CATEGORIES = [
   { id: "air", label: "Smog (GIOŚ)" },
   { id: "roads", label: "Drogi (GDDKiA)" },
   { id: "media", label: "Awarie i transport" },
+  { id: "mountain", label: "Góry (GOPR)" },
   { id: "sesje", label: "Sesje i komisje" },
   { id: "events", label: "Kultura i sport" }
 ];
