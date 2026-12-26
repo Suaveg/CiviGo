@@ -70,9 +70,9 @@ self.addEventListener("push", (event) => {
   const options = {
     body: data.body || "Nowy komunikat z Twojego regionu.",
     icon: "./icon-192.png",
-    badge: "./icon-192.png",
+    badge: "./badge-72.png",
     tag: data.tag || "localwatch-alert",
-    renotify: Boolean(data.urgent),
+    renotify: data.renotify !== false,
     data: { url: data.url || "./" }
   };
 
