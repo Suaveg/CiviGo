@@ -557,34 +557,39 @@ async function fetchPngsNotices() {
   }
 
   const lines = stripTagsToLines(res.text);
-  const startIdx = lines.findIndex((l) => /komunikat turystyczny/i.test(l));
-  const slice = startIdx >= 0 ? lines.slice(startIdx, startIdx + 35) : lines.slice(0, 35);
+  const warnStart = lines.findIndex((l) => /^ostrzeżenia$/i.test(l));
+  if (warnStart < 0) {
+    console.log("[ALERTS][INFO] PNGS: nie znaleziono sekcji OSTRZEŻENIA");
+    return [];
+  }
 
-  const dateLine = slice.find((l) => parsePlDate(l));
-  const pubDate = parsePlDate(dateLine || "");
-
-  const highlights = slice.filter((l) =>
-    l.length >= 18 &&
-    l.length <= 220 &&
-    /(zamknięt|szlak|szczeliniec|błędne skały|parking|sezon|wariant zimowy|obejście|ostrzeż)/i.test(l) &&
-    !/komunikaty turystyczne dla turystów/i.test(l)
+  const infoStart = lines.findIndex(
+    (l, i) => i > warnStart && /^informacje turystyczne$/i.test(l)
   );
+  const warnLines = lines
+    .slice(warnStart + 1, infoStart > warnStart ? infoStart : warnStart + 15)
+    .filter((l) => l.length >= 4);
 
-  console.log(`[ALERTS][INFO] PNGS: trafienia=${highlights.length}, data=${dateLine || "brak"}`);
+  const joined = warnLines.join(" ").trim();
+  if (!joined || /^brak komunikat[oó]w\.?$/i.test(joined)) {
+    console.log("[ALERTS][INFO] PNGS: OSTRZEŻENIA -> Brak komunikatów");
+    return [];
+  }
 
-  if (!highlights.length) return [];
+  const dateLine = warnLines.find((l) => parsePlDate(l));
+  const pubDate = parsePlDate(dateLine || "");
+  const title = warnLines[0].length <= 110
+    ? `PNGS: ${warnLines[0]}`
+    : "PNGS: Ostrzeżenie na szlakach";
+  const summary = warnLines.slice(0, 3).join(" ").slice(0, 260);
 
-  const title = highlights[0].length <= 110
-    ? `PNGS: ${highlights[0]}`
-    : "PNGS: Komunikat turystyczny (szlaki i dostępność tras)";
-  const summary = highlights.slice(0, 3).join(" ").slice(0, 260);
-  const isWarn = /(zamknięt|zakaz|niebezpiecz|wariant zimowy)/i.test(summary);
+  console.log(`[ALERTS][INFO] PNGS: aktywne ostrzeżenie -> ${title}`);
 
   return [
     {
-      id: slugId("pngs", highlights[0]),
+      id: slugId("pngs", warnLines[0]),
       category: "mountain",
-      severity: isWarn ? "warn" : "info",
+      severity: "warn",
       scope: ["ALL"],
       audience: ["resident", "tourist"],
       title,
@@ -678,6 +683,7 @@ async function fetchWaterUtility({ code, sourceName, feedUrl, pageUrl, scope }) 
     for (const m of anchorMatches) {
       const title = cleanText(m[2]);
       const href = m[1];
+      if (/\/category\//i.test(href)) continue;
       if (title.length < 12 || title.length > 180) continue;
       if (!waterKw.test(title)) continue;
       let link = pageUrl;

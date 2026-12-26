@@ -29,7 +29,7 @@ const state = readJson(STATE_PATH, { sentIds: {} });
 
 const candidates = [];
 
-// 1. Jakość powietrza GIOŚ (conditions.air[]) — wysyłka tylko przy progach / pogorszeniu
+// 1. Jakość powietrza GIOŚ (conditions.air[]) — wysyłka od poziomu Umiarkowany
 const AIR_ALERT_INDEXES = new Set([
   "umiarkowany",
   "dostateczny",
@@ -45,8 +45,8 @@ for (const st of alertsData.conditions?.air || []) {
   const pm25 = Number(st.pm25);
   const isAlert =
     AIR_ALERT_INDEXES.has(idxNorm) ||
-    (Number.isFinite(pm10) && pm10 >= 50) ||
-    (Number.isFinite(pm25) && pm25 >= 25);
+    (Number.isFinite(pm10) && pm10 > 50) ||
+    (Number.isFinite(pm25) && pm25 >= 36);
 
   if (!isAlert) continue;
 
@@ -69,37 +69,64 @@ for (const st of alertsData.conditions?.air || []) {
   });
 }
 
-// 2. Opcjonalne alerty płaskie (jeśli występują w alerts.json)
+// 2. Alerty płaskie (alerts.json)
+const MOUNTAIN_WARNING_RE = /(ostrzeż|zagroż|lawin|zamknięt|nieczyn|oblodz|gołoled|wichur|burz|trudne warunki|ekstremal)/i;
+const nowMs = Date.now();
+
 for (const a of alertsData.alerts || []) {
-  const category = a.category || a.type || "weather";
-  const regionId = a.regionId || a.region || "";
-  const id = `alert:${category}:${a.id || hashItem({ t: a.title, l: a.level, r: regionId })}`;
+  const rawId = String(a.id || "").trim();
+  const level = String(a.severity || a.level || "").trim().toLowerCase();
+  const title = String(a.title || "").trim();
+  const summary = String(a.summary || a.description || "").trim();
+
+  // Pomijaj wygasłe alerty
+  const expMs = Date.parse(a.expiresAt || "");
+  if (Number.isFinite(expMs) && expMs < nowMs) continue;
+
+  // Pomijaj wpisy czysto informacyjne oraz puste linki kategorii (np. "Wodociągi Kłodzkie: Przerwy..." / "Przerwy...")
+  if (level === "info" || level === "none" || level === "ok") continue;
+  if (title && summary && title.toLowerCase().endsWith(summary.toLowerCase())) continue;
+
+  const category = a.category || a.type || "meteo";
+
+  if (category === "mountain") {
+    const isWarnLevel = ["warn", "yellow", "orange", "red", "high", "extreme", "warning"].includes(level);
+    const hasWarnText = MOUNTAIN_WARNING_RE.test(`${title} ${summary}`);
+    if (!isWarnLevel && !hasWarnText) continue;
+  }
+
+  const jst = Array.isArray(a.scope) && a.scope.length
+    ? a.scope
+    : (a.regionId || a.region ? [a.regionId || a.region] : ["ALL"]);
+
+  const contentHash = hashItem({ t: title, s: summary, l: level, j: jst });
+  const id = `alert:${category}:${rawId ? `${rawId}:${contentHash}` : contentHash}`;
+
   candidates.push({
     id,
     env: ENV_NAME,
     category,
-    regionId,
-    title: a.title || "Alerty LocalWatch",
-    body: (a.summary || a.description || "Nowy komunikat w regionie.").slice(0, 180),
+    jst,
+    title: title || "Alerty LocalWatch",
+    body: (summary || "Nowy komunikat w regionie.").slice(0, 180),
     url: a.url || "https://localwatch-cqr.pages.dev/",
-    urgent: ["high", "extreme", "red", "orange"].includes(String(a.level || "").toLowerCase()),
+    urgent: ["high", "extreme", "red", "orange", "danger"].includes(level),
   });
 }
 
 // 3. Nadchodzące sesje / wydarzenia (w oknie <= SESSION_LEAD_HOURS)
-const now = Date.now();
 const horizonMs = Number(process.env.SESSION_LEAD_HOURS || 24) * 3600 * 1000;
 for (const ev of eventsData.events || []) {
   const startMs = Date.parse(ev.start || ev.date || "");
   if (!Number.isFinite(startMs)) continue;
-  const diff = startMs - now;
+  const diff = startMs - nowMs;
   if (diff > 0 && diff <= horizonMs) {
     const id = `session:${ev.id || hashItem({ t: ev.title, s: ev.start, g: ev.gmina })}`;
     candidates.push({
       id,
       env: ENV_NAME,
-      category: "sessions",
-      regionId: ev.gminaId || "",
+      category: "sesje",
+      jst: ev.gminaId ? [ev.gminaId] : ["ALL"],
       title: `Sesja / wydarzenie: ${ev.title || "Wkrótce"}`,
       body: `${ev.gmina || "Powiat Kłodzki"} • ${new Date(startMs).toLocaleString("pl-PL")}`.slice(0, 180),
       url: ev.url || "https://localwatch-cqr.pages.dev/",
@@ -109,9 +136,6 @@ for (const ev of eventsData.events || []) {
 }
 
 const toSend = candidates.filter((c) => !state.sentIds[c.id]);
-const toSend = ENV_NAME === "dev"
-  ? candidates
-  : candidates.filter((c) => !state.sentIds[c.id]);
 
 console.log(`Kandydatów: ${candidates.length}, do wysyłki: ${toSend.length}`);
 
@@ -123,7 +147,7 @@ if (toSend.length > 0) {
     alerts: toSend.slice(0, 20).map((item) => ({
       key: item.id,
       category: item.category,
-      jst: item.regionId ? [item.regionId] : ["ALL"],
+      jst: item.jst || (item.regionId ? [item.regionId] : ["ALL"]),
       title: item.title,
       body: item.body,
       url: item.url,
@@ -161,9 +185,6 @@ const entries = Object.entries(state.sentIds);
 if (entries.length > 500) {
   state.sentIds = Object.fromEntries(entries.slice(-500));
 }
-
-fs.mkdirSync(".cache", { recursive: true });
-fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
 
 fs.mkdirSync(".cache", { recursive: true });
 fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2));
